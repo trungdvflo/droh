@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Less css -->
+    <link type="text/css" rel="stylesheet" href="../helper/css/style.css">
+    <!-- Less scrip -->
+    <script src="../helper/js/less.min.js"></script>
+    <!-- Date Picker -->
+    <script src="../helper/js/bootstrap-datepicker.min.js"></script>
+    <title>Sign Up</title>
+</head>
+<body>
+    <div class="container">
+        <div style="clear: both;width: 100%">&nbsp;</div>
+        <div class="panel panel-primary">
+            <div class="panel-heading title">Đăng Ký</div>
+            <div class="panel-body">
+                <form class="form-group" >
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Số điện thoại<span class="redRequire">*</span></label>
+                            <input class="form-control" type="text" id="txtUsername" required="true" placeholder="Nhập số điện thoại" >
+                            <label>Mật khẩu<span class="redRequire">*</span></label>
+                            <input class="form-control" type="password" id="txtPassword" required="true" placeholder="Nhập mật khẩu">
+                            <label>Nhập lại Mật khẩu<span class="redRequire">*</span></label>
+                            <input class="form-control" type="password" id="txtVerifyPassword" required="true" placeholder="Nhập lại mật khẩu">
+                            <label>Họ<span class="redRequire">*</span></label>
+                            <input class="form-control" type="text" id="txtFirstName" required="true" placeholder="Nhập họ của bạn">
+                        </div>
+                        <div class="col-md-4">
+                            <label>Tên<span class="redRequire">*</span></label>
+                            <input class="form-control" type="text" required="true" id="txtLastName" placeholder="Nhập tên của bạn">
+                            <label>Địa chỉ</label>
+                            <input class="form-control" type="text" id="txtAddress" placeholder="Nhập địa chỉ">
+                            <label>Quận</label>
+                            <input class="form-control" type="text"  id="txtWard" placeholder="Nhập quận">
+                            <label>Thành phố</label>
+                            <input class="form-control" type="text" id="txtCity"  placeholder="Nhập thành phố">
+                        </div>
+                        <div class="col-md-4">
+                            <label>Ngày Sinh<span class="redRequire">*</span></label>
+                            <input class="form-control" type="text" required="true" id="txtbirthday" placeholder="Nhập Ngày Sinh bạn">
+                            <label>Email</label>
+                            <input class="form-control" type="text"  id="txtEmail" placeholder="Nhập Email">
+                            <label>Giới Tính<span class="redRequire">*</span></label>
+                            <select class="form-control" id="ddlSex">
+                                <option value="1">Nam</option>
+                                <option value="2">Nữ</option>
+                                <option value="3">Khác</option>
+                            </select>
+                            <label>Bạn là <span class="redRequire">*</span></label>
+                            <select class="form-control" id="ddlType">
+                                <option value="2">Bác Sĩ</option>
+                                <option value="3">Bệnh nhân</option>
+                                <option value="1">Nhà Quản trị</option>
+                                <option value="4">Nhân viên văn phòng</option>
+                            </select>
+
+                        </div>
+                    </div>
+
+                    <div style="clear: both;"></div>
+                    <div style="width:100%;margin-top: 10px" align="center">
+                        <input class="btn btn-primary minWidth" type="button" id="btnBacktoLogin" value="Quay lại Login" >
+                        <a href="SignUpCheckPin">
+                            <input class="btn btn-primary minWidth" id="btnSignUp" type="submit" value="Đăng Ký" >
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(function () {
+            var $txtUsername  = $("#txtUsername");
+            var $txtPassword  = $("#txtPassword");
+            var $txtVerifyPassword = $("#txtVerifyPassword");
+            var $txtFirstName = $("#txtFirstName");
+            var $txtLastName = $("#txtLastName");
+            var $txtEmail = $("#txtEmail");
+            var $txtAddress = $("#txtAddress");
+            var $txtWard = $("#txtWard");
+            var $txtCity = $("#txtcity");
+            var $ddlSex = $("#ddlSex");
+            var $ddlType = $("#ddlType");
+            var $btnSignUp = $("#btnSignUp");
+            var $btnBacktoLogin = $("#btnBacktoLogin");
+            var $txtbirthday = $("#txtbirthday")
+            $(document).ready(function () {
+                $('#txtbirthday').datepicker({
+                });
+            })
+
+            $btnSignUp.click(function (e) {
+                e.preventDefault();
+                var birthday = new Date($txtbirthday.val());
+                console.log(birthday);
+                var body = {
+                    one_health_msg : {
+                        user: {
+                            username: $txtUsername.val(),
+                            password: $txtPassword.val(),
+                            first_name: $txtFirstName.val(),
+                            last_name: $txtLastName.val(),
+                            email: $txtEmail.val(),
+                            sex: $ddlSex.val(),
+                            birthday: $txtbirthday.val(),
+                            type: $ddlType.val(),
+                            address: $txtAddress.val(),
+                            ward: $txtWard.val(),
+                            province: $txtCity.val()
+                        }
+                    }
+                }
+                $.ajax({
+                    type : "POST",
+                    url : "http://localhost:3000/users",
+                    data : body
+                }).done(function (res) {
+                    if (!res){
+                        alert("Create Fail")
+                        return;
+                    }
+
+                    if (res.result == "true"){
+                        alert("Create Success!!!")
+                        location.href = "/";
+                        return;
+                    }
+
+                    alert("Create fail!!!");
+                }).fail(function (htx,status) {
+                    alert("Create fail!!!");
+                    console.error(status);
+                });
+            })
+        })
+    </script>
+</body>
+</html>

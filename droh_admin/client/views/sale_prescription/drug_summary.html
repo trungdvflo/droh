@@ -1,0 +1,241 @@
+<div class="modal-content modal-lg drugPreview" ng-init="init()">
+  <div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">Chi tiết toa thuốc</h4>
+    <ul>
+      <li>
+        <strong>Tên: {{ prescription.patient.last_name }} {{ prescription.patient.first_name }}</strong>
+      </li>
+      <li>
+        <strong>Điện Thoại: {{ prescription.patient.username || "" }}</strong>
+      </li>
+      <li>
+        <strong>Địa Chỉ: {{ prescription.address || "" }}</strong>
+      </li>
+    </ul>
+  </div>
+  <div class="modal-body">
+    <table class="table table-bordered">
+      <tbody>
+        <tr class="tableHeader">
+          <td rowspan="2" style="text-align: center !important;font-weight: bold !important; width: 150px">
+            STT
+          </td>
+          <td colspan="4" style="text-align: center !important;font-weight: bold !important">
+            Mã Nhà Thuốc
+          </td>
+        </tr>
+        <tr class="tableHeader">
+          <td
+            ng-repeat="drugID in allDrugStore"
+            style="text-align: center !important;font-weight: bold !important; width: 250px"
+          >
+            <strong>{{ drugStoreDetail[drugID]["name"] }}</strong> <br />
+            (Khoảng {{ drugStoreDetail[drugID]["loc"]["calculated"] }} km)
+          </td>
+          <td style="text-align: center !important;font-weight: bold !important; width: 250px">
+            <md-autocomplete
+              md-no-cache="true"
+              md-selected-item="optionDrugStore.selectedItem"
+              md-search-text-change="searchTextChange(optionDrugStore.searchText)"
+              md-search-text="optionDrugStore.searchText"
+              md-selected-item-change="selectDrugStoreChange(drugInfo)"
+              md-items="drugInfo in getDrugStore(optionDrugStore.searchText)"
+              md-item-text="drugInfo.name"
+              md-min-length="0"
+              placeholder="Nhập tên nhà thuốc..."
+              class="form-control"
+              md-menu-class="auto-dropdown-menu"
+              md-menu-container-class="my-cool-class"
+            >
+              <md-item-template>
+                <span md-highlight-text="optionDrugStore.searchText" md-highlight-flags="i">{{ drugInfo.name }}</span>
+              </md-item-template>
+              <md-not-found>
+                Không tìm thấy !
+              </md-not-found> </md-autocomplete
+            ><br />
+            (Khoảng {{ optionDrugStore["selectedItem"]["distance"] || 0 }} km)
+          </td>
+        </tr>
+        <tr ng-repeat="rs in previewResult">
+          <td style="text-align: center !important;font-weight: bold !important">
+            <ul style="margin: 0">
+              <li style="text-align: left; padding: 5px 0">
+                <strong>Tên thuốc: {{ indexData[$index].ten_thuoc }}</strong>
+              </li>
+              <li style="text-align: left;padding: 5px 0">
+                <strong>Hoạt chất: {{ indexData[$index].hoat_chat }}</strong>
+              </li>
+              <li style="text-align: left;padding: 5px 0">
+                <strong>Số lượng: {{ indexData[$index].so_luong }}</strong>
+              </li>
+            </ul>
+          </td>
+          <td ng-repeat="drugID in allDrugStore">
+            <ul ng-show="!IsEmptyObject(rs[drugID])" ng-repeat="keyInfo in showKeys">
+              <li style="font-weight: bold !important">
+                {{ keyInfo["value"] }}:
+                {{ rs[drugID][keyInfo["key"]] }}
+                <span
+                  ng-show="keyInfo['key'] === 'so_luong_ton' && rs[drugID]['afterNumber'] < 0"
+                  class="label label-danger"
+                  >Không đủ</span
+                >
+              </li>
+            </ul>
+            <h5 class="not_found" ng-show="IsEmptyObject(rs[drugID])">
+              Không có thuốc cần tìm !
+            </h5>
+          </td>
+          <td class="optionStoreWrapper">
+            <ul ng-show="drugLoading === false && optionDrugStore['data'][$index]">
+              <li style="font-weight: bold !important; padding: 5px 0">
+                Tên thuốc: {{ optionDrugStore["data"][$index]["ten_thuoc"] }}
+              </li>
+              <li style="font-weight: bold !important; padding: 5px 0">
+                Hoạt chất: {{ optionDrugStore["data"][$index]["hoat_chat"] }}
+              </li>
+              <li style="font-weight: bold !important; padding: 5px 0">
+                Giá bán: {{ optionDrugStore["data"][$index]["priceToString"] }}
+              </li>
+              <li style="font-weight: bold !important; padding: 5px 0">
+                Sô lượng tồn kho: {{ optionDrugStore["data"][$index]["totalNumber"] }}
+                <span ng-show="optionDrugStore['data'][$index][isEnough] === false" class="label label-danger"
+                  >Không đủ</span
+                >
+              </li>
+              <li style="font-weight: bold !important; padding: 5px 0">
+                Thành tiền: {{ optionDrugStore["data"][$index]["totalAmountToString"] }}
+              </li>
+            </ul>
+            <h5 class="not_found" ng-show="drugLoading === false && !optionDrugStore['data'][$index]">
+              Không có thuốc cần tìm !
+            </h5>
+            <span class="optionStoreWrapper_loaderWrapper" ng-show="drugLoading">
+              <img width="64" height="64" src="../../../assets//img/drug_loader.gif" alt="drug_loader" />
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center !important;font-weight: bold !important"></td>
+          <td
+            style="text-align: center !important;font-weight: bold !important; color: red"
+            ng-repeat="drugID in allDrugStore"
+          >
+            <p>Tổng tiền: {{ summary[drugID]["sumAmountToString"] || 0 }} VNĐ</p>
+            <ul style="text-align: left !important; color: black !important">
+              <li>
+                Gần nhất:
+                <span
+                  ng-class="{true: ' glyphicon-ok', false: ' glyphicon-remove'}[summary[drugID]['isNearest']]"
+                  class="glyphicon"
+                  aria-hidden="true"
+                ></span>
+              </li>
+              <li>
+                Rẻ nhất:
+                <span
+                  ng-class="{true: ' glyphicon-ok', false: ' glyphicon-remove'}[summary[drugID]['isCheapest']]"
+                  class="glyphicon"
+                  aria-hidden="true"
+                ></span>
+              </li>
+              <li>
+                Đủ thuốc:
+                <span
+                  ng-class="{true: ' glyphicon-ok', false: ' glyphicon-remove'}[summary[drugID]['isEnough']]"
+                  class="glyphicon"
+                  aria-hidden="true"
+                ></span>
+              </li>
+            </ul>
+          </td>
+          <td style="text-align: center !important;font-weight: bold !important; color: red">
+            <p>Tổng tiền: {{ optionDrugStore.totalPriceToString || 0 }} VNĐ</p>
+            <ul style="text-align: left !important; color: black !important">
+              <li>
+                Gần nhất:
+                <!-- <span ng-class="{true: ' glyphicon-ok', false: ' glyphicon-remove'}[summary[drugID]['isNearest']]"
+                  class="glyphicon" aria-hidden="true"></span> -->
+              </li>
+              <li>
+                Rẻ hơn:
+                <span
+                  ng-class="{true: ' glyphicon-ok', false: ' glyphicon-remove'}[optionDrugStore['isCheaper']]"
+                  class="glyphicon"
+                  aria-hidden="true"
+                ></span>
+              </li>
+              <li>
+                Đủ thuốc:
+                <span
+                  ng-class="{true: ' glyphicon-ok', false: ' glyphicon-remove'}[optionDrugStore['isEnough']]"
+                  class="glyphicon"
+                  aria-hidden="true"
+                ></span>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center !important;font-weight: bold !important"></td>
+          <td style="text-align: center !important;" ng-repeat="drugID in allDrugStore">
+            <button class="btn btn-success" ng-click="close(drugID)" ng-disabled="disableBtns[drugID]">
+              Chọn
+            </button>
+          </td>
+          <td style="text-align: center !important;">
+            <button class="btn btn-success" ng-click="close('optionStore')" ng-disabled="optionDrugStore.disabledBtn">
+              Chọn
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" ng-click="close('cancel')">Huỷ</button>
+    <!-- <button class="btn btn-success" ng-click="close('accept')">
+      Chấp nhận
+    </button> -->
+  </div>
+
+  <style>
+    .drugPreview {
+      width: 1250px;
+    }
+
+    .title {
+      font-weight: bold;
+    }
+
+    .glyphicon-remove {
+      color: red !important;
+    }
+
+    .glyphicon-ok {
+      color: green !important;
+    }
+
+    .optionStoreWrapper {
+      position: relative;
+    }
+
+    .optionStoreWrapper_loaderWrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+    }
+
+    .optionStoreWrapper_loaderWrapper img {
+      margin: auto;
+    }
+
+    .not_found {
+      text-align: center;
+    }
+  </style>
+</div>

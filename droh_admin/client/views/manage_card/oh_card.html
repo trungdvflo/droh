@@ -1,0 +1,188 @@
+<style>
+    @media print
+    {
+        .print
+        {
+            display: block !important;
+        }
+        .width100
+        {
+            width: 100%;!important;
+        }
+        .width30
+        {
+            width: 30%;!important;
+        }
+        .clear
+        {
+            clear: both;!important;
+        }
+    }
+</style>
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="OHCardController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist" ng-show="">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Mua thẻ nạp</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="row">
+                                                                <div class="col-md-8 col-md-offset-2 text-left">
+                                                                    <form action="" name="userForm"
+                                                                          enctype="multipart/form-data" method="post"
+                                                                          accept-charset="utf-8">
+                                                                        <div class="row">
+                                                                            <div class="clearfix"></div>
+                                                                            <br><br>
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label>Chọn mệnh giá thẻ<span class="text-danger">*</span></label>
+                                                                                    <select id="money" data-rel="select2" ui-select2 class="form-control rounded" ng-model="money" data-placeholder="">
+                                                                                        <option value=""></option>
+                                                                                        <option value="5000">5,000 VNĐ</option>
+                                                                                        <option value="10000">10,000 VNĐ</option>
+                                                                                        <option value="20000">20,000 VNĐ</option>
+                                                                                        <option value="30000">30,000 VNĐ</option>
+                                                                                        <option value="50000">50,000 VNĐ</option>
+                                                                                        <option value="100000">100,000 VNĐ</option>
+                                                                                        <option value="200000">200,000 VNĐ</option>
+                                                                                        <option value="500000">500,000 VNĐ</option>
+                                                                                    </select>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label>Số lượng<span class="text-danger">*</span></label>
+                                                                                    <input id="quantity" type="number" ng-model="quantity"
+                                                                                           name="quantity" value="1" min="1"
+                                                                                           maxlength="50"
+                                                                                           class="form-control rounded text-right">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br><br>
+                                                                            <hr class="b-success">
+                                                                            <span class="text-danger">*</span> <span
+                                                                                class="text-sm text-italic">Trường bắt buộc nhập</span>
+                                                                            <div class="pull-right">
+                                                                                <input type="hidden" value="1"
+                                                                                       name="user_id">
+                                                                                <button class="btn btn-default btn-rounded m-r-sm"
+                                                                                        onclick="window.history.go(-1); return false;">
+                                                                                    Back
+                                                                                </button>
+                                                                                <button type="reset"
+                                                                                        class="btn btn-default btn-rounded  m-r-sm">
+                                                                                    Reset
+                                                                                </button>
+                                                                                <button type="submit"
+                                                                                        class="btn btn-success btn-rounded m-r-sm"
+                                                                                        ng-click="Submit($event,'printPreview')">In mã thẻ
+                                                                                </button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- / Page View -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- / main -->
+                    <!-- Print preview -->
+                    <div id ="printPreview" class="print width100 " style="display :none;width: 100%">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xs-4" ng-repeat="card in listOHCards">
+                                    <div class="col-xs-12">
+                                        <div class="form-group">
+                                            <label>pin: </label>
+                                            {{ card.pin }}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <div class="form-group">
+                                            <label>serial: </label>
+                                            {{ card.serial }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- / content -->
+
+        <!-- footer -->
+        <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+        <!-- / footer -->
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(function(){
+        $('[data-rel="select2"]').select2();
+
+        var ratio = 1000; //1000VND ~ 1 credit
+        var card_money = 0;
+        var quantity = 0;
+        var total_money = 0;
+
+        $('#money').change(function(){
+            card_money = $("#money").val();
+            quantity = $("#quantity").val();
+            total_money = card_money * quantity;
+            $('#total_money').empty().append(format_currency(total_money) + ' VNĐ');
+            $('#total_credit').empty().append(total_money/ratio + ' VNĐ');
+        });
+        $('#quantity').change(function(){
+            card_money = $("#money").val();
+            quantity = $("#quantity").val();
+            total_money = card_money * quantity;
+            $('#total_money').empty().append(format_currency(total_money) + ' VNĐ');
+            $('#total_credit').empty().append(total_money/ratio + ' VNĐ');
+        });
+
+    })
+</script>

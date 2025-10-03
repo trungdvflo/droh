@@ -1,0 +1,30 @@
+* Configs(./config.js):
+  - LIMIT_AJUST_MILISECOND: Thời gian delay thanh toán
+  - EXPIRE_PENDING_TIME: Thời gian hết hạn thanh toán tự động
+
+* Trạng thái schedule:
+  - wait_regist: Người dùng chưa có tài khoản bên Dr.OH nhưng có dịch vụ đã kê bên HIS
+  - draft: Hệ thông đang delay chờ thanh toán
+  - pending: Đã thực hiện thanh toán nhưng không thành công
+  - solved: Thực hiện thanh toán thành công dịch vụ
+  - expired: Hết hiệu lực thanh toán tự đông (thời gian pending quá lâu)
+
+* Kịch bản thanh toán:
+  [] Người dùng chưa có tài khoản bên Dr.OH nhưng có dịch vụ đã kê bên HIS:
+      - Kê dịch vụ bên HIS 1 mã bệnh nhân mà hệ thông Dr.OH chưa có
+      - Qua web Dr.OH tạo tài khoản với mã bệnh nhân đã kê ở trên
+      - Kiểm tra số tiền dịch vụ của người dùng, nạp tiền topup vào tài khoản trên web
+      - Check số tiền nạp vào:
+        + nhỏ hơn số tiền dịch vụ => pending
+        + đủ hoặc lớn hơn số tiền dịch vụ => solved
+        =======> Trường hợp trong thời gian setup bác sĩ kê lại toa => kiểm tra số tiên thanh toán dịch vụ có đúng với dịch vụ mới update hay chưa ?
+
+  [] Người dùng đã có tài khoản trong Dr.OH:
+    -  Kê dịch vụ bên HIS, bấm lưu:
+      + Kiểm tra trạng thái == draft hay không ? (draft: Đang trong trạng thái delay chờ thanh toán !)
+      + Nếu trạng thái là pending => đã thực hiện thanh toán dịch vụ nhưng không thành công !
+        ====> Thử thay đổi số thông tin dịch vụ bắt trường hợp bác sĩ kê lại nhưng quá thời gian delay thanh toán
+        ====> Expect: Trạng thái update sang draft
+      + Nếu trạng thái là solved => đã thực hiện thanh toán dịch vụ thành công !
+        ====> Trường hợp nếu bác sĩ kê lại sau khi dịch vụ đã thanh toán thì sẽ tính là 1 dịch vụ mới
+        ====> Expect: Trạng thái là draft

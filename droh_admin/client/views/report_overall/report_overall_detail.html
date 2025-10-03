@@ -1,0 +1,111 @@
+<md-dialog ng-init="init()">
+    <form ng-cloak>
+        <md-toolbar>
+            <div class="md-toolbar-tools">
+                <!-- <button type="button" class="close" ng-click="close()" aria-hidden="true">&times;</button> -->
+                <h4 class="modal-title" id="myModalLabel">Báo cáo
+                    {{ title = "user" ? "Người dùng" : (title | INVOICE_TYPE_VI) }}</h4>
+            </div>
+        </md-toolbar>
+
+        <md-dialog-content>
+            <md-content class="col-md-12">
+                <md-input-container>
+                    <md-select ng-model="year" ng-change="getYearData()" md-selected-text="getSelectedText()">
+                        <md-optgroup label="Năm">
+                            <md-option ng-repeat="item in years" ng-value="item">{{ item }}</md-option>
+                        </md-optgroup>
+                    </md-select>
+                </md-input-container>
+                
+                <div class="m-t m-b" layout-xl style="width: 850px">
+                    <canvas id="line" class="chart chart-line" chart-data="data" chart-labels="labels" chart-options="options"></canvas>
+                </div>
+
+            </md-content>
+        </md-dialog-content>
+        <md-dialog-actions layout="row">
+            <md-button ng-click="close()" class="md-primary">
+                Đóng
+            </md-button>
+        </md-dialog-actions>
+    </form>
+</md-dialog>
+<!-- <div class="modal-content modal-lg" ng-init="init()">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="close()" aria-hidden="true">
+                &times;
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Thông tin chi tiết</h4>
+        </div>
+        <div class="modal-body">
+                <div ng-cloak>
+                        <md-content>
+                            <md-tabs md-dynamic-height md-border-bottom>
+                                <md-tab label="Quà tặng">
+                                    <md-content class="md-padding">
+                                        <table class="table table-striped b-t b-light">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Mã</th>
+                                                    <th>Mã quà tặng</th>
+                                                    <th>Tên</th>
+                                                    <th>Trạng thái</th>
+                                                    <th>Số tiền</th>
+                                                    <th>Thời gian nhận</th>
+                                                    <th>Level</th>
+                                                    <th>Loại</th>
+                                                    <th>Hoạt động</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="gift in gifts">
+                                                    <td>{{ $index + 1 }}</td>
+                                                    <td>{{gift.code}}</td>
+                                                    <td>{{gift.gift.code}}</td>
+                                                    <td>{{gift.gift.name}}</td>
+                                                    <td>{{gift.status | DICE_GIFT_STATUS}}</td>
+                                                    <td>{{gift.gift.amount  | currency :'':0}}</td>
+                                                    <td>{{gift.received_time | date : 'MM/dd/yyyy hh:mm a'}}</td>
+                                                    <td>{{gift.gift.level | DICE_GIFT_LEVEL}}</td>
+                                                    <td>{{gift.gift.type | DICE_GIFT_TYPE}}</td>
+                                                    <td>{{gift.gift.active | IS_ACTIVE}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+        
+                                    </md-content>
+                                </md-tab>
+                                <md-tab label="Lời chúc">
+                                    <md-content class="md-padding">
+                                        <h2 class="md-display-1">Tab Two</h2>
+                                        <p class="md-body-1">
+                                            Morbi viverra, ante vel aliquet tincidunt, leo dolor pharetra quam, at semper massa
+                                            orci nec magna. Donec posuere nec sapien sed laoreet. Etiam cursus nunc in
+                                            condimentum facilisis. Etiam in tempor tortor. Vivamus faucibus egestas enim,
+                                            at convallis diam pulvinar vel. Cras ac orci eget nisi maximus cursus.
+                                        </p>
+                                    </md-content>
+                                </md-tab>
+                                <md-tab label="Chỉnh điểm">
+                                    <md-content class="md-padding">
+                                        <h2 class="md-display-1">Tab Three</h2>
+                                        <p class="md-body-1">
+                                            Integer turpis erat, porttitor vitae mi faucibus, laoreet interdum tellus. Curabitur
+                                            posuere molestie dictum. Morbi eget congue risus, quis rhoncus quam. Suspendisse
+                                            vitae hendrerit erat, at posuere mi. Cras eu fermentum nunc. Sed id ante eu orci
+                                            commodo volutpat non ac est.
+                                        </p>
+                                    </md-content>
+                                </md-tab>
+                            </md-tabs>
+                        </md-content>
+                    </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+    </div> -->

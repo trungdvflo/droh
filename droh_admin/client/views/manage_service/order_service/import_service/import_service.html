@@ -1,0 +1,941 @@
+<div class="row" ng-controller="ImportProfileController" ng-init="init()">
+    <div class="col-lg-12" ng-if="debug">
+        <div class="row">
+            <div class="col-xs-4">
+                <input type="text"
+                   ng-model="phone"
+                   maxlength="60" placeholder="Nhập số điện thoại"
+                   class="form-control rounded">
+            </div>
+            <div class="col-xs-4">
+                <button type="button"
+                        class="btn btn-success btn-filter btn-rounded inline"
+                        ng-click="DeleteUser(phone)"
+                        style="margin-top:0">Xoá tài khoản
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-12" ng-click="doneHtmlEditing($event)">
+        <div class="clearfix"></div>
+        <div class="col-lg-4 col-md-6 col-xs-12">
+            <div class="noPadding col-lg-8 col-md-8 col-xs-8">
+                <input type="file" class="btn btn-primary" ngf-select="SelectFile($file)" />
+            </div>
+        </div>
+        
+        <hr />
+
+        <!-- TAB --------------->
+        <div class="col-lg-12">
+            <div class="row">
+                <div class="col-xs-3">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(0)"  ng-class="{'bgc-info-click' : selectedTab == 0,'bgc-info' : selectedTab != 0}" >
+                        <span>Tổng số hồ sơ</span>
+                        <h1>{{Customers.length + Fails.length}}</h1>
+                    </div>
+                </div>
+                <div class="col-xs-3">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(1)"  ng-class="{'bgc-success-click' : selectedTab == 1,'bgc-success' : selectedTab != 1}" >
+                        <span>Số hồ sơ hợp lệ </span>
+                        <h1>{{Customers.length}}</h1>
+                    </div>
+                </div>
+                <div class="col-xs-3">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(2)" ng-class="{'bgc-fail-click' : selectedTab == 2,'bgc-fail' : selectedTab != 2}">
+                        <span>Số hồ sơ lỗi</span>
+                        <h1>{{Fails.length}}</h1>
+                    </div>
+                </div>
+                <div class="col-xs-3">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(3)" ng-class="{'bgc-new-click' : selectedTab == 3,'bgc-new' : selectedTab != 3}">
+                        <span>Số hồ sơ chưa đk tài khoản</span>
+                        <h1>{{ProfilesNew.length}}</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <br><br>
+        <!---- End TAB ----->
+
+        <!------- TAB Total ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 0">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Sex</th>
+                            <th>Birthday</th>
+                            <th>Relationship</th>
+                            <th>Phone</th>
+                            <th>Province</th>
+                            <th>District</th>
+                            <th>Ward</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody  ng-repeat="m in Alls track by $index">
+                        <tr ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Sex.status">{{m.real.Sex.data}}</span>
+                                    <span  ng-if="!m.real.Sex.status" class="label label-danger editable">{{m.real.Sex.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Birthday.status">{{m.real.Birthday.data}}</span>
+                                    <span  ng-if="!m.real.Birthday.status" class="label label-danger editable">{{m.real.Birthday.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Relation">{{m.real.Relation}}</span>
+                                    <span ng-if="!m.real.Relation" class="label label-danger editable">{{m.Relationship}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Phone.status">{{m.real.Phone.data}}</span>
+                                    <span  ng-if="!m.real.Phone.status" class="label label-danger editable">{{m.real.Phone.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Province">{{m.real.Province.vi_name}}</span>
+                                    <span  ng-if="!m.real.Province" class="label label-danger editable">{{m.Province}}</span>  
+                                </div>
+
+                            </td>
+                            <td>
+                                 <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.District">{{m.real.District.vi_name}}</span>
+                                    <span ng-if="!m.real.District" class="label label-danger editable">{{m.District}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Ward">{{m.real.Ward.vi_name}}</span>
+                                    <span ng-if="!m.real.Ward" class="label label-danger editable">{{m.Ward}}</span>
+                                </div>
+                            </td>
+                            <td>{{m.Address}}</td>
+                        </tr>
+
+<!--                         <tr ng-if="m.editing" ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Alls')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Sex.data' ng-change="changeMe('setSex', m.real.Sex.data, $index, 'Alls')">
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Alls')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Birthday.data' ng-change="changeMe('setBirthday', m.real.Birthday.data, $index, 'Alls')">
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Alls')" >
+                                    <select ng-model="m.real.Relation" class="editable">
+                                      <option ng-repeat="x in relation" value="{{x.value}}">{{x.key}}</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Alls')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Phone.data' ng-change="changeMe('setPhone', m.real.Phone.data, $index, 'Alls')">
+                                </form>
+                            </td>
+                            <td> 
+                                <form ng-submit="doneEditing(m, 'Alls')" >
+                                    <md-autocomplete 
+                                        md-no-cache="true" 
+                                        required     
+                                        class="form-control no_padding "
+                                        md-selected-item="m.real.Province" 
+                                        md-items="province in searchProvince(provinceName)"  
+                                        md-search-text="provinceName" 
+                                        md-item-text="province.vi_name"
+                                        md-input-class="editable"
+                                        >
+
+                                        <span style="height: 32px;">{{ province.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Alls')">
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required 
+                                        flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.District" 
+                                        md-items="item in SearchDistrict(searchDistrict, m.real.Province)"
+                                        md-search-text="searchDistrict" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                        >
+                                        <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Alls')">
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.Ward" 
+                                        md-items="item in SearchWard(searchWard, m.real.District)"
+                                        md-search-text="searchWard" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                    >
+                                    <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>{{m.Address}}</td>
+                        </tr> -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+                <div class="row" ng-show="Alls.length > 0">
+                    <!-- <div class="col-sm-4 no-pd">
+                        <button type="submit" class="btn btn-success btn-rounded m-r-sm"  name="submit_form"  ng-click="AllsExport('Correct')" value="submit_form">Export hồ sơ hợp lệ</button>
+                    </div> -->
+                    <div class="col-sm-4 text-center">
+                        <!-- <button type="submit" class="btn btn-success btn-rounded m-r-sm"  name="submit_form"  ng-click="AllsExportTest()" value="submit_form">Export 1000</button> -->
+                    </div>
+                    <div class="col-sm-4 text-right text-center-xs">
+                    </div>
+                    <!-- <div class="pull-right">
+                        <button type="submit" class="btn btn-danger btn-rounded m-r-sm" style="background-color:#dc3545" name="submit_form"  ng-click="AllsExport('Fail')" value="submit_form">Export hồ sơ lỗi</button>
+                    </div> -->
+                </div>
+            </footer>
+        </div>
+    <!-------------- TAB TOTALS END ------------------->
+
+        <!------- TAB SUCCESS ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 1">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Sex</th>
+                            <th>Birthday</th>
+                            <th>Relationship</th>
+                            <th>Phone</th>
+                            <th>Province</th>
+                            <th>District</th>
+                            <th>Ward</th>
+                            <th>Address</th>
+                            <th ng-if="processBar.width">ImportErr</th>
+                            <th ng-if="orderBar.width">ServiceErr</th>
+                            <th ng-if="orderBar.width">OrderCode</th>
+                        </tr>
+                    </thead>
+                    <tbody  ng-repeat="m in Customers track by $index" >
+                        <tr ng-if="!m.editing" ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                                
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Sex.status">{{m.real.Sex.data}}</span>
+                                    <span  ng-if="!m.real.Sex.status" class="label label-danger editable">{{m.real.Sex.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Birthday.status">{{m.real.Birthday.data}}</span>
+                                    <span  ng-if="!m.real.Birthday.status" class="label label-danger editable">{{m.real.Birthday.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Relation">{{m.real.Relation}}</span>
+                                    <span ng-if="!m.real.Relation" class="label label-danger editable">{{m.Relationship}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Phone.status">{{m.real.Phone.data}}</span>
+                                    <span  ng-if="!m.real.Phone.status" class="label label-danger editable">{{m.real.Phone.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Province">{{m.real.Province.vi_name}}</span>
+                                    <span  ng-if="!m.real.Province" class="label label-danger editable">{{m.Province}}</span>  
+                                </div>
+
+                            </td>
+                            <td>
+                                 <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.District">{{m.real.District.vi_name}}</span>
+                                    <span ng-if="!m.real.District" class="label label-danger editable">{{m.District}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Ward">{{m.real.Ward.vi_name}}</span>
+                                    <span ng-if="!m.real.Ward" class="label label-danger editable">{{m.Ward}}</span>
+                                </div>
+                            </td>
+                            <td>{{m.Address}}</td>
+
+                            <td ng-if="processBar.width">
+                                <span class="label label-danger">{{m.Error}}</span>
+                            </td>
+                            <td ng-if="orderBar.width">
+                                <span class="label label-danger">{{m.OrderError}}</span>
+                            </td>
+                            <td ng-if="orderBar.width">
+                                 <span class="label label-success">{{m.OrderCode}}</span>
+                            </td>
+                        </tr>
+
+                        <tr ng-if="m.editing" ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <form ng-submit="doneEditing(m)" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Sex.data' ng-change="changeMe('setSex', m.real.Sex.data, $index)">
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m)" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Birthday.data' ng-change="changeMe('setBirthday', m.real.Birthday.data, $index)">
+                                </form>
+                            </td>
+                            <td>
+                                <form>
+                                    <select ng-model="m.real.Relation" class="editable">
+                                      <option ng-repeat="x in relation" value="{{x.value}}">{{x.key}}</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m)" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Phone.data' ng-change="changeMe('setPhone', m.real.Phone.data, $index)">
+                                </form>
+                            </td>
+                            <td> 
+                                <form>
+                                    <md-autocomplete 
+                                        md-no-cache="true" 
+                                        required     
+                                        class="form-control no_padding "
+                                        md-selected-item="m.real.Province" 
+                                        md-items="province in searchProvince(provinceName)"  
+                                        md-search-text="provinceName" 
+                                        md-item-text="province.vi_name"
+                                        md-input-class="editable"
+                                        >
+
+                                        <span style="height: 32px;">{{ province.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+
+                            </td>
+                            <td>
+                                <form>
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required 
+                                        flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.District" 
+                                        md-items="item in SearchDistrict(searchDistrict, m.real.Province)"
+                                        md-search-text="searchDistrict" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                        >
+                                        <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>
+                                <form>
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.Ward" 
+                                        md-items="item in SearchWard(searchWard, m.real.District)"
+                                        md-search-text="searchWard" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                    >
+                                    <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>{{m.Address}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+                 <div class="row" ng-show="Customers.length > 0">   
+                <!-- <div class="row"> -->
+                 
+                    <div class="col-sm-2 no-pd">
+                         <input type="button" value="Xác nhận" class="btn btn-success" ng-click="registerService()" />
+                    </div>
+                    <div class="col-sm-6 text-center">
+                        <div class="alert alert-danger" ng-show="error > 0">
+                            <strong>Có {{error}} lỗi!</strong> Bạn phải sửa hết lỗi trước khi thực hiện đăng ký.
+                        </div>
+
+                        <!-- <div class="alert alert-success" ng-show="success">
+                            <strong>Hoàn thành quá trình đăng ký hồ sơ lên hệ thống. Có ({{importFails.length}} lỗi) </strong>
+                        </div> -->
+                        <div ng-include="'client/views/manage_service/order_service/import_profile/processbar.html'"></div>
+
+
+                    </div>
+                    <div class="col-sm-2 text-right text-center-xs">
+                    </div>
+                    <div class="pull-right col-sm-2">
+                        <button type="submit" class="btn btn-danger btn-rounded m-r-sm" style="background-color:#dc3545" name="submit_form"  ng-click="ExportExcel('orderFails')" value="submit_form" ng-show="orderFails.length > 0">
+                        Export Hồ sơ ĐK lỗi({{orderFails.length}} lỗi) 
+                        </button><br>
+
+                        <div class="col-md-12 no-pd">
+                            <button type="submit" class="btn btn-success btn-rounded m-r-sm"  name="submit_form"  ng-click="ExportExcel('Customers')" value="submit_form">Export hồ sơ hợp lệ</button>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    <!-------------- TAB SUCCESS END ------------------->
+
+    <!-------------- TAB FAIL ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 2">
+            <div class="table-responsive">
+                <table class="table  b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Sex</th>
+                            <th>Birthday</th>
+                            <th>Relationship</th>
+                            <th>Phone</th>
+                            <th>Province</th>
+                            <th>District</th>
+                            <th>Ward</th>
+                            <th>Address</th>
+                            <th ng-if="processBar.width">ImportErr</th>
+                            <th ng-if="orderBar.width">ServiceErr</th>
+                            <th ng-if="orderBar.width">OrderCode</th>
+                        </tr>
+                    </thead>
+                    <tbody  ng-repeat="m in Fails track by $index">
+                        <tr ng-if="!m.editing" ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                                
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Sex.status">{{m.real.Sex.data}}</span>
+                                    <span  ng-if="!m.real.Sex.status" class="label label-danger editable">{{m.real.Sex.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Birthday.status">{{m.real.Birthday.data}}</span>
+                                    <span  ng-if="!m.real.Birthday.status" class="label label-danger editable">{{m.real.Birthday.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Relation">{{m.real.Relation}}</span>
+                                    <span ng-if="!m.real.Relation" class="label label-danger editable">{{m.Relationship}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Phone.status">{{m.real.Phone.data}}</span>
+                                    <span  ng-if="!m.real.Phone.status" class="label label-danger editable">{{m.real.Phone.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Province">{{m.real.Province.vi_name}}</span>
+                                    <span  ng-if="!m.real.Province" class="label label-danger editable">{{m.Province}}</span>  
+                                </div>
+
+                            </td>
+                            <td>
+                                 <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.District">{{m.real.District.vi_name}}</span>
+                                    <span ng-if="!m.real.District" class="label label-danger editable">{{m.District}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Ward">{{m.real.Ward.vi_name}}</span>
+                                    <span ng-if="!m.real.Ward" class="label label-danger editable">{{m.Ward}}</span>
+                                </div>
+                            </td>
+                            <td>{{m.Address}}</td>
+                            <td ng-if="processBar.width">
+                                <span class="label label-danger">{{m.Error}}</span>
+                            </td>
+                            <td ng-if="orderBar.width">
+                                <span class="label label-danger">{{m.OrderError}}</span>
+                            </td>
+                            <td ng-if="orderBar.width">
+                                 <span class="label label-success">{{m.OrderCode}}</span>
+                            </td>
+                        </tr>
+
+                        <tr ng-if="m.editing" ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                                
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Fails')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Sex.data' ng-change="changeMe('setSex', m.real.Sex.data, $index, 'Fails')">
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Fails')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Birthday.data' ng-change="changeMe('setBirthday', m.real.Birthday.data, $index, 'Fails')">
+                                </form>
+                            </td>
+                            <td>
+                                <form>
+                                    <select ng-model="m.real.Relation" class="editable">
+                                      <option ng-repeat="x in relation" value="{{x.value}}">{{x.key}}</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Fails')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Phone.data' ng-change="changeMe('setPhone', m.real.Phone.data, $index, 'Fails')">
+                                </form>
+                            </td>
+                            <td> 
+                                <form>
+                                    <md-autocomplete 
+                                        md-no-cache="true" 
+                                        required     
+                                        class="form-control no_padding "
+                                        md-selected-item="m.real.Province" 
+                                        md-items="province in searchProvince(provinceName)"  
+                                        md-search-text="provinceName" 
+                                        md-item-text="province.vi_name"
+                                        md-input-class="editable"
+                                        >
+
+                                        <span style="height: 32px;">{{ province.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+
+                            </td>
+                            <td>
+                                <form>
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required 
+                                        flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.District" 
+                                        md-items="item in SearchDistrict(searchDistrict, m.real.Province)"
+                                        md-search-text="searchDistrict" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                        >
+                                        <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>
+                                <form>
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.Ward" 
+                                        md-items="item in SearchWard(searchWard, m.real.District)"
+                                        md-search-text="searchWard" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                    >
+                                    <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>{{m.Address}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+                <div class="row" ng-show="Fails.length > 0">
+                    <div class="col-sm-4 no-pd">
+                        <input type="button" value="Xác nhận" class="btn btn-success" ng-click="registerService('Fails')" />
+                    </div>
+                    <div class="col-sm-4 text-center">
+                        <div class="alert alert-danger" ng-show="error > 0">
+                            <strong>Có {{error}} lỗi!</strong> Bạn phải sửa hết lỗi trước khi thực hiện đăng ký.
+                        </div>
+
+                        <div ng-include="'client/views/manage_service/order_service/import_profile/processbar.html'"></div>
+                    </div>
+                    <div class="col-sm-4 text-right text-center-xs">
+                    </div>
+                    <div class="pull-right">
+                        <button type="submit" class="btn btn-danger btn-rounded m-r-sm" style="background-color:#dc3545" name="submit_form"  ng-click="ExportExcel()" value="submit_form">Export hồ sơ lỗi</button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    <!-------------- TAB FAIL END ------------------->
+
+        <!-------------- TAB NEW ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 3">
+            <div class="table-responsive">
+                <table class="table  b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Sex</th>
+                            <th>Birthday</th>
+                            <th>Relationship</th>
+                            <th>Phone</th>
+                            <th>Province</th>
+                            <th>District</th>
+                            <th>Ward</th>
+                            <th>Address</th>
+                            <th ng-if="processBar.width">ImportErr</th>
+                            <th ng-if="orderBar.width">ServiceErr</th>
+                            <th ng-if="orderBar.width">OrderCode</th>
+                        </tr>
+                    </thead>
+                    <tbody  ng-repeat="m in ProfilesNew track by $index">
+                        <tr ng-if="!m.editing" ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                                
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Sex.status">{{m.real.Sex.data}}</span>
+                                    <span  ng-if="!m.real.Sex.status" class="label label-danger editable">{{m.real.Sex.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Birthday.status">{{m.real.Birthday.data}}</span>
+                                    <span  ng-if="!m.real.Birthday.status" class="label label-danger editable">{{m.real.Birthday.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Relation">{{m.real.Relation}}</span>
+                                    <span ng-if="!m.real.Relation" class="label label-danger editable">{{m.Relationship}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Phone.status">{{m.real.Phone.data}}</span>
+                                    <span  ng-if="!m.real.Phone.status" class="label label-danger editable">{{m.real.Phone.data}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Province">{{m.real.Province.vi_name}}</span>
+                                    <span  ng-if="!m.real.Province" class="label label-danger editable">{{m.Province}}</span>  
+                                </div>
+
+                            </td>
+                            <td>
+                                 <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.District">{{m.real.District.vi_name}}</span>
+                                    <span ng-if="!m.real.District" class="label label-danger editable">{{m.District}}</span>  
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-dblclick="editTodo(m)">
+                                    <span class="editable" ng-if="m.real.Ward">{{m.real.Ward.vi_name}}</span>
+                                    <span ng-if="!m.real.Ward" class="label label-danger editable">{{m.Ward}}</span>
+                                </div>
+                            </td>
+                            <td>{{m.Address}}</td>
+                            <td ng-if="processBar.width">
+                                <span class="label label-danger">{{m.Error}}</span>
+                            </td>
+                            <td ng-if="orderBar.width">
+                                <span class="label label-danger">{{m.OrderError}}</span>
+                            </td>
+                            <td ng-if="orderBar.width">
+                                 <span class="label label-success">{{m.OrderCode}}</span>
+                            </td>
+                        </tr>
+
+                        <tr ng-if="m.editing" ng-class="{'bgc-tr-hl-success' : m.Done == 2, 'bgc-tr-hl-fail' : m.Done == 1}">
+                            <td>
+                                <span>{{$index + 1}}</span>
+                                
+                            </td>
+                            <td>
+                                <span class="label label-success" ng-hide="m.real.user_id">Tài khoản mới</span>
+                                <span class="label label-warning" ng-show="m.real.user_id">Tài khoản đã tồn tại</span>
+                            </td>
+                            <td>{{m.Name}}</td>
+                            
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Fails')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Sex.data' ng-change="changeMe('setSex', m.real.Sex.data, $index, 'Fails')">
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Fails')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Birthday.data' ng-change="changeMe('setBirthday', m.real.Birthday.data, $index, 'Fails')">
+                                </form>
+                            </td>
+                            <td>
+                                <form>
+                                    <select ng-model="m.real.Relation" class="editable">
+                                      <option ng-repeat="x in relation" value="{{x.value}}">{{x.key}}</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>
+                                <form ng-submit="doneEditing(m, 'Fails')" >
+                                    <input type="textbox" name="" class="editable" ng-model='m.real.Phone.data' ng-change="changeMe('setPhone', m.real.Phone.data, $index, 'Fails')">
+                                </form>
+                            </td>
+                            <td> 
+                                <form>
+                                    <md-autocomplete 
+                                        md-no-cache="true" 
+                                        required     
+                                        class="form-control no_padding "
+                                        md-selected-item="m.real.Province" 
+                                        md-items="province in searchProvince(provinceName)"  
+                                        md-search-text="provinceName" 
+                                        md-item-text="province.vi_name"
+                                        md-input-class="editable"
+                                        >
+
+                                        <span style="height: 32px;">{{ province.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+
+                            </td>
+                            <td>
+                                <form>
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required 
+                                        flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.District" 
+                                        md-items="item in SearchDistrict(searchDistrict, m.real.Province)"
+                                        md-search-text="searchDistrict" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                        >
+                                        <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>
+                                <form>
+                                      <md-autocomplete 
+                                        md-no-cache="true" 
+                                        ng-disabled="preventEditProfile" 
+                                        required flex=""
+                                        class="form-control no_padding" 
+                                        md-selected-item="m.real.Ward" 
+                                        md-items="item in SearchWard(searchWard, m.real.District)"
+                                        md-search-text="searchWard" 
+                                        md-item-text="item.vi_name"
+                                        md-input-class="editable"
+                                    >
+                                    <span style="height: 32px;">{{ item.vi_name }}</span>
+                                    </md-autocomplete>
+                                </form>
+                            </td>
+                            <td>{{m.Address}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+                <div class="row" ng-show="Fails.length > 0">
+                    <div class="col-sm-4 no-pd">
+                    </div>
+                    <div class="col-sm-4 text-center">
+                    </div>
+                    <div class="col-sm-4 text-right text-center-xs">
+                    </div>
+                    <div class="pull-right">
+                        <button type="submit" class="btn btn-danger btn-rounded m-r-sm" style="background-color:#dc3545" name="submit_form"  ng-click="ExportExcel('ProfilesNew')" value="submit_form">Export hồ sơ chưa đăng ký tài khoản</button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    <!-------------- TAB NEW END ------------------->
+
+
+
+    </div>
+    <style>
+        .width100 {
+            width: 100%
+        }
+
+        body {
+            height: 3000px !important;
+        }
+
+        .bgc-info{
+            background-color: #007bff;
+        }
+        .bgc-info-click{
+            background-color: #007bff;
+            opacity: 0.5;
+        }
+
+        .bgc-success{
+            background-color: #28a745;
+        }
+
+        .bgc-success-click{
+            background-color: #28a745;
+            opacity: 0.5;
+        }
+
+        .bgc-fail{
+            background-color: #dc3545;
+        }
+        .bgc-fail-click{
+            background-color: #dc3545;
+            opacity: 0.5;
+        }
+
+        .bgc-new{
+            background-color: #dc3545;
+        }
+        .bgc-new-click{
+            background-color: #dc3545;
+            opacity: 0.5;
+        }
+        .bgc-text-color{
+            color: white;
+            font-weight: bold;
+        }
+        .bgc-tr-hl-success{
+            background-color: #ff000047;
+        }
+
+        .bgc-tr-hl-fail{
+            background-color: #dff0d8;
+        }
+    </style>
+</div>
+
+
+<!--
+    Name, 
+    Code, 
+    Sex,
+    Birthday,
+    Relationship,
+    Phone, 
+    Province,
+    District,
+    Ward,
+    Address
+-->

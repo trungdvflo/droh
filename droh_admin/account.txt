@@ -1,0 +1,68 @@
+/* 1 */
+{
+    "_id" : ObjectId("5d77635149b90f174c753e79"),
+    "invoices" : [ 
+        ObjectId("5d77499132df5c17456e6f0c"), 
+        ObjectId("5d7748180cdb54208a3ce8f0"), 
+        ObjectId("5d7724386750d517469a6491"), 
+        ObjectId("5d771f6d32df5c17456e5e26"), 
+        ObjectId("5d7710fc5a35ff1751798f8c"), 
+        ObjectId("5d7708f649b90f174c752688"), 
+        ObjectId("5d76fe6b49b90f174c7525d4"), 
+        ObjectId("5d76fe25951276174b7618b7"), 
+        ObjectId("5d76fc316750d517469a5e6e"), 
+        ObjectId("5d76fc15951276174b7617e1"), 
+        ObjectId("5d76fb1e49b90f174c7524bd"), 
+        ObjectId("5d76fa686750d517469a5e61"), 
+        ObjectId("5d76f6aa5a35ff1751798cd5"), 
+        ObjectId("5d76f151951276174b76174a"), 
+        ObjectId("5d76efd449b90f174c75233d"), 
+        ObjectId("5d76ee365a35ff1751798c77")
+    ],
+    "confirm_user" : ObjectId("5d537a7ea705dc0fa56b29ee"),
+    "type" : "revenue",
+    "created_time" : ISODate("2019-09-10T08:48:17.579Z"),
+    "modified_time" : ISODate("2019-09-11T08:16:27.525Z"),
+    "code" : "ACC29000020",
+    "seq" : 20,
+    "__v" : 0,
+    "export_time" : ISODate("2019-09-11T08:16:27.524Z")
+}
+
+/* 2 */
+{
+    "_id" : ObjectId("5d7767f10cdb54208a3ced47"),
+    "invoices" : [ 
+        ObjectId("5d7749a7cc3ac81bf91906e3"), 
+        ObjectId("5d774a8fba499a1ba4816136"), 
+        ObjectId("5d77244054b1c11bb3a8a13f"), 
+        ObjectId("5d770903f24d6b1bf49a5bc6"), 
+        ObjectId("5d76fb23cc3ac81bf918f191"), 
+        ObjectId("5d76f3b354b1c11bb3a8947d")
+    ],
+    "confirm_user" : ObjectId("5d537a7ea705dc0fa56b29ee"),
+    "type" : "expenditure",
+    "created_time" : ISODate("2019-09-10T09:08:01.824Z"),
+    "modified_time" : ISODate("2019-09-10T09:08:07.003Z"),
+    "code" : "ACC71000021",
+    "seq" : 21,
+    "__v" : 0,
+    "export_time" : ISODate("2019-09-10T09:08:07.003Z")
+}
+
+/* 3 */
+{
+    "_id" : ObjectId("5d776f17951276174b76335d"),
+    "invoices" : [ 
+        ObjectId("5d776a3aa680921bea7ea965"), 
+        ObjectId("5d7707a74105851b9da957f1")
+    ],
+    "confirm_user" : ObjectId("5d537a7ea705dc0fa56b29ee"),
+    "type" : "expenditure",
+    "created_time" : ISODate("2019-09-10T09:38:31.704Z"),
+    "modified_time" : ISODate("2019-09-11T08:15:45.801Z"),
+    "code" : "ACC76000022",
+    "seq" : 22,
+    "__v" : 0,
+    "export_time" : ISODate("2019-09-11T08:15:45.801Z")
+}

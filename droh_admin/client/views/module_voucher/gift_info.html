@@ -1,0 +1,16 @@
+<div class="modal-content modal-lg">
+  <div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">Chi tiết quà urbox</h4>
+  </div>
+  <div class="modal-body">
+    <h4 ng-show="errMess">{{ errMess }}</h4>
+    <div ng-show="!errMess">
+      <p><strong>ID:</strong> {{ giftInfo.id }}</p>
+      <p><strong>Số điện thoại:</strong> {{ giftInfo.receiver.phone }}</p>
+      <p><strong>Email:</strong> {{ giftInfo.receiver.email || "" }}</p>
+      <p><strong>Trạng thái thanh toán:</strong> {{ giftInfo.pay_status }}</p>
+      <p><strong>Ngày thanh toán:</strong> {{ giftInfo.pay_time }}</p>
+      <p><strong>Tình trạng quà:</strong> {{ giftInfo.detail[0].delivery }}</p>
+    </div>
+  </div>
+</div>

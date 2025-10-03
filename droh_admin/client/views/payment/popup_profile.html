@@ -1,0 +1,167 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết profile</h4>
+    </div>
+    <div class="modal-body">
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin cơ bản
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <h5>Tài khoản</h5>
+                        <input class="form-control" ng-model="phone" ng-readonly="true">
+                    </div>
+                    <div class="form-group">
+                        <h5>Giới tính</h5>
+                        <div class="clearfix"></div>
+                        <div class="width-100">
+                            <div class="radio">
+                                <label class="i-checks">
+                                    <input type="radio" name="profileSex" value="male" ng-model="rdSex">
+                                    <i></i>
+                                    Nam
+                                </label>
+                                <label class="i-checks margin-left">
+                                    <input type="radio" name="profileSex" value="female" ng-model="rdSex">
+                                    <i></i>
+                                    Nữ
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="form-group">
+                        <h5>Tên(Tài khoản chính)</h5>
+                        <input class="form-control" ng-model="profileName">
+                    </div>
+                    <div class="form-group">
+                        <h5>Ngày sinh </h5>
+                        <input class="form-control" datepicker ng-model="profileBirthday" type="text">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <h5>Tỉnh/Thành phố</h5>
+                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedProvince" md-items="province in searchProvince(provinceName)"
+                            md-search-text="provinceName" md-item-text="province.vi_name">
+                            <span style="height: 32px;">{{ province.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                    <div class="form-group">
+                        <h5>Quận</h5>
+                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedDistrict" md-items="item in SearchDistrict(searchDistrict)"
+                            md-search-text="searchDistrict" md-item-text="item.vi_name">
+                            <span style="height: 32px;">{{ item.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                    <div class="form-group">
+                        <h5>Phường/Xã</h5>
+                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedWard" md-items="item in SearchWard(searchWard)"
+                            md-search-text="searchWard" md-item-text="item.vi_name">
+                            <span style="height: 32px;">{{ item.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                    <div class="form-group">
+                        <h5>Địa chỉ</h5>
+                        <input class="form-control" placeholder="Nhập địa chỉ" ng-model="inputAddress">
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin Hồng Đức
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-md-6">
+                    <div class="col-md-6 nopadding-left">
+                        <div class="form-group">
+                            <h5>Mã bệnh nhân</h5>
+                            <input class="form-control" ng-model="his_profile.patient_code">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <h5>Giới tính</h5>
+                            <div class="clearfix"></div>
+                            <div class="width-100">
+                                <div class="radio">
+                                    <label class="i-checks">
+                                        <input type="radio" name="profileHISSex" value="male" ng-model="rdHisSex">
+                                        <i></i>
+                                        Nam
+                                    </label>
+                                    <label class="i-checks margin-left">
+                                        <input type="radio" name="profileHISSex" value="female" ng-model="rdHisSex">
+                                        <i></i>
+                                        Nữ
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="form-group">
+                        <h5>Tên</h5>
+                        <input class="form-control" ng-model="his_profile.name">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <h5>Ngày sinh </h5>
+                        <input class="form-control" datepicker ng-model="his_profile.birthday" type="text">
+                    </div>
+                    <div class="form-group">
+                        <h5>CMND</h5>
+                        <input class="form-control" ng-model="his_profile.identify_id" type="text">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-success" ng-show="msgSuccess && msgSuccess != ''">
+           {{ msgSuccess }}
+        </div>
+        <div class="alert alert-danger" ng-show="msgDanger && msgDanger != ''">
+            {{ msgDanger }}
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" ng-click="save()">
+            <i class="fa fa-lg fa-fw x fa fa-floppy-o"></i>Save</button>
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+</div>
+<style>
+    .width-100 {
+        width: 100%;
+        display: inline;
+    }
+
+    .float-left {
+        float: left;
+    }
+
+    .margin-left {
+        margin-left: 15px;
+    }
+
+    .nopadding-left {
+        padding-left: 0px;
+        margin-left: 0px
+    }
+</style>

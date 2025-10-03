@@ -1,0 +1,839 @@
+<style>
+    .boxsizingBorder {
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+    .detailInfo {
+        width: 19%;
+        padding: 3px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm"
+                ng-init="app.settings.asideFolded = false;app.settings.asideDock = false;">
+                <!-- main -->
+                <div class="row" ng-controller="AddCreditController" ng-init="Init()">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <md-tabs md-dynamic-height="true" md-selected="">
+                                            <md-tab label="Hồng Đức">
+                                                <md-content>
+                                                    <!-- ****************************** Nạp tài khoản ****************************** -->
+                                                    <div class="panel panel-default tab-panel">
+                                                        <div class="panel-heading">
+                                                            <div ng-hide="customer.patient_code">
+                                                                <div class="detailInfo inline">
+                                                                    <h5>Nạp tài khoản:</h5>
+                                                                </div>
+                                                            </div>
+                                                            <div ng-show="customer.patient_code">
+                                                                <div class="detailInfo inline">
+                                                                    <h5 class="inline">Nạp tài khoản:</h5>
+                                                                    <b class="inline">{{ phone }}</b>
+                                                                </div>
+                                                                <div class="detailInfo inline">
+                                                                    <h5 class="inline">Mã bệnh nhân:</h5>
+                                                                    <b class="inline"> {{customer.patient_code}}</b>
+                                                                </div>
+                                                                <div class="detailInfo inline">
+                                                                    <h5 class="inline">Tên bệnh nhân:</h5>
+                                                                    <b class="inline"> {{customer.name}}</b>
+                                                                </div>
+                                                                <div class="detailInfo inline">
+                                                                    <h5 class="inline">Ngày sinh:</h5>
+                                                                    <b class="inline">{{customer.birthday}}</b>
+                                                                </div>
+                                                                <div class="detailInfo inline">
+                                                                    <h5 class="inline">Giới tính:</h5>
+                                                                    <b class="inline">{{customer.sexStr}}</b>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="panel-body">
+                                                            <div class="row">
+                                                                <div class="col-md-12 text-left">
+                                                                    <form name="mainForm" role="form"
+                                                                        ng-model="mainForm" ng-init="findButton = true"
+                                                                        enctype="multipart/form-data" method="post"
+                                                                        accept-charset="utf-8"
+                                                                        ng-submit="QrCodeScanner()">
+                                                                        <br>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="row">
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label>Mã bệnh nhân<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <div class="input-group">
+                                                                                        <input id="patient_code"
+                                                                                            name="patient_code"
+                                                                                            type="text"
+                                                                                            ng-model="user_his.patient_code"
+                                                                                            class="form-control rounded"
+                                                                                            placeholder="Nhập mã bệnh nhân">
+                                                                                        <span class="input-group-btn">
+                                                                                            <button
+                                                                                                class="btn btn-success rounded"
+                                                                                                ng-disabled="permission.indexOf('get-patient-info') === -1"
+                                                                                                ng-click="QrCodeScanner()"
+                                                                                                type="button">Tìm</button>
+                                                                                        </span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label>Số điện thoại<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <div class="input-group">
+                                                                                        <input id="phone" name="phone"
+                                                                                            ng-model="phone"
+                                                                                            class="form-control text-left rounded"
+                                                                                            type="text"
+                                                                                            placeholder="Nhập số điện thoại">
+                                                                                        <span class="input-group-btn">
+                                                                                            <button
+                                                                                                class="btn btn-success rounded"
+                                                                                                ng-disabled="permission.indexOf('get-patient-info') === -1"
+                                                                                                ng-click="FindUserName()"
+                                                                                                type="button">Tìm</button>
+                                                                                        </span>
+                                                                                    </div>
+                                                                                    <span class="error-field"
+                                                                                        ng-show="submited && ((mainForm.phone.$dirty && mainForm.phone.$invalid) || (submited && mainForm.phone.$invalid))">
+                                                                                        <span
+                                                                                            ng-show="submited && mainForm.phone.$error.required">Số
+                                                                                            điện thoại không được bỏ
+                                                                                            trống</span>
+                                                                                    </span>
+                                                                                    <span class="error-field"
+                                                                                        ng-show="submited && !errorPhoneFormat">
+                                                                                        <span
+                                                                                            ng-show="submited && !errorPhoneFormat">Số
+                                                                                            điện thoại không đúng</span>
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4"
+                                                                                ng-if="profiles && profiles.length !== 0">
+                                                                                <div class="form-group">
+                                                                                    <label>Thông tin bệnh nhân : <span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <select class="form-control rounded"
+                                                                                        ng-change="profileChange(currentProfileCode)"
+                                                                                        ng-model="currentProfileCode"
+                                                                                        ng-options="item.code as ( (item.his_profile ? item.his_profile.patient_code : '') + ' - ' +item.last_name +'  '+ item.first_name)  for item in profiles"></select>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="row">
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label>Số tiền nạp<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <div class="input-group">
+                                                                                        <input id="money" type="text"
+                                                                                            ng-model="money"
+                                                                                            name="money"
+                                                                                            ng-change="MoneyChange(money)"
+                                                                                            class="form-control text-right rounded-left"
+                                                                                            md-select-on-focus required>
+                                                                                        <span
+                                                                                            class="input-group-addon rounded-right">VNĐ</span>
+                                                                                    </div>
+                                                                                    <span class="error-field"
+                                                                                        ng-show="submited && ((mainForm.money.$dirty && mainForm.money.$invalid) || (submited && mainForm.phone.$invalid))">
+                                                                                        <span
+                                                                                            ng-show="submited && mainForm.money.$error.required">Số
+                                                                                            tiền không được bỏ
+                                                                                            trống</span>
+                                                                                    </span>
+                                                                                    <span class="error-field"
+                                                                                        ng-show="errorminMax || submited && errorminMax">
+                                                                                        <span
+                                                                                            ng-show="errorminMax || submited && errorminMax">Số
+                                                                                            tiền không được nhỏ hơn
+                                                                                            1,000 hoặc lớn hơn
+                                                                                            100,000,000</span>
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label>Hình thức thu:<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <select class="form-control rounded"
+                                                                                        ng-model="cash_in_source"
+                                                                                        ng-options="item.key as item.name for item in sources"></select>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label>Số dư<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <div class="input-group">
+                                                                                        <input type="text" id="balance"
+                                                                                            ng-model="balance"
+                                                                                            class="form-control text-right rounded-left"
+                                                                                            disabled>
+                                                                                        <span
+                                                                                            class="input-group-addon rounded-right">VNĐ</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="row">
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <div class="form-group">
+                                                                                    <label>Ghi chú</label>
+                                                                                    <div class="input-group"
+                                                                                        style="width: 100%">
+                                                                                        <textarea style="width:100%;"
+                                                                                            rows="4" name="note"
+                                                                                            ng-model="note"
+                                                                                            placeholder="Có thể nhập hoặc không"></textarea>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-12">
+                                                                                <div class="clearfix"></div>
+                                                                                <hr class="b-success">
+                                                                                <span class="text-danger">*</span> <span
+                                                                                    class="text-sm text-italic">Trường
+                                                                                    bắt buộc nhập</span>
+                                                                            </div>
+                                                                            <div class="pull-right">
+                                                                                <input type="hidden" value="1"
+                                                                                    name="user_id">
+                                                                                <!-- <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;"> Back </button> -->
+                                                                                <button type="button" ng-click="Reset()"
+                                                                                    class="btn btn-default btn-rounded  m-r-sm">
+                                                                                    Reset
+                                                                                </button>
+                                                                                <button type="button"
+                                                                                    class="btn btn-success btn-rounded m-r-sm"
+                                                                                    ng-click="AutoPay($event)">Thanh
+                                                                                    toán tự động</button>
+                                                                                <button type="button"
+                                                                                    class="btn btn-success btn-rounded m-r-sm"
+                                                                                    ng-click="Recharge($event)">Nạp</button>
+                                                                                <button type="submit"
+                                                                                    style="display: none;"
+                                                                                    class="btn btn-success btn-rounded m-r-sm"
+                                                                                    ng-click="QrCodeScanner($event)"></button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- ****************************** Dịch vụ ****************************** -->
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading">
+                                                            <h5>Ngoại trú</h5>
+                                                        </div>
+                                                        <div class="panel-body">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-striped b-t b-light">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>#</th>
+                                                                            <th>Tên Nhóm DV</th>
+                                                                            <th>Tên DV</th>
+                                                                            <th>Đơn Vị</th>
+                                                                            <th>Số Lượng</th>
+                                                                            <th>Tổng Tiền Theo Nhóm</th>
+                                                                            <th>Giá Tiền</th>
+                                                                            <th></th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr
+                                                                            ng-repeat="outPatientItem in service.out_patient.list">
+                                                                            <td>{{ $index+1 }} </td>
+                                                                            <td>{{outPatientItem.group_name}}</td>
+                                                                            <td>{{outPatientItem.name}}</td>
+                                                                            <td>{{outPatientItem.unit}}</td>
+                                                                            <td>{{outPatientItem.quantity}}</td>
+                                                                            <td>{{outPatientItem.group_total_price | currency :'':0}}
+                                                                            </td>
+                                                                            <td>{{outPatientItem.price | currency :'':0}}
+                                                                            </td>
+                                                                            <td></td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td
+                                                                                ng-if="service.out_patient.total_price > 0">
+                                                                                Tổng tiền : </td>
+                                                                            <td ng-if="service.out_patient.total_price > 0"
+                                                                                style="color: red"
+                                                                                class="state-success-text">
+                                                                                {{ service.out_patient.total_price | currency : '' : 0 }}
+                                                                            </td>
+                                                                            <td>
+                                                                                <button class="btn btn-primary"
+                                                                                    ng-show="service.out_patient.list && service.out_patient.list.length > 0 && permissions.indexOf('payment-hospital')!=-1"
+                                                                                    ng-click="PaymentImmediately(customer,'confirm_service')">Thanh
+                                                                                    toán</button>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <hr class="b-success">
+                                                                <div class="alert fade in alert-dismissible"
+                                                                    ng-show="errorHandle"
+                                                                    ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                                                                    ng-bind-html="errorHandle.message">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- ****************************** Ngoại trú - Toa thuốc ****************************** -->
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading">
+                                                            <h5>Toa thuốc</h5>
+                                                        </div>
+                                                        <div class="panel-body" id="prescriptionList">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-bordered">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th scope="col">#</th>
+                                                                            <th>ID</th>
+                                                                            <th>Ticket ID</th>
+                                                                            <th>Tổng Tiền</th>
+                                                                            <th>Chẩn Đoán</th>
+                                                                            <th>Tên Bác Sĩ</th>
+                                                                            <th>Ngày Tạo</th>
+                                                                            <th>Note</th>
+                                                                            <th></th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr ng-repeat-start="presItem in service.prescription.list"
+                                                                            style="background-color: #dff0d8; font-weight: bold">
+                                                                            <td>
+                                                                                <span class="accordion-toggle collapsed"
+                                                                                    id="pres_{{presItem.prescription_id}}"
+                                                                                    data-toggle="collapse"
+                                                                                    data-parent="#pres_{{presItem.prescription_id}}"
+                                                                                    href="#collapse_{{presItem.prescription_id}}">
+                                                                                    <span class="expand-button"></span>
+                                                                                </span>
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ presItem.prescription_id }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ presItem.ticket_id }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ totalAmountToPayPres(presItem) }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ presItem.diagnosis }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ presItem.doctor_name }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ presItem.input_date | date : 'dd/MM/yyyy hh:mm a' }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ presItem.note }}
+                                                                            </td>
+                                                                            <td>
+                                                                                <button class="btn btn-primary"
+                                                                                    ng-show="permissions.indexOf('payment-hospital')!=-1"
+                                                                                    ng-click="PaymentImmediately(customer,'pay_pres')">Thanh
+                                                                                    toán</button>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="hide-table-padding" ng-repeat-end>
+                                                                            <td></td>
+                                                                            <td colspan="7">
+                                                                                <div id="collapse_{{presItem.prescription_id}}"
+                                                                                    class="collapse p-3 innerTableWrap">
+                                                                                    <div class="row innerTableHeader"
+                                                                                        style="padding: 1rem 0; border-bottom: 1px solid darkgray;">
+                                                                                        <div class="col-xs-2">Tên Thuốc
+                                                                                        </div>
+                                                                                        <div class="col-xs-2">Hoạt Chất
+                                                                                        </div>
+                                                                                        <div class="col-xs-2">Kê Toa
+                                                                                        </div>
+                                                                                        <div class="col-xs-2">Giá Bán
+                                                                                        </div>
+                                                                                        <div class="col-xs-2">Số Lượng
+                                                                                        </div>
+                                                                                        <div class="col-xs-2">Thành Tiền
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="innerTableBody"
+                                                                                        style="max-height: 355px;overflow-x: hidden; overflow-y: scroll">
+                                                                                        <div class="row innerRowData"
+                                                                                            style="padding: 1rem 0; border-bottom: 1px solid darkgray;"
+                                                                                            ng-repeat="innerItem in presItem['detail']['prescription_item']">
+                                                                                            <div class="col-xs-2">
+                                                                                                {{innerItem.proprietary_name}}
+                                                                                            </div>
+                                                                                            <div class="col-xs-2">
+                                                                                                {{innerItem.original_names}}
+                                                                                            </div>
+                                                                                            <div class="col-xs-2">
+                                                                                                {{ getHowToUse(innerItem) }}
+                                                                                            </div>
+                                                                                            <div class="col-xs-2">
+                                                                                                {{ innerItem.price | currency :'':0 }}
+                                                                                            </div>
+                                                                                            <div class="col-xs-2">
+                                                                                                {{ innerItem.quantity_num }}
+                                                                                            </div>
+                                                                                            <div class="col-xs-2">
+                                                                                                {{ getPresItemTotal(innerItem) }}
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- ****************************** Tạm ứng - Xuất viện   ****************************** -->
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading">
+                                                            <h5>Đợt điều trị</h5>
+                                                        </div>
+                                                        <div class="panel-body" id="prescriptionList">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-bordered">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th scope="col">#</th>
+                                                                            <th>Ngày vào</th>
+                                                                            <th>Ngày ra</th>
+                                                                            <th>Ghi chú</th>
+                                                                            <th></th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr ng-repeat-start="item in treatment_list"
+                                                                            style="background-color: #dff0d8; font-weight: bold">
+                                                                            <td>
+                                                                                {{ $index+1 }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ item.check_in_date | date : 'dd/MM/yyyy hh:mm a'}}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ item.check_out_date | date : 'dd/MM/yyyy hh:mm a'}}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ item.introduction_text }}
+                                                                            </td>
+
+                                                                            <td>
+                                                                                <button class="btn btn-primary"
+                                                                                    ng-show="permissions.indexOf('payment-hospital')!=-1"
+                                                                                    ng-click="PaymentImmediately(customer,'noi_tru',item)">
+                                                                                    Tạm ứng
+                                                                                </button>
+                                                                                <button class="btn btn-primary"
+                                                                                    ng-click="searchDetailTreatment(item)">Xuất
+                                                                                    viện
+                                                                                </button>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr ng-repeat-end>
+                                                                            <td colspan="7" ng-show="item.detail">
+                                                                                <!-- Chi tiet hoa don xuat vien -->
+                                                                                <div class="row innerTableHeader"
+                                                                                    style="padding: 1rem 0; border-bottom: 1px solid darkgray;">
+                                                                                    <div class="col-xs-2">
+                                                                                        <span
+                                                                                            class="accordion-toggle collapsed"
+                                                                                            id="pres_{{presItem.prescription_id}}"
+                                                                                            data-toggle="collapse"
+                                                                                            data-parent="#pres_{{presItem.prescription_id}}"
+                                                                                            href="#collapse_{{presItem.prescription_id}}">
+                                                                                            <span
+                                                                                                class="expand-button"></span>
+                                                                                        </span>
+                                                                                    </div>
+                                                                                    <div class="col-xs-2">Mã HĐ
+                                                                                    </div>
+                                                                                    <div class="col-xs-2">Số tiền
+                                                                                    </div>
+
+                                                                                </div>
+                                                                                <div ng-repeat="invoice in item.detail.invoice"
+                                                                                    id="collapse_{{presItem.prescription_id}}"
+                                                                                    class="collapse p-3 innerTableWrap">
+
+                                                                                    <div class="innerTableBody"
+                                                                                        style="max-height: 355px;overflow-x: hidden; overflow-y: scroll">
+                                                                                        <div class="row innerRowData"
+                                                                                            style="padding: 1rem 0; border-bottom: 1px solid darkgray;"
+                                                                                            ng-repeat="invoice in item.detail.invoice">
+                                                                                            <div class="col-xs-2"></div>
+                                                                                            <div class="col-xs-2">
+                                                                                                {{invoice.invoice_code}}
+                                                                                            </div>
+                                                                                            <div class="col-xs-2">
+                                                                                                {{invoice.amount | currency :'':0 }}
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                             
+                                                                                <div class="row innerTableHeader">
+                                                                                    <div class="clearfix">&nbsp;</div>
+                                                                                    <div class="col-xs-2">
+                                                                                        <span class="inline">Phải thu</span>
+                                                                                        <h5 style="color:red" class="inline">
+                                                                                            {{ item.detail.pay_receipt.phai_thu | currency :'':0 }}
+                                                                                        </h5>
+                                                                                    </div>
+                                                                                    <div class="col-xs-2">
+                                                                                        <span class="inline">Phải trả</span>
+                                                                                        <h5 style="color:red" class="inline">
+                                                                                            {{ item.detail.pay_receipt.phai_tra | currency :'':0 }}
+                                                                                        </h5>
+                                                                                    </div>
+                                                                                    <div class="col-xs-2">
+                                                                                        <button
+                                                                                            class="btn btn-primary"
+                                                                                            ng-show="permissions.indexOf('payment-hospital')!=-1"
+                                                                                            ng-click="PaymentImmediately(customer,'thanh_toan_xuat_vien',item)">
+                                                                                            Thanh toán
+                                                                                        </button>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- ****************************** Thêm user ****************************** -->
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading">
+                                                            <h5>Thông tin bệnh nhân</h5>
+                                                        </div>
+                                                        <div class="panel-body">
+                                                            <br>
+                                                            <form name="userForm" ng-model="userForm">
+                                                                <div class="clearfix"></div>
+                                                                <div class="col-md-4 col-xs-12">
+                                                                    <div class="col-md-12 col-xs-12 noPadding">
+                                                                        <div class="form-group">
+                                                                            <h5>Tên<span class="requireSymbol">*</span>
+                                                                            </h5>
+                                                                            <input class="form-control"
+                                                                                ng-disabled="preventEditProfile"
+                                                                                ng-required="true"
+                                                                                placeholder="Tên bệnh nhân"
+                                                                                ng-model="customer.name">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4 col-xs-12">
+                                                                    <div class="form-group">
+                                                                        <h5>Số điện thoại<span
+                                                                                class="requireSymbol">*</span></h5>
+                                                                        <input class="form-control" ng-disabled="true"
+                                                                            ng-required="true"
+                                                                            placeholder="Số điện thoại"
+                                                                            ng-model="customer.username">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4 col-xs-12">
+                                                                    <div class="form-group">
+                                                                        <h5>Mã bệnh nhân<span
+                                                                                class="requireSymbol">*</span></h5>
+                                                                        <input class="form-control" ng-disabled="true"
+                                                                            ng-required="true"
+                                                                            placeholder="Mã bệnh nhân"
+                                                                            ng-model="customer.patient_code">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="col-md-4 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Ngày sinh</h5>
+                                                                        <input id="userBirthday"
+                                                                            ng-disabled="preventEditProfile"
+                                                                            ng-keydown="customer.birthday = TextChange($event, customer.birthday)"
+                                                                            class="form-control"
+                                                                            placeholder="DD/MM/YYYY" input-format-date
+                                                                            ng-model="customer.birthday">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Mối quan hệ</h5>
+                                                                        <select class="form-control" ng-disabled="true"
+                                                                            ng-model="customer.relation"
+                                                                            ng-options="item.value as item.key for item in relation"></select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Giới tính<span
+                                                                                class="requireSymbol">*</span></h5>
+                                                                        <div class="radio paddingTop5">
+                                                                            <label class="i-checks margin-left5">
+                                                                                <input type="radio" name="rdSex"
+                                                                                    ng-disabled="preventEditProfile"
+                                                                                    value="male"
+                                                                                    ng-model="customer.sexStr"><i></i>Nam
+                                                                            </label>
+                                                                            <label class="i-checks margin-left5">
+                                                                                <input type="radio" name="rdSex"
+                                                                                    ng-disabled="preventEditProfile"
+                                                                                    value="female"
+                                                                                    ng-model="customer.sexStr"><i></i>Nữ
+                                                                            </label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="col-md-4 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Thành phố/Tỉnh</h5>
+                                                                        <md-autocomplete md-no-cache="true" flex=""
+                                                                            class="form-control no_padding"
+                                                                            md-selected-item="selectedProvince"
+                                                                            md-items="item in searchProvince(searchProvice)"
+                                                                            md-search-text="searchProvice"
+                                                                            md-item-text="item.vi_name">
+                                                                            <span
+                                                                                style="height: 32px;">{{ item.vi_name }}</span>
+                                                                        </md-autocomplete>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Quận/Huyện</h5>
+                                                                        <md-autocomplete md-no-cache="true" flex=""
+                                                                            class="form-control no_padding"
+                                                                            md-selected-item="selectedDistrict"
+                                                                            md-items="item in SearchDistrict(searchDistrict)"
+                                                                            md-search-text="searchDistrict"
+                                                                            md-item-text="item.vi_name">
+                                                                            <span
+                                                                                style="height: 32px;">{{ item.vi_name }}</span>
+                                                                        </md-autocomplete>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Phường/Xã</h5>
+                                                                        <md-autocomplete md-no-cache="true" flex=""
+                                                                            class="form-control no_padding"
+                                                                            md-selected-item="selectedWard"
+                                                                            md-items="item in SearchWard(searchWard)"
+                                                                            md-search-text="searchWard"
+                                                                            md-item-text="item.vi_name">
+                                                                            <span
+                                                                                style="height: 32px;">{{ item.vi_name }}</span>
+                                                                        </md-autocomplete>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 col-xs-12">
+                                                                    <div class="form-group">
+                                                                        <h5>Địa chỉ</h5>
+                                                                        <input class="form-control"
+                                                                            placeholder="Chủ sở hữu" ng-model="address">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="alert fade in alert-dismissible"
+                                                                    ng-show="errorHandleFrmProfile"
+                                                                    ng-class="{'alert-danger' : errorHandleFrmProfile.type == 'error' , 'alert-success' : errorHandleFrmProfile.type == 'success' }">
+                                                                    {{ errorHandleFrmProfile.message }}
+                                                                </div>
+                                                            </form>
+                                                            <div class="col-md-12">
+                                                                <hr class="b-success">
+                                                                <div class="alert fade in alert-dismissible"
+                                                                    ng-show="errorHandle"
+                                                                    ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                                                                    ng-bind-html="errorHandle.message">
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="class-md-6 pull-right">
+                                                                    <input type="hidden" value="1" name="user_id">
+                                                                    <!-- <button class="btn btn-default btn-rounded" ng-click="closeNewUser()" >Đóng</button> -->
+                                                                    <button class="btn btn-success btn-rounded"
+                                                                        ng-disabled="existed"
+                                                                        ng-click="CreateUser()">Tạo mới Người
+                                                                        Dùng</button>
+                                                                    <button class="btn btn-success btn-rounded"
+                                                                        ng-disabled="isShowExistedProfile"
+                                                                        ng-click="CreateProfile()">Tạo mới Hồ
+                                                                        Sơ</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+
+                                                </md-content>
+                                            </md-tab>
+                                        </md-tabs>
+                                    </div>
+                                </div>
+                                <!-- / Page View -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+        <!-- / content -->
+
+        <!-- footer -->
+        <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+        <!-- / footer -->
+    </div>
+</div>
+
+<style>
+    .pannel-body {
+        padding: 0 !important;
+    }
+
+    #prescriptionList .expand-button {
+        width: 22px;
+        height: 22px;
+        border: 1px solid white;
+        border-radius: 50%;
+        background: white;
+        display: flex !important;
+        justify-content: center;
+        font-weight: 600;
+    }
+
+    #prescriptionList .accordion-toggle.collapsed .expand-button {
+        font-size: 20px !important;
+    }
+
+    #prescriptionList .accordion-toggle .expand-button {
+        font-size: 30px !important;
+    }
+
+    #prescriptionList .expand-button:after {
+        align-self: center;
+    }
+
+    #prescriptionList .accordion-toggle .expand-button:after {
+        /* position: absolute !important;
+    left: 0.75rem !important;
+    top: 50% !important;
+    transform: translate(0, -50%) !important; */
+        content: '-' !important;
+    }
+
+    #prescriptionList .accordion-toggle.collapsed .expand-button:after {
+        content: '+' !important;
+    }
+
+    #prescriptionList .accordion-toggle {
+        display: table-row !important;
+    }
+
+    #prescriptionList .table>tbody>tr>td,
+    #prescriptionList .table>tfoot>tr>td {
+        padding: 8px 15px !important;
+        border-top: 1px solid #e1e1e1 !important;
+    }
+
+    #prescriptionList .innerTableHeader div {
+        font-weight: bold;
+    }
+
+    .innerTableBody .row:hover {
+        background-color: #dff0d8;
+    }
+
+    .innerTableBody .row {
+        font-size: 14px;
+    }
+
+    #prescriptionList .pagination>li>a,
+    #prescriptionList .pagination>li>span {
+        border: 2px solid #dff0d8 !important;
+        color: black !important;
+    }
+
+    #prescriptionList .pagination>.active>a,
+    #prescriptionList .pagination>.active>span,
+    #prescriptionList .pagination>.active>a:hover,
+    #prescriptionList .pagination>.active>span:hover,
+    #prescriptionList .pagination>.active>a:focus,
+    #prescriptionList .pagination>.active>span:focus {
+        background-color: #dff0d8 !important;
+    }
+
+    .innerTableFooter>nav {
+        text-align: center;
+    }
+
+    .panel-default>.panel-heading,
+    .panel-default>.panel-footer {
+        border-color: #dff0d8 !important;
+    }
+
+    .panel-default .panel-heading {
+        background-color: #dff0d8 !important;
+    }
+</style>
+
+<script type="text/javascript">
+    $(function () {
+        /*var ratio = 1000; //1000VND ~ 1 credit
+        $('[data-rel="select2"]').select2();
+        $('#money').change(function(){
+            $('#money').val(unformat_currency($('#money').val()));
+            $('#credit').val($('#money').val()/ratio);
+            $('#money').val(format_currency($('#money').val()));
+        })*/
+    })
+</script>

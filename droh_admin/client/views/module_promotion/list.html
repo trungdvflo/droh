@@ -1,0 +1,197 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+
+                <div class="row" ng-controller="ModulePromotionCtrl">
+
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Khuyến Mãi Mới</h1>
+                                                    </li>
+                                                    <br>
+                                                    <br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1" ng-init="init()">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <div class="m-r-sm">
+                                                                        <input class="form-control rounded w-xs inline" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                                                                        <!-- <input type="text" id="date_start" use-current="true" date-to="date_end" ng-model="date_start" datepickerstartend name="from_date" value="" class="form-control rounded w-xs inline" placeholder="Từ ngày" /> -->
+
+                                                                        <input class="form-control rounded w-xs inline" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                                                                        <!-- <input type="text" id="date_end" use-current="true" date-from="date_start" datepickerstartend ng-model="date_end" name="to_date" value="" class="form-control rounded w-xs inline" placeholder="Đến ngày" /> -->
+
+                                                                        <input type="text" id="promotion_code" use-current="true" date-from="date_start" ng-model="promotion_code" name="promotion_code" value="" class="form-control w-sm rounded inline" placeholder="Mã khuyến mãi" />
+                                                                        
+                                                                        <button type="button" class="btn btn-success btn-filter btn-rounded inline" ng-click="Search()" style="margin-top:0">Search</button>
+                                                                    </div>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right" style="margin-top:0" title="Xuất ra Excel file">
+                                                                        <i class="icon icon-action-redo"></i>
+                                                                    </a>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right m-r-xs" style="margin-top:0" title="In">
+                                                                        <i class="icon icon-printer"></i>
+                                                                    </a>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="">
+                                                                            <select data-rel="select2" class="w-sm form-control rounded" ng-change="StatusChange()" ng-model="statusSelected" ng-options="status.value as status.key for status in listStatus"
+                                                                                name="" id="">
+                                                                                <option value="">Trạng thái</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div>
+                                                                            <button class="btn btn-primary btn-rounded m-r-sm" type="button" ng-click="create()">
+                                                                                Tạo Mới
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </form>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>No.</th>
+                                                                                <th>Tiêu đề</th>
+                                                                                <th style="width:50px; word-wrap: break-word;">Mã KM</th>
+                                                                                <th>Bắt đầu</th>
+                                                                                <th>Kết Thúc</th>
+                                                                                <th>Ngày Tạo</th>
+                                                                                <th>Áp Dụng</th>
+                                                                                <th>Đã sử dụng</th>
+                                                                                <th>Giảm</th>
+                                                                                <th>Trạng Thái</th>
+                                                                                <th>Hành Động</th>
+                                                                            </tr>
+
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr ng-repeat="item in data">
+                                                                                <td>{{$index+1+(current_page * 20) - 20}}</td>
+                                                                                <td>{{item.title}}</td>
+                                                                                <td  style="width:50px; word-wrap: break-word;" >
+                                                                                    <span ng-repeat="pro in item.promotionCodes " ng-if="$index  <= 4">
+                                                                                        <span style="max-width:80px; word-wrap: break-word;" ng-if="$index  < 4">{{ pro.code}}</span>
+                                                                                        <span ng-if="$index  == 4">...</span>
+                                                                                        <br>
+                                                                                    </span>
+                                                                                </td>
+                                                                                <td>{{item.start | date : 'dd-MM-yyyy'}}</td>
+                                                                                <td>{{item.end | date : 'dd-MM-yyyy'}}</td>
+                                                                                <td>{{item.created_time | date : 'dd-MM-yyyy'}}</td>
+                                                                                <td>{{showContentServicetype(item.serviceType)}}</td>
+                                                                                <td>{{item.used || countUsedCode(item.promotionCodes)}}</td>
+                                                                                <td>{{showDiscount(item)}}</td>
+                                                                                <td>
+
+
+                                                                                    <span class="label label-success" ng-show="item.active">Hoạt Động</span>
+                                                                                    <span class="label label-danger" ng-show="!item.active">Không Hoạt Động</span>
+                                                                                </td>
+                                                                                <td>
+
+                                                                                    <button ng-if="permission.indexOf('promotion_code_managerment-detail')  !== -1" class="btn btn-success" ng-click="viewUseCode(item)">
+                                                                                        <i class="fa fa-search-plus"></i>
+                                                                                    </button>
+                                                                                    <button ng-if="permission.indexOf('promotion_code_managerment-edit')  !== -1" class="btn btn-primary" ng-click="edit(item)">
+                                                                                        <i class="fa fa-edit"></i>
+                                                                                    </button>
+                                                                                    <button ng-if="permission.indexOf('promotion_code_managerment-delete')  !== -1" class="btn btn-danger" ng-click="delete(item,$index)">
+                                                                                        <i class="fa fa-trash-o"></i>
+                                                                                    </button>
+
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+
+                                                                <div class="col-lg-12" page ng-show="pages.length > 1">
+
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+
+
+                </div>
+
+                <!-- / main -->
+
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-rel="select2"]').select2();
+
+        /* ------ Datetime ------*/
+        $('#date_start').datetimepicker({
+            format: 'DD/MM/YYYY',
+            ignoreReadonly: true
+        });
+        $('#date_end').datetimepicker({
+            format: 'DD/MM/YYYY',
+            ignoreReadonly: true,
+            useCurrent: false //Important! See issue #1075
+        });
+
+        $("#date_start").on("dp.change", function (e) {
+            $('#date_end').data("DateTimePicker").minDate(e.date);
+        });
+        $("#date_end").on("dp.change", function (e) {
+            $('#date_start').data("DateTimePicker").maxDate(e.date);
+        });
+    })
+</script>

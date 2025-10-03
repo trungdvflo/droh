@@ -1,0 +1,323 @@
+<form class="width-100" name="examinationReport" ng-controller="ExaminationReportController" ng-init="init()">
+    <div class="col-md-12 col-xs-12 no-margin-pading-left">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>Bộ lọc</h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <h5>Từ ngày</h5>
+                        <input class="form-control" datepicker id="dateFrom" ng-model="fromDate" placeholder=" DD/MM/YYYY">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <h5>Đến ngày</h5>
+                        <input class="form-control" datepicker id="dateTo" ng-model="toDate" placeholder=" DD/MM/YYYY">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <h5>Loại</h5>
+                        <select class="form-control" ng-model="selectedCategory" ng-options="item.value as item.name for item in templates "></select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <h5>Thanh toán</h5>
+                        <select class="form-control" ng-model="selectedPaymentType" ng-options="item.value as item.name for item in paymentTypes"></select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <h5>Nơi đặt khám</h5>
+                        <select class="form-control" ng-model="selectedSource" ng-options="item.value as item.name for item in sources"></select>
+                    </div>
+                </div>
+                <div class="col-md-3" ng-show="permission.indexOf('health-service-search-text') !== -1">
+                    <div class="form-group">
+                        <h5>Dịch vụ</h5>
+                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="healthService" md-search-text="searcData" md-items="item in SearchService(searcData)" md-item-text="item.title">
+                            <span md-highlight-text="searcData">{{item.title}}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <h5>Từ khóa</h5>
+                        <input class="form-control" ng-model="searchText" placeholder=" Từ Khóa">
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="radio">
+                            <label class="i-checks" ng-show="false">
+                                <input type="radio" name="searchOpt" value="phone" ng-model="rdOtpSearch">
+                                <i></i>
+                                Số điện thoại
+                            </label>
+                            <label class="i-checks margin-left">
+                                <input type="radio" name="searchOpt" value="patient_code" ng-model="rdOtpSearch">
+                                <i></i>
+                                Mã bệnh nhân
+                            </label>
+                            <label class="i-checks margin-left">
+                                <input type="radio" name="searchOpt" value="order_code" ng-model="rdOtpSearch">
+                                <i></i>
+                                Mã đơn hàng (Order)
+                            </label>
+                            <label class="i-checks margin-left">
+                                <input type="radio" name="searchOpt" value="serial_code" ng-model="rdOtpSearch">
+                                <i></i>
+                                Mã đợt khám
+                            </label>
+                            <label class="i-checks margin-left">
+                                <input type="radio" name="searchOpt" value="username_confirm" ng-model="rdOtpSearch">
+                                <i></i>
+                                Tài khoản xác nhận
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="clearfix"></div>
+                <div class="col-md-4">
+                    <button class="btn btn-primary" ng-click="Submit($event)">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+    <br>
+    <div>
+        <div class="width-100">
+            <div class="pull-left">
+                <h5>Chi tiết báo cáo</h5>
+            </div>
+            <div class="pull-right inline">
+                <!-- <h5 class="float-left">Hiển thị: {{ totalDisplayed }} của {{ list.length ||  0 }}&nbsp;</h5> -->
+                <h5 class="float-left">Số lượng ĐK: {{ count }} dịch vụ&nbsp;</h5>
+                <h5 class="float-left margin-left10">Đã có kết quả: {{ count_done }} dịch vụ</h5>
+                <h5 class="float-left margin-left10">Đã gữi: {{ count_sent }} dịch vụ</h5>
+                <h5 class="float-left margin-left10">Tổng tiền: {{ total | currency : '' : 0 }}
+                <h5></h5>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+
+        <table class="table table-striped b-t b-light export-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Mã dơn hàng</th>
+                    <th>Tên</th>
+                    <th>giới tính</th>
+                    <th>Tài khoản</th>
+                    <th>birthday</th>
+                    <th>patient_code</th>
+                    <th>Xác nhận</th>
+                    <th>Công ty</th>
+                    <th>
+                        <span class="float-right">total</span>
+                    </th>
+                    <th>Ngày xác nhận</th>
+                    <th>Nơi đặt khám</th>
+                    <th>
+                        <button class="btn btn-success" ng-click="ExportUitl('excel')">
+                            <i class="fas fa-file-excel"></i>
+                        </button>
+                        <button class="btn btn-success" ng-click="ExportUitl('pdf')">
+                            <i class="far fa-file-pdf"></i>
+                        </button>
+                    </th>
+                </tr>
+            </thead>
+            <tbody ng-repeat="record in records | limitTo:totalDisplayed">
+                <tr>
+                    <td>{{ $index+1 }}</td>
+                    <td>{{ record.code }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>
+                        <span ng-show="record.sex=='male'">Nam</span>
+                        <span ng-show="record.sex=='female'">Nữ</span>
+                    </td>
+                    <td>{{ record.username }}</td>
+                    <td>{{ record.birthday | date : 'dd-MM-yyyy' }}</td>
+                    <td>{{ record.patient_code }}</td>
+                    <td>{{ record.user_confirm }}</td>
+                    <td>
+                        {{ record.series_exam_name }}
+                        <br>
+                        {{ record.series_exam_code }}
+                    </td>
+                    <td align="right">
+                        <span>{{ record.total | currency : '' : 0 }}</span>
+                    </td>
+                    <td>{{ record.confirm_time | date : 'dd-MM-yyyy HH:mm'   }}</td>
+                    <td align="left">
+                        {{ record.source | APPOINT_SOURCE }}
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" ng-click="Detail($index)">Chi tiết</button>
+                    </td>
+                </tr>
+                <tr ng-show="selectedIndex == $index">
+                    <td colspan="6" align="left">
+                        <h5 class="float-left">Chi tiết</h5>
+                        <table class="table table-striped b-t b-light">
+                            <thead>
+                                <tr>
+                                    <th>service</th>
+                                    <th>Xác nhận</th>
+                                    <th align="right">
+                                        <span class="float-right">
+                                            amount
+                                        </span>
+                                    </th>
+                                    <th>order_code</th>
+                                    <th>Thanh toán</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="service in record.services">
+                                    <td align="left">
+                                        {{service.service_code}}
+                                    </td>
+                                    <td align="left">
+                                        {{ service.user_confirm  }}
+                                    </td>
+                                    <td align="right">
+                                        <span ng-show="service.amount">{{ service.amount | currency : '' : 0 }}</span>
+                                        <span ng-show="!service.amount">0</span>
+                                    </td>
+                                    <td align="left">
+                                        {{ service.order_code }}
+                                    </td>
+                                    <td align="left">
+                                        <span ng-show ="service.payment =='postpaid'">Tiền mặt</span>
+                                        <span ng-show ="service.payment =='prepay'">Credit DrOH</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+    <div class="col-xs-12" ng-show="totalDisplayed < records.length  ">
+        <button class="btn btn-primary pull-right" ng-click="LoadMore()">Tải thêm</button>
+    </div>
+    <br>
+    <div class="pull-right">
+        <button class="btn btn-success" ng-click="chooseFile()">Compare Data</button>
+        <input type="file" accept=".xls,.xlsx,.ods,.csv" fileread="" opts="importFile" multiple="false"
+            style="visibility: hidden; position: absolute;" />
+    </div>
+    <div class="col-md-2 col-xs-6 pull-right" ng-show="diffRecords.length > 0">
+        <button class="btn btn-success" ng-click="Clear()">Clear data</button>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-md-12" ng-show="diffRecords.length > 0">
+        <h5 class="float-left">Import: {{ importCount }}</h5>
+        <table class="table table-striped b-t b-light">
+            <thead>
+                <tr>
+                    <th>Mã BN</th>
+                    <th align="right">
+                        <span class="float-right">
+                            amount
+                        </span>
+                    </th>
+                    <th> Mô tả</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in diffRecords">
+                    <td align="left">
+                        {{item.patient_code}}
+                    </td>
+                    <td align="right">
+                        {{ item.total | currency : '' : 0 }}
+                    </td>
+                    <td>{{ item.description }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- table export -->
+    <table ng-show="false" class="table table-striped b-t b-light export-table" id="tbrecords">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>name</th>
+                <th>birthday</th>
+                <th>patient_code</th>
+                <th>Xác nhận</th>
+                <th>
+                    <span class="float-right">total</span>
+                </th>
+            </tr>
+        </thead>
+        <tbody ng-repeat="record in records">
+            <tr>
+                <td>{{ $index + 1}}</td>
+                <td>{{ record.name }}</td>
+                <td>{{ record.birthday | date : 'MM-dd-yyyy' }}</td>
+                <td>{{ record.patient_code }}</td>
+                <td>{{ record.user_confirm }}</td>
+                <td align="right">
+                    <span>{{ record.total | currency : '' : 0 }}</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+
+
+<style>
+    .width-100 {
+        width: 100%
+    }
+
+    .margin-left {
+        margin-left: 15px
+    }
+
+    .margin-left10 {
+        margin-left: 5px !important
+    }
+
+    .paddingTop {
+        padding-top: 5px
+    }
+
+    .float-left {
+        float: left;
+    }
+
+    .float-right {
+        float: right
+    }
+
+    .inline {
+        display: inline;
+    }
+
+    .no-margin-pading-left {
+        margin-left: 0px;
+        padding-left: 0px
+    }
+
+    .no-margin-pading-right {
+        margin-right: 0px;
+        padding-right: 0px
+    }
+</style>

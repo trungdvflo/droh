@@ -1,0 +1,114 @@
+{
+    "url_server" : "http://localhost:3000",
+    "socialUrlDB": "mongodb://mobile:123456@192.168.1.238/social_network_oh",
+    "social_api_server" : "https://dev-mobile.onehealth.vn:8000",
+    "oh_foundation_server" : "http://localhost:4222",
+    "epayDB" : "mongodb://ohpay:123456@192.168.1.238/payment", 
+    "log_db" : "mongodb://mobile:123456@192.168.1.238/log",
+    "log_path" : "/Users/administrator/Desktop/project/droh_api/log_v3",
+    "database": {
+      "host": "dev-mobile.onehealth.vn",
+      "user" : "mobile",
+      "password" : "123456",
+      "port": 27017,
+      "database_name" : "OneHealthDB"
+    },
+    "enable_cash_point" : 1,
+    "server" : {
+      "port" : 3000
+    },
+    "droh_api" : "https://dev-mobile.onehealth.vn:3000",
+    "log" :{
+      "path" : "/logs/doctor-oneHealth.log",
+      "log_level" : "info",
+      "log_dir" : "/logs"
+    },
+    "plusPoint":{
+      "prePay" : 500,
+      "postPaid" :1000
+    },
+    "image" : {
+       "url" : "https://dev-mobile.onehealth.vn/",
+       "physical_path" : "C:\\inetpub\\wwwroot\\"
+    },
+    "separateFolder" : "\\",
+    "sms" : {
+        "active" : 0
+    },
+    "token_check" : 0,
+    "check_https" : 0,
+    "mysql": {
+      "host" : "192.168.1.190",
+      "user" : "mobile",
+      "password" : "12345678",
+      "database" : "bvhd"
+    },
+    "address_database" : {
+      "host" : "192.168.1.229",
+      "user" : "mobile",
+      "password" : "onehealth",
+      "database" : "bvhd"
+    },
+    "notification_message" : {
+      "new_prescription" : {
+        "title" : "Bạn có một toa thuốc mới.",
+        "body" : "Bác sĩ kê toa: @name@"
+      },
+      "cash_in_napas" : {
+        "title" : "Bạn đã nạp tiền thành công.",
+        "body" : "Bạn đã nạp thành công @value@ credit vào tài khoản."
+      },
+      "receive_question" : {
+        "title" : "Bạn nhận được một câu hỏi",
+        "body" : "bạn nhận đươc một câu hỏi từ bệnh nhân"
+      },
+      "receive_answer" :{
+        "title" : "Bạn nhận được một câu trả lời",
+        "body" : "bạn nhận đươc một câu trả lời từ bác sĩ"
+      },
+      "receive_answer_staff" :{
+        "title" : "Bạn nhận được một câu trả lời",
+        "body" : "bạn nhận đươc một câu trả lời từ @name@"
+      },
+      "have_video_call":{
+        "title": "Cuộc gọi video...",
+        "body": "Người gọi @name@"
+      },
+      "end_call" : {
+        "title": "Kết thúc cuộc gọi video...",
+        "body": "Kết thúc cuộc gọi..."
+      },
+      "account_not_enough" : {
+        "title": "Tài khoản không đủ credit",
+        "body": "Tài khoản của bạn không đủ credit. Bạn hảy nạp thêm để tiếp tục sử dụng dịch vụ."
+      },
+      "message_image" : {
+        "title": "@name@ đã gửi bạn tin nhắn",
+        "body": "Tin nhắn hình ảnh"
+      },
+      "new_message" :{
+        "title": "@name@ đã gửi bạn tin nhắn",
+        "body": "@body@"
+      },
+      "cash_promotion_code" :{
+        "title": "Bạn đã nạp thành công",
+        "body": "Bạn đã nạp thành công @value@ điểm thông qua mã khuyến mãi"
+      },
+      "new_paraclinical" : {
+        "title": "Bạn đã được chỉ định cận lâm sàn",
+        "body": "Bác sĩ chỉ định : @name@"
+      },
+      "active_doctor" :{
+        "title": "Tài khoản của bạn đã hoạt dộng",
+        "body": "Tài khoản của bạn đã đươc xác nhận."
+      }
+    },
+    "paging_option" : {
+       "limit" : 20
+    },
+    "database_drug" :{
+      "prefix" : ""
+    },
+    "drug_version" : 1
+  }
+  

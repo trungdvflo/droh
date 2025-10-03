@@ -1,0 +1,93 @@
+<form name="scheduleForm" ng-model="scheduleForm" ng-init="init()">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="close()" aria-hidden="true">
+                &times;
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Lịch trình</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="form-group">
+                        <h5>Tài khoản</h5>
+                        <input class="form-control" ng-disable="preventEditUsername" required ng-model="schedule.user.username" placeholder="Nhập số điện thoại">
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="form-group">
+                        <h5>Nhân danh</h5>
+                        <input class="form-control" ng-model="schedule.nickname" placeholder="Nhập tên nhân danh">
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="form-group">
+                        <h5>Chương trình</h5>
+                        <select class="form-control" required ng-model="schedule.event" ng-options="item._id as item.name for item in listEvent"></select>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="form-group">
+                        <h5>Trạng thái</h5>
+                        <label class="i-switch m-t-xs m-r">
+                            <input type="checkbox" checked="" ng-model="schedule.active">
+                            <i></i>
+                        </label>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-lg-6 col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <h5>Đơn vị</h5>
+                        <select class="form-control" ng-model="schedule.currency" ng-options="item.value as item.key for item in listCurrency"></select>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <h5>Định kỳ theo</h5>
+                        <select class="form-control" ng-model="schedule.type" 
+                            ng-options="item.value as item.key for item in listTypes"></select>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <h5>Số tiền</h5>
+                        <input class="form-control" ng-model="schedule.amount" placeholder="Nhập giá trị">
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <h5>Quyên góp toàn bộ</h5>
+                        <label class="i-switch m-t-xs m-r">
+                            <input type="checkbox" ng-model="schedule.donate_all">
+                            <i></i>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="clearfix"></div>
+            <span class="float-left"> <strong style="color: yellowgreen"> {{order.registerAgain ? ' Đã đăng kí lại ' :
+                    ''}} </strong></span>
+            <div class="clearfix"></div>
+            <div class="alert fade in alert-dismissible" ng-show="errorHandle" ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+                {{ errorHandle.message }}
+            </div>
+            <button type="submit" class="btn btn-primary" ng-click="save()">
+                <i class="icon icon-pencil"></i>
+                </i>Lưu</button>
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+    </div>
+</form>
+<style>
+    /* @media only screen and (min-width: 768px) {
+        .modal-width {
+            max-width: 300px;
+        }
+
+    } */
+</style>

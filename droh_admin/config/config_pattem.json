@@ -1,0 +1,30 @@
+{
+  "url_server" : "http://localhost:3000",
+  "database": {
+    "host": "dev-mobile.onehealth.vn",
+    "user" : "mobile",
+    "password" : "123456",
+    "port": 27017,
+    "database_name" : "OneHealthDB"
+  },
+  "log_db" : "mongodb://localhost/logDB",
+ "oh_foundation_server" : "http://localhost:4222",
+ "socialUrlDB": "mongodb://mobile:123456@192.168.1.238/social_network_oh",
+ "social_api_server" : "https://dev-mobile.onehealth.vn:8000",
+ "droh_api" : ":https://dev-mobile.onehealth.vn:3000",
+ "plusPoint":{
+    "prePay" : 1,
+    "postPaid" :1
+  },
+  "server" : {
+    "port" : 3004
+  },
+  "log" :{
+    "path" : "/logs/doctor-oneHealth.log"
+  },
+  "image" : {
+     "url" : "https://dev-mobile.onehealth.vn/",
+     "physical_path" : "/usr/share/nginx/",
+     "gallery" : "/Users/administrator/Desktop/droh_admin/images"
+  }
+  }

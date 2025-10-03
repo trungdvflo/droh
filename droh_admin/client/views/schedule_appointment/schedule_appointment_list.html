@@ -1,0 +1,148 @@
+<div class="md-col-12 col-xs-12">
+  <div class="row">
+    <!-- Search bệnh vien -->
+    <div class="col-md-3">
+      <div class="form-group">
+        <h5>Bệnh viện</h5>
+        <select
+          class="form-control rounded"
+          ng-model="$parent.selectedSource";
+          ng-change="SourceChange()"
+          ng-options="item.value as item.key for item in listSources"
+        ></select>
+      </div>
+    </div>
+    <!-- Search mã bệnh nhân -->
+    <div class="col-md-3">
+      <div class="form-group">
+        <h5>Mã bệnh nhân</h5>
+        <input
+          class="form-control rounded"
+          placeholder="Nhập mã bệnh nhân"
+          ng-model="$parent.searchPatientCode"
+        />
+      </div>
+    </div>
+    <!-- Search Mã đăt khám -->
+    <div class="col-md-3">
+      <div class="form-group">
+        <h5>Tài khoản</h5>
+        <input
+          class="form-control rounded"
+          placeholder="Nhập tên tài khoản"
+          ng-model="$parent.selectedUsername"
+        />
+      </div>
+    </div>
+     <!-- Search Mã đăt khám -->
+     <div class="col-md-3">
+      <div class="form-group">
+        <h5>Vùng khám</h5>
+        <select
+          class="form-control rounded"
+          ng-model="$parent.selectedExamArea"
+          ng-change="ExamAreaChange()"
+          ng-options="item._id as item.name for item in exam_areas"
+        ></select>
+      </div>
+    </div>
+  </div>
+  <div class="pull-left" style="padding-right: 10px"></div>
+  <div class="pull-left"></div>
+  <div class="pull-right">
+    <h5>
+      Tổng cộng : {{ stat.count }} &nbsp; Chờ đăng kí :{{ stat.draft }} &nbsp;
+      Đã đăng kí : {{ stat.registed }} &nbsp; Hoàn thành :
+      {{ stat.done }} &nbsp; Đã hoàn tiền : {{ stat.refund }} &nbsp;
+    </h5>
+  </div>
+</div>
+<div class="clearfix"></div>
+<div class="table-responsive">
+  <table class="table table-striped b-t b-light">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Mã</th>
+        <th>Người đặt</th>
+        <th>Mã bệnh nhân</th>
+        <th>Bệnh viện</th>
+        <th style="width: 150px">Trạng thái</th>
+        <th>Ngày tạo</th>
+        <th>Ngày đặt</th>
+        <th style="width:80px;"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="item in list">
+        <td>{{ $index + 1 + current_page * limit - limit }}</td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.user.username }} <br />{{ item.name }}</td>
+        <td>
+          <span ng-if="item.profile.his_profile.patient_code"
+            >Hong Duc:{{ item.profile.his_profile.patient_code }}
+          </span>
+          <br />
+          <span ng-if="item.profile.ung_buou.patient_code"
+            >Ung Bướu:{{ item.profile.ung_buou.patient_code }}
+          </span>
+          <br />
+          <span ng-if="item.profile.nhi_dong.patient_code"
+            >Nhi Đồng:{{ item.profile.nhi_dong.patient_code }}
+          </span>
+        </td>
+        <td>{{ item.source.name }}</td>
+        <td >
+          <span class="label label-info" ng-if="item.status == 'draft'"
+            >Chờ xác nhận</span
+          >
+          <span class="label label-warning" ng-if="item.status == 'registed'"
+            >Đã đăng kí</span
+          >
+          <span class="label label-danger" ng-if="item.status == 'fail'"
+            >Thất bại</span
+          >
+          <span class="label label-danger" ng-if="item.status == 'cancel'"
+            >Đã hủy</span
+          >
+          <span class="label label-success" ng-if="item.status == 'done'"
+            >Hoàn thành</span
+          >
+          <span class="label label-info" ng-if="item.status == 'refund'"
+            >Đã hoàn tiền</span
+          >
+          <span class="label label-warning" ng-if="item.status == 'paid'"
+            >Đã thanh toán</span
+          >
+          <span class="label label-danger" ng-if="item.status == 'expire'"
+            >Đã hết hạn</span
+          >
+          {{item.error_msg}}
+        </td>
+        <td>{{ item.created_time | date: "dd/MM/yyyy HH:mm " }}</td>
+        <td>{{ item.appoint_date | date: "dd/MM/yyyy HH:mm " }}</td>
+
+        <td>
+          <a
+            href=""
+            class="active"
+            ui-toggle-class=""
+            ng-show="permission.indexOf('edit_schedule_appointment') > -1"
+          >
+            <button
+              class="btn btn-rounded btn-sm btn-success btn-icon btn-default"
+              ng-click="Access(item._id)"
+            >
+              <i class="icon icon-pencil"></i>
+            </button>
+          </a>
+          <!--<a ng-hide="true" href="javascript:void(0)" class="active" ui-toggle-class="" ng-click="Delete(paraclinical)">
+                        <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                    </a>-->
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="col-lg-12" paging></div>
+<style></style>

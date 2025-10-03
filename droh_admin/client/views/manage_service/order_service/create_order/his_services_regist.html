@@ -1,0 +1,87 @@
+<form name="userForm" ng-model="userForm" ng-init="init()">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="close()" aria-hidden="true">
+                &times;
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Danh sách dịch vụ đã đăng ký HIS</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="clearfix"></div>
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped b-t b-light">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No.</th>
+                                    <th>Tên dịch vụ</th>
+                                    <th>Mã dịch vụ</th>
+                                    <th>Ngày tạo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ngRepeat: item in promotion.targets -->
+                                <tr class="ng-scope" ng-repeat="item in list_registed">
+                                    <td width="5%" class="ng-binding">{{ $index + 1 }}</td>
+                                    <td class="ng-binding max-width160">{{ item.s_name }}</td>
+                                    <td>
+                                        {{ item.code }}
+                                    </td>
+                                    <td class="ng-binding">{{ item.created | date: "yyyy-MM-dd hh:mm:ss"  }}</td>
+                                </tr>
+                                <!-- end ngRepeat: item in promotion.targets -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="clearfix"></div>
+            <span class="float-left"> <strong style="color: yellowgreen">
+                    {{order.registerAgain ? ' Đã đăng kí lại ' : ''}} </strong></span>
+            <div class="clearfix"></div>
+            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+                {{ errorHandle.message }}
+            </div>
+            <button type="submit" ng-disabled='isClicked' class="btn btn-primary" ng-click="createOrder()">
+                <i class="icon icon-pencil"></i>
+                </i>Bỏ qua</button>
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+    $(function () {
+
+        $('#datepopupBirthday').datetimepicker({
+            format : 'DD/MM/YYYY'
+        });
+
+    })
+</script>
+
+<style>
+a {
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 16px;
+}
+
+.next :hover {
+  background-color: #4CAF50;
+  color: white;
+}
+
+
+.next {
+  background-color:#d8d8d8;
+  color: black;
+}
+
+</style>

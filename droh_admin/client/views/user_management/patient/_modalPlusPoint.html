@@ -1,0 +1,27 @@
+<div class="modal-content modal-sm" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Nhập số điểm</h4>
+    </div>
+    <div class="modal-body">  
+        <div class="form-group">
+            <h5>Loại</h5>
+            <select class="form-control" ng-model="selPointType" ng-options='typeItem.key as typeItem.value for typeItem in pointTypes'></select>
+        </div>     
+        <div class="form-group">
+            <h5>Điểm</h5>
+            <input type="number" min="0" ng-change="changePoint(point)" ng-model="point" class="form-control text-right">
+        </div>
+       
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" ng-disabled="!point"
+            ng-click="save()">
+            <i class="fa fa-lg fa-fw x fa fa-floppy-o"></i>Lưu</button>
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+
+</div>

@@ -1,0 +1,123 @@
+<div class="app app-header-fixed">
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <div id="content" class="app-content" role="main" ng-controller="AccessPermissionController" >
+        <div class="app-content-body">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded = false; app.settings.asideDock = false;">
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="nav nav-tabs" role="tablist">
+                                            <li class="pull-left">
+                                                <h1 class="text-success">Phân quyền</h1>
+                                                <br />
+                                            </li>
+                                        </ul>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <!-- --------------------------------- fixed-first-column --------------------------------- -->
+                                                <div fixed-first-column class="table-responsive" style="width:100%">
+                                                    <table class="table table-fixedtable-bordered"> <!--  table-striped b-t b-light  -->
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="150"></th>
+                                                                <th ng-repeat="group in groups_user"> {{ group.name }} </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr ng-repeat="role in roles | orderBy: 'alias'" ng-if="role.name">
+                                                                <td style="word-break: break-word; ">{{ role.name }}</td>
+                                                                <td ng-repeat="group in groups_user track by $index">
+                                                                    <input class="checkbox" id="{{ group._id + role._id}}"  ng-checked="selecteds[group._id][role._id]"  type="checkbox" ng-click="toggleSelect($event, group._id, role._id)"  value="1" />
+                                                                    <label ng-click="toggleActive($event)" ng-class="selecteds[group._id][role._id] ? 'label-checkbox active' : 'label-checkbox' " for="{{group._id + role._id}}"></label>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                                <!-- --------------------------------- Directive colunm --------------------------------- -->
+                                                <!-- <div class="table-responsive">
+                                                    <div class="sticky-table" fixed-column-table fixed-columns="1">
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th width="150"></th>
+                                                                    <th ng-repeat="group in groups_user"> {{ group.name }} </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr ng-repeat="role in roles | orderBy: 'alias'" ng-if="role.name">
+                                                                    <td>{{ role.name }}</td>
+                                                                    <td ng-repeat="group in groups_user track by $index">
+                                                                        <input class="checkbox" id="{{ group._id + role._id}}"  ng-checked="selecteds[group._id][role._id]"  type="checkbox" ng-click="toggleSelect($event, group._id, role._id)"  value="1" />
+                                                                        <label ng-click="toggleActive($event)" ng-class="selecteds[group._id][role._id] ? 'label-checkbox active' : 'label-checkbox' " for="{{group._id + role._id}}"></label>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div> -->
+                                                
+                                                <!-- --------------------------------- Sticky column in Jquery --------------------------------- -->
+                                                <!-- <div class="sticky-container">
+                                                    <div class="sticky-table">
+                                                        <table class="overflow-y table-responsive">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th></th>
+                                                                    <th ng-repeat="group in groups_user"> {{ group.name }} </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr ng-repeat="role in roles | orderBy: 'alias'" ng-if="role.name">
+                                                                    <th>{{ role.name }}</th>
+                                                                    <td ng-repeat="group in groups_user track by $index">
+                                                                        <input class="checkbox" id="{{ group._id + role._id}}"  ng-checked="selecteds[group._id][role._id]"  type="checkbox" ng-click="toggleSelect($event, group._id, role._id)"  value="1" />
+                                                                        <label ng-click="toggleActive($event)" ng-class="selecteds[group._id][role._id] ? 'label-checkbox active' : 'label-checkbox' " for="{{group._id + role._id}}"></label>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div> -->
+
+                                                <!-- --------------------------------- OLD --------------------------------- -->
+                                                <!-- <div class="table-responsive">
+                                                    <table class="table table-striped b-t b-light table-list">
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="150"></th>
+                                                                <th ng-repeat="group in groups_user"> {{ group.name }} </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr ng-repeat="role in roles | orderBy: 'alias'" ng-if="role.name">
+                                                                <td>{{ role.name }}</td>
+                                                                <td ng-repeat="group in groups_user track by $index">
+                                                                    <input class="checkbox" id="{{ group._id + role._id}}" 
+                                                                        ng-checked="selecteds[group._id][role._id]" 
+                                                                        type="checkbox" ng-click="toggleSelect($event, group._id, role._id)" 
+                                                                        value="1" />
+                                                                    <label ng-click="toggleActive($event)" ng-class="selecteds[group._id][role._id] ? 'label-checkbox active' : 'label-checkbox' " for="{{group._id + role._id}}"></label>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div> -->
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

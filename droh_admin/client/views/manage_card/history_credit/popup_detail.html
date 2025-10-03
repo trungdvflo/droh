@@ -1,0 +1,124 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết hoá đơn</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="form-group">
+                    <label class="title">Mã hoá đơn:&nbsp;</label>
+                    <h5 class="no-mr inline">{{ invoice.code }} </h5>
+                </div>
+                <div class="form-group">
+                    <label class="title">Tên KH:&nbsp;</label>
+                    <h5 class="no-mr inline">{{ invoice.user.last_name }} {{invoice.user.first_name}}</h5>
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <div class="form-group">
+                    <label class="title">Số tiền:&nbsp;</label>
+                    <h5 class="no-mr inline"> {{ invoice.totalCredit  | currency : '' : 0 }}</h5>
+                </div>
+                <div class="form-group">
+                    <label class="title">
+                        Hình thức:&nbsp;
+                    </label>
+                    <select class="form-control max-width inline" ng-model="invoice.cash_in_source" ng-change ="ChangeSource()" ng-options="item.key as item.name for item in sources"></select>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6">
+                <h5>Trước khi thay đổi</h5>
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Tiền mặt</th>
+                      <th scope="col">ATM</th>
+                      <th scope="col">Visa/Master</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">1</th>
+                      <td>{{acct_withdraw.cash | currency : '' : 0}}</td>
+                      <td>{{acct_withdraw.atm | currency : '' : 0}}</td>
+                      <td>{{acct_withdraw.visa_master | currency : '' : 0}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+            </div>
+            <div class="col-xs-6" ng-show="new_acct_withdraw">
+                <h5>Sau khi thay đổi</h5>
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Tiền mặt</th>
+                      <th scope="col">ATM</th>
+                      <th scope="col">Visa/Master</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">1</th>
+                      <td>{{new_acct_withdraw.cash | currency : '' : 0}}</td>
+                      <td>{{new_acct_withdraw.atm | currency : '' : 0}}</td>
+                      <td>{{new_acct_withdraw.visa_master | currency : '' : 0}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6">
+                <div ng-if="oldSource && oldSource != invoice.cash_in_source">
+                    Ghi nhận: 
+                    <span class="label label-warning" ng-if="oldSource == 'in_cash'">Tiền mặt </span>
+                    <span class="label label-warning" ng-if="oldSource == 'transfer'">Chuyển khoản </span>
+                    <span class="label label-warning" ng-if="oldSource == 'cash'">Tiền mặt (New)</span>
+                    <span class="label label-warning" ng-if="oldSource == 'atm'">ATM </span>
+                    <span class="label label-warning" ng-if="oldSource == 'visa/master'">Visa/Master</span>
+                     sang
+                    <span class="label label-success" ng-if="invoice.cash_in_source == 'in_cash'">Tiền mặt </span>
+                    <span class="label label-success" ng-if="invoice.cash_in_source == 'transfer'">Chuyển khoản </span>
+                    <span class="label label-success" ng-if="invoice.cash_in_source == 'cash'">Tiền mặt (New)</span>
+                    <span class="label label-success" ng-if="invoice.cash_in_source == 'atm'">ATM </span>
+                    <span class="label label-success" ng-if="invoice.cash_in_source == 'visa/master'">Visa/Master</span>
+                </div>
+               <div ng-if="money && money < invoice.totalCredit">
+                    <span style="color:red"> Số tiền thực tế có thể chuyển lại được:</span> 
+                    <span class="label label-success">{{money | currency : '' : 0}} đ</span>
+                </div>
+            </div>
+            <div class="col-xs-6" ng-hide="success_msg">
+                Lý do: <input type="text" name="reason" ng-model="reason">
+                <button type="submit" class="btn btn-primary" ng-click="UpdateMethod()">
+                <i class="icon icon-pencil"></i>
+                </i>Cập nhật</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12" ng-if="error_msg">
+                <div class="alert alert-danger" role="alert">
+                  {{error_msg}}
+                </div>
+            </div>
+            <div class="col-xs-12" ng-if="success_msg">
+                <div class="alert alert-success" role="alert">
+                  {{success_msg}}
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <br>
+        <div class="clearfix"></div>
+    </div>
+    <div class="modal-footer">
+    </div>
+</div>

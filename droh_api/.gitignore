@@ -1,0 +1,15 @@
+/bower_components/
+/multidata/
+/node_modules/
+/database/
+/logs/
+/log_v3/
+.DS_Store
+database/.DS_Store
+/nbproject/private/
+/apidoc
+/intelnalToken.json
+/prescription/storage/
+/views/
+/log/
+/views/bower_components

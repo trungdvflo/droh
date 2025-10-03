@@ -1,0 +1,166 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="AppointmentListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Quản lý đặt lịch khám</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <div class="search-bar hien m-r-sm">
+                                                                        <div class="input-group">
+                                                                            <input type="text" name="search_name" ng-model="search_value" required ng-change="ChangeSearch()" maxlength="60" placeholder="Mã đặt, số phone, bác sĩ" class="form-control rounded-left">
+                                                                            <span class="input-group-btn" >
+                                                                                <button class="btn btn-default btn-sm rounded-right btn-success"  type="submit" ng-click="Find($event)">Tìm kiếm</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="date-filter m-r-sm">
+                                                                        <input type="text" id="date_start" use-current="true" date-to="date_end" ng-model="date_start" datepickerstartend name="from_date" value="" class="form-control rounded w-xs inline" placeholder="Từ ngày" />
+                                                                        <input type="text" id="date_end" use-current="true" date-from="date_start" datepickerstartend ng-model="date_end" name="to_date" value="" class="form-control rounded w-xs inline" placeholder="Đến ngày" />
+                                                                        <button type="button" class="btn btn-success btn-filter btn-rounded inline" ng-click="SubmitDate()" style="margin-top:0">Submit</button>
+                                                                    </div>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right" style="margin-top:0" title="Xuất ra Excel file"><i class="icon icon-action-redo"></i></a>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right m-r-xs" style="margin-top:0" title="In"><i class="icon icon-printer"></i></a>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="">
+                                                                            <select data-rel="select2" class="w-sm form-control rounded" ng-change="StatusChange()" ng-model="statusSelected" ng-options="status.value as status.key for status in statuses" name="" id="">
+                                                                                <option value="">Trạng thái</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>Mã Đặt</th>
+                                                                            <th>Tên KH<br>Số ĐT</th>
+                                                                            <th>Bác sĩ<br>Số ĐT</th>
+                                                                            <th>Ngày giờ đặt</th>
+                                                                            <th>Địa chỉ đặt khám</th>
+                                                                            <th>Giá tiền khám</th>
+                                                                            <th>Trạng thái</th>
+                                                                            <th>Hình thức thanh toán</th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr >
+                                                                            <td>0001</td>
+                                                                            <td>Nguyễn Thị A<br>0909090909</td>
+                                                                            <td>Nguyễn Văn B<br>0909343434</td>
+                                                                            <td>15:30 - 12/9/2017</td>
+                                                                            <td>3/2 Điện Biên Phủ, P.22, Bình Thạnh, TP.HCM</td>
+                                                                            <td>500,000</td>
+                                                                            <td><span class="label label-info">Đặt mới</span></td>
+                                                                            <td>Visa/Master</td>
+                                                                        </tr>
+                                                                        <tr >
+                                                                            <td>0001</td>
+                                                                            <td>Nguyễn Thị A<br>0909090909</td>
+                                                                            <td>Nguyễn Văn B<br>0909343434</td>
+                                                                            <td>15:30 - 12/9/2017</td>
+                                                                            <td>3/2 Điện Biên Phủ, P.22, Bình Thạnh, TP.HCM</td>
+                                                                            <td>500,000</td>
+                                                                            <td><span class="label label-warning">Đã xác nhận</span></td>
+                                                                            <td>Visa/Master</td>
+                                                                        </tr>
+                                                                        <tr >
+                                                                            <td>0001</td>
+                                                                            <td>Nguyễn Thị A<br>0909090909</td>
+                                                                            <td>Nguyễn Văn B<br>0909343434</td>
+                                                                            <td>15:30 - 12/9/2017</td>
+                                                                            <td>3/2 Điện Biên Phủ, P.22, Bình Thạnh, TP.HCM</td>
+                                                                            <td>500,000</td>
+                                                                            <td><span class="label label-success">Hoàn thành</span></td>
+                                                                            <td>Visa/Master</td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" ng-show="pages.length > 1">
+                                                                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+                                                                        <ul class="pagination">
+                                                                            <li  class="paginate_button previous " ng-class="{'disabled':current_page == 1}" ng-click="PreviousPage()" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+                                                                                <a> < </a>
+                                                                            </li>
+                                                                            <li ng-repeat="page in pages" class="paginate_button" ng-click="SetPage(page)"  ng-class="{'active':page == current_page}" aria-controls="DataTables_Table_0" tabindex="0">
+                                                                                <a>{{ page }}</a>
+                                                                            </li>
+                                                                            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':current_page == total_page}" ng-click="NextPage()" tabindex="0" id="DataTables_Table_0_next">
+                                                                                <a> >></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br/><br/><br/>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+
+<script type="text/javascript">
+    $(function(){
+        $('[data-rel="select2"]').select2();
+    })
+</script>

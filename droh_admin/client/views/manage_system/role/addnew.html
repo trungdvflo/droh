@@ -1,0 +1,21 @@
+<form name="myForm">
+    <br />
+    <div class="form-group col-md-6">
+        <label>Tên nhóm:</label>
+        <input type="text" class="form-control rounded" ng-model="item.name" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6">
+        <label>Mô tả:</label>
+        <input type="text" class="form-control rounded" ng-model="item.description" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="clearfix" ></div>
+    <div class="clearfix" ></div>
+    <div class="text-right col-md-12">
+        <span class="pull-left text-success" ng-if="addedMessage">Đã lưu thành công</span>
+        <a class="btn btn-default rounded" ng-href="/#!/roles">back</a>
+        <button class="btn btn-success rounded " ng-disabled="myForm.$invalid" ng-click="save()" >Thêm</button>
+    </div>
+    <div class="clearfix" ></div>
+</form>

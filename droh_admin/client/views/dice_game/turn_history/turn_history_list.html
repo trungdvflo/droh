@@ -1,0 +1,92 @@
+<div ng-controller="TurnHistoryController" ng-init="init()" class="row">
+  <div class="panel panel-default col-12">
+    <div class="panel-heading">
+      <h5>Bộ lọc</h5>
+    </div>
+    <div class="panel-body">
+      <div class="col-xs-12 col-md-3 m-t">
+        <div class="form-group">
+          <h5>Lọc theo</h5>
+          <select class="form-control" ng-model="filterBy" ng-options="item.key as item.value for item in filterBys"></select>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-3 m-t">
+        <div class="form-group">
+          <h5>Từ Ngày</h5>
+          <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-3 m-t">
+        <div class="form-group">
+          <h5>Đến Ngày</h5>
+          <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+        </div>
+      </div>
+      
+      <div class="col-xs-12 col-md-3 m-t">
+        <div class="form-group">
+          <h5>Số điện thoại</h5>
+          <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại">
+        </div>
+      </div>
+
+      <div class="col-xs-12">
+        <button class="pull-right btn btn-primary" ng-click="Search($event,1, true)">Báo cáo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xs-12">
+    <div class="row">
+      <div class="col-xs-12">
+        <h5>Chi tiết báo cáo</h5>
+         <div class="table-responsive"><!--table-responsive -->
+          <table class="table b-t b-light"><!--table-striped b-t b-light-->
+            <thead>
+              <tr>
+                <th class="text-center">#</th>
+                <th class="text-center">Người chơi</th>
+                <th class="text-center">Số lượt quay</th>
+                <th class="text-center">Quà tặng</th>
+                <th class="text-center">Câu chúc</th>
+                <!-- <th class="text-center">Loại</th> -->
+                <th class="text-center">Thời gian quay</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="item in list" ng-class="IS_HIGHT_LIGHT(item.gift_data)">
+                <td class="text-center">{{ $index + 1 }}</td>
+                <td class="text-center">
+                  <span>{{item.user.username}}</span>
+                  <br>
+                  <span>{{item.user.last_name}} {{item.user.first_name}}</span>
+                </td>
+                <td class="text-center">
+                  <span>{{item.turn_amount}}</span>
+                </td>
+                <td class="text-left">
+                  <span>{{ item.gift_data.name }}</span>
+                </td>
+                <td class="text-center">
+                  <span>{{ item.wishes.wishes }}</span>
+                </td>
+                <!-- <td class="text-center">
+                  <span class="label label-info">{{ item.type | DICE_GIFT_TYPE_HISTORY }}</span>
+                </td> -->
+                <td class="text-center">
+                  <span>{{ item.created_time | date : 'dd/MM/yyyy hh:mm a' }}</span>
+                </td>
+                <!-- <td>
+                  <button class="btn btn-primary" ng-show="permission.indexOf('')" ng-click="Detail(item._id)">Chi tiết</button>
+                </td> -->
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-12" paging></div>
+  </div>
+</div>

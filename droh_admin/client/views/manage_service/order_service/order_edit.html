@@ -1,0 +1,282 @@
+<style>
+    .cropArea {
+        background: #E4E4E4;
+        overflow: hidden;
+        width: 500px;
+        height: 350px;
+    }
+
+    .title {
+        font-weight: bold;
+    }
+</style>
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="OrderEditController">
+
+
+
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+      app.settings.asideFolded = false;
+      app.settings.asideDock = false;
+      ">
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin đăng kí dịch vụ</h1>
+                                                    </li>
+                                                    <br>
+                                                    <br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-4">
+                                                                <h2>Thông tin khách hàng</h2>
+                                                                <br>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tên:</label>
+                                                                    {{ order.last_name }} {{ order.first_name }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Số điện thoại:</label>
+                                                                    <span ng-show="order.phone">
+                                                                        {{ order.phone }}
+                                                                    </span>
+                                                                </div>
+                                                                <div class="form-group" ng-if="!order.profile">
+                                                                    <label class="title">Giới tính:</label>
+                                                                    <span ng-show="order.user.sex == 1">Nam</span>
+                                                                    <span ng-show="order.user.sex == 2">Nữ</span>
+                                                                    <span ng-hide="order.user.sex">Không xác định</span>
+                                                                    <span ng-show="order.user.sex == 3">Không xác định</span>
+                                                                </div>
+                                                                <div class="form-group" ng-if="order.profile">
+                                                                    <label class="title">Giới tính:</label>
+                                                                    <span ng-show="order.profile.sex == 'male'">Nam</span>
+                                                                    <span ng-show="order.profile.sex == 'female'">Nữ</span>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Địa chỉ:</label>
+                                                                    {{ order.location.address }}, {{ order.location.ward.vi_name }}, {{ order.location.district.vi_name }}, {{ order.location.province.vi_name
+                                                                    }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Mã đăng kí:</label>
+                                                                    {{ order.code }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tên Dịch vụ:</label>
+                                                                    {{ order.service.title }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Mã dịch vụ</label>
+                                                                    {{ order.service.code }}
+                                                                </div>
+                                                                <br>
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <h2>Thông tin thanh toán</h2>
+                                                                <br>
+                                                                <div class="form-group">
+                                                                    <label class="title">Ngày tạo:</label>
+                                                                    {{order.created_time | date : 'MM/dd/yyyy hh:mm a' }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title" style="float: left;margin-top: 10px">Trạng thái:</label>
+                                                                    <select class="w-sm form-control rounded" style="float: left;margin:0px -10px 10px 10px!important " ng-change="StatusChange()"
+                                                                        ng-model="statusSelected" ng-options="status.value as status.key disable when status.disabled for status in listStatus"
+                                                                        name="" id="">
+                                                                        <option value="">Trạng thái</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div ng-show="order.categoryType == 'examination'" class="form-group">
+                                                                    <label class="title">Trạng thái bệnh viện</label>
+                                                                    <h5 class="no-mr inline">
+                                                                        <span ng-if="order.order_status == 'draft'">Chờ xác nhận</span>
+                                                                        <span ng-if="order.order_status == 'wait_regis'">Chờ đăng kí bệnh viện</span>
+                                                                        <span ng-if="order.order_status == 'registed'">Đã đăng kí bệnh viện</span>
+                                                                        <span ng-if="order.order_status == 'cancel'">Đã hủy</span>
+                                                                        <span ng-if="order.order_status == 'refund'">Đã hoàn tiền</span>
+                                                                    </h5>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Hình thức thanh toán:</label>
+                                                                    <h5 class="no-mr inline">
+                                                                        <span ng-show="order.payment_type == 1">Trả sau</span>
+                                                                        <span ng-show="order.payment_type == 2">Trả trước</span>
+                                                                        <span ng-hide="order.payment_type">Chưa thanh toán</span>
+                                                                    </h5>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Đơn giá gốc:</label>
+                                                                    <h5 class="no-mr inline">{{ order.invoice.originCredit | currency : "" : 0 }}VNĐ</h5>
+                                                                </div>
+                                                                <div class="form-group" ng-if="order.invoice">
+                                                                    <label class="title">Giảm giá:</label>
+                                                                    <h5 class="no-mr inline" ng-if="order.invoice">{{ order.invoice.discountCredit | currency : "" : 0 }}VNĐ</h5>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Giá thanh toán:</label>
+                                                                    <h5 class="no-mr inline" ng-if="!order.invoice">{{ order.total_money | currency : "" : 0 }}VNĐ</h5>
+                                                                    <h5 class="no-mr inline" ng-if="order.invoice">{{ order.invoice.totalCredit | currency : "" : 0 }}VNĐ</h5>
+                                                                </div>
+                                                                <div class="form-group" ng-if="order.invoice">
+                                                                    <label class="title">Mã hóa đơn</label>
+                                                                    <h5 class="no-mr inline" ng-if="order.invoice.code">{{ order.invoice.code }}</h5>
+                                                                </div>
+                                                                <div class="form-group" ng-if="order.invoice.promotion">
+                                                                    <label class="title">khuyến mãi</label>
+                                                                    <h5 class="no-mr inline" ng-if="order.invoice.promotion">{{ order.invoice.promotion.title }}</h5>
+                                                                </div>
+                                                                <br>
+                                                            </div>
+                                                            <div class="col-md-4" ng-show="(order.categoryType == 'examination' || order.categoryType == 'request_paraclinical') && order.profile && order.profile.his_profile">
+                                                                <h2>Thông tin bệnh nhân</h2>
+                                                                <br>
+                                                                <div class="form-group" ng-show="order.profile.his_profile.patient_code">
+                                                                    <label class="title">Mã bệnh nhân: </label>
+                                                                    <h5 class="no-mr inline">{{ order.profile.his_profile.patient_code }}</h5>
+                                                                </div>
+                                                                <div class="form-group" ng-show="order.profile.his_profile.name">
+                                                                    <label class="title">Tên đăng kí: </label>
+                                                                    <span class="inline">{{ order.profile.his_profile.name }}</span>
+                                                                </div>
+                                                                <div class="form-group" ng-show="order.profile.his_profile.phone">
+                                                                    <label class="title">Số điên thoại: </label>
+                                                                    <span class="inline">{{ order.profile.his_profile.phone }}</span>
+                                                                </div>
+                                                                <div class="form-group" ng-show="order.profile.his_profile.identify_id">
+                                                                    <label class="title">Chứng minh thư: </label>
+                                                                    <span class="inline">{{ order.profile.his_profile.identify_id }}</span>
+                                                                </div>
+                                                                <div class="form-group" ng-show="order.profile.his_profile.sex">
+                                                                    <label class="title">Giới tính: </label>
+                                                                    <span class="inline" ng-show="order.profile.his_profile.sex == 'male'">Nam</span>
+                                                                    <span class="inline" ng-show="order.profile.his_profile.sex == 'female'">Nữ</span>
+                                                                </div>
+                                                                <div class="form-group" ng-show="order.profile.his_profile.birthday">
+                                                                    <label class="title">Ngày sinh: </label>
+                                                                    <span class="inline">{{ order.profile.his_profile.birthday }}</span>
+                                                                </div>
+                                                                <button class="btn btn-success" ng-show="order.status == 1" ng-click="openPopupApplyPromo()">Áp dụng mã</button>
+                                                            </div>
+
+                                                            <div class="clearfix"></div>
+                                                            <div class="clearfix"></div>
+                                                            <div class="col-md-10" ng-show="(order.categoryType == 'examination' || order.categoryType == 'request_paraclinical') ">
+                                                                <h2>Dịch vụ cận lâm sàn</h2>
+                                                                <br>
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th width="5%">No.</th>
+                                                                                <th>CLS</th>
+                                                                                <th>Trạng Thái</th>
+                                                                                <th>Dịch vụ chính</th>
+                                                                                <!-- <th>giá bảo hiểm</th>
+                                                                                <th>Giá không bảo hiểm</th> -->
+                                                                                <th>Giá ban đầu</th>
+                                                                                <th>Giảm giá</th>
+                                                                                <th>Giá thanh toán</th>
+                                                                                <th>Đã gữi bệnh nhân</th>
+                                                                                <th></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <!-- ngRepeat: item in promotion.targets -->
+                                                                            <tr class="ng-scope" ng-repeat="item in order.paraclinicals">
+                                                                                <td width="5%" class="ng-binding">1</td>
+                                                                                <td class="ng-binding">{{ item.services[0].vi_name }}</td>
+                                                                                <th>
+                                                                                    <span ng-if="item.paraclinical_status == 'draft'">Chờ xác nhận</span>
+                                                                                    <span ng-if="item.paraclinical_status == 'wait_regis'">Chờ xác nhận</span>
+                                                                                    <span ng-if="item.paraclinical_status == 'registed'">Đã tới bệnh viện</span>
+                                                                                    <span ng-if="item.paraclinical_status == 'cancel'">Đã hủy</span>
+                                                                                    <span ng-if="item.paraclinical_status == 'refund'">Đã hoàn tiền</span>
+                                                                                    <span ng-if="item.paraclinical_status == 'done'">Có kêt quả</span>
+                                                                                </th>
+                                                                                <td class="ng-binding">
+                                                                                    <input type="checkbox" style="margin: auto" ng-disabled="true" ng-checked="item.services[0].type == 'primary'" ng-model="checkPrimary[item.service_id]"
+                                                                                        ng-true-value="'primary'" ng-false-value="'option'">
+                                                                                </td>
+                                                                                <!-- <td class="ng-binding">
+                                                                                    <span ng-if="!edit[item.service_id]">{{ item.services[0].insurance_price }}</span>
+                                                                                </td>
+                                                                                <td >{{ item.services[0].normal_price }}</td> -->
+                                                                                <td class="ng-binding">{{ item.inv_item.amount_origin }}</td>
+                                                                                <td class="ng-binding">{{ item.inv_item.amount_discount }}</td>
+                                                                                <td class="ng-binding">
+                                                                                    {{ item.inv_item.amount_total }}
+                                                                                </td>
+                                                                                <th>
+                                                                                    <span ng-if="item.send_patient">Đã gữi</span>
+                                                                                    <span ng-if="!item.send_patient">Chưa gữi</span>
+                                                                                </th>
+                                                                                <td>
+                                                                                    <button ng-show="true || viewCLS" type="button" class="btn btn-sm btn-success" ng-click="searchParaclinical(item)">
+                                                                                        <i class="fas fa-search"></i>
+                                                                                    </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                            <!-- end ngRepeat: item in promotion.targets -->
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                            <br>
+                                                            <br>
+
+                                                            <div class="col-md-12">
+                                                                <hr class="b-success">
+                                                                <div class="class-md-6 pull-left">
+                                                                    <input type="hidden" value="1" name="user_id">
+                                                                    <button ng-if="order.order_status == 'cancel'" class="btn btn-danger btn-rounded m-r-sm" ng-click="createAgain(order)">Đăng kí lại</button>
+                                                                    <span> <strong style="color: yellowgreen"> {{order.registerAgain ? ' Đã đăng kí lại ' : ''}}  </strong></span>
+                                                                </div>
+
+                                                                <div class="class-md-6 pull-right">
+                                                                    <input type="hidden" value="1" name="user_id">
+                                                                    <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                    <button class="btn btn-success btn-rounded m-r-sm" ng-click="Save()">Save</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

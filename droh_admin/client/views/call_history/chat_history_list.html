@@ -1,0 +1,138 @@
+<div class="app app-header-fixed">
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded=false;app.settings.asideDock=false">
+                <div class="row" ng-controller="ChatHistoryListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Chat</h1>
+                                                    </li>
+                                                    <li class="pull-right">
+                                                        <h4 class="inline text-success" ng-click="TodayList()">Hôm nay {{ total.today }}</h4>
+                                                        <h4 class="inline" ng-click="TodayOpeningList()"> | Đang mở {{ total.opening }}</h4>
+                                                        <h4 class="inline" ng-click="NotReplyList()"> | Chưa được phản hồi {{ total.notreply }}</h4>
+                                                        <h4 class="inline" ng-click="List()"> | Tổng {{ total.all }}</h4>
+                                                    </li>
+                                                    <br /><br />
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <div class="search-bar hien">
+                                                                        <input type="text" class="form-control rounded" id="search_name" name="search_name" ng-model="search_value" required maxlength="60" placeholder="Nhập tên" />
+                                                                    </div>
+                                                                    <div class="inline">
+                                                                        <input type="text" name="from_date" class="callhistory_date_start form-control rounded w-xs inline" placeholder="Từ ngày" />
+                                                                        <input type="text" name="to_date" class="callhistory_date_end form-control rounded w-xs inline" placeholder="Đến ngày" />
+                                                                        <button type="submit" class="btn btn-success btn-filter btn-rounded inline" style="margin-top:0" ng-click="Find($event)">Tìm kiếm</button>
+                                                                    </div>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="inline" style="margin-right:10px">
+                                                                            <select data-rel="select2" id="status" class="w-sm form-control rounded status" ng-model="status" ng-options="status.value as status.key for status in listStatus" >
+                                                                                <option value="">Trạng thái</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <a class="btn btn-default btn-rounded inline pull-right" style="margin-top:0" title="Xuất ra Excel file" ng-click="Export()" ><i class="icon icon-action-redo"></i></a>
+                                                                        <a class="btn btn-default btn-rounded inline pull-right m-r-xs" style="margin-top:0" title="In" ng-click="printElement('.table_to_print')"><i class="icon icon-printer"></i></a>
+                                                                    </div>
+                                                                    
+                                                              </form>
+                                                            </div>
+                                                          <div class="clearfix"></div>
+                                                          <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th class="sort" ng-click="doSort($event)">#<span class="arrow" data-field="from"></span></th>
+                                                                            <th class="sort" ng-click="doSort($event)">Người gọi<span class="arrow" data-field="from"></span></th>
+                                                                            <th class="sort" ng-click="doSort($event)">Người nhận<span class="arrow" data-field="to"></span></th>
+                                                                            <th class="sort" ng-click="doSort($event)">Thời điểm<span class="arrow" data-field="last_message_time"></span></th>
+                                                                            <th class="sort" ng-click="doSort($event)">Trạng thái<span class="arrow" data-field="status"></span></th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr ng-repeat="chat in chats" >
+                                                                                <td>{{$index+1+(current_page * 25) - 25}}</td>
+                                                                                <td>{{chat.from.first_name}} {{chat.from.last_name}}</td>
+                                                                                <td>{{chat.to.first_name}} {{chat.to.last_name}}</td>
+                                                                                <td><span ng-if="chat.last_message_time" >{{chat.last_message_time | date : 'MM/dd/yyyy hh:mm a' }}</span></td>
+                                                                                <td>
+                                                                                    <span class="label label-warning" ng-show="chat.status == 1">Chưa đóng</span>
+                                                                                    <span class="label label-success" ng-show="chat.status == 2">Đã đóng</span>
+                                                                                    <!-- <span class="label label-success" ng-show="chat.status == false">Chưa phản hồi</span> -->
+                                                                                    <!-- <span class="label label-danger" ng-show="chat.status == 3">Đả đóng</span> -->
+                                                                                </td>
+                                                                                <td>
+                                                                                    <a href="" ng-hide="true" class="active" ui-toggle-class="" ng-click="chatShowDetail(call_history)">
+                                                                                        <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                    </a>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                
+                                                                <div class="table-responsive table_to_print">
+                                                                    <table class="table table-striped b-t b-light" width="100%">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>Người gọi</th>
+                                                                            <th>Người nhận</th>
+                                                                            <th>Thời điểm</th>
+                                                                            <th>Trạng thái</th>
+                                                                            <th></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr ng-repeat="itemprint in printlist">
+                                                                            <td>{{itemprint.from.first_name }} | {{itemprint.from.last_name }}</td>
+                                                                            <td>{{itemprint.to.first_name }} | {{itemprint.to.last_name }}</td>
+                                                                            <td><span ng-if="itemprint.last_message_time" >{{itemprint.last_message_time | date : 'MM/dd/yyyy hh:mm a' }}</span></td>
+                                                                            <td>
+                                                                                <span class="label label-warning" ng-if="chat.status == 1">Chưa đóng</span>
+                                                                                <span class="label label-success" ng-if="chat.status == 2">Chưa phản hồi</span>
+                                                                                <span class="label label-success" ng-if="chat.status == false">Chưa phản hồi</span>
+                                                                                <span class="label label-danger" ng-if="chat.status == 3">Đã đóng</span>
+                                                                            </td>
+                                                                            <td></td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                
+                                                                <div class="col-lg-12" page ng-show="pages.length > 1"></div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row"></div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br/><br/><br/>
+            </div>
+        </div>
+    </div>
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+</div>

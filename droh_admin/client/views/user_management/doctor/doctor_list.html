@@ -1,0 +1,164 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="DoctorListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Bác sĩ</h1>
+                                                    </li>
+                                                    <li>
+                                                        <h4 class="pull-left">
+                                                            <span ng-show="count_user_by_date" >{{ count_user_by_date }} bác sĩ mới</span>
+                                                        </h4>
+                                                        <h4 class="pull-right"  style="margin-left: 20px">
+                                                            Tổng cộng: 
+                                                            <span ng-show="total_user" >{{ total_user }} bác sĩ</span> | 
+                                                            <span ng-show="total_virtual_user" >{{ total_virtual_user }} ảo</span>
+                                                        </h4>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                      <form name="searchForm">
+                                                                          <a href="" class="btn btn-rounded btn-success m-r-sm"  ng-href="#!/doctor-add" ><i class="fa fa-plus"></i> Thêm bác sĩ</a>
+                                                                          <div class="search-bar hien">
+                                                                            <div class="input-group">
+                                                                                <input type="text" ng-model="search_value" name="search_name" maxlength="60" placeholder="Nhập tên or số điện thoại" class="form-control rounded-left">
+                                                                                <span class="input-group-btn">
+                                                                                    <button class="btn btn-default btn-sm rounded-right btn-success" type="submit" ng-click="Search()">Tìm kiếm</button>
+                                                                                </span>
+                                                                            </div>
+                                                                          </div>
+                                                                          <div class="date-filter m-r-sm">
+                                                                              <input type="text" id="date_start" use-current="true" date-to="date_end" ng-change="Search()" ng-model="date_start" datepickerstartend name="from_date" value="" class="form-control rounded w-xs inline" placeholder="Từ ngày" />
+                                                                              <input type="text" id="date_end" use-current="true" date-from="date_start" ng-change="Search()" datepickerstartend ng-model="date_end" name="to_date" value="" class="form-control rounded w-xs inline" placeholder="Đến ngày" />
+                                                                          </div>
+                                                                          <a class="btn btn-default btn-rounded inline pull-right" style="margin-top:0" title="Xuất ra Excel file"><i class="icon icon-action-redo"></i></a>
+                                                                          <a class="btn btn-default btn-rounded inline pull-right m-r-xs" style="margin-top:0" title="In"><i class="icon icon-printer"></i></a>
+                                                                          <div class="form-group pull-right m-r-xs">
+                                                                              <div class="">
+                                                                                  <select data-rel="select2" class="w-sm form-control rounded" ng-change="Search()" ng-model="statusSelected" ng-options="status.value as status.key for status in statuses" name="" id="">
+                                                                                      <option value="">Trạng thái</option>
+                                                                                  </select>
+                                                                              </div>
+                                                                          </div>
+                                                                      </form>
+                                                                  </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>#</th>
+                                                                            <th>Họ tên</th>
+                                                                            <th>Số điện thoại</th>
+                                                                            <th>Email</th>
+                                                                            <th style="width:100px;">Trạng thái</th>
+                                                                            <th>Giá khám tại nhà</th>
+                                                                            <th>Ngày đăng kí</th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+
+                                                                        <tr ng-repeat="doctor in doctors">
+                                                                            <td>{{$index+1+(current_page * limit) - limit}}</td>
+                                                                            <td>
+                                                                                <a href="" class="active" ui-toggle-class="">
+                                                                                    
+                                                                                    <img class="thumb-sm img-circle" ng-hide="doctor.avatar" src="../../assets/img/userdefault.png">
+                                                                                    <img class="thumb-sm img-circle" ng-show="doctor.avatar.url" src="{{doctor.avatar.url}}?{{currentLoadTime}}"> {{ doctor.first_name }} {{ doctor.last_name}}
+                        
+                                                                                </a>
+                                                                            </td>
+                                                                            <td>{{doctor.username}}</td>
+                                                                            <td>{{doctor.email }}</td>
+                                                                            <td>
+                                                                                <span class="label label-info" ng-show="doctor.status == -1">Chờ điền thông tin</span>
+                                                                                <span class="label label-warning" ng-show="doctor.status == 1">Chờ Xử Lý</span>
+                                                                                <span class="label label-success" ng-show="doctor.status == 2">Đã Hoạt Động</span>
+                                                                                <span class="label label-danger" ng-show="doctor.status == 3 ">Không Hoạt Động</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span  ng-show="doctor.schedule.amount">
+                                                                                    <span>{{ doctor.schedule.amount  | currency : '' :0}}đ/lượt</span>
+                                                                                    <div class="clearfix"></div>
+                                                                                    <span class="label label-success" ng-show="doctor.schedule.status != -1">Đã duyệt</span>
+                                                                                    <span class="label label-warning" ng-show="doctor.schedule.status == -1">Chờ duyệt</span>
+                                                                                </span>
+                                                                                <span  ng-hide="doctor.schedule.amount">Chưa có lịch khám</span>
+                                                                            </td>
+                                                                            <td>{{doctor.created_time | date:"MM/dd/yyyy 'at' h:mm a" }}</td>
+                                                                            <td>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-if="permissions.indexOf('user_management.doctor.detail')!=-1" ng-click="ShowDetail(doctor)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                </a>
+                                                                                <a href="" class="active" ui-toggle-class=""  ng-if="permissions.indexOf('user_management.doctor.update')!=-1" ng-click="EditUser(doctor)" >
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>
+                                                                                <a href="javascript:void(0)" class="active" ui-toggle-class=""  ng-if="permissions.indexOf('user_management.doctor.remove')!=-1"   ng-click="DeleteUser(doctor)" >
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <page></page>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+<script>
+    $(function(){
+        $('[data-rel="select2"]').select2();
+    })
+</script>

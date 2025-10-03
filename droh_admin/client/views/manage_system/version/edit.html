@@ -1,0 +1,57 @@
+<form name="myForm">
+    <br />
+    <div class="form-group col-md-6">
+        <label>Mã ứng dụng:</label>
+        <input type="text" class="form-control rounded" ng-model="version.app_code" placeholder=""
+            required disabled ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6">
+        <label>Phiên bản:</label>
+        <input type="text" class="form-control rounded" ng-model="version.app_version" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6">
+        <label>Hệ điều hành:</label>
+        <select ui-select2 class="form-control rounded" ng-model="version.platform" >
+            <option value="ios">Ios</option>
+            <option value="android">Android</option>
+        </select>
+    </div>
+    <div class="form-group col-md-6">
+        <label>Loại:</label>
+        <input type="text" class="form-control rounded" ng-model="version.type" 
+               placeholder="" required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6">
+        <label>Mã:</label>
+        <input type="text" class="form-control rounded" ng-model="version.code" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6 no-pb">
+        <span>Bắt buộc cập nhật:</span><br />
+        <label class="i-switch m-t-xs text-left">
+            <input type="checkbox" ng-model="version.force" ng-checked="version.force==1" ng-true-value="1" ng-false-value="0"  >
+            <i></i>
+        </label>
+    </div>
+    <div class="clearfix"></div>
+    <div class="form-group col-md-6">
+        <label>Liên kết:</label>
+        <input type="url" class="form-control rounded" ng-model="version.url" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6 no-pb">
+        <span>Bản cuối:</span><br />
+        <label class="i-switch m-t-xs text-left">
+            <input type="checkbox" ng-model="version.lastest" ng-checked="version.lastest==1" ng-true-value="1" ng-false-value="0"  >
+            <i></i>
+        </label>
+    </div>
+    <div class="clearfix"></div>
+    <div class="text-right col-md-12">
+        <span class="pull-left text-success" ng-if="addedMessage">Đã cập nhật thành công</span>
+        <a class="btn btn-default rounded" ng-href="/#!/version">back</a>
+        <button class="btn btn-success rounded " ng-disabled="myForm.$invalid" ng-click="update()" >Cập nhật</button>
+    </div>
+    <div class="clearfix" ></div>
+</form>

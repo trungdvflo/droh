@@ -1,0 +1,32 @@
+<style>
+    .min-height-textarea {
+        min-height: 100px;
+    }
+</style>
+<div class="modal-content" ng-init="init()">
+    <div class="modal-header">
+        <h5 class="modal-title">Chi tiết cận lâm sàn</h5>
+        <button type="button" class="close" aria-label="Close" ng-click="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-xs-12 form-group">
+                <h5>Trạng thái</h5>
+                <select class="form-control" ng-model="selectedStatus"
+                    ng-options="item.key as item.name for item in list_status"></select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+                {{ errorHandle.message }}
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success" ng-click="update()">Save</button>
+        <button type="button" class="btn btn-default" ng-click="close()">Close</button>
+    </div>
+</div>

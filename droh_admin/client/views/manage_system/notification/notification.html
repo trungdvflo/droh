@@ -1,0 +1,226 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="NotificationController">
+
+
+
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+        app.settings.asideFolded = false;
+        app.settings.asideDock = false;
+        ">
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông báo</h1>
+                                                    </li>
+                                                    <li class="active">
+                                                        <span href="#tab_1" class="tab-icon ti-info" data-toggle="tab">
+                                                            Gửi Thông báo
+                                                        </span>
+                                                    </li>
+                                                    <li>
+                                                        <span href="#tab_2" class="tab-icon ti-account" data-toggle="tab">
+                                                            Thông báo cập nhật
+                                                        </span>
+                                                    </li>
+                                                    <li>
+                                                        <span href="#tab_3" class="tab-icon ti-time-deal" data-toggle="tab">
+                                                            Thông báo tự động
+                                                        </span>
+                                                    </li>
+                                                    <li>
+                                                        <span href="#tab_4" class="tab-icon ti-redemption" data-toggle="tab">
+                                                            Thông báo bài đăng
+                                                        </span>
+                                                    </li>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-8 col-md-offset-2 text-left">
+                                                                <form name="mainForm" ng-model="mainForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+                                                                    <!--  Thông báo quảng cáo -->
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Gửi thông báo người dùng</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label>Tiêu đề thông báo
+                                                                                    <span class="text-danger">*</span>
+                                                                                </label>
+                                                                                <input type="text" name="title" ng-model="title" value="" required maxlength="150" class="form-control rounded text-left"
+                                                                                    placeholder="Nhập tiêu đề thông báo">
+                                                                                <span class="error-field" ng-show="mainForm.title.$dirty && mainForm.title.$invalid">
+                                                                                    <span ng-show="mainForm.title.$error.required">Tiêu đề thông báo không được bỏ trống</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label>Nội dung thông báo
+                                                                                    <span class="text-danger">*</span>
+                                                                                </label>
+                                                                                <textarea class="form-control rounded text-left" name="body" maxlength="400" required="" ng-model="body" rows="5"></textarea>
+                                                                                <span class="error-field" ng-show="mainForm.body.$dirty && mainForm.body.$invalid">
+                                                                                    <span ng-show="mainForm.body.$error.required">Nội dung thông báo không được bỏ trống</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label>Link liên kết</label>
+                                                                                <input type="text" name="link" ng-model="link" value="" required maxlength="150" class="form-control rounded text-left" placeholder="Nhập liên kết">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-xs-12">
+                                                                            <select ui-select2 class="form-control rounded" ng-change="changeTypeSendNoti(notiSelect)" ng-model="notiSelect">
+                                                                                <option value="doctor">Bác sĩ</option>
+                                                                                <option value="patient">Bệnh nhân</option>
+                                                                                <option value="all">Tất cả</option>
+                                                                                <option value="custom">Tùy chọn</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <!-- <div class="clearfix"></div> -->
+                                                                        <div class="col-md-12" ng-if="notiSelect == 'custom'">
+                                                                            <div class="form-group">
+                                                                                <label>Nhập số điện thoại bạn muồn gửi hoặc chọn
+                                                                                    nhóm người dùng
+                                                                                    <span class="text-danger">*</span>
+                                                                                </label>
+                                                                                <input type="text" name="phones" ng-change="changeInputPhone(phones)" required ng-model="phones" value="" maxlength="150" class="form-control rounded text-left"
+                                                                                    placeholder="nhập danh sách số điên thoại bạn muồn gửi">
+                                                                                <span class="error-field" ng-show="mainForm.phones.$dirty && mainForm.phones.$invalid">
+                                                                                    <span ng-show="mainForm.phones.$error.required">Danh sách số điên thoại không đươc bỏ
+                                                                                        trống
+                                                                                    </span>
+                                                                                </span>
+                                                                            </div>
+                                                                            <div class="form-group">
+
+                                                                                <select ui-select2 class="form-control rounded" data-placeholder="Nhóm người dùng" ng-change="changeGroup(group)" ng-model="group"
+                                                                                    ng-options="group._id as group.name for group in groups">
+                                                                                    <option value=""></option>
+                                                                                </select>
+
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <br>
+                                                                        <br>
+                                                                        <hr class="b-success">
+                                                                        <span class="text-danger">*</span>
+                                                                        <span class="text-sm text-italic">Required field</span>
+                                                                        <div class="pull-right">
+                                                                            <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                            <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form" ng-click="Submit($event)" value="submit_form">Gửi thông báo</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="tab-pane" id="tab_2">
+                                                        <div class="row">
+                                                            <div class="col-md-8 col-md-offset-2 text-left">
+                                                                <form name="mainForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+                                                                    <!--  Thông báo quảng cáo -->
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Thông báo cập nhật</h2>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-xs-12">
+                                                                            <div clas="form-group">
+                                                                                <div class="row">
+                                                                                    <div class="radio col-xs-4" style="margin-top: 10px">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="radio" name="NotiUpdateApp" ng-model="updateAppType" value="doctor" ng-checked="updateAppType == 'doctor'">
+                                                                                            <i></i>
+                                                                                            Bác sĩ
+                                                                                        </label>
+                                                                                    </div>
+                                                                                    <div class="radio col-xs-4" style="margin-top: 10px">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="radio" name="NotiUpdateApp" ng-model="updateAppType" ng-checked="updateAppType == 'patient'" value="patient">
+                                                                                            <i></i>
+                                                                                            Bệnh nhân
+                                                                                        </label>
+                                                                                    </div>
+                                                                                    <div class="radio col-xs-4" style="margin-top: 10px;display: none">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="radio" name="NotiUpdateApp" ng-model="updateAppType" ng-checked="updateAppType == 'all'" value="all">
+                                                                                            <i></i>
+                                                                                            Tất cả
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="row">
+                                                                                    <div class="col-xs-12">
+                                                                                        <select ui-select2 class="form-control rounded" ng-model="platform">
+                                                                                            <option value="ios">IOS</option>
+                                                                                            <option value="android">android</option>
+                                                                                        </select>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <br>
+                                                                        <br>
+                                                                        <hr class="b-success">
+                                                                        <div class="pull-right">
+                                                                            <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                            <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form" ng-click="SendNotiUpdateApp($event)"
+                                                                                value="submit_form">Gửi thông báo</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+
+
+                                                    </div>
+                                                    <div class="tab-pane" id="tab_3">
+                                                        <div ng-include="'client/views/manage_system/notification/automation_noti.html'"></div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab_4">
+                                                        <div ng-include="'client/views/manage_system/notification/social_noti.html'">
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- / Page View -->
+                            </div>
+                        </div>
+                        <!-- / main -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- / content -->
+        <!-- footer -->
+        <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+        <!-- / footer -->
+    </div>
+</div>

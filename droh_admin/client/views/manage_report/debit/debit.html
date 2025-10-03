@@ -1,0 +1,125 @@
+<div class="row" ng-controller="ReportDebitController" ng-init="init()">
+    <div class="panel panel-default col-12">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã HĐ</h5>
+                    <input class="form-control" ng-model="inputInvoiceCode" placeholder="Nhập mã hóa đơn">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản tạo</h5>
+                    <input class="form-control" ng-model="inputPhoneCreator" placeholder="Nhập số điện thoại tạo">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản người dùng</h5>
+                    <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại">
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nhóm người dùng</h5>
+                    <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="userGroup" md-items="groupItem in searchGroup(searchGroupNameText)"
+                            md-search-text="searchGroupNameText" md-item-text="groupItem.name" md-selected-item-change="selectGroupInfo(userGroup)" md-delay="500">
+                            <span style="height: 32px;">{{ groupItem.name }}</span>
+                        </md-autocomplete>
+                </div>
+            </div>
+        
+
+            <div class="col-xs-12">
+                    <div class="col-sx-6" style="display:inline-block">
+                            Hiển thị: 
+                    </div>
+                    <div class="col-sx-6" style="display:inline-block">
+                            <select class="form-control" ng-model="limits" ng-options="item.value as item.name for item in pageNumberSetttings" ng-change="pageNumberChange(limits)"></select>
+                    </div>
+                        <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="pull-left">
+                <h5>Chi tiết báo cáo</h5>
+            </div>
+            <div class="pull-right inline">
+                <h5 class="float-left">Thanh toán credit: {{ report.totalPayCredit | currency : '' : 0 }}&nbsp;</h5>
+            </div>
+        </div>
+
+        <div class="row">
+            <table class="table table-striped b-t b-light">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Mã Hóa Đơn</th>
+                        <th>Người Tạo</th>
+                        <th>Người Sử Dụng</th>
+                        <th>Ngày Tạo</th>
+                        <th>Số Tiền</th>
+                        <th>Thanh Toán</th>
+                        <th>Ghi chú</th>
+                        <th>
+                            <button class="btn btn-success" ng-click="Search(null, 1, 'excel')"><i class="fas fa-file-excel"></i>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="invoice in list">
+                        <td>{{ $index+1 }} </td>
+                        <td>{{ invoice.code }}</td>
+                        <td>
+                            {{ invoice.creator.username }}
+                            <br> {{ invoice.creator.last_name }} {{ invoice.creator.first_name }}
+                        </td>
+                        <td>
+                            {{ invoice.user.username }}
+                            <br> {{ invoice.user.last_name }} {{ invoice.user.first_name }}
+                        </td>
+                        <td>
+                            {{ invoice.created_time | date : 'MM/dd/yyyy hh:mm a' }}
+                        </td>
+                        <td>
+                            <span
+                                ng-show="invoice.moneyType == 'payment'">{{ invoice.totalCredit | currency :'':0 }}</span>
+                            <span ng-show="invoice.moneyType != 'payment'">0</span>
+                        </td>
+                        <td>
+                            <span ng-show="invoice.debit_info.type == 'top_up'">Topup</span>
+                            <span ng-show="invoice.debit_info.type == 'oh_card'">Thẻ OH</span>
+                            <span ng-show="invoice.debit_info.type == 'withdraw'">Yêu cầu rút tiền</span>
+                            <span ng-show="invoice.debit_info.type == 'noi_4'">Nội 4</span>
+                        </td>
+                        <td>
+                            <strong style="word-wrap: break-word;max-width:100px">{{  invoice.note }}</strong>
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-lg-12" paging></div>
+    </div>
+</div>

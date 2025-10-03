@@ -1,0 +1,238 @@
+<div class="col-xs-12" ng-controller="TakeBloodOrderListController" ng-init="init()">
+    <div class="float-right">
+        <button class="btn btn-success btn-rounded inline"
+                ng-click="btnAdd()">
+                Đăng ký
+        </button>
+    </div>
+    <div class="panel panel-default col-8">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản xác nhận</h5>
+                    <input class="form-control" ng-model="username_confirm" placeholder="Nhập tài khoản xác nhân">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản khách hàng</h5>
+                    <input class="form-control" ng-model="username" placeholder="Nhập tài khoản khách hàng">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã đơn hàng</h5>
+                    <input class="form-control" ng-model="code" placeholder="Nhập mã đơn hàng">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã hóa đơn</h5>
+                    <input class="form-control" ng-model="inv_code" placeholder="Nhập mã hóa đơn">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Trạng thái</h5>
+                    <select class="form-control"  ng-model="order_status"
+                        ng-options="item.key as item.value for item in listStatus"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Hình thức thanh toán</h5>
+                    <select class="form-control"  ng-model="paymentType"
+                        ng-options="item.key as item.name for item in paymentTypes"></select>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Chọn ngày lấy máu</h5>
+                     <input class="form-control" id="batchDate" ng-model="batchDate" datepicker placeholder="Ngày lấy máu">
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nhân viên lấy máu</h5>
+                     <input class="form-control" id="shipper" ng-model="shipper" placeholder="Nhân viên lấy máu">
+                </div>
+            </div>
+
+            <div class="col-xs-12">
+                <button class="pull-right btn btn-primary" ng-click="Search($event,1, true)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="md-col-12 col-xs-12">
+        <div class="pull-left" ng-show="from && to">
+            <h5>Báo cáo &nbsp;
+                Từ ngày {{ dateFrom }} - Đến ngày {{ dateTo }}</h5>
+
+        </div>
+        <div class="pull-right inline">
+            <h5 style="float: left">{{ report.count}} Đơn hàng</h5>
+        </div>
+    </div>
+    <div class="col-md-12 col-xs-12">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <th>#</th>
+                        <th>Tài khoản </th>
+<!--                         <th>Giới tính</th> -->
+                        <th>Tài khoản xác nhận</th>
+                        <th>Nhân viên lấy máu</th>
+                        <th>Mã ĐK/Hoá đơn</th>
+                        <th>Tên dịch vụ</th>
+<!--                         <th>Giá gốc</th>
+                        <th>Giảm giá</th> -->
+                        <th>Thanh toán</th>
+                        <th>Ngày tạo/ Ngày lấy máu</th>
+                        <th>Trạng thái DrOH</th>
+                        <th>Trạng thái Locus</th>
+                        <td></td>
+                    </thead>
+                    <tbody ng-show="list && list.length > 0" ng-repeat="item in list">
+                        <tr  style= "max-height: 50px" ng-class="{'bgc-tr-hl-success' : item.order_status == 'call_regis' || item.order_status == 'draft'}">
+                            <td>{{ $index + 1 }}</td>
+                            <td>
+                                {{ item.user.last_name }} {{ item.user.first_name }}<br>
+                                <span style="color: gray;opacity: 0.7">{{ item.user.username }}</span>
+                            </td>
+<!--                             <td>{{ item.user.sex == 1 ? 'Nam' : 'Nữ' }}</td> -->
+                            <td>{{ item.user_confirm.username }}</td>
+                            <td>
+                                {{ item.shipper.last_name }} {{item.shipper.first_name}}<br>
+                                <span style="color: gray;opacity: 0.7">{{item.shipper.username}}</span>
+                            </td>
+                            <td>{{ item.code }}<br>
+                                <span style="color: gray;opacity: 0.7">{{ item.invoice.code }}</span></td>
+                            <td>{{ item.service.title }}</td>
+<!--                             <td>{{ item.invoice.originCredit  | currency : '' : 0 }}</td>
+                            <td>{{ item.invoice.discountCredit | currency : '' : 0 }}</td> -->
+                            <td>
+                                {{ item.invoice.totalCredit  | currency : '' : 0 }} 
+                                <span ng-show="item.invoice.payment == 'prepay'">Trả trước</span>
+                                <span ng-show="item.invoice.payment == 'postpaid'">Trả sau</span> <br>
+                                <span style="color: gray;opacity: 0.7">{{ item.invoice.status == 'paid' ? "Đã thanh toán" : "Chưa thanh toán" }}</span>
+                            </td>
+                            <td>
+                                {{ item.created_time | date : 'dd/MM/yyyy' }} {{ item.created_time | date : 'HH:mm' }}<br>
+                                <span style="color: gray;opacity: 0.7">
+                                    {{ item.takeblood_info.date_appointment | date : 'dd/MM/yyyy' }} {{ item.takeblood_info.time_appointment }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="label label-warning"
+                                          ng-show="item.order_status == 'draft'">Chưa xác nhận</span>
+                                <span class="label label-warning"
+                                      ng-show="item.order_status == 'call_regis' ">Chờ XN Dr.OH</span>
+                                <span class="label label-success"
+                                      ng-show="item.order_status == 'registed'">Đã
+                                        xác nhận Dr.OH</span>
+                                <span class="label label-primary"
+                                      ng-show="item.order_status == 'reg_locus' ">Đã đăng ký Locus</span>
+                                <span class="label label-info"
+                                      ng-show="item.order_status == 'done' ">Hoàn
+                                        thành
+                                    </span>
+                                <span class="label label-danger"
+                                      ng-show="item.order_status == 'cancel' ">Đã huỷ
+                                    </span><br>
+                                <span class="label label-danger"
+                                      ng-show="item.order_status == 'expired' ">Đã hết hạn
+                                    </span>
+
+                                <span ng-repeat="history in item.order_history">
+                                    <span ng-show="history.type =='CANCEL'">({{history.note}})</span>
+                                </span>
+
+                                <div class="clearfix"></div>
+                            </td>
+
+                            <td>
+                                <span ng-click="GetTaskCallback(item._id, item)">
+                                    <span class="label label-warning"
+                                              ng-show="item.takeblood_info.locus_status == 'WAIT_REGIS'">Chờ
+                                            đăng ký</span>
+                                    <span class="label label-success"
+                                              ng-show="item.takeblood_info.locus_status == 'RECEIVED'">Đã nhận</span>
+                                    <span class="label label-primary"
+                                              ng-show="item.takeblood_info.locus_status == 'WAITING'">Chờ Planing</span>
+
+                                    <span class="label label-primary"
+                                              ng-show="item.takeblood_info.locus_status == 'ACCEPTED'">Nhân viên đã nhận</span>
+                                    <span class="label label-primary"
+                                              ng-show="item.takeblood_info.locus_status == 'STARTED'">Đang đi</span>
+                                    <span class="label label-info"
+                                              ng-show="item.takeblood_info.locus_status == 'COMPLETED'">Hoàn thành</span>
+                                    <span class="label label-danger"
+                                              ng-show="item.takeblood_info.locus_status == 'CANCELLED'">Đã huỷ</span><br>
+                                    <span class="label label-danger"
+                                              ng-show="item.takeblood_info.locus_status == 'ERROR'">Đã bị lỗi</span>
+                                </span>
+                                <span ng-repeat="history in item.order_history">
+                                    <span ng-show="history.type =='LOCUS_CANCEL'">({{history.note}})</span>
+                                </span>
+                            </td>
+                            <td>
+                                <a href="" class="active"
+                                   ui-toggle-class=""
+                                   ng-click="ShowOrderDetaiPopup(item.code)">
+                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                                        <i class="fa fa-search-plus"></i>
+                                    </button>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tbody ng-hide="list && list.length > 0">
+                        <tr>
+                            <td colspan="15" align="center">
+                                <h5 style="margin:auto;max-width: 100px;">Không có dữ liệu</h5>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" paging>
+            </div>
+            <footer class="panel-footer no-border">
+                <div class="row">
+
+                </div>
+            </footer>
+    </div>
+</div>
+<style>
+    .titleDV {
+        position: relative;
+        width: 80px!important;
+        word-wrap: break-word!important;
+        max-height: 50px!important;
+        height: 40px!important;
+        overflow-y: hidden!important;
+    }
+    .bgc-tr-hl-success{
+        background-color: #00ff4221;
+    }
+</style>

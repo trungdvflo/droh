@@ -1,0 +1,53 @@
+<h5>Profile khách hàng</h5>
+<div class="table-responsive">
+    <table class="table table-striped b-t b-light">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Tên</th>
+                <th>Mối quan hệ</th>
+                <th>Giới tính</th>
+                <th>Ngày sinh</th>
+                <th class="max-width100">Địa chỉ</th>
+                <th>
+                    <button class="btn btn-primary" ng-click="AddProfile()">Thêm</button>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="profile in profiles" ng-click="ProfileSelected(profile)">
+                <td>
+                    {{ $index + 1 }}
+                </td>
+                <td>
+                    {{ profile.last_name }} {{ profile.first_name }}
+                </td>
+                <td>
+                    <span ng-repeat="item in relation"  ng-show="item.value == profile.relationship">{{ item.key }}</span>
+                </td>
+                <td>
+                    <span ng-show="profile.sex == 'male'">Nam</span>
+                    <span ng-show="profile.sex == 'female'">Nữ</span>
+                </td>
+                <td>
+                    {{ profile.birthday | date : 'dd-MM-yyyy' }}
+                </td>
+                <td class="max-width100 text-align">
+                    {{ profile.location.address }}, {{ profile.location.ward.vi_name }}, {{ profile.location.district.vi_name }}, {{ profile.location.province.vi_name
+                    }}
+                </td>
+                <td>
+                    <button class="btn btn-success" ng-click="EditProfile(profile)">Edit</button>
+                    <button class="btn btn-danger" ng-click="DeleteProfile(profile)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<style>
+    .max-width100{
+        max-width: 100px;
+    }
+
+
+</style>

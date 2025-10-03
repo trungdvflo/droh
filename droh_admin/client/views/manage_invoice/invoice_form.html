@@ -1,0 +1,205 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="InvoiceFormController" >
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" >
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content" ng-init="init()">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <span class="glyphicon glyphicon-print icon-big pull-right text-default" ng-click="printElement('.app-content-body')"></span>
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin hóa đơn</h1>
+                                                    </li>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-4">
+                                                                <h2 class="color">Thông tin người tạo</h2>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tài khoản:</label>
+                                                                    {{ invoice.creator.username }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tên:</label>
+                                                                    {{ invoice.creator.first_name }} {{ invoice.creator.last_name }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tuổi:</label>
+                                                                    {{ invoice.creator.birthday | ageFilter }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Địa chỉ:</label>
+                                                                    {{ invoice.creator.address }}, {{ invoice.creator.ward.vi_name }}, {{ invoice.creator.district.vi_name }}, {{ invoice.creator.province.vi_name
+                                                                    }}
+                                                                </div>
+                                                                <br>
+                                                                <h2>Người sữ dụng hóa đơn</h2>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tài khoản:</label>
+                                                                    {{ invoice.user.username }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tên:</label>
+                                                                    {{ invoice.user.first_name }} {{ invoice.user.last_name }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tuổi:</label>
+                                                                    {{ invoice.user.birthday | ageFilter }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Địa chỉ:</label>
+                                                                    {{ invoice.user.address }}, {{ invoice.user.ward.vi_name }}, {{ invoice.user.district.vi_name }}, {{ invoice.user.province.vi_name
+                                                                    }}
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <div class="col-md-6 col-xs-12 noPadding">
+                                                                    <h2>Thông tin hóa đơn</h2>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Mã:</label>
+                                                                        {{ invoice.code }}
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Ngày lập hóa đơn:</label>
+                                                                        {{ invoice.created_time | date : 'MM/dd/yyyy hh:mm a' }}
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Loại:</label>
+                                                                        <span ng-if="invoice.invoiceType == 'prescription'">Toa thuốc</span>
+                                                                        <span ng-if="invoice.invoiceType == 'paraclinical'">Cận lâm sàn</span>
+                                                                        <span ng-if="invoice.invoiceType == 'service'">Dịch vụ</span>
+                                                                        <span ng-if="invoice.invoiceType == 'chat'">Chat</span>
+                                                                        <span ng-if="invoice.invoiceType == 'call_his'">Gọi video</span>
+                                                                        <span ng-if="invoice.invoiceType == 'appointment'">Khám tại nhà</span>
+                                                                        <span ng-if="invoice.invoiceType == 'refund_prescription'">Hoàn tiền toa thuốc</span>
+                                                                        <span ng-if="invoice.invoiceType == 'refund_paraclinical'">Hoàn tiền cận lâm sàn</span>
+                                                                        <span ng-if="invoice.invoiceType == 'refund_service'">Hoàn tiền dịch vụ</span>
+                                                                        <span ng-if="invoice.invoiceType == 'refund_appointment'">Hoàn tiền lịch khám</span>
+                                                                        <span ng-if="invoice.invoiceType == 'napas'">Napas</span>
+                                                                        <span ng-if="invoice.invoiceType == 'one_pay'">Thẻ cào</span>
+                                                                        <span ng-if="invoice.invoiceType == 'top-up'">Nạp từ web</span>
+                                                                        <span ng-if="invoice.invoiceType == 'oh_card'">Thẻ OH</span>
+                                                                        <span ng-if="invoice.invoiceType == 'refund_other'">Hoàn tiền khác</span>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Trạng thái:</label>
+                                                                        <span class="label label-info" ng-if="invoice.status == 'new'">Chờ thanh toán</span>
+                                                                        <span class="label label-success" ng-if="invoice.status == 'paid'">Đã thanh toán</span>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Đơn giá:</label>
+                                                                        <h5 class="no-mr inline">{{ invoice.originCredit | currency : '': 0 }}</h5>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Giảm giá:</label>
+                                                                        <h5 class="no-mr inline">{{ invoice.discountCredit | currency : "" : 0 }}VNĐ</h5>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Giá thanh toán:</label>
+                                                                        <h5 class="no-mr inline">{{ invoice.totalCredit | currency : "" : 0 }}VNĐ
+                                                                        </h5>
+                                                                    </div>
+                                                                    <div class="form-group" ng-if="prescription.invoice">
+                                                                        <label class="title">Mã hóa đơn</label>
+                                                                        <h5 class="no-mr inline" ng-if="prescription.invoice.code">{{ invoice.code }}</h5>
+                                                                    </div>
+                                                                    <div class="form-group" ng-if="prescription.invoice.promotion">
+                                                                        <label class="title">khuyến mãi</label>
+                                                                        <h5 class="no-mr inline" ng-if="prescription.invoice.promotion">{{ invoice.promotion.title }}</h5>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Hình thức thanh toán:</label>
+                                                                        <h5 class="no-mr inline">
+                                                                            <span ng-if="invoice.payment == 'prepay'">Trả trước</span>
+                                                                            <span ng-if="invoice.payment == 'postpaid'">Trả sau</span>
+                                                                        </h5>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="title">Hình Thức Phiếu:</label>
+                                                                        <h5 class="no-mr inline">
+                                                                            <span ng-if="invoice.cashType == 'out'">Trừ tiền</span>
+                                                                            <span ng-if="invoice.cashType == 'in'">Cộng tiền</span>
+                                                                        </h5>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-6 col-xs-12">
+                                                                    <h2>Chi tiết hóa đơn</h2>
+                                                                    <button type="submit" ng-click="ShowDetailInvoice(invoice)" class="btn btn-sm btn-primary">Chi tiết</button>
+                                                                </div>
+                                                                <div class="col-md-6 col-xs-12">
+                                                                    <h2></h2>
+                                                                    <div class="checkbox">
+                                                                        <label class="i-checks">
+                                                                            <input type="checkbox" ng-model="accountantVerify" ng-disabled="invoice.accountant_verify"  >
+                                                                            <i></i>
+                                                                            Kế toán xác nhận
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <br>
+                                                            <div class="col-md-12">
+                                                                <hr class="b-success">
+                                                                <span class="pull-left text-success" ng-if="saveSuccess">Đã lưu thành công</span>
+                                                                <span class="pull-left text-default" style="color:red" ng-if="errorMsg">{{ errorMsg }}</span>
+                                                                <div class="pull-right">
+                                                                    <input type="hidden" value="1" name="user_id">
+                                                                    <button type="button" class="btn btn-success btn-rounded m-r-sm" name="submit_form" ng-click="Save(invoice)" value="submit_form" >Save</button>
+                                                                    <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+    <script>
+        $(function () {
+            try {
+                var datetimepicker = $("#datebirthday")
+                datetimepicker.datetimepicker({
+                    ignoreReadonly: true,
+                    format: 'MM/DD/YYYY'
+                });
+            } catch (ex) {
+                console.log(ex);
+            }
+        })
+
+
+              /* function AddImage() {
+               document.getElementById('imgDiploma').click();
+               }*/
+    </script>
+</div>

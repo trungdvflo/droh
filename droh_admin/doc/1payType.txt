@@ -1,0 +1,4 @@
+1 : Gữi request cho one pay
+2 : Nhạn reqonse thành công
+3 : yêu cầu bị từ chối
+4 : quy đổi credit và nạp vào tài khoản thành công.

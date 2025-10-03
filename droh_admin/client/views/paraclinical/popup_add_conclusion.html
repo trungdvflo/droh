@@ -1,0 +1,28 @@
+<style>
+    .min-height-textarea{
+        min-height: 100px;
+    }
+</style>
+<div class="modal-content modal-lg">
+    <div class="modal-header">
+        <h5 class="modal-title">Thêm Kết luận</h5>
+        <button type="button" class="close" aria-label="Close" ng-click="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <br>
+        <div class="form-group">
+            <h5> Mô tả</h5>
+            <textarea class="form-control min-height-textarea" ng-model="descriptionDetail"  placeholder="Nhập mô tả" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+            <h5> Kết luận</h5>
+            <textarea class="form-control min-height-textarea" ng-model="conclusionDetail"></textarea>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success" ng-click="saveConclusion()">Save</button>
+        <button type="button" class="btn btn-default" ng-click="close()">Close</button>
+    </div>
+</div>

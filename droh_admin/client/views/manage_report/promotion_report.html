@@ -1,0 +1,182 @@
+<div ng-controller="PromotionReportController" ng-init="init()" class="row">
+    <div class="panel panel-default col-12">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã HĐ</h5>
+                    <input class="form-control" ng-model="inputInvoiceCode" placeholder="Nhập mã hóa đơn">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản tạo</h5>
+                    <input class="form-control" ng-model="inputPhoneCreator" placeholder="Nhập số điện thoại tạo">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Số điện thoại</h5>
+                    <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Loại</h5>
+                    <div class="radio paddingTop">
+                        <select class="form-control" ng-model="selectedCate" ng-options="item.key as item.value for item in cashtypes"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Thanh toán</h5>
+                    <div class="radio paddingTop">
+                        <select class="form-control" ng-model="selectedPayment" ng-options="item.key as item.value for item in payments"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Dịch vụ</h5>
+                    <select class="form-control" ng-model="selectedType" ng-options="item.key as item.value for item in types"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Chương trình khuyến mãi</h5>
+                    <md-autocomplete md-no-cache="true" ng-disabled="preventEditProfile" required
+                                    class="form-control no_padding" md-selected-item="selectedPromotion" md-items="promotion in searchPromotionTitle(tittlePromotion)"
+                                    md-search-text="tittlePromotion" md-item-text="promotion.title" placeholder="Nhập chương trình khuyến mãi">
+                                    <span style="height: 32px;">{{ promotion.title }}</span>
+                    </md-autocomplete>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3"> 
+                <div class="form-group">
+                    <h5>Mã khuyến mãi</h5>
+                    <input class="form-control" ng-model="promotion_code" placeholder="Nhập mã khuyến mãi">
+                </div>
+            </div>
+            <div class="col-xs-12 m-b">
+                <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="pull-left m-l">
+                <h5>Chi tiết báo cáo</h5>
+            </div>
+            <div class="pull-right inline m-r m-b">
+                <button class="btn btn-primary float-left" ng-show="report" ng-click="ShowReport()">Chi tiết</button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped b-t b-light">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Mã Hóa đơn</th>
+                        <th>Chương trình khuyến mãi</th>
+                        <th>Người tạo</th>
+                        <th>Người sử dụng</th>
+                        <th>Ngày tạo</th>
+                        <th>Số tiền thanh toán</th>
+                        <th>Nạp tiền</th>
+                        <th>Hoàn tiền</th>
+                        <th>Mã hoàn tiền</th>
+                        <th>Loại</th>
+                        <th>
+                            <button class="btn btn-success" ng-click="Search(null, 1, 'excel')"><i class="fas fa-file-excel"></i>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="invoice in list">
+                        <td>{{ $index+1 }} </td>
+                        <td>{{ invoice.code }}</td>
+                        <td>
+                            <span ng-model="promotionTitle" class="block-ellipsis" ng-style="block_ellipsis" ng-if="invoice.promotion">{{ promotionTitle }}<a ng-click="expandText(invoice.promotion.title.length)" ng-if="invoice.promotion && invoice.promotion.title && invoice.promotion.title.length >= 55">...</a></span>
+                            <span ng-if="!invoice.promotion" class="text-danger">Không có chương trình</span>
+                        </td>
+                        <td>
+                            {{ invoice.creator.username }}
+                            <br> {{ invoice.creator.last_name }} {{ invoice.creator.first_name }}
+                        </td>
+                        <td>
+                            {{ invoice.user.username }}
+                            <br> {{ invoice.user.last_name }} {{ invoice.user.first_name }}
+                        </td>
+                        <td>
+                            {{ invoice.created_time | date : 'MM/dd/yyyy hh:mm a' }}
+                        </td>
+                        <td>
+                            <span ng-show="invoice.moneyType == 'payment'">{{ invoice.totalCredit | currency :'':0 }}</span>
+                            <span ng-show="invoice.moneyType != 'payment'">0</span>
+                        </td>
+                        <td>
+                            <span ng-show="invoice.moneyType == 'cash-in'">{{ invoice.totalCredit | currency :'':0 }}</span>
+                            <span ng-show="invoice.moneyType != 'cash-in'">0</span>
+                        </td>
+                        <td>
+                            <span ng-show="invoice.moneyType == 'refund'">{{ invoice.totalCredit | currency :'':0 }}</span>
+                            <span ng-show="invoice.moneyType != 'refund'">0</span>
+                        </td>
+                        <td>
+                            <span ng-repeat="item in invoice.invoice_refund">
+                                {{item.code}},
+                            </span>
+                        </td>
+                        <td>
+                            <span ng-if="invoice.invoiceType == 'prescription'">Toa thuốc</span>
+                            <span ng-if="invoice.invoiceType == 'paraclinical'">Cận lâm sàn</span>
+                            <span ng-if="invoice.invoiceType == 'service'">Dịch vụ</span>
+                            <span ng-if="invoice.invoiceType == 'appointment'">Lịch khám</span>
+                            <span ng-if="invoice.invoiceType == 'chat'">Chat</span>
+                            <span ng-if="invoice.invoiceType == 'call_his'">Gọi thoại</span>
+                            <span ng-if="invoice.invoiceType == 'top-up'">Top up</span>
+                            <span ng-if="invoice.invoiceType == 'one_pay'">Nạp thẻ cào</span>
+                            <span ng-if="invoice.invoiceType == 'napas'">Nạp thẻ ATM/Visa</span>
+                            <span ng-if="invoice.invoiceType == 'oh_card'">Nạp OH Card</span>
+                            <span ng-if="invoice.invoiceType == 'epay_bank'">Nạp thẻ Epay</span>
+                            <span ng-if="invoice.invoiceType == 'nganluong'">Nạp thẻ bằng tài khoản Ngân lượng</span>
+                            <span ng-if="invoice.invoiceType == 'oh_foundation'">Nạp thẻ DR.OH</span>
+                            <span ng-if="invoice.invoiceType == 'schedule_appointment'">đặt lịch khám bệnh viện</span>
+                            <span ng-if="invoice.invoiceType == 'refund_schedule_appointment'">Hoàn tiền đặt lịch khám
+                                bệnh viện</span>
+                            <span ng-if="invoice.invoiceType == 'refund_prescription'">Hoàn tiền toa thuốc</span>
+                            <span ng-if="invoice.invoiceType == 'refund_paraclinical'">Hoàn tiền cận lâm sàn</span>
+                            <span ng-if="invoice.invoiceType == 'refund_service'">Hoàn tiền dịch vụ</span>
+                            <span ng-if="invoice.invoiceType == 'refund_appointment'">Hoàn tiền lich khám</span>
+                            <span ng-if="invoice.invoiceType == 'refund_other'">Hoàn tiền khác</span>
+                            <span ng-if="invoice.invoiceType == 'lixi'">Lì xì</span>
+                            <span ng-if="invoice.invoiceType == 'debit'">Thu hồi điểm</span>
+                        </td>
+                        <td>
+                            <button class="btn btn-primary" ng-click="Detail(invoice._id)">Chi tiết</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>   
+        <div class="col-lg-12" paging></div>    
+    </div>
+</div>

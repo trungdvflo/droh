@@ -1,0 +1,217 @@
+<div class="modal-content" ng-init="init()" ng-class="{'modal-lg' : !isAdd }">
+    <div class="modal-header">
+        <h5 class="modal-title">Chi tiết đăt khám</h5>
+        <button type="button" class="close" aria-label="Close" ng-click="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <br>
+        <!-- Thông tin đăt khám -->
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin đặt khám
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Mã đặt khám: &nbsp;</span>
+                        <h5 class="float-left ">{{ data.code }}</h5>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Số thứ tự: &nbsp;</span>
+                        <h5 class="float-left " ng-if="data.num_order ">{{ data.num_order }}</h5>
+                        <h5 class="float-left " ng-if="!data.num_order ">{{ data.num_order }}</h5>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Phòng Khám: &nbsp;</span>
+                        <h5 class="float-left " ng-if="data.clinic && data.clinic != ''">{{ data.clinic }}</h5>
+                        <h5 class="float-left " ng-if="!data.clinic ||  data.clinic == ''">Không</h5>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Giờ khám dự kiến: &nbsp;</span>
+                        <h5 class="float-left " ng-if="data.suggest_time">{{ data.suggest_time | date : 'dd/MM/yyyy
+                            hh:mm' }}</h5>
+                        <h5 class="float-left " ng-if="!data.suggest_time">Không</h5>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Bác sĩ</h5>
+                        <md-autocomplete ng-disabled="!root" md-no-cache="true" flex="" class="form-control no_padding"
+                            md-selected-item="selectedDoctor" md-items="doctor in searchDoctor(doctorName)"
+                            md-search-text="doctorName" md-item-text="doctor.name">
+                            <span style="height: 32px;">{{ doctor.name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-4">
+                    <div class="form-group">
+                        <h5>Bệnh viện</h5>
+                        <select class="form-control" ng-model="data.source.key" ng-disabled="true" ng-options="item.key as item.name for item in sources"></select>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-4">
+                    <div class="form-group">
+                        <h5>Vùng khám</h5>
+                        <select class="form-control" ng-disabled="!root"  ng-model="data.exam_area" ng-options="item._id as item.name for item in exam_areas"></select>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-4">
+                    <div class="form-group">
+                        <h5>Loại khám</h5>
+                        <select class="form-control" ng-disabled="!root"  ng-model="data.exam_type" ng-options="item.type as item.name for item in exam_types"></select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12" ng-hide="isAdd">
+                    <div class="form-group">
+                        <h5>Trạng thái</h5>
+                        <select class="form-control" ng-model="data.status" ng-options="item.value as item.key disable when item.disabled for item in listStatus"></select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12" ng-hide="isAdd">
+                    <div class="form-group">
+                        <h5>Mã bệnh nhân</h5>
+                        <input class="form-control" ng-disabled="!root"  ng-model="patient_code">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Mã số BHYT</h5>
+                        <input class="form-control" ng-disabled="!root"  ng-model="data.num_insurance">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Tên</h5>
+                        <input class="form-control" ng-disabled="!root"  ng-model="data.name">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Số điện thoại</h5>
+                        <input class="form-control" ng-disabled="!root"  ng-model="data.user.username">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Ngày đặt</h5>
+                        <input class="form-control" ng-disabled="!root"  ng-model="appoint_date">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Giờ</h5>
+                        <select class="form-control" ng-disabled="!root"  ng-disabled="!root" ng-model="data.time" ng-options="item.value as item.key for item in times"></select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Buổi</h5>
+                        <input class="form-control" ng-disabled="!root"  ng-model="data.shift.name">
+                    </div>
+                </div>
+                <div class="col-md-4 col-xs-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Thành phố/Tỉnh</h5>
+                        <md-autocomplete md-no-cache="true" ng-disabled="!root"  required flex="" class="form-control no_padding"
+                            md-selected-item="selectedProvince" md-items="province in searchProvince(provinceName)"
+                            md-search-text="provinceName" md-item-text="province.vi_name">
+                            <span style="height: 32px;">{{ province.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <div class="col-md-4 col-xs-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Quận/Huyện</h5>
+                        <md-autocomplete md-no-cache="true" ng-disabled="!root"  required flex="" class="form-control no_padding"
+                            md-selected-item="selectedDistrict" md-items="item in SearchDistrict(searchDistrict)"
+                            md-search-text="searchDistrict" md-item-text="item.vi_name">
+                            <span style="height: 32px;">{{ item.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <div class="col-md-4 col-xs-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Phường/Xã</h5>
+                        <md-autocomplete md-no-cache="true" ng-disabled="!root"  required flex="" class="form-control no_padding"
+                            md-selected-item="selectedWard" md-items="item in SearchWard(searchWard)" md-search-text="searchWard"
+                            md-item-text="item.vi_name">
+                            <span style="height: 32px;">{{ item.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <div class="col-md-4 col-xs-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Địa chỉ</h5>
+                        <input class="form-control" ng-disabled="!root"  placeholder="Chủ sở hữu" ng-model="address">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Thông tin thanh toán -->
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin thanh toán
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Mã hóa đơn: &nbsp;</span>
+                        <h5 class="float-left ">{{data.invoice.code}}</h5>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Trạng thái: &nbsp;</span>
+                        <h5 class="float-left ">Đã thanh toán</h5>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Giá: &nbsp;</span>
+                        <h5 class="float-left ">{{data.invoice.originCredit}}</h5>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Giảm giá: &nbsp;</span>
+                        <h5 class="float-left ">{{data.invoice.discountCredit}}</h5>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <span class="float-left">Thanh toán: &nbsp;</span>
+                        <h5 class="float-left ">{{data.invoice.totalCredit}}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="alert fade in alert-dismissible" ng-show="errorHandle" ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+            {{ errorHandle.message }}
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success" ng-disabled="preventSave" ng-click="save()">Save</button>
+        <button type="button" class="btn btn-default" ng-click="close()">Close</button>
+    </div>
+</div>
+<style>
+    .float-left {
+        float: left
+    }
+</style>

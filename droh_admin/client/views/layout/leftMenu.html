@@ -1,0 +1,655 @@
+<div class="aside-wrap" ng-controller="LeftMenuController">
+  <div class="navi-wrap">
+    <nav ui-nav class="navi clearfix">
+      <ul class="nav">
+        <li ng-if="permissions.indexOf('show_home')!=-1">
+          <a href="#!/main"> <i class="fas fa-home"></i> <span>Home</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('report_overall')!=-1">
+          <a href="#!/report-overall"> <i class="fas fa-clipboard-list"></i> <span>Thống kê</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('user_managerment')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-users"></i> <span>Người dùng</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href="#!/main"> <span>Người dùng</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('admin_managerment')!=-1">
+              <a href="#!/groups"> <span>Nhóm người dùng</span> </a>
+            </li>
+
+            <li ng-if="permissions.indexOf('admin_managerment')!=-1">
+              <a href="#!/admin-list"> <span>Admin</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('doctor_managerment')!=-1">
+              <a href="#!/doctor-list"> <span>Bác sĩ</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('patient_managerment')!=-1">
+              <a href="#!/patient-list"> <span>Khách hàng</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('staff_managerment')!=-1">
+              <a href="#!/staff-list"> <span>Nhân viên</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('shipper_managerment')!=-1">
+              <a href="#!/shipper-list"> <span>Nhân viên lấy máu</span> </a>
+            </li>
+            <li ng-if="true">
+              <a href="#!/sign-up"> <span>Đăng kí tài khoản</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('badt_managerment')!=-1">
+              <a href="#!/list-request-badt"> <span>Yêu cầu bệnh án điện tử</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('his_support')">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-users"></i> <span>Hỗ trợ HIS</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="" ng-if="false">
+              <a href="#!/his-search-patient"> <span>Tra cứu bệnh nhân</span> </a>
+            </li>
+            <li class="">
+              <a href="#!/his-search-profiles"> <span>Tra cứu hồ sơ</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-show="permissions.indexOf('/verify') != -1">
+          <a href="#!/otp"> <i class="fas fa-comments"></i> <span>OTP</span> </a>
+        </li>
+        <li ng-show="false">
+          <a href="#!/sms"> <i class="icon-calendar icon"></i> <span>SMS</span> </a>
+        </li>
+        <li ng-show="permissions.indexOf('video_call_schedule') != -1">
+          <a href="#!/video-call-schedule"> <i class="fas fa-calendar-check"></i> <span>Đăt khám video call</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('list_schedule_appointments')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-calendar-check"></i>
+            <span>Đăt khám bệnh viện</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href="#!/main">
+                <span>Đăt khám bệnh viện</span>
+              </a>
+            </li>
+            <li ng-if="true">
+              <a href="#!/schedule_appointments">
+                <span>Lịch Khám</span>
+              </a>
+            </li>
+            <li ng-if="true">
+              <a href="#!/search-patient-ungbuou">
+                <span>Tìm kiếm thông tin bệnh nhân Ung Bướu</span>
+              </a>
+            </li>
+            <!-- <li ng-if="permissions.indexOf('patient_info')!=-1">
+              <a href="#!/search-patient-hongduc">
+                <span>Tìm kiếm thông tin bệnh nhân Hồng Đức</span>
+              </a>
+            </li> -->
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('question_managerment')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-question"></i> <span>Hỏi đáp</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href="#!/main"> <span>Hỏi đáp</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('question_managerment')!=-1">
+              <a href="#!/question-list"> <span>Danh sách</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li
+          ng-if="permissions.indexOf('foundation_managerment') != -1 || permissions.indexOf('foundation_event_managerment') != -1  || permissions.indexOf('foundation_his_managerment')!=-1  || permissions.indexOf('schedule_donate_managerment') !=-1"
+        >
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-hand-holding-heart"></i> <span>Quỹ từ thiện</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header" ng-if="permissions.indexOf('foundation_managerment') != -1">
+              <a href> <span>Quỹ từ thiện</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('foundation_event_managerment') != -1">
+              <a href="#!/events"> <span>Sự kiện</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('foundation_his_managerment') != -1">
+              <a href="#!/foundation_his"> <span>Lịch sử quyên góp</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('foundation_managerment') != -1">
+              <a href="#!/foundation_accounts"> <span>Quản lý quỹ</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('schedule_donate_managerment') != -1">
+              <a href="#!/schedules_donate"> <span>Quyên góp định kì</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="#!/invoice" ng-show="false"> <i class="icon-calendar icon"></i> <span>Hóa Đơn</span> </a>
+        </li>
+        <li ng-if="false">
+          <a href="#!/payment"> <i class="icon-calendar icon"></i> <span>Thanh toán</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('service_managerment')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-cart-plus"></i> <span>Dịch vụ</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href="#!/main"> <span>Dịch vụ</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('service_managerment')!=-1">
+              <a href="#!/health_service"> <span>Dịch vụ</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('service_managerment')!=-1">
+              <a href="#!/mysql_services"> <span>Dịch vụ cận lâm sàn</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('order_service_managerment')!=-1">
+              <a href="#!/order"> <span>Thống kê đăng kí</span> </a>
+            </li>
+            <li>
+              <a href="#!/series_exam"> <span>Đợt khám</span> </a>
+            </li>
+            <li>
+              <a href="#!/access-conclusion"> <span>Kết luận khám</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('import_filter-profile')!=-1">
+              <a href="#!/import_profile"> <span>Đăng ký hồ sơ bằng Excel</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('import_filter-profile')!=-1">
+              <a href="#!/import_service"> <span>Đăng ký dịch vụ bằng Excel</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('appointment_managerment')!=-1">
+          <a href="#!/appointment"> <i class="far fa-calendar-alt"></i> <span>Lịch khám</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('call_history_managerment')!=-1">
+          <a class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-phone-volume"></i> <span>Gọi thoại</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li>
+              <a href="#!/call-history-list"> <span>Gọi thoại</span> </a>
+            </li>
+            <li>
+              <a href="#!/chat-list"> <span>Chat</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('permission_managerment')!=-1">
+              <a href="#!/report-user-chat-list"> <span>Chat Report</span> </a>
+            </li>
+            <li>
+              <a href="#!/chat_report"> <span>Báo cáo chat</span> </a>
+            </li>
+            <li>
+              <a href="#!/doctor-call-schedule"> <span>Lịch bác sĩ</span> </a>
+            </li>
+          </ul>
+        </li>
+        <!-- <li ng-if="true">
+          <a href="#!/sale-prescription">
+            <i class="icon-notebook icon"></i> <span>Bán Thuốc</span>
+          </a>
+        </li> -->
+        <li ng-if="permissions.indexOf('permission_managerment')!=-1">
+          <a href="#!/doctor-prescription-list"> <i class="fas fa-user-md"></i> <span>Bác sĩ kê toa</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('sale-prescription')!=-1">
+          <a href="#!/prescription-list"> <i class="fas fa-notes-medical"></i> <span>Bán thuốc qua toa</span> </a>
+        </li>
+        <!---------- Lấy máu tại nhà -------->
+        <li ng-if="permissions.indexOf('takeblood_menu')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-briefcase-medical"></i> <span>Lấy máu tại nhà</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href="#!/main"> <span>Lấy máu tại nhà</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.order')!=-1">
+              <a href="#!/takeblood-order"> <span>Thống kê đăng kí</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.plan')!=-1">
+              <a href="#!/takeblood-batch"> <span>Thống kê plan</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.feedback')!=-1">
+              <a href="#!/takeblood-feedback"> <span>Thống kê đánh giá</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.services')!=-1">
+              <a href="#!/takeblood_service"> <span>Thông tin dịch vụ</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.setting')!=-1">
+              <a href="#!/takeblood-setting"> <span>Cài đặt</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.homebase')!=-1">
+              <a href="#!/homebase"> <span>Địa điểm tập kết (Homebase)</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.team')!=-1">
+              <a href="#!/team"> <span>Nhóm nhân viên lấy máu (Team)</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('takeblood_menu.vehicle')!=-1">
+              <a href="#!/vehicle"> <span>Phương tiện (Vehicle Model)</span> </a>
+            </li>
+          </ul>
+        </li>
+        <!--------- End Lấy máu tại nhà -------->
+
+        <li ng-if="permissions.indexOf('permission_managerment')!== -1">
+          <a href="#!/drugstore-list"> <i class="fas fa-clinic-medical"></i> <span>Nhà thuốc</span> </a>
+        </li>
+        <!-- <li>
+          <a href="#!/new-prescription">
+            <i class="icon-notebook icon"></i> <span>Toa thuốc mới</span>
+          </a>
+        </li> -->
+        <li ng-if="permissions.indexOf('paraclinical_managerment')!=-1">
+          <a href="#!/paraclinical"> <i class="far fa-address-card"></i> <span>Cận lâm sàng</span> </a>
+        </li>
+
+        <li ng-if="permissions.indexOf('oh_managerment')!=-1">
+          <a class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="far fa-credit-card"></i> <span>Nạp tài khoản OH</span>
+          </a>
+          <ul ng-if="permissions.indexOf('topup_web')!=-1" class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a> <span>Nạp tài khoản OH</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('topup_web')!=-1">
+              <a href="#!/add-credit"> <span>Nạp trực tiếp</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('buy_oh_card')!=-1">
+              <a href="#!/oh-card"> <span>Mua thẻ nạp</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('debit-credit')!=-1">
+              <a href="#!/debit-credit"> <span>Trừ điểm</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('withdraw')!=-1">
+              <a href="#!/withdraw"> <span>Yêu cầu rút tiền</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('oh_card_managerment')!=-1">
+              <a href="#!/oh-card-management"> <span>Quản lý thẻ nạp</span> </a>
+            </li>
+            <!-- <li ng-if="permissions.indexOf('history_add_credit')!=-1"> -->
+              <li ng-if="permissions.indexOf('oh_card_managerment')!=-1">
+              <a href="#!/history-add-credit"> <span>Tra cứu nạp tiền</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('debit-withdraw')!=-1">
+          <a class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="far fa-credit-card"></i> <span>Hoàn tiền - Yêu cầu rút tiền</span>
+          </a>
+          <ul  class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a> <span>Hoàn tiền</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('debit-credit')!=-1">
+              <a href="#!/refund-topup"> <span>Hoàn tiền (Topup)</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('withdraw')!=-1">
+              <a href="#!/withdraw"> <span>Yêu cầu rút tiền</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('withdraw')!=-1">
+              <a href="#!/bank-list"> <span>Danh sách thẻ đã lưu</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('report_managerment')!=-1">
+          <a class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-chart-area"></i> <span>Báo cáo</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a> <span>Báo cáo</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('report_user_managerment')!=-1">
+              <a href="#!/user-report"> <span>Người dùng</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('report_user_managerment')!=-1">
+              <a href="#!/balance-report"> <span>Lịch sử giao dịch người dùng</span> </a>
+            </li>
+            <!--
+              <li ng-if="permissions.indexOf('report_service_managerment')!=-1">
+            -->
+            <li ng-if="permissions.indexOf('invoice_revenue')!=-1">
+              <a href="#!/invoice-report"> <span>Doanh thu</span> </a>
+            </li>
+            <li ng-show="permissions.indexOf('schedule_appointment_report') != -1">
+              <a href="#!/hospital-appointment"> <span>Đăt khám bệnh viện</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('schedule-appointment-report-new') !== -1">
+              <a href="#!/hospital-appointment-new"> <span>Đăt khám bệnh viện mới</span> </a>
+            </li>
+            <li>
+              <a href="#!/examination-report"> <span>Gói Khám</span> </a>
+            </li>
+            <li ng-show="permissions.indexOf('report_new_examination') != -1">
+              <!--  <li ng-show="permissions.indexOf('report_new_examination') != -1"> -->
+              <a href="#!/report-exam"> <span>Gói Khám mới</span> </a>
+            </li>
+            <li ng-show="permissions.indexOf('report_out_hospital_total') != -1">
+              <a href="#!/report-out-hospital"> <span>Gói Khám Ngoại viện</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('invoice_card')!=-1">
+              <a href="#!/card-report"> <span>Nạp tài khoản</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('invoice_debit')!=-1">
+              <a href="#!/debit-report"> <span>Thu hồi điểm</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('invoice_debit')!=-1">
+              <a href="#!/debit-withdraw-report"> <span>Yêu cầu rút tiền</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('invoice_debit')!=-1">
+              <a href="#!/return-money-report"> <span>Chuyển/Trả tiền cho khách</span> </a>
+            </li>
+            <li>
+              <a href="#!/cashier-report"> <span>Báo cáo thu ngân(New)</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('report_sms')!=-1">
+              <a href="#!/report_sms"> <span>SMS</span> </a>
+            </li>
+            <li>
+              <a href="#!/report_service" ng-show="permissions.indexOf('report_service') != -1">
+                <span>Dịch vụ</span></a
+              >
+            </li>
+            <li ng-if="permissions.indexOf('order_status_report') !== -1">
+              <a href="#!/order-status-report"> <span>Đơn hàng</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('promotion_report') !== -1">
+              <a href="#!/promotion-report"> <span>Khuyến mãi</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('cod_report') !== -1">
+              <a href="#!/cod-report"> <span>Thu hộ chi hộ</span> </a>
+            </li>
+            <li>
+              <a href="#!/out-hospital"> <span>Thanh toán xuất viện</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('accounting-report') !== -1">
+              <a href="#!/accounting-report"> <span>Hạch toán</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('urbox-report') !== -1">
+              <a href="#!/urbox-report"> <span>Urbox</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('prescription-report') !== -1">
+              <a href="#!/prescription-report"> <span>Bán thuốc qua toa</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('cod-presciption-report') !== -1">
+              <a href="#!/cod-presciption-report"> <span>Thu hộ toa thuốc</span> </a>
+            </li>
+            <!-- <li ng-if="permissions.indexOf('chat-service-report') !== -1">
+              <a href="#!/chat-service-report"><span>Chat</span> </a>
+            </li> -->
+            <li ng-if="permissions.indexOf('report_takeblood') != -1">
+              <a href="#!/report_takeblood"> <span>Lấy máu tại nhà</span></a>
+            </li>
+            <li ng-if="permissions.indexOf('cashier-topup-report') !== -1">
+              <a href="#!/cashier-topup-report"> <span>Thu ngân</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('cod-general-report') !== -1">
+              <a href="#!/cod-general-report"> <span>Tổng hợp thu chi bệnh viện</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('cod-general-droh-report') !== -1">
+                <a href="#!/cod-general-droh-report"> <span>Tổng hợp thu chi DrOh</span> </a>
+              </li>
+            <li ng-if="permissions.indexOf('export-excel') !== -1">
+              <a href="#!/export-excel"><span>Export Excel</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('his-point') !== -1">
+          <a href="#!/his_point"> <i class="fas fa-history"></i> <span>Lịch sử điểm</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('search-voucher')!=-1">
+          <a href="#!/search-voucher"> <i class="fas fa-search"></i> <span>Tra cứu voucher</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('promotion_managerment')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-gifts"></i> <span>Khuyến mãi</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href> <span>Khuyến mãi</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('promotion_coce_managerment')!=-1">
+              <a href="#!/promotionCode"> <span>Mã khuyến mãi</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('promotion_code_new_manager')!=-1">
+              <a href="#!/module-promotion"> <span>Khuyến mãi mới </span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('promotion_coce_managerment')!=-1">
+              <a href="#!/voucher"> <span>Voucher </span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('promotion_coce_managerment')!=-1">
+              <a href="#!/voucher-type"> <span>Voucher Type</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('examination_discount')!=-1">
+              <a href="#!/examination_discount">
+                <span>Khuyến mãi gói khám </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('category_managerment')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-tasks"></i> <span>Quản lý danh mục</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href> <span>Quản lý danh mục</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('speciality_managerment')!=-1">
+              <a href="#!/specialities-list"> <span>Chuyên khoa</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('doctor_title_managerment')!=-1">
+              <a href="#!/doctor-title-list"> <span>Chức danh bác sĩ</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('news_app_managerment')!=-1">
+              <a href="#!/news"> <span>Tin tức ứng dụng</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('support_medical')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-first-aid"></i> <span>Hỗ trợ y tế</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href> <span>Hỗ trợ y tế</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('icd_managerment')!=-1">
+              <a href="#!/icd"> <span>Bảng mã ICD</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('sympton_managerment')!=-1">
+              <a href="#!/symptom"> <span>DS triệu chứng</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('manage_system')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-cogs"></i> <span>Hệ thống</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li class="nav-sub-header">
+              <a href> <span>Hệ thống</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('auto_pay_service_config')!=-1">
+              <a href class="auto">
+                  <span class="pull-right text-muted">
+                    <i class="fa fa-fw fa-angle-right text"></i>
+                    <i class="fa fa-fw fa-angle-down text-active"></i>
+                  </span>
+                  <i class="fas fa-money-check-alt"></i> <span>Thanh toán dịch vụ tự động</span>
+                </a>
+                <ul class="nav nav-sub dk">
+                    <li class="first-inner-list-item">
+                        <a href="#!/auto-pay-service-config/setup"> <i class="fas fa-user-cog"></i> <span>Cài đặt tài khoản</span> </a>
+                      </li>
+                      <li class="first-inner-list-item">
+                          <a href="#!/auto-pay-service-config/schedule"> <i class="fas fa-list-ul"></i> <span>Lịch sử thanh toán</span> </a>
+                        </li>
+                </ul>
+            </li>
+            <li ng-if="permissions.indexOf('company_info')!=-1">
+              <a href="#!/company-info"> <span>Thông tin công ty</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('advertisement')!=-1">
+              <a href="#!/advertisement-list"> <span>Quảng cáo</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('checkout_payment')!=-1">
+              <a href="#!/checkout-payment"> <span>Giao dịch điện tử</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('group_usermanagerment')!=-1">
+              <a href="#!/user-group"> <span>Nhóm người dùng</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('send_sms')!=-1">
+              <a href="#!/send-sms"> <span>Gửi SMS</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('rate_managerment')!=-1">
+              <a href="#!/payment-method"> <span>PT thanh toán</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('rate_managerment')!=-1">
+              <a href="#!/rate"> <span>Tỉ lệ quy đổi</span> </a>
+            </li>
+            <!-- <li ng-if="permissions.indexOf('rate_service_management')!=-1"> -->
+            <li>
+              <a href="#!/rate-service"> <span>Tỉ lệ giá dịch vụ</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('notification_managerment')!=-1">
+              <a href="#!/notification"> <span>Thông báo</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('permission_access')!=-1">
+              <a href="#!/acl"> <span>Phân quyền</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('group_permission_managerment')!=-1">
+              <a href="#!/roles"> <span>Nhóm quyền</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('error_code_managerment')!=-1">
+              <a href="#!/errorcode"> <span>Quản lí mã lỗi</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('version_managerment')!=-1">
+              <a href="#!/version"> <span>Versions</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('permission_managerment')!=-1">
+              <a href="#!/permissions"> <span>Quyền truy cập</span> </a>
+            </li>
+            <li>
+              <a href="#!/log"> <span>Log</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('gallery')!=-1">
+          <a href="#!/gallery"> <i class="fas fa-photo-video"></i> <span>Thư viện ảnh</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('dice_game')!=-1">
+          <a href class="auto">
+            <span class="pull-right text-muted">
+              <i class="fa fa-fw fa-angle-right text"></i>
+              <i class="fa fa-fw fa-angle-down text-active"></i>
+            </span>
+            <i class="fas fa-dice"></i> <span>Game lắc xí ngầu</span>
+          </a>
+          <ul class="nav nav-sub dk">
+            <li ng-if="permissions.indexOf('dice_game_config_gifts')!=-1">
+              <a href="#!/dice-gift"> <span>Cài đặt quà tặng</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('dice_game_config_whist')!=-1">
+              <a href="#!/permissions"> <span>Cài đặt câu chúc</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('dice_game_config_general')!=-1">
+              <a href="#!/dice_setting"> <span>Cài đặt chung</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('dice_game_gamer')!=-1">
+              <a href="#!/dice_game_gamer"> <span>Thống kê người chơi</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('dice_game_exchange_gifts')!=-1">
+              <a href="#!/dice-gift-report"> <span>Thống kê Quà đổi</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('dice_game_gift_code')!=-1">
+              <a href="#!/permissions"> <span>Kiểm tra thông tin mã đổi</span> </a>
+            </li>
+            <li ng-if="permissions.indexOf('dice_game_history')!=-1">
+              <a href="#!/dice_game_history"> <span>Lịch sử rớt quà, lịch sử trúng giải</span> </a>
+            </li>
+            <li>
+              <a href="#!/dice-gift-report-day"> <span>Thống kê ngày</span> </a>
+            </li>
+          </ul>
+        </li>
+        <li ng-if="permissions.indexOf('/lucky-money/list')!=-1">
+          <a href="#!/lucky-money"> <i class="icon-docs icon"></i> <span>Danh sách lì xì</span> </a>
+        </li>
+        <li ng-if="permissions.indexOf('debit_noi4')!=-1">
+          <a href="#!/debit_noi_4"> <i class="icon-docs icon"></i> <span>Thu hồi nội 4</span> </a>
+        </li>
+      </ul>
+    </nav>
+    <!-- nav -->
+  </div>
+</div>

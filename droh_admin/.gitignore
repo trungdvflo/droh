@@ -1,0 +1,15 @@
+/bower_components/
+/bower_components1/
+/logs/
+.DS_Store
+/client/views/manage_report/service_report.html
+/nbproject
+/node_modules/
+/logs/
+/log_v3/
+/multidata/
+package-lock.json
+/out_export/
+/sessions/
+/config/config.json
+/.idea/

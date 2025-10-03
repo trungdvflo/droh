@@ -1,0 +1,118 @@
+{
+  "url_server": "http://localhost:3004",
+  "database": {
+    "host": "10.32.0.2",
+    "user": "mobile",
+    "password": "123456",
+    "port": 27017,
+    "database_name": "OneHealthDB"
+  },
+  "oh_foundation_server": "http://localhost:4222",
+  "socialUrlDB": "mongodb://mobile:123456@192.168.3.238/social_network_oh",
+  "social_api_server": "https://dev-mobile.onehealth.vn:8000",
+  "droh_api": "http://localhost:3000",
+  "server": {
+    "port": 3004
+  },
+  "use_cache" : true,
+  "plusPoint": {
+    "prePay": 20000,
+    "postPaid": 20000
+  },
+  "log": {
+    "path": "/logs/doctor-oneHealth.log"
+  },
+  "image": {
+    "url": "https://dev-chat.droh.co/",
+    "physical_path": "/usr/share/nginx/",
+    "gallery": "/Users/administrator/Desktop/droh_admin/images/"
+  },
+  "separateFolder": "/",
+  "sms": {
+    "active": 0
+  },
+  "token_check": 1,
+  "check_https": 0,
+  "mysql": {
+    "host": "10.1.32.2",
+    "user": "mobile",
+    "password": "onehealth",
+    "database": "bvhd_sync"
+  },
+  "notification_message": {
+    "new_prescription": {
+      "title": "Bạn có một toa thuốc mới.",
+      "body": "Bác sĩ kê toa: @name@"
+    },
+    "cash_in_napas": {
+      "title": "Bạn đã nạp tiền thành công.",
+      "body": "Bạn đã nạp thành công @value@ credit vào tài khoản."
+    },
+    "receive_question": {
+      "title": "Bạn nhận được một câu hỏi",
+      "body": "bạn nhận đươc một câu hỏi từ bệnh nhân"
+    },
+    "receive_answer": {
+      "title": "Bạn nhận được một câu trả lời",
+      "body": "bạn nhận đươc một câu trả lời từ bác sĩ"
+    },
+    "receive_answer_staff": {
+      "title": "Bạn nhận được một câu trả lời",
+      "body": "bạn nhận đươc một câu trả lời từ @name@"
+    },
+    "have_video_call": {
+      "title": "Cuộc gọi video...",
+      "body": "Người gọi @name@"
+    },
+    "end_call": {
+      "title": "Kết thúc cuộc gọi video...",
+      "body": "Kết thúc cuộc gọi..."
+    },
+    "account_not_enough": {
+      "title": "Tài khoản không đủ credit",
+      "body": "Tài khoản của bạn không đủ credit. Bạn hảy nạp thêm để tiếp tục sử dụng dịch vụ."
+    },
+    "message_image": {
+      "title": "@name@ đã gửi bạn tin nhắn",
+      "body": "Tin nhắn hình ảnh"
+    },
+    "new_message": {
+      "title": "@name@ đã gửi bạn tin nhắn",
+      "body": "@body@"
+    },
+    "cash_promotion_code": {
+      "title": "Bạn đã nạp thành công",
+      "body": "Bạn đã nạp thành công @value@ điểm thông qua mã khuyến mãi"
+    },
+    "new_paraclinical": {
+      "title": "Bạn đã được chỉ định cận lâm sàn",
+      "body": "Bác sĩ chỉ định : @name@"
+    },
+    "active_doctor": {
+      "title": "Tài khoản của bạn đã hoạt dộng",
+      "body": "Tài khoản của bạn đã đươc xác nhận."
+    },
+    "doctor_cash_in_prescription": {
+      "title": "Tài khoản của bạn đã được cộng điểm",
+      "body": "Tài khoản của bạn vừa đươc cộng @value@ credit"
+    }
+  },
+  "paging_option": {
+    "limit": 25
+  },
+  "prescriontion_cash": {
+    "cash_out": 50,
+    "cash_in": 30
+  },
+  "deloy": {
+    "type": "debug"
+  },
+  "ping": {
+    "timeout": 15
+  },
+  "environment": "test",
+  "social_url": "https://dev-mobile.onehealth.vn:8000",
+  "news_json_path": "/var/json/",
+  "drug_version": 2
+}
+  

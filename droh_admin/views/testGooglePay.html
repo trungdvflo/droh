@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Google Pay</title>
+    <script src="https://storage.googleapis.com/prshim/v1/payment-shim.js"></script>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.0/jquery.min.js"></script>
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+</head>
+<body>
+    <div class="container">
+        <div style="width: 100%;clear: both;">&nbsp;</div>
+        <div class="panel panel-primary">
+            <div class="panel-heading">Payment</div>
+            <div class="panel-body" align="center">
+                <button class="btn btn-primary"  onclick="Pay()" >Pay</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    function Pay() {
+        initPaymentRequest(function (res) {
+            alert("success !!!");
+            console.log(res);
+        },function (err) {
+            alert("error !!!");
+            console.log(err);
+        })
+    }
+
+    function initPaymentRequest(onSuccess, onFailure) {
+        if (!window.PaymentRequest) {
+            onFailure('This browser does not support web payments.');
+            return;
+        }
+
+        var networks = ['amex', 'diners', 'discover', 'jcb', 'mastercard', 'unionpay',
+            'visa', 'mir'];
+        var types = ['debit', 'credit', 'prepaid'];
+        var supportedInstruments = [{
+            supportedMethods: ['https://android.com/pay'],
+            data: {
+                merchantName: 'Android Pay Demo',
+                // Place your own Android Pay merchant ID here. The merchant ID is tied to
+                // the origin of the website.
+                merchantId: '00184145120947117657',
+                // If you do not yet have a merchant ID, uncomment the following line.
+                // environment: 'TEST',
+                allowedCardNetworks: ['AMEX', 'DISCOVER', 'MASTERCARD', 'VISA'],
+                paymentMethodTokenizationParameters: {
+                    tokenizationType: 'GATEWAY_TOKEN',
+                    parameters: {
+                        'gateway': 'stripe',
+                        // Place your own Stripe publishable key here. Use a matching Stripe
+                        // secret key on the server to initiate a transaction.
+                        'stripe:publishableKey': 'pk_live_lNk21zqKM2BENZENh3rzCUgo',
+                        'stripe:version': '2016-07-06',
+                    },
+                },
+            },
+        }, {
+            supportedMethods: networks,
+        }, {
+            supportedMethods: ['basic-card'],
+            data: {supportedNetworks: networks, supportedTypes: types},
+        }];
+
+        var details = {
+            total: {label: 'Donation', amount: {currency: 'USD', value: '55.00'}},
+            displayItems: [
+                {
+                    label: 'Original donation amount',
+                    amount: {currency: 'USD', value: '65.00'},
+                },
+                {
+                    label: 'Friends and family discount',
+                    amount: {currency: 'USD', value: '-10.00'},
+                },
+            ],
+        };
+
+        var request = new PaymentRequest(supportedInstruments, details);
+
+        if (request.canMakePayment) {
+            request.canMakePayment().then(function(result) {
+                if (result) {
+                    onSuccess(request);
+                } else {
+                    onFailure('Cannot make payment');
+                }
+            }).catch(function(err) {
+                onSuccess(request, err);
+            });
+        } else {
+            onSuccess(
+                request, 'This browser does not support "can make payment" query');
+        }
+    }
+</script>
+</body>
+</html>

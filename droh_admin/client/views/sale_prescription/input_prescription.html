@@ -1,0 +1,887 @@
+<div ng-controller="InputPrescriptionController" ng-init="init()">
+  <div class="row">
+    <div class="col-md-12 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h5>Thông tin toa thuốc</h5>
+        </div>
+        <div class="panel-body pres_user_info">
+          <br />
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Tên:</b> {{ prescription.patient.last_name }}
+              {{ prescription.patient.first_name }}
+            </label>
+          </div>
+          <!-- <div class="col-xs-6 col-md-4" ng-show="prescription.invoice">
+            <label> <b>Tổng cộng:</b> 10,000 </label>
+          </div> -->
+
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Tên nhà thuốc:</b>
+              <span>{{ prescription.drugStoreInfo.name || 'Không tìm thấy' }}</span>
+            </label>
+          </div>
+          <!-- <div class="col-xs-6 col-md-4">
+            <label> <b>Nhà Thuốc:</b> DrOH A </label>
+          </div> -->
+          <div class="col-xs-6 col-md-4">
+            <label> <b>Mã Đơn Thuốc:</b> {{ prescription.code }} </label>
+          </div>
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Mã PHA:</b>
+              {{
+                prescription.his_order_info && prescription.his_order_info.order_code
+                  ? prescription.his_order_info.order_code
+                  : ''
+              }}
+            </label>
+          </div>
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Trạng Thái PHA:</b>
+              {{
+                prescription.his_order_info && prescription.his_order_info.order_status
+                  ? prescription.his_order_info.order_status
+                  : ''
+              }}
+            </label>
+          </div>
+          <div class="col-xs-6 col-md-4" ng-show="prescription.invoice">
+            <label> <b>Giảm giá:</b> 0 </label>
+          </div>
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Điện thoại:</b>
+              {{ prescription.patient.username || 'Không tìm thấy !' }}
+            </label>
+          </div>
+          <!-- <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Trạng thái DrOH:</b>
+              <span ng-show="prescription.pres_status_new == 'draft'"
+                >Chờ nhập thuốc</span>
+              <span ng-show="prescription.pres_status_new == 'wait_confirm'"
+                >Chờ bệnh nhân xác nhân</span>
+              <span ng-show="prescription.pres_status_new == 'confirmed'"
+                >Đã xác nhận</span>
+              <span ng-show="prescription.pres_status_new == 'delivery'"
+                >Chờ giao hàng</span>
+              <span ng-show="prescription.pres_status_new == 'done'"
+                >Hoàn thành</span>
+              <span ng-show="prescription.pres_status_new == 'cancel'"
+                >Đã huỷ</span>
+            </label>
+          </div> -->
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Ngày tạo:</b>
+              {{ prescription.created_time | date: 'dd/MM/yyyy HH:mm' }}
+            </label>
+          </div>
+          <div class="col-xs-6 col-md-4" ng-show="prescription.invoice">
+            <label> <b>Thanh toán:</b> 10,000 </label>
+          </div>
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Địa chỉ:</b>
+              {{ prescription.address || '' }}
+              <span></span>
+            </label>
+          </div>
+          <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Ghi chú:</b>
+              {{ prescription.note || '' }}
+              <span></span>
+            </label>
+          </div>
+          <!-- <div class="col-xs-6 col-md-4">
+            <label>
+              <b>Trạng thái PHA:</b>
+              <span></span>
+            </label>
+          </div> -->
+          <!-- <div class="col-xs-6 col-md-4 form-group">
+            <label>
+              <b>Nhà Thuốc</b>
+              <select class="form-control">
+                <option>Chọn Nhà thuốc</option>
+                <option>Nhà Thuốc OH - 5km</option>
+              </select>
+            </label>
+          </div> -->
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12" ng-show="false">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h5>Thộng tin chẩn đoán</h5>
+        </div>
+        <div class="panel-body">
+          <br />
+          <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+              <h5>Bác sĩ</h5>
+              <input class="form-control" placeholder="Nhập tên bác sĩ" />
+            </div>
+          </div>
+          <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+              <h5>Chẫn đoán</h5>
+              <input class="form-control" placeholder="Nhập chẫn đoán" />
+            </div>
+          </div>
+          <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+              <h5>ICD chính</h5>
+              <div class="col-xs-4 col-md-2 icd-code">
+                <input class="form-control" value="A00" />
+              </div>
+              <div class="col-xs-6 col-md-9 icd-description">
+                <input class="form-control" placeholder="" value="Bệnh cảm" />
+              </div>
+              <div class="col-xs-2 col-md-1 icd-buton">
+                <button class="btn btn-primary">...</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+              <h5>ICD kèm theo</h5>
+              <div class="col-xs-4 col-md-2 icd-code">
+                <input class="form-control" value="A00" />
+              </div>
+              <div class="col-xs-6 col-md-9 icd-description">
+                <input class="form-control" placeholder="" value="Bệnh cảm" />
+              </div>
+              <div class="col-xs-2 col-md-1 icd-buton">
+                <button class="btn btn-primary">...</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+              <h5>ICD kèm theo</h5>
+              <div class="col-xs-4 col-md-2 icd-code">
+                <input class="form-control" value="A00" />
+              </div>
+              <div class="col-xs-6 col-md-9 icd-description">
+                <input class="form-control" placeholder="" value="Bệnh cảm" />
+              </div>
+              <div class="col-xs-2 col-md-1 icd-buton">
+                <button class="btn btn-primary">...</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+              <h5>ICD kèm theo</h5>
+              <div class="col-xs-4 col-md-2 icd-code">
+                <input class="form-control" value="A00" />
+              </div>
+              <div class="col-xs-6 col-md-9 icd-description">
+                <input class="form-control" placeholder="" value="Bệnh cảm" />
+              </div>
+              <div class="col-xs-2 col-md-1 icd-buton">
+                <button class="btn btn-primary">...</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xs-12">
+            <div class="col-md-3 form-group input-date-pres">
+              <h5>Số Ngày</h5>
+              <input class="form-control" placeholder="Nhập số ngày" />
+            </div>
+          </div>
+          <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+              <h5>Hẹn tái khám</h5>
+              <div class="col-md-2 col-xs-4 no-padding-left">
+                <select class="form-control">
+                  <option selected>5 </option>
+                </select>
+              </div>
+              <div class="col-md-2 col-xs-4 no-padding-left">
+                <select class="form-control">
+                  <option selected>Ngày </option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8 col-xs-12">
+            <div class="form-group">
+              <h5>Dặn dò</h5>
+              <textarea rows="5" class="width-100"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- img pre -->
+    <div id="prescription_imagePanel" class="col-md-12 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h5 style="display: inline-block">Thông tin toa thuốc</h5>
+          <div class="pull-right">
+            <button
+              class="btn btn-primary button-view-img"
+              ng-click="DownloadImage()"
+              ng-disabled="countImg === indexImg && viewMode == 'SPLIT'"
+            >
+              <i class="fas fa-download"></i>
+            </button>
+            <button class="btn btn-primary button-view-img" ng-click="RotateImage()">
+              <i class="fas fa-sync"></i>
+            </button>
+            <button
+              class="btn btn-primary button-view-img"
+              onclick="ViewImg('split')"
+              ng-click="SetViewMode('SPLIT', $event.currentTarget)"
+              ng-class="{true: 'active', false: ''}[viewMode == 'SPLIT']"
+            >
+              <i class="fas fa-columns"></i>
+            </button>
+            <!-- <button class="btn btn-primary button-view-img" onclick="ViewImg('window')">
+              <i class="fas fa-window-restore"></i>
+            </button>
+            <button class="btn btn-primary button-view-img" onclick="ViewImg('two_lines')">
+              <i class="fas fa-window-restore"></i>
+            </button> -->
+          </div>
+        </div>
+        <div class="panel-body" style="padding:5px; box-sizing: border-box">
+          <div
+            ng-hide="prescription.textDrugs.length && countImg === 0 && viewMode === 'DEFAULT'"
+            ng-class="{true: ' col-md-12 col-xs-12', false: ' col-md-6 col-xs-6'}[viewMode === 'SPLIT' || prescription.textDrugs.length === 0]"
+          >
+            <h5
+              ng-show="viewMode === 'DEFAULT' && (prescription.textDrugs.length === 0 || (prescription.textDrugs.length > 0 && countImg > 1))"
+              style="text-align: center"
+            >
+              Hình ảnh toa thuốc
+            </h5>
+            <!-- <div ng-class="{true: ' img-height-split', false: ' img-height'}[viewMode === 'SPLIT']" class="prescriptionImageWrapper" ng-bind-html="imgHTML" align="center" style="margin-bottom: 15px">
+
+            </div> -->
+            <div
+              ng-class="{true: ' img-height-split', false: ' img-height'}[viewMode === 'SPLIT']"
+              class="prescriptionImageWrapper"
+              align="center"
+              style="margin-bottom: 15px"
+            >
+              <img id="presImage" alt="prescription_image" ng-src="{{ currentImageLink }}" />
+              <div id="textDrugSplit" ng-bind-html="textDrugSplit"></div>
+            </div>
+            <div style="margin:auto;width: 200px">
+              <button class="btn btn-primary button-view-img" ng-click="ChangeImg('prev')">
+                <
+              </button>
+              <b>Hiển thị {{ indexImg + 1 }} trong {{ viewMode === 'SPLIT' ? countImg + 1 : countImg }} ảnh</b>
+              <button class="btn btn-primary button-view-img" ng-click="ChangeImg('next')">
+                >
+              </button>
+            </div>
+          </div>
+          <div
+            ng-class="{true: 'col-md-12 col-xs-12', false: 'col-md-6 col-xs-6'}[prescription.textDrugs.length && countImg === 0]"
+            ng-show="viewMode === 'DEFAULT'"
+          >
+            <h5 ng-show="viewMode === 'DEFAULT' && prescription.textDrugs.length > 0" style="text-align: center">
+              Thuốc ngoài toa
+            </h5>
+            <div ng-bind-html="textDrug"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="prescription_drugPanel" class="col-md-12 col-xs-12 input-drug">
+      <!-- List -->
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h5 class="pull-left">
+            Chi tiết thuốc
+            <span ng-show="prescription.pres_status_new === 'draft'"
+              >(Tổng tiền:
+              {{ totalPrice ? convertNumberToPrice(totalPrice, shipPrice) : 0 }}
+              VNĐ)</span
+            >
+            <span ng-show="prescription.pres_status_new !== 'draft'"
+              >(Tổng tiền:
+              {{ convertNumberToPrice(prescription.totalAmount) || 0 }}
+              VNĐ)</span
+            >
+            <span style="font-weight: bold; color: red" ng-show="showOrderStatus()"
+              >({{
+                prescription.paymentType && prescription.paymentType === 'prepay'
+                  ? 'Đã thanh toán'
+                  : prescription.paymentType && prescription.paymentType === 'postpaid'
+                  ? 'Thanh toán khi nhận hàng'
+                  : 'Đợi xác nhận'
+              }})</span
+            >
+          </h5>
+          <div class="pull-right">
+            <select
+              class="form-control"
+              ng-model="currentStatus"
+              ng-options="item.value as item.name for item in status"
+              ng-change="statusChange(currentStatus)"
+              ng-disabled="prescription.pres_status_new === 'done' || prescription.pres_status_new === 'cancel' || prescription.pres_status_new === 'refund'"
+            ></select>
+          </div>
+          <div ng-show="prescription.pres_status_new === 'draft'" class="pull-right">
+            <h5 style="float:left;margin-right:5px">Số dòng: {{ rowDatas.length }}</h5>
+          </div>
+          <div class="clearfix"></div>
+        </div>
+        <div class="panel-body">
+          <!-- <div ng-show="prescription.pres_status_new === 'draft'" class="col-xs-12">
+            <blockquote>
+              <md-autocomplete md-no-cache="true" md-selected-item="shippingAddress.address" md-search-text-change="searchTextChange(shippingAddress.searchText)" md-search-text="shippingAddress.searchText" md-selected-item-change="selectAddressChanged(addr)" md-items="addr in getLatLongFromAddress(shippingAddress.searchText)" md-delay="1000" md-item-text="addr.suggestAddress" md-min-length="0" placeholder="Địa chỉ giao hàng..." class="form-control" md-menu-class="auto-dropdown-menu" md-menu-container-class="my-cool-class">
+                <md-item-template>
+                  <span
+                    md-highlight-text="shippingAddress.searchText"
+                    md-highlight-flags="i"
+                    >{{ addr.suggestAddress }}</span>
+                </md-item-template>
+                <md-not-found>
+                  Không tìm thấy !
+                </md-not-found>
+              </md-autocomplete>
+              <footer>
+                Địa chỉ: {{ shippingAddress.address.suggestAddress }}
+              </footer>
+            </blockquote>
+          </div> -->
+          <br ng-show="prescription.pres_status_new === 'draft'" />
+          <div class="col-xs-12">
+            <div class="table-responsive" style="overflow-y:scroll; max-height: 523px">
+              <table
+                id="prescriptionTable"
+                class="table table-striped b-t b-light"
+                ng-show="prescription.pres_status_new === 'draft'"
+              >
+                <thead>
+                  <tr>
+                    <th style="width: 100px">Hoạt Chất</th>
+                    <th style="width: 100px">Tên Thuốc</th>
+                    <th class="inputSelect">Đơn Vị</th>
+                    <th class="inputSelect">C.Dùng</th>
+                    <th style="width: 40px">Sáng</th>
+                    <th style="width: 40px">Trưa</th>
+                    <th style="width: 40px">Chiều</th>
+                    <th style="width: 40px">Tối</th>
+                    <th style="width: 40px">Số Ngày</th>
+                    <th style="width: 40px">Số Lượng</th>
+                    <th style="width: 80px;text-align:center">Đơn Giá(VNĐ)</th>
+                    <th style="width: 80px;text-align:center">
+                      Tổng Cộng(VNĐ)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    ng-repeat="dt in rowDatas"
+                    ng-class="{true: 'invalid_row', false: ''}[dt.hasError]"
+                    ng-controller="DrugItemController"
+                  >
+                    <td>
+                      <blockquote>
+                        <md-autocomplete
+                          md-no-cache="true"
+                          md-selected-item="dt.selectedItem"
+                          md-search-text-change="searchTextChange(dt.searchText.rawDrug)"
+                          md-search-text="dt.searchText.rawDrug"
+                          md-selected-item-change="selectDrugChange(item, $index)"
+                          md-items="item in SearchRawDrug(dt.searchText.rawDrug)"
+                          md-item-text="item.hoat_chat"
+                          md-min-length="0"
+                          placeholder="Tên hoạt chất"
+                          class="form-control"
+                          md-menu-class="auto-dropdown-menu"
+                          md-menu-container-class="my-cool-class"
+                          disabled
+                        >
+                          <md-item-template>
+                            <span md-highlight-text="dt.searchText.rawDrug" md-highlight-flags="i">{{
+                              item.hoat_chat
+                            }}</span>
+                          </md-item-template>
+                          <md-not-found>
+                            Không tìm thấy !
+                          </md-not-found>
+                        </md-autocomplete>
+                        <footer>
+                          {{ dt.selectedItem.hoat_chat }}
+                        </footer>
+                      </blockquote>
+                    </td>
+                    <td>
+                      <blockquote>
+                        <md-autocomplete
+                          ng-disabled="checkAll"
+                          md-no-cache="true"
+                          md-selected-item="dt.selectedItem"
+                          md-search-text-change="searchTextChange(dt.searchText.drugName)"
+                          md-search-text="dt.searchText.drugName"
+                          md-selected-item-change="selectDrugChange(item, $index)"
+                          md-items="item in SearchDrug(dt.searchText.drugName, $index)"
+                          md-item-text="item.ten_thuoc"
+                          md-min-length="0"
+                          placeholder="Tên thuốc"
+                          class="form-control"
+                          md-menu-class="auto-dropdown-menu"
+                          md-menu-container-class="my-cool-class"
+                        >
+                          <md-item-template>
+                            <span md-highlight-text="dt.searchText.drugName" md-highlight-flags="i">{{
+                              item.ten_thuoc
+                            }}</span>
+                          </md-item-template>
+                          <md-not-found>
+                            Không tìm thấy !
+                          </md-not-found>
+                        </md-autocomplete>
+                        <footer>
+                          {{ dt.selectedItem.ten_thuoc }}
+                        </footer>
+                      </blockquote>
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-model="dt.selectedItem.don_vi_tinh"
+                        disabled
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-model="dt.selectedItem.cach_dung"
+                        disabled
+                      />
+                    </td>
+                    <td>
+                      <input
+                        ng-model="dt.morning"
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-change="NumberChange(dt.morning, $index, 'morning')"
+                        ng-disabled="!dt.openInputNumber || checkAll"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        ng-model="dt.afternoon"
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-change="NumberChange(dt.afternoon, $index, 'afternoon')"
+                        ng-disabled="!dt.openInputNumber || checkAll"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        ng-model="dt.evening"
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-change="NumberChange(dt.evening, $index, 'evening')"
+                        ng-disabled="!dt.openInputNumber || checkAll"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        ng-model="dt.night"
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-change="NumberChange(dt.night, $index, 'night')"
+                        ng-disabled="!dt.openInputNumber || checkAll"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        ng-model="dt.days"
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-change="NumberChange(dt.days, $index, 'days')"
+                        ng-disabled="!dt.openInputNumber || checkAll"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        ng-model="dt.number"
+                        type="text"
+                        class="inputNumber form-control"
+                        ng-change="NumberChange(dt.number, $index, 'number')"
+                        ng-disabled="!dt.openInputNumber || checkAll"
+                      />
+                    </td>
+                    <td>
+                      <input class="inputText form-control" ng-model="dt.selectedItem.priceToString" disabled />
+                    </td>
+                    <td>
+                      <input class="inputText form-control" ng-model="dt.selectedItem.totalPriceToString" disabled />
+                      <textarea
+                        class="inputNote form-control"
+                        ng-model="dt.noteText"
+                        placeholder="Chú ý khi dùng thuốc..."
+                      ></textarea>
+                    </td>
+                  </tr>
+                  <!-- <tr>
+                    <td>&nbsp;</td>
+                    <td colspan="3" align="left" style="color: #444;">
+                      <span id="0_drugOriginalId"
+                        >Thuốc gốc: <br />Hàm lượng: , Đóng gói: </span
+                      >&nbsp;
+                    </td>
+                    <td colspan="7" align="right">
+                      <i>Dặn dò: </i>&nbsp;<textarea
+                        class="form-control inputNote"
+                        placeholder="Chú ý khi dùng thuốc..."
+                      ></textarea>
+                    </td>
+                  </tr> -->
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="10">
+                      <button
+                        ng-disabled="allRowIsValid === false || !allRowIsValid || checkAll"
+                        ng-click="AddRow()"
+                        class="btn btn-primary"
+                      >
+                        Thêm dòng
+                      </button>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+              <table
+                id="drugDetails"
+                class="table table-striped b-t b-light"
+                ng-show="prescription.pres_status_new !== 'draft'"
+              >
+                <thead>
+                  <tr>
+                    <th ng-repeat="showKey in detailShowKeys">
+                      {{ showKey.value }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="presDetail in presDetails">
+                    <td ng-repeat="showKey in detailShowKeys">
+                      {{ presDetail[showKey.key] }}
+                    </td>
+                  </tr>
+                  <tr style="color: red; font-weight: bold">
+                    <td ng-repeat="showKey in detailShowKeys">
+                      <!-- {{$index === 0 ? 'Tổng tiền' : ($index === detailShowKeys.length - 1 ? prescription.totalAmount : '')}} -->
+                      {{ $index === 0 ? 'Tổng cộng' : '' }}
+                      {{ $index === detailShowKeys.length - 1 ? prescription.originAmountToString : '' }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <br ng-show="prescription.pres_status_new === 'draft'" />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <!-- <div class="clearfix"></div> -->
+      <div style="display: inline-block">
+        <div class="input-group">
+          <input
+            type="text"
+            ng-value="prescription && prescription.shipPrice && convertNumberToPrice(prescription.shipPrice)"
+            class="form-control"
+            ng-change="shipPriceChanged()"
+            ng-model="shipPrice"
+            placeholder="Giá giao hàng..."
+            ng-disabled="!checkAll"
+          />
+          <span class="input-group-addon">VNĐ</span>
+        </div>
+      </div>
+      <div class="pull-right" ng-show="prescription.pres_status_new === 'draft' && showUpdateBtn === false">
+        <!-- <input type="hidden" value="1" name="user_id" autocomplete="off" /> -->
+        <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">
+          Back
+        </button>
+        <button type="button" ng-click="RefreshDrug()" class="btn btn-default btn-rounded  m-r-sm">
+          Làm mới
+        </button>
+        <button
+          type="button"
+          class="btn btn-rounded m-r-sm"
+          ng-class="{true: 'btn-success', false: 'btn-warning'}[checkAll]"
+          style="color: #58666e !important"
+          ng-click="Submit()"
+          ng-disabled="!rowDatas.length"
+        >
+          {{ checkAll ? 'Lưu' : 'Kiễm tra' }}
+        </button>
+      </div>
+      <div class="pull-right" ng-show="prescription.pres_status_new !== 'draft' || showUpdateBtn === true">
+        <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">
+          Back
+        </button>
+        <button
+          type="button"
+          class="btn btn-success btn-rounded m-r-sm"
+          ng-disabled="!canUpdate"
+          ng-click="UpdateOrderStatus()"
+        >
+          Cập nhật
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- input pre -->
+</div>
+<style>
+  md-autocomplete-parent-scope span.highlight {
+    font-weight: bold !important;
+    color: red !important;
+  }
+  .img-height-split {
+    height: 500px !important;
+  }
+
+  .img-height {
+    height: 300px;
+  }
+
+  .no-padding-left {
+    padding-left: 0px;
+  }
+
+  .padding-right {
+    padding-right: 3px;
+  }
+
+  .icd-code {
+    padding-left: 0px;
+    padding-right: 3px;
+  }
+
+  .idc-description {
+    padding-left: 0px;
+    padding-right: 3px;
+  }
+
+  .icd-button {
+    padding-left: 0px;
+  }
+
+  .input-date-pres {
+    padding-left: 0px;
+  }
+
+  .width-100 {
+    width: 100%;
+  }
+
+  .prescriptionImage {
+    height: 100%;
+    width: 300px;
+  }
+
+  .prescriptionImage-split {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .input-drug .panel-body,
+  .input-drug .panel-body .col-xs-12 {
+    padding-right: 0 !important;
+    padding-left: 5px !important;
+  }
+
+  .active {
+    background-color: green !important;
+  }
+
+  .inputSelect {
+    width: 85px;
+  }
+
+  .inputText {
+    max-width: 120px;
+  }
+
+  .inputNumber {
+    max-width: 64px;
+    text-align: center;
+  }
+
+  .inputNote {
+    max-width: 120px !important;
+    max-height: 100px !important;
+    height: 80px !important;
+    resize: none;
+    margin-top: 5px;
+  }
+
+  #prescriptionTable > tbody > tr > td:last-child {
+    text-align: left !important;
+  }
+
+  #drugDetails td,
+  th {
+    text-align: center;
+  }
+
+  body {
+    height: 250vh !important;
+  }
+
+  .form-control {
+    width: inherit !important;
+  }
+
+  md-autocomplete {
+    padding: 0 !important;
+  }
+
+  .auto-dropdown-menu li {
+    padding: 0 10px;
+    height: 35px;
+    line-height: 35px;
+    word-break: break-word !important;
+    text-overflow: initial !important;
+  }
+
+  /* .my-cool-class {
+    height: inherit;
+    max-height: 600px !important;
+  } */
+  .md-autocomplete-suggestions-container {
+    height: initial !important;
+    max-height: 400px !important;
+    overflow-y: scroll !important;
+  }
+
+  .md-autocomplete-suggestions-container .md-virtual-repeat-scroller,
+  .md-autocomplete-suggestions-container .md-virtual-repeat-offsetter {
+    position: initial !important;
+  }
+
+  .md-autocomplete-suggestions-container .md-virtual-repeat-sizer {
+    height: initial !important;
+  }
+
+  blockquote footer {
+    word-break: break-all;
+  }
+
+  blockquote {
+    padding: 0 !important;
+    font-size: 15px !important;
+    border: none !important;
+  }
+
+  .invalid_row {
+    border-left: 15px solid red;
+  }
+
+  .shippingInfoInput {
+    margin-bottom: 5px;
+  }
+
+  .shippingInfoInput input {
+    width: 100% !important;
+  }
+
+  .pres_user_info label {
+    font-weight: 500;
+  }
+
+  .prescriptionImageWrapper .magnify {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .rotated90 {
+    transform: rotate(90deg);
+    -ms-transform: rotate(90deg); /* IE 9 */
+    -moz-transform: rotate(90deg); /* Firefox */
+    -webkit-transform: rotate(90deg); /* Safari and Chrome */
+    -o-transform: rotate(90deg); /* Opera */
+  }
+  .rotated180 {
+    transform: rotate(180deg);
+    -ms-transform: rotate(180deg); /* IE 9 */
+    -moz-transform: rotate(180deg); /* Firefox */
+    -webkit-transform: rotate(180deg); /* Safari and Chrome */
+    -o-transform: rotate(180deg); /* Opera */
+  }
+  .rotated270 {
+    transform: rotate(270deg);
+    -ms-transform: rotate(270deg); /* IE 9 */
+    -moz-transform: rotate(270deg); /* Firefox */
+    -webkit-transform: rotate(270deg); /* Safari and Chrome */
+    -o-transform: rotate(270deg); /* Opera */
+  }
+</style>
+<script>
+  // $(document).on('click', '[data-toggle="lightbox"]', function(event) {
+  //   event.preventDefault();
+  //   $(this).ekkoLightbox();
+  // });
+  $(function() {
+    $('[data-toggle="tooltip"]').tooltip();
+  });
+
+  $(document).ready(function() {
+    // data-toggle="lightbox" data-title="Hình ảnh toa thuốc"
+    // $('.prescriptionImageWrapper a').attr('data-toggle', 'lightbox');
+    // $('.prescriptionImageWrapper a').attr('data-title', 'Hình ảnh toa thuốc');
+    $('#presImage').magnify();
+
+    let numberRow = $('#prescriptionTable tbody tr').length / 2;
+    $('#prescriptionNumberRow').text(numberRow);
+  });
+
+  function ViewImg(type) {
+    const FULL_VIEW_CLASS = 'col-md-12 col-xs-12';
+    const HALF_VIEW_CLASS = 'col-md-6 col-xs-6';
+    if (type === 'split') {
+      let imagePanelClass = $('#prescription_imagePanel').attr('class');
+      let drugPanelClass = $('#prescription_drugPanel').attr('class');
+      if (drugPanelClass.indexOf(FULL_VIEW_CLASS) >= 0) {
+        let newDrugClass = drugPanelClass.replace(FULL_VIEW_CLASS, HALF_VIEW_CLASS);
+        $('#prescription_drugPanel').attr('class', newDrugClass);
+      } else if (drugPanelClass.indexOf(HALF_VIEW_CLASS) >= 0) {
+        let newDrugClass = drugPanelClass.replace(HALF_VIEW_CLASS, FULL_VIEW_CLASS);
+        $('#prescription_drugPanel').attr('class', newDrugClass);
+      }
+      if (imagePanelClass.indexOf(FULL_VIEW_CLASS) >= 0) {
+        let newImageClass = imagePanelClass.replace(FULL_VIEW_CLASS, HALF_VIEW_CLASS);
+        $('#prescription_imagePanel').attr('class', newImageClass);
+        let imgClass = $('#presImage').attr('class');
+        $('#presImage').attr('class', imgClass + '-split');
+      } else if (imagePanelClass.indexOf(HALF_VIEW_CLASS) >= 0) {
+        let newImageClass = imagePanelClass.replace(HALF_VIEW_CLASS, FULL_VIEW_CLASS);
+        $('#prescription_imagePanel').attr('class', newImageClass);
+        let imgClass = $('#presImage').attr('class');
+        $('#presImage').attr('class', imgClass.replace('-split', ''));
+      }
+    } else if (type === 'two_lines') {
+      $('.img-height').attr('class', 'col-md-12 col-xs-12 img-height');
+      $('.input-drug').attr('class', 'col-md-12 col-xs-12 input-drug');
+    }
+    $('#presImage').magnify();
+  }
+</script>

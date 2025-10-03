@@ -1,0 +1,31 @@
+<div class="modal fade imageGallery" role="dialog">
+    <div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+            <h4 class="modal-title">Thư viện hình ảnh</h4>
+        </div>
+        <div class="modal-body">
+            <div class="route text-dark">
+                <strong>Thư mục: </strong><strong ng-repeat="route in routes" ng-click="gotoRoot(route.link)"><span class="underline">{{route.text}}</span> /</strong>
+            </div>
+            <div class="gallery">
+                <ul>
+                    <li ng-repeat="image in images" class="img_cell" ng-click="chooseItem($event)" ng-dblclick="chooseFolder($event)" name="{{image}}" >
+                        <img ng-if="image.indexOf('.')!=-1" src="{{imgUrl}}{{currentFolder}}/{{image}}" />
+                        <span class="glyphicon glyphicon-ok iconcheck" aria-hidden="true"></span>
+                        <span ng-if="image.indexOf('.')==-1" class="glyphicon glyphicon-folder-open" aria-hidden="true"></span>
+                    </li>
+                </ul>
+                <div class="text-right">
+                    <button type="button" class="btn btn-success rounded" ng-disabled="selected.length==0" ng-click="confirmChosen()" >Chọn hình</button>
+                    <button type="button" class="btn btn-success rounded" ng-disabled="selected.length==0" ng-click="confirmAddChosen()" >Thêm hình được chọn</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default rounded" data-dismiss="modal">Đóng</button>
+        </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,236 @@
+<div ng-controller="CheckoutPayment">
+  <ul class="nav nav-tabs nav-justified">
+    <li role="presentation" class="active"><a data-toggle="tab" href="#one_pay_atm" target="_self">ATM</a></li>
+    <li role="presentation"><a data-toggle="tab" href="#one_pay_visa" target="_self">Visa/Master</a></li>
+  </ul>
+  <div class="tab-content clearfix">
+    <div class="tab-pane active" id="one_pay_atm">
+      <div class="col-lg-12">
+        <div class="table-responsive">
+          <form ng-submit="Search('onepay-atm')" style="margin-bottom: 5px; padding: 5px">
+            <div class="m-r-sm" style="display: inline-block">
+              <input
+                type="text"
+                ng-model="searchPhone"
+                class="form-control rounded w-md inline"
+                placeholder="Số điện thoại"
+              />
+            </div>
+            <div class="m-r-xs" style="display:inline-block">
+              <input
+                class="form-control rounded w-sm inline"
+                datepicker
+                ng-model="dateFrom"
+                id="dateFrom"
+                placeholder="Từ ngày"
+              />
+            </div>
+            <div class="m-r-xs" style="display:inline-block">
+              <input
+                class="form-control rounded w-sm inline"
+                datepicker
+                ng-model="dateTo"
+                id="dateTo"
+                placeholder="Đến ngày"
+              />
+            </div>
+            <div class="m-r-xs" style="display:inline-block">
+              <button
+                type="submit"
+                class="btn btn-success btn-filter btn-rounded inline"
+                style=" margin-top:0"
+                ng-disabled="!searchPhone && searchPhone === '' && !dateFrom && !dateTo"
+              >
+                Tìm kiếm
+              </button>
+            </div>
+            <div class="m-r-xs pull-right" style="display:inline-block">
+              <h5>Tổng số: {{onepayATMData.total || 0}}</h5>
+            </div>
+          </form>
+          <table class="table table-striped b-t b-light onepayTable">
+            <thead>
+              <tr>
+                <th ng-repeat="key in onepayATMShowKeys" class="atmShowKey">{{key.value}}</th>
+                <th>Xem Chi Tiết</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="onepayATMItem in onepayATMData.data">
+                <td
+                  ng-repeat="showKey in onepayATMShowKeys"
+                  ng-class="{'bold green': showKey.key === 'cashInStatus' && onepayATMItem[showKey.key] === true,'bold red': showKey.key === 'cashInStatus' && onepayATMItem[showKey.key] === false}"
+                >
+                  {{showKey.key !== 'createdAt' ? (showKey.key === 'amount' ?
+                  convertToLocale(onepayATMItem[showKey.key]) : onepayATMItem[showKey.key]) :
+                  (onepayATMItem[showKey.key] | date: "dd-MM-yyyy HH:MM")}}
+                </td>
+                <td>
+                  <a
+                    href=""
+                    class="active"
+                    ui-toggle-class=""
+                    ng-click="ShowDetail('onepay-atm', onepayATMItem['merchTxnRef'])"
+                    ><button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                      <i class="fa fa-search-plus"></i></button
+                  ></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class=" col-lg-12" ng-show="onepayATMTotalPage > 0">
+          <nav aria-label="Page navigation example" style="text-align: center">
+            <ul class="pagination">
+              <li ng-class="(onepayATMCurrentPage==1) ? 'page-item disabled' : 'page-item'">
+                <span class="page-link" aria-label="Previous" ng-click="goFirstPage('onepay-atm')">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="sr-only">Previous</span>
+                </span>
+              </li>
+              <li
+                ng-repeat="page in onepayATMPages"
+                ng-class="(page==onepayATMCurrentPage) ? 'page-item active' : 'page-item'"
+              >
+                <span class="page-link" ng-click="SetPage(page, 'onepay-atm')">{{page}}</span>
+              </li>
+              <li ng-class="(onepayATMCurrentPage == onepayATMTotalPage) ? 'page-item disabled' : 'page-item'">
+                <span class="page-link" aria-label="Next" ng-click="goLastPage('onepay-atm')">
+                  <span aria-hidden="true">&raquo;</span>
+                  <span class="sr-only">Next</span>
+                </span>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="tab-pane" id="one_pay_visa">
+      <div class="col-lg-12">
+        <div class="table-responsive">
+          <form ng-submit="Search('onepay-visa')" style="margin-bottom: 5px">
+            <div class="m-r-sm" style="display: inline-block">
+              <input
+                type="text"
+                ng-model="searchPhone"
+                class="form-control rounded w-md inline"
+                placeholder="Số điện thoại"
+              />
+            </div>
+            <div class="m-r-xs" style="display:inline-block">
+              <input
+                class="form-control rounded w-sm inline"
+                datepicker
+                ng-model="dateFrom"
+                id="dateFrom"
+                placeholder="Từ ngày"
+              />
+            </div>
+            <div class="m-r-xs" style="display:inline-block">
+              <input
+                class="form-control rounded w-sm inline"
+                datepicker
+                ng-model="dateTo"
+                id="dateTo"
+                placeholder="Đến ngày"
+              />
+            </div>
+            <div class="m-r-xs" style="display:inline-block">
+              <button
+                type="submit"
+                class="btn btn-success btn-filter btn-rounded inline"
+                style=" margin-top:0"
+                ng-disabled="!searchPhone && searchPhone === '' && !dateFrom && !dateTo"
+              >
+                Tìm kiếm
+              </button>
+            </div>
+            <div class="m-r-xs pull-right" style="display:inline-block">
+              <h5>Tổng số: {{onepayVisaData.total || 0}}</h5>
+            </div>
+          </form>
+          <table class="table table-striped b-t b-light onepayTable">
+            <thead>
+              <tr>
+                <th ng-repeat="key in onepayATMShowKeys" class="atmShowKey">{{key.value}}</th>
+                <th>Xem Chi Tiết</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="onepayVisaData in onepayVisaData.data">
+                <td
+                  ng-repeat="showKey in onepayATMShowKeys"
+                  ng-class="{'bold green': showKey.key === 'cashInStatus' && onepayVisaData[showKey.key] === true,'bold red': showKey.key === 'cashInStatus' && onepayVisaData[showKey.key] === false}"
+                >
+                  {{showKey.key !== 'createdAt' ? (showKey.key === 'amount' ?
+                  convertToLocale(onepayVisaData[showKey.key]) : onepayVisaData[showKey.key]) :
+                  (onepayVisaData[showKey.key] | date: "dd-MM-yyyy HH:MM")}}
+                </td>
+                <td>
+                  <a
+                    href=""
+                    class="active"
+                    ui-toggle-class=""
+                    ng-click="ShowDetail('onepay-visa', onepayVisaData['merchTxnRef'])"
+                    ><button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                      <i class="fa fa-search-plus"></i></button
+                  ></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class=" col-lg-12" ng-show="onepayVisaTotalPage > 0">
+          <nav aria-label="Page navigation example" style="text-align: center">
+            <ul class="pagination">
+              <li ng-class="(onepayVisaCurrentPage==1) ? 'page-item disabled' : 'page-item'">
+                <span class="page-link" aria-label="Previous" ng-click="goFirstPage('onepay-visa')">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="sr-only">Previous</span>
+                </span>
+              </li>
+              <li
+                ng-repeat="page in onepayVisaPages"
+                ng-class="(page==onepayVisaCurrentPage) ? 'page-item active' : 'page-item'"
+              >
+                <span class="page-link" ng-click="SetPage(page, 'onepay-visa')">{{page}}</span>
+              </li>
+              <li ng-class="(onepayVisaCurrentPage == onepayVisaTotalPage) ? 'page-item disabled' : 'page-item'">
+                <span class="page-link" aria-label="Next" ng-click="goLastPage('onepay-visa')">
+                  <span aria-hidden="true">&raquo;</span>
+                  <span class="sr-only">Next</span>
+                </span>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .onepayTable td {
+    text-align: center;
+  }
+
+  .onepayTable tr > th:last-child {
+    text-align: center !important;
+  }
+
+  .atmShowKey {
+    width: calc(100% / 6);
+    text-align: center;
+  }
+
+  .bold {
+    font-weight: bold;
+  }
+
+  .red {
+    color: red;
+  }
+
+  .green {
+    color: green;
+  }
+</style>

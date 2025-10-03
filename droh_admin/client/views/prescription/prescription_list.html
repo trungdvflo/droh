@@ -1,0 +1,196 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded=false;app.settings.asideDock=false">
+                <!-- main -->
+                <div class="row" ng-controller="PrescriptionListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-right">
+                                                        <h1 class="text-success">Danh sách toa thuốc</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <a  ng-if="permissions.indexOf('prescriptions.add')!=-1" class="btn btn-rounded btn-success m-r-sm" ng-href="#!/prescription-addnew" ><i class="fa fa-plus"></i> Thêm mới</a>
+                                                                    <div class="search-bar hien m-r-sm">
+                                                                        <div class="input-group">
+                                                                            <input type="text" name="search_name" ng-model="search_value" required ng-change="ChangeSearch()" maxlength="60" placeholder="Nhập tên bệnh nhân hoăc bác sĩ" class="form-control rounded-left">
+                                                                            <span class="input-group-btn" >
+                                                                                <button class="btn btn-default btn-sm rounded-right btn-success"  type="submit" ng-click="Search($event)">Tìm kiếm</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="date-filter m-r-sm">
+                                                                        <input type="text" id="prescription_date_start" use-current="true"  name="from_date" class="form-control rounded w-xs inline" placeholder="Từ ngày" />
+                                                                        <input type="text" id="prescription_date_end" use-current="true" name="to_date" class="form-control rounded w-xs inline" placeholder="Đến ngày" />
+                                                                        <button type="button" class="btn btn-success btn-filter btn-rounded inline" ng-click="Search()" style="margin-top:0">Submit</button>
+                                                                    </div>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right" ng-hide="true" style="margin-top:0" title="Xuất ra Excel file"><i class="icon icon-action-redo"></i></a>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right m-r-xs"  ng-hide="true" style="margin-top:0" title="In"><i class="icon icon-printer"></i></a>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right" style="margin-top:0" title="Xuất ra Excel file" ng-click="Export()"><i class="icon icon-action-redo"></i></a>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="">
+                                                                            <select data-rel="select2" class="w-sm form-control rounded" ng-change="StatusChange()" ng-model="statusSelected" ng-options="status.value as status.key for status in statuses" name="" id="">
+                                                                                <option value="">Trạng thái</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>#</th>
+                                                                            <th>Mã</th>
+                                                                            <th>Bệnh nhân</th>
+                                                                            <th>Bác sĩ</th>
+                                                                            <th>Chẩn đoán</th>
+                                                                            <th ng-click="SortFeild('created_time')">Ngày tạo</th>
+                                                                            <th style="width:140px" ng-click="SortFeild('payment_type')">Hình thức thanh toán</th>
+                                                                            <th ng-click="SortFeild('status')">Trạng thái</th>
+                                                                            <th ng-click="SortFeild('order_code')">Mã đơn hàng</th>
+                                                                            <th style="width:120px" >Tình trạng giao hàng</th>
+                                                                            <th style="width:120px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr ng-repeat="prescription in prescriptions" >
+                                                                            <td>{{$index+1+(current_page * limit) - limit}}</td>
+                                                                            <td>{{prescription.code }}</td>
+                                                                            <td>{{prescription.patient.first_name }} {{prescription.patient.last_name }}</td>
+                                                                            <td>{{prescription.doctor.first_name }} {{prescription.doctor.last_name }}</td>
+                                                                            <td>{{prescription.diagnose }}</td>
+                                                                            <td>{{prescription.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}</td>
+                                                                            <td>
+                                                                                <span  ng-show="prescription.payment_type == 1">Trả trước</span>
+                                                                                <span  ng-show="prescription.payment_type == 2">Trả sau</span>
+                                                                                <span  ng-hide="prescription.payment_type">Chưa thanh toán</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span class="label label-info" ng-show="prescription.status == 1">Chờ xác nhận</span>
+                                                                                <span class="label label-warning" ng-show="prescription.status == 2">Mới tạo</span>
+                                                                                <span class="label label-success" ng-show="prescription.status == 3">Xác nhận thanh toán</span>
+                                                                                <span class="label label-success" ng-show="prescription.status == 4 ">Xác nhận thanh toán</span>
+                                                                                <span class="label label-waiting" ng-show="prescription.status == 5 ">Chờ giao hàng</span>
+                                                                                <span class="label label-primary" ng-show="prescription.status == 6 ">Hoàn thành</span>
+                                                                                <span class="label label-danger" ng-show="prescription.status == 7">Hủy</span>
+                                                                                <span class="label label-primary" ng-show="prescription.status == 8 ">Đã Hoàn tiền</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span>{{ prescription.order_code}}</span>
+                                                                                <span ng-hide=" prescription.order_code">Chưa có mã đơn hàng</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span ng-show="prescription.order_status == 'draft'">Chưa thu tiền</span>
+                                                                                <span ng-show="prescription.order_status == 'processing'">Đã thu tiền</span>
+                                                                                <span ng-show="prescription.order_status == 'pending'">Đã xuất kho</span>
+                                                                                <span ng-show="prescription.order_status == 'on-hold'">Tạm giữ</span>
+                                                                                <span ng-show="prescription.order_status == 'completed'">Khách đã nhận</span>
+                                                                                <span ng-show="prescription.order_status == 'shipped'">Đã chuyển hàng</span>
+                                                                                <span ng-show="prescription.order_status == 'canceled'">Đã huỷ</span>
+                                                                                <span ng-show="prescription.order_status == 'refunded'">Đã hoàn tiền</span>
+                                                                                <span ng-show="prescription.order_status == 'return-to-pha'">Đã hoàn kho</span>
+                                                                                <span ng-show="prescription.order_status == 'deleted'">Đã xoá</span>
+                                                                                <span ng-show="!prescription.order_status">Chưa có trạng thái</span>       
+                                                                            </td>
+                                                                            <td>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(prescription)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                </a>
+                                                                                <!--<a href="" class="active" ui-toggle-class="" ng-click="Edit(prescription)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>-->
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="Edit(prescription)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>
+                                                                                <a href="javascript:void(0)" class="active" ui-toggle-class="" ng-hide="true" ng-click="Delete(prescription)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" ng-show="pages.length > 1">
+                                                                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+                                                                        <ul class="pagination">
+                                                                            <li  class="paginate_button previous " ng-class="{'disabled':current_page == 1}" ng-click="PreviousPage()" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+                                                                                <a> << </a>
+                                                                            </li>
+                                                                            <li ng-repeat="page in pages" class="paginate_button" ng-click="SetPage(page)"  ng-class="{'active':page == current_page}" aria-controls="DataTables_Table_0" tabindex="0">
+                                                                                <a>{{ page }}</a>
+                                                                            </li>
+                                                                            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':current_page == total_page}" ng-click="NextPage()" tabindex="0" id="DataTables_Table_0_next">
+                                                                                <a> >></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br/><br/><br/>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <footer class="panel-footer no-border">
+        <ul class="pagination">
+            <li ng-repeat="page in [] | range:paging.totalpage" class="{{paging.curpage==page?'active':''}}">
+               <span ng-click="pagingSearch(page, searchvalue)">{{ page + 1 }}</span>
+            </li>
+        </ul>
+    </footer>
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+
+<script type="text/javascript">
+    $(function(){
+        $('[data-rel="select2"]').select2();
+    })
+</script>

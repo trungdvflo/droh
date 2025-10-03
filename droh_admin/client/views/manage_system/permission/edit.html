@@ -1,0 +1,41 @@
+<form name="myForm">
+    <br />
+    <div class="form-group col-md-6">
+        <label>Từ khóa:</label>
+        <input type="text" class="form-control rounded" ng-model="item.alias" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6">
+        <label>Tên:</label>
+        <input type="text" class="form-control rounded" ng-model="item.name" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="clearfix" ></div>
+    <div class="form-group col-md-6">
+        <label>Đường dẫn:</label>
+        <input type="text" class="form-control rounded" ng-model="item.route" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6">
+        <label>Phương thức:</label>
+        <select style="width:100%" required class="form-control rounded full-width permission-method"></select>
+    </div>
+    <div class="form-group col-md-6">
+        <label>Mô tả:</label>
+        <input type="text" class="form-control rounded" ng-model="item.description" placeholder=""
+            required ng-trim="true" />
+    </div>
+    <div class="form-group col-md-6">
+        <label>Hiển thị trên giao diện:</label>
+        <label class="i-switch m-t-xs text-left">
+            <input type="checkbox" ng-model="item.show" ng-checked="item.show" ng-true-value="1" ng-false-value="0" />
+            <i></i>
+        </label>
+    </div>
+    <div class="clearfix" ></div>
+    <div class="text-right col-md-12">
+        <a class="btn btn-default rounded" ng-href="/#!/permissions">back</a>
+        <button class="btn btn-success rounded " ng-disabled="myForm.$invalid" ng-click="update()" >Cập nhật</button>
+    </div>
+    <div class="clearfix" ></div>
+</form>

@@ -1,0 +1,21 @@
+<h5>Tổng báo cáo nạp trừ Tiền từ ngày {{ dateFrom }} đến ngày {{ dateTo }}</h5>
+<div class="table-responsive  table-bordered">
+    <table class="table table-striped">
+        <thead>
+            <tr style="background-color: #daf7da">
+                <th style="min-width: 80px;" class="text-center">Tổng số hoá đơn</th>
+                <th style="min-width: 80px;" class="text-center">Tiền rút</th>
+                <th style="min-width: 80px;" class="text-center">Chiết khấu</th>
+                <th style="min-width: 80px;" class="text-center">Tiền KH nhận (chuyển/trả)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">{{report.totalInvoice}}</td>
+                <td class="text-center">{{ (report.totalCredit || 0) | currency : '' : 0 }}</td>
+                <td class="text-center">{{ (report.totalKeepMoney || 0) | currency : '' : 0 }}</td>
+                <td class="text-center">{{ (report.totalReturnMoney || 0) | currency : '' : 0 }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,51 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết log</h4>
+    </div>
+    <div class="modal-body">
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>Vào lúc:</h5>
+            <span>
+                {{ item.timestamp | date :
+                            'dd/MM/yyyy
+                            hh:mm a' }}
+            </span>
+        </div>
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>Loại:</h5>
+            <span>{{ item.meta.type }}</span>
+        </div>
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>Level:</h5>
+            <span>{{ item.level }}</span>
+        </div>
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>Hàm:</h5>
+            <span>{{ item.meta.function }}</span>
+        </div>
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>File & Dòng:</h5>
+            <span>{{ item.meta.file }}</span>
+        </div>
+        <div class="col-md-12 col-xs-12 form-group">
+            <h5>Nội dung:</h5>
+            <span>{{ item.message }}</span>
+        </div>
+        <div class="col-md-12 col-xs-12 form-group">
+            <h5>Nội dung (thêm):</h5>
+            <span>{{ item.meta.data }}</span>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Đóng</button>
+    </div>
+
+
+    <style>
+    </style>
+</div>

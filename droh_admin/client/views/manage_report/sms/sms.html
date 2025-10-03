@@ -1,0 +1,121 @@
+<div class="col-xs-12" ng-init="init()" ng-controller="SMSReportController">
+    <div class="panel panel-default col-8">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nhà cung cấp</h5>
+                    <select class="form-control" ng-model="selectedProvider"
+                        ng-options="item.key as item.name for item in providers"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Trạng thái SMS</h5>
+                    <select class="form-control" ng-model="selectedStatus"
+                        ng-options="item.key as item.name for item in status"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Trạng thái OTP</h5>
+                    <select class="form-control" ng-model="selectedStatusOTP"
+                        ng-options="item.key as item.name for item in status_otps"></select>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="pull-left" ng-show="from && to">
+                <h5>Báo cáo SMS&nbsp; Từ ngày {{ from }} - Đến ngày {{ to }}</h5>
+            </div>
+            <table class="table table-bordered table-striped b-t b-light">
+                <thead>
+                    <th>#</th>
+                    <th>Nhà cung cấp</th>
+                    <th>Trạng thái</th>
+                    <th>Số Lượng</th>
+                    <th style="width: 3%;">
+                        <button class="btn btn-success" ng-click="ExportUtilSMS('excel')">
+                            <i class="fas fa-file-excel"></i>
+                        </button>
+                        <!-- <button class="btn btn-success" ng-show="false" ng-click="ExportUitl('pdf')">
+                            <i class="far fa-file-pdf"></i>
+                        </button> -->
+                    </th>
+                </thead>
+                <tbody>
+                    <tr ng-if="smses.length === 0"><td colspan="5" class="text-center"><h5>Không có dữ liệu</h5></td></tr>
+                    <tr ng-if="smses.length !== 0" ng-repeat="item in smses">
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <span>{{item.provider | PROVIDER_VI}}</span>
+                        </td>
+                        <td>
+                            <span>{{item.status | SMS_STATUS}}</span>
+                        </td>
+                        <td>{{ item.amount }}</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="pull-right btn btn-primary" ng-click="SmsLoadMore()">Tải thêm</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="pull-left" ng-show="from && to">
+                <h5>Báo cáo Voice Otp&nbsp; Từ ngày {{ from }} - Đến ngày {{ to }}</h5>
+            </div>
+            <table class="table table-bordered table-striped b-t b-light">
+                <thead>
+                    <th>#</th>
+                    <th>Nhà cung cấp</th>
+                    <th>Trạng thái</th>
+                    <th>Số lượng</th>
+                    <th style="width: 3%;">
+                        <button class="btn btn-success" ng-click="ExportUtilVoiceOtp('excel')">
+                            <i class="fas fa-file-excel"></i>
+                        </button>
+                        <!-- <button class="btn btn-success" ng-show="false" ng-click="ExportUitl('pdf')">
+                            <i class="far fa-file-pdf"></i>
+                        </button> -->
+                    </th>
+                </thead>
+                <tbody>
+                    <tr ng-if="voice_otps.length === 0"><td colspan="5" class="text-center"><h5>Không có dữ liệu</h5></td></tr>
+                    <tr ng-if="voice_otps.length !== 0" ng-repeat="item in voice_otps">
+                        <td>{{ $index + 1 }}</td>
+                        <td><span>{{item.provider | PROVIDER_VI}}</span></td>
+                        <td>{{item.status | VOICE_OTP_STATUS}}</td>
+                        <td>{{ item.ammount }}</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="pull-right btn btn-primary" ng-click="VoiceOtpLoadMore()">Tải thêm</button>
+        </div>
+    </div>
+   
+</div>

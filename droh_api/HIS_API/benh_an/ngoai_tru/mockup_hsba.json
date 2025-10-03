@@ -1,0 +1,220 @@
+{
+  "hoi_benh": {
+    "bac_si": "",
+    "cn_moi_nhat": "",
+    "ly_do": "",
+    "benh_su": "",
+    "ts_ban_than": "",
+    "ts_gia_dinh": "",
+    "ghi_chu": ""
+  },
+  "kham_benh": {
+    "mach": "",
+    "huyet_ap": "",
+    "nhiet_do": "",
+    "can_nang": "",
+    "chieu_cao": "",
+    "nhip_tho": "",
+    "toan_than": "",
+    "tong_quat": {
+      "tim_mach": {
+        "trang_thai": "",
+        "mo_ta_trieu_chung": ""
+      },
+      "ho_hap": {
+        "trang_thai": "",
+        "mo_ta_trieu_chung": ""
+      },
+      "tieu_hoa": {
+        "trang_thai": "",
+        "mo_ta_trieu_chung": ""
+      },
+      "than_kinh": {
+        "trang_thai": "",
+        "mo_ta_trieu_chung": ""
+      },
+      "co_quan_khac": {
+        "trang_thai": "",
+        "mo_ta_trieu_chung": ""
+      },
+      "chuan_doan": {
+        "so_bo": "",
+        "dt_ngoai_tru_from": "",
+        "dt_ngoai_tru_to": "",
+        "da_xu_ly": ""
+      }
+    },
+    "mat": {
+      "le_dao": {
+        "trai": "",
+        "phai": ""
+      },
+      "mi_mat": {
+        "trai": "",
+        "phai": ""
+      },
+      "ket_mac": {
+        "trai": "",
+        "phai": ""
+      },
+      "tinh_hinh": {
+        "trai": "",
+        "phai": ""
+      },
+      "mat_hot": {
+        "trai": "",
+        "phai": ""
+      },
+      "giac_mac": {
+        "trai": "",
+        "phai": ""
+      },
+      "cung_mac": {
+        "trai": "",
+        "phai": ""
+      },
+      "tien_phong": {
+        "trai": "",
+        "phai": ""
+      },
+      "mong_mat": {
+        "trai": "",
+        "phai": ""
+      },
+      "dong_tu": {
+        "trai": "",
+        "phai": ""
+      },
+      "phan_xa": {
+        "trai": "",
+        "phai": ""
+      },
+      "thuy_tinh_the": {
+        "trai": "",
+        "phai": ""
+      },
+      "thuy_tinh_dich": {
+        "trai": "",
+        "phai": ""
+      },
+      "soi_anh_dong_tu": {
+        "trai": "",
+        "phai": ""
+      },
+      "tinh_hinh_nhan_cau": {
+        "trai": "",
+        "phai": ""
+      },
+      "ho_mat": {
+        "trai": "",
+        "phai": ""
+      },
+      "day_mat": {
+        "trai": "",
+        "phai": ""
+      },
+      "chuan_doan": {
+        "so_bo": "",
+        "ten_icd": "",
+        "xn_de_nghi": "",
+        "chi_dinh": ""
+      }
+    },
+    "rang_ham_mat": {
+      "benh_chuyen_khoa": "",
+      "tom_tat_benh": "",
+      "chuan_doan": "",
+      "xu_ly_tuyen_duoi": "",
+      "dt_ngoai_tru_from": "",
+      "dt_ngoai_tru_to": ""
+    },
+    "tai_mui_hong": {
+      "mang_nhi": {
+        "trai": "",
+        "phai": ""
+      },
+      "mui": {
+        "truoc": "",
+        "sau": ""
+      },
+      "thanh_quan": "",
+      "hong": "",
+      "co_nghieng": {
+        "trai": "",
+        "phai": ""
+      },
+      "chuan_doan": "",
+      "xn_de_nghi": {
+        "ten_xn": "",
+        "xu_tri": ""
+      },
+      "dt_ngoai_tru_from": "",
+      "dt_ngoai_tru_to": ""
+    }
+  },
+  "tong_ket": {
+    "tong_quat": {
+      "chuan_doan": {
+        "benh_chinh": ""
+      },
+      "xn_de_nghi": {
+        "ten_xn": "",
+        "xu_tri": ""
+      },
+      "tom_tat": {
+        "lam_sang": "",
+        "kq_can_lam_sang": "",
+        "pp_dieu_tri": "",
+        "tt_ra_vien": "",
+        "huong_dieu_tri": ""
+      }
+    },
+    "mat": {
+      "chuan_doan": "",
+      "pp_dieu_tri": "",
+      "dt_ngoai_tru_from": "",
+      "dt_ngoai_tru_to": "",
+      "phau_thuat": {
+        "bs_phau_thuat": "",
+        "bs_gay_me": ""
+      }
+    },
+    "rang_ham_mat": {
+      "benh_ly": "",
+      "ket_qua": "",
+      "pp_dieu_tri": "",
+      "tinh_trang_ra_vien": "",
+      "huong_dieu_tri": "",
+      "chuan_doan_ra_vien": "",
+      "xn_de_nghi": {
+        "ten_xn": "",
+        "xu_tri": ""
+      }
+    },
+    "tai_mui_hong": {
+      "tt_toan_than": {
+        "benh_ly": "",
+        "kq_can_lam_san": ""
+      },
+      "tt_tai_cho": "",
+      "chuan_doan_ra_vien": {
+        "ma_icd": "",
+        "ten_icd": ""
+      },
+      "tl_benh": "",
+      "pp_dieu_tri": "",
+      "huong_dieu_tri": ""
+    },
+    "tt_tong_hop": {
+      "x_quang": "",
+      "scan": "",
+      "sieu_am": "",
+      "xet_nghiem": "",
+      "khac_ten_loai": "",
+      "khac_so_to": "",
+      "toan_bo_hs": "",
+      "nguoi_giao_hs": "",
+      "nguoi_nhan_hs": ""
+    }
+  }
+}

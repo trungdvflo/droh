@@ -1,0 +1,44 @@
+Quản ly người dùng - user_managerment
+-  khách hàng - patient_managerment 
+-  Admin  - admin_managerment
+-  Nhân vien - staff_managerment
+-  Bác sĩ - doctor_managerment
+Hiễn thi câu hỏi - question_managerment
+Quản lý dịch vụ - service_managerment
+  - Quản lý dich vụ  - health_service_mangerment
+  - Quản lý dđăng kí dich vụ - order_service_managerment. 
+Quản lý dđăng kí khám của bệnh nhân - appointment_managerment
+Quản lý dđăng kí khám tại nhà schedule_managerment
+Quản lý cuộc gọi - call_history_managrment
+Quản lý toa thuốc - prescription_managerment
+Quản lý cận lâm sàn - paraclinical_managerment
+Quản lý top up - oh_managerment
+	- top up web -- topup_web
+	- top up oh card -- buy_oh_card
+	- Quản lý the oh -- oh_card_managerment 
+Quản lý báo cáo - report_managerment
+  - Báo cáo người dùng -- report user_managerment
+  - Báo cáo dịch vu --  report_service_managerment
+  - Báo cáo doanh thu -- report_money_managerment
+Quản lý Khuyen mai - promotion_managerment
+ - Mã khuyến mãi - promotion_code_managerment
+Quản lý category - category_managerment	
+ - Quản lý chuyên  - speciality_managerment
+ - Quản lý chức danh bác sĩ - doctor_title_managerment
+ - Quản lý tin tức app - news_app_managerment
+Hổ trợ y tê - support_medical
+ - Quản ly ICD - icd_managerment
+ - Quản ly trieu chứng - sympton_managerment	
+Quản lý hệ thống -- system_managerment
+- Thông tin công ty - company_info
+- Quản lý nhóm người dùng - group_usermanagerment
+- Quản lý tỉ lệ - rate_managerment
+- Quản lý thông báo app - notification_managerment
+- Phân Quyên - permission_access
+- Group_permission -- group_permission_managerment 
+- manage_error_code -- error_code_managerment	 
+- Quản lý version -- version_managerment
+- Quản lý permission -- permission_managerment
+
+
+ 

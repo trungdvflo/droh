@@ -1,0 +1,56 @@
+<form name="userForm" ng-model="userForm" ng-init="init()">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="close()" aria-hidden="true">
+                &times;
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Xác nhận thông tin đăng ký</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <br>
+                    <h5>Tổng dịch vụ {{ countPara }},Tổng tiền: {{ total }} </h5>
+                    <br>
+                    <table class="table text-left table-borderless">
+                      <tbody>
+                        <tr>
+                            <th scope="row">Ngày lấy máu</th>
+                            <td>{{appoint_date | date:'yyyy-MM-dd' }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Thời gian</th>
+                            <td>{{pickup_time.time}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Địa chỉ lấy máu</th>
+                            <td>{{pickup_location.address}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Bệnh nhân:</th>
+                            <td>{{selectedProfile.name}}<br>
+                                <span style="color: gray;opacity: 0.7">{{selectedProfile.phone}}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Dịch vụ:</th>
+                            <td>{{selectedHealthService.title}}<br>
+                                <span style="color: gray;opacity: 0.7">{{selectedHealthService.code}}</span>
+                            </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="clearfix"></div>
+            <button type="submit" ng-disabled='isClicked' class="btn btn-primary" ng-click="createOrder()">
+                <i class="icon icon-pencil"></i>
+                </i>Xác nhận</button>
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+    </div>
+</form>

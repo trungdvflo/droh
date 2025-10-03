@@ -1,0 +1,1403 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Dr.OH API
+  license:
+    name: Dr.OH
+  contact:
+    email: 'khang.tm@onehealth.vn'
+servers:
+  - url: https://dev-mobile.droh.co/droh-api
+paths:
+  # THANH TOÁN NGOẠI TRÚ
+  /his_api/collect_pay/patient_info/{patientCode}:
+    get:
+      summary: Lấy danh sách hoá đơn ngoại trú
+      operationId: getPaymentList
+      tags:
+        - ThuHoNgoaiTru
+      parameters:
+        - name: patientCode
+          in: path
+          description: mã code bệnh nhân
+          example: 380202
+          required: true
+          schema:
+            type: number
+        - name: oh_token
+          in: header
+          description: authenticate for request
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      patient_info:
+                        type: object
+                        properties:
+                          patient_code:
+                            type: string
+                            example: 380202
+                          relative_name:
+                            type: string
+                            example: a Trai
+                          person_id:
+                            type: number
+                            example: 44047946
+                          name:
+                            type: string
+                            example: Lưu Hoàng Anh
+                          gender:
+                            type: string
+                            enum: [female, male]
+                            example: female
+                          date_of_birth:
+                            type: string
+                            example: 1989-10-07
+                          phone_number:
+                            type: string
+                            example: 0354562052
+                          full_address:
+                            type: string
+                            example: 13/253C LÊ ĐỨC THỌ, Phường 15, Quận Gò Vấp, Thành phố Hồ Chí Minh
+                      summary:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            ticket_id:
+                              type: string
+                              example: 43926054
+                            total_price:
+                              type: number
+                              example: 1000000
+                            group_detail:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  name:
+                                    type: string
+                                    example: CT
+                                  total_amount:
+                                    type: number
+                                    example: 1000000
+                                  items:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        ticket_id:
+                                          type: number
+                                          example: 43926054
+                                        ticket_item_id:
+                                          type: number
+                                          example: 43923225
+                                        insurance_name:
+                                          type: string
+                                          example: viêm dạ dày
+                                        item_id:
+                                          type: number
+                                          example: 10012
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+  /his_api/collect_pay/patient_info/payment_service:
+    post:
+      summary: Thanh toán ngoại trú
+      operationId: payForService
+      tags:
+        - ThuHoNgoaiTru
+      parameters:
+        - name: oh_token
+          in: header
+          description: authenticate for request
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                one_health_msg:
+                  type: object
+                  properties:
+                    patient_code:
+                      type: number
+                      example: 380715
+                    ticket_id:
+                      type: number
+                      example: 43926054
+                    hospital_source:
+                      type: string
+                      example: hong_duc
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                        example: 5d843d83a74ae460ef059f58
+                      seq:
+                        type: number
+                        example: 26538
+                      code:
+                        type: number
+                        example: INV25026538
+                      cashType:
+                        type: string
+                        example: out
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+
+  # TẠM ỨNG NỘI TRÚ
+  /his_api/collect_pay/treatment_info/{patientCode}:
+    get:
+      summary: Lấy danh sách nội trú
+      operationId: getTreatmentList
+      tags:
+        - ThuHoNoiTru
+      parameters:
+        - name: patientCode
+          in: path
+          description: mã code bệnh nhân
+          example: 380202
+          required: true
+          schema:
+            type: number
+        - name: oh_token
+          in: header
+          description: authenticate for request
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      patient_info:
+                        type: object
+                        properties:
+                          patient_code:
+                            type: string
+                            example: 380202
+                          relative_name:
+                            type: string
+                            example: a Trai
+                          person_id:
+                            type: number
+                            example: 44047946
+                          name:
+                            type: string
+                            example: Lưu Hoàng Anh
+                          gender:
+                            type: string
+                            enum: [female, male]
+                            example: female
+                          date_of_birth:
+                            type: string
+                            example: 1989-10-07
+                          phone_number:
+                            type: string
+                            example: 0354562052
+                          full_address:
+                            type: string
+                            example: 13/253C LÊ ĐỨC THỌ, Phường 15, Quận Gò Vấp, Thành phố Hồ Chí Minh
+                      treatment_list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            check_in_date:
+                              type: string
+                              example: 2019-07-21T18:30:00.000Z
+                            check_out_date:
+                              type: string
+                              example: 0000-00-00 00:00:00
+                            invoice_code:
+                              type: string
+                              example: null
+                            check_in_out_hospital_record_id:
+                              type: number
+                              example: 43867379
+                            pay_payment_account_id:
+                              type: number
+                              example: 43897352
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+  /his_api/collect_pay/treatment_info/payment_tamung:
+    post:
+      summary: Thanh toán nội trú
+      operationId: payForTreatment
+      tags:
+        - ThuHoNoiTru
+      parameters:
+        - name: oh_token
+          in: header
+          description: authenticate for request
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                one_health_msg:
+                  type: object
+                  properties:
+                    patient_code:
+                      type: number
+                      example: 380715
+                    check_in_out_hospital_record_id:
+                      type: number
+                      example: 43867379
+                    amount:
+                      type: number
+                      example: 100000
+                    hospital_source:
+                      type: string
+                      example: hong_duc
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                        example: 5d843d83a74ae460ef059f58
+                      seq:
+                        type: number
+                        example: 26538
+                      code:
+                        type: number
+                        example: INV25026538
+                      cashType:
+                        type: string
+                        example: out
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+
+  # THANH TOÁN XUẤT VIỆN
+  /his_api/collect_pay/payment_service/find_treatment_service:
+    post:
+      summary: Chi tiết dịch vụ đã sử dụng khi nhập viện
+      operationId: treatmentServiceDetail
+      tags:
+        - ThanhToanXuatVien
+      parameters:
+        - name: oh_token
+          in: header
+          description: authenticate for request
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                one_health_msg:
+                  type: object
+                  properties:
+                    patientId:
+                      type: number
+                      example: 27942244
+                    checkInOutRecordId:
+                      type: number
+                      example: 43867379
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      pay_receipt:
+                        type: object
+                        properties:
+                          vien_phi_ky_nay:
+                            type: number
+                          phai_thu:
+                            type: number
+                          phai_tra:
+                            type: number
+                          total_service_price:
+                            type: number
+                      invoice:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            pay_payment_account_id:
+                              type: number
+                            pay_receipt_id:
+                              type: number
+                            created_time:
+                              type: number
+                            invoice_code:
+                              type: string
+                            phai_thu:
+                              type: number
+                            phai_tra:
+                              type: number
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+  /his_api/collect_pay/payment_service/pay_for_treatment_service:
+    post:
+      summary: Thanh toán xuất viện
+      operationId: payForTreatmentService
+      tags:
+        - ThanhToanXuatVien
+      parameters:
+        - name: oh_token
+          in: header
+          description: authenticate for request
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                one_health_msg:
+                  type: object
+                  properties:
+                    check_in_out_hospital_record_id:
+                      type: number
+                      example: 43867379
+                    patient_id:
+                      type: number
+                      example: 27942244
+                    patient_info:
+                      type: object
+                    hospital_source:
+                      type: string
+                      example: hong_duc
+                    note:
+                      type: string
+                      example: 'droh thu hộ'
+                    pay_receipt:
+                      type: object
+                      properties:
+                        vien_phi_ky_nay:
+                          type: number
+                        phai_thu:
+                          type: number
+                        phai_tra:
+                          type: number
+                        total_service_price:
+                          type: number
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                        example: 5d843d83a74ae460ef059f58
+                      seq:
+                        type: number
+                        example: 26538
+                      code:
+                        type: number
+                        example: INV25026538
+                      cashType:
+                        type: string
+                        example: out
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+
+  # THU HỘ TOA THUỐC
+  /his_api/collect_pay/pres_list/{patientCode}:
+    get:
+      summary: Lấy danh sách toa thuốc theo mã code bệnh nhân
+      operationId: getPrescriptionList
+      tags:
+        - ThuHoToaThuoc
+      parameters:
+        - name: patientCode
+          in: path
+          description: mã code bệnh nhân
+          example: 380202
+          required: true
+          schema:
+            type: number
+        # - name: oh_token
+        #   in: header
+        #   description: authenticate for request
+        #   required: true
+        #   schema:
+        #     type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      patient_info:
+                        type: object
+                        properties:
+                          patient_code:
+                            type: string
+                            example: 380202
+                          relative_name:
+                            type: string
+                            example: a Trai
+                          relative_number:
+                            type: string
+                            example: 3235946
+                          person_id:
+                            type: number
+                            example: 44047946
+                          name:
+                            type: string
+                            example: Lưu Hoàng Anh
+                          gender:
+                            type: string
+                            enum: [female, male]
+                            example: female
+                          date_of_birth:
+                            type: string
+                            example: 1989-10-07
+                          phone_number:
+                            type: string
+                            example: 0354562052
+                          full_address:
+                            type: string
+                            example: 13/253C LÊ ĐỨC THỌ, Phường 15, Quận Gò Vấp, Thành phố Hồ Chí Minh
+                      pres_list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            prescription_id:
+                              type: number
+                              example: 43885143
+                            ticket_id:
+                              type: number
+                              example: 43881998
+                            medical_record_id:
+                              type: number
+                              example: 43882000
+                            doctor_id:
+                              type: number
+                              example: 1113763
+                            doctor_name:
+                              type: string
+                              example: Bs. Nguyễn Thị Châu Giang
+                            date:
+                              type: string
+                              example: 2019-04-18
+                            input_date:
+                              type: string
+                              example: 2019-04-18T08:24:19.000Z
+                            diagnosis:
+                              type: string
+                              example: viêm da do lười tắm
+                            total_price:
+                              type: number
+                              example: 953000
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+  /his_api/collect_pay/pres_detail:
+    post:
+      summary: Lấy chi tiết toa thuốc
+      operationId: getPrescriptionDetail
+      tags:
+        - ThuHoToaThuoc
+      parameters:
+        # - name: oh_token
+        #   in: header
+        #   description: authenticate for request
+        #   required: true
+        #   schema:
+        #     type: string
+      requestBody:
+        description: Gửi nguyên object pres_list item từ api search danh sách toa thuốc
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                one_health_msg:
+                  type: object
+                  description: gửi nguyên object pres_list item từ api search danh sách toa thuốc
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      insurance:
+                        type: object
+                        properties:
+                          insurance_code:
+                            type: string
+                            example: DN-4-79-79-165-95357
+                      drugs:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            prescription_item_id:
+                              type: number
+                              example: 43885144
+                            prescription_id:
+                              type: number
+                              example: 43885143
+                            medicine_id:
+                              type: number
+                              example: 4382307
+                            time:
+                              type: number
+                              example: 5
+                            quantity_num:
+                              type: number
+                              example: 15
+                            morning:
+                              type: string
+                              example: 1
+                            noon:
+                              type: string
+                              example: 1
+                            afternoon:
+                              type: string
+                              example: 1
+                            evening:
+                              type: string
+                              example: ''
+                            paid:
+                              type: number
+                              example: 0
+                            bhyt_pay_percent:
+                              type: number
+                              example: 100
+                            drug_name:
+                              type: string
+                              example: Acabrose tab 50mg
+                            original_names:
+                              type: string
+                              example: Acarbose
+                            price_bv:
+                              type: number
+                              example: 60000
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+  /his_api/collect_pay/pay_for_prescription:
+    post:
+      summary: Thực hiện thanh toán thu hộ toa thuốc
+      operationId: payForPrescription
+      tags:
+        - ThuHoToaThuoc
+      parameters:
+        - name: oh_token
+          in: header
+          description: authenticate for request
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: patient_info => Gửi nguyên object field patient_info trong api lấy danh sách toa thuốc, pres_data => Gửi nguyên object pres_list item từ api search danh sách toa thuốc, drug_list => Gửi nguyên array drugs trả về từ api chi tiết toa thuốc
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                one_health_msg:
+                  type: object
+                  properties:
+                    hospital_source:
+                      type: string
+                    patient_info:
+                      type: object
+                    pres_data:
+                      type: object
+                    drug_list:
+                      type: array
+                      items:
+                        type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                        example: 5d6f3552e2344c74c9c2478e
+                      seq:
+                        type: number
+                        example: 25921
+                      code:
+                        type: string
+                        example: INV80025921
+                      creator:
+                        type: string
+                        example: 5beef7cca246de19ac8fb50a
+                      user:
+                        type: string
+                        example: 5beef7cca246de19ac8fb50a
+                      cashType:
+                        type: string
+                        enum: [in, out]
+                        example: out
+                      invoiceType:
+                        type: string
+                        example: his_thuho_toathuoc
+                      created_time:
+                        type: string
+                        example: 2019-09-04T03:53:54.669Z
+                      payment:
+                        type: string
+                        enum: [prepay, postpaid]
+                        example: prepay
+                      status:
+                        type: string
+                        enum: [new, paid, cancel]
+                        example: paid
+                      totalMoney:
+                        type: number
+                        example: 953000
+                      originMoney:
+                        type: number
+                        example: 953000
+                      totalCredit:
+                        type: number
+                        example: 953000
+                      originCredit:
+                        type: number
+                        example: 953000
+        '500':
+          description: Lỗi hệ thống
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: Error
+                      status:
+                        type: integer
+                        example: 500
+                      description:
+                        type: string
+                        example: Miêu tả lỗi
+                      statusCode:
+                        type: string
+                        example: 500
+
+  # HỒ SƠ BỆNH ÁN
+  /his_api/benh_an/ngoai_tru/list_by_id/{patientId}:
+    get:
+      description: Lấy danh sách hsba ngoại trú
+      tags:
+        - Ho_So_Benh_An
+      parameters:
+        - name: patientId
+          in: path
+          description: Id bệnh nhân
+          example: 16487846
+          required: true
+          schema:
+            type: number
+        - name: oh_token
+          in: header
+          schema:
+            type: string
+          required: true
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjVkYWZiYjZlZTY3YTNiNjg4NTE4N2RkOSIsImlhdCI6MTU3MTc5Nzg3MH0.SJRJLA2uPJFrVN48-_YpY_O73qEe1JFwhGimTZt59qU
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        patient_emr_id:
+                          type: number
+                        medical_record_id:
+                          type: number
+                        department_id:
+                          type: number
+                        emr_detail_id:
+                          type: number
+                        emr_template_id:
+                          type: number
+                        create_date:
+                          type: string
+                        vi_name:
+                          type: string
+                        emr_class_name:
+                          type: string
+                        diagnosis:
+                          type: string
+  /his_api/benh_an/ngoai_tru/detail/{patientId}:
+    get:
+      description: Chi tiết hsba
+      tags:
+        - Ho_So_Benh_An
+      parameters:
+        - name: patientId
+          in: path
+          description: Id bệnh nhân
+          example: 16487846
+          required: true
+          schema:
+            type: number
+        - name: emr_template_id
+          in: query
+          schema:
+            type: string
+          required: true
+          example: '11'
+        - name: emr_class_name
+          in: query
+          schema:
+            type: string
+          required: true
+          example: OutTaiMuiHongEmr
+        - name: emr_detail_id
+          in: query
+          schema:
+            type: string
+          required: true
+          example: '43938248'
+        - name: medical_record_id
+          in: query
+          schema:
+            type: string
+          required: true
+          example: '43937792'
+        - name: patient_emr_id
+          in: query
+          schema:
+            type: string
+          required: true
+          example: '43938357'
+        - name: oh_token
+          in: header
+          schema:
+            type: string
+          required: true
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjVkYWZiYjZlZTY3YTNiNjg4NTE4N2RkOSIsImlhdCI6MTU3MTc5Nzg3MH0.SJRJLA2uPJFrVN48-_YpY_O73qEe1JFwhGimTZt59qU
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      hoi_benh:
+                        type: object
+                        properties:
+                          bac_si:
+                            type: string
+                          cn_moi_nhat:
+                            type: string
+                          ly_do:
+                            type: string
+                          benh_su:
+                            type: string
+                          ts_ban_than:
+                            type: string
+                          ts_gia_dinh:
+                            type: string
+                          ghi_chu:
+                            type: string
+                      kham_benh:
+                        type: object
+                        properties:
+                          mach:
+                            type: string
+                          huyet_ap:
+                            type: string
+                          nhiet_do:
+                            type: string
+                          can_nang:
+                            type: string
+                          chieu_cao:
+                            type: string
+                          nhip_tho:
+                            type: string
+                          toan_than:
+                            type: string
+                          tong_quat:
+                            type: object
+                          mat:
+                            type: object
+                          rang_ham_mat:
+                            type: object
+                          tai_mui_hong:
+                            type: object
+                      tong_ket:
+                        type: object
+                        properties:
+                          tt_tong_hop:
+                            type: object
+                            properties:
+                              x_quang:
+                                type: string
+                              scan:
+                                type: string
+                              sieu_am:
+                                type: string
+                              xet_nghiem:
+                                type: string
+                              khac_ten_loai:
+                                type: string
+                              khac_so_to:
+                                type: string
+                              toan_bo_hs:
+                                type: string
+                              nguoi_giao_hs:
+                                type: string
+                              nguoi_nhan_hs:
+                                type: string
+                              tong_quat:
+                                type: object
+                              mat:
+                                type: object
+                              rang_ham_mat:
+                                type: object
+                              tai_mui_hong:
+                                type: object
+  /his_api/benh_an/ngoai_tru/class_types:
+    get:
+      description: Danh sách loại hsba
+      tags:
+        - Ho_So_Benh_An
+      parameters:
+        - name: oh_token
+          in: header
+          schema:
+            type: string
+          required: true
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjVkYWZiYjZlZTY3YTNiNjg4NTE4N2RkOSIsImlhdCI6MTU3MTc5Nzg3MH0.SJRJLA2uPJFrVN48-_YpY_O73qEe1JFwhGimTZt59qU
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        key:
+                          type: string
+                        value:
+                          type: string
+  
+  /api/promotion/v2/list-available:
+    get:
+      summary: Lấy list danh sách khuyến mãi đang có theo loại dịch vụ
+      tags:
+        - Gọi Đặt Khám
+      parameters:
+        - in: query
+          name: orderType
+          schema:
+            type: string
+          description: enum [video_call_schedule]
+          required: true
+        - in: query
+          name: page
+          schema:
+            type: integer
+          description: page number
+        - in: header
+          name: oh_token
+          schema:
+            type: string
+          required: true
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjVkYWZiYjZlZTY3YTNiNjg4NTE4N2RkOSIsImlhdCI6MTU3MTc5Nzg3MH0.SJRJLA2uPJFrVN48-_YpY_O73qEe1JFwhGimTZt59qU
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id:
+                          type: string
+                        promotionCode:
+                          type: string
+                        expire:
+                          type: date
+                        created_time:
+                          type: date
+                        exchangeId:
+                          type: string
+                        promotion:
+                          type: object
+                          properties:
+                            _id:
+                              type: string
+                            title:
+                              type: string
+                            serviceType:
+                              type: string
+                            discount:
+                              type: integer
+                            payment:
+                              type: string
+                            image:
+                              type: object
+                              properties:
+                                url:
+                                  type: string
+  /api/promotion/v2/search:
+    get:
+      summary: Tìm kiếm thông tin khuyến mãi theo mã code
+      tags:
+        - Gọi Đặt Khám
+      parameters:
+        - in: query
+          name: ordertype
+          schema:
+            type: string
+          description: enum [video_call_schedule]
+          required: true
+        - in: query
+          name: code
+          schema:
+            type: string
+          description: promotion code (kmkhang100)
+          required: true
+        - in: header
+          name: oh_token
+          schema:
+            type: string
+          required: true
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjVkYWZiYjZlZTY3YTNiNjg4NTE4N2RkOSIsImlhdCI6MTU3MTc5Nzg3MH0.SJRJLA2uPJFrVN48-_YpY_O73qEe1JFwhGimTZt59qU
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id:
+                          type: string
+                        title:
+                          type: string
+                        created_time:
+                          type: date
+                        targetType:
+                          type: string
+                        start:
+                          type: date
+                        end:
+                          type: string
+                        serviceType:
+                          type: string
+                        discountType:
+                          type: string
+                        discount:
+                          type: integer
+                        payment:
+                          type: string
+                        used:
+                          type: integer
+                        options:
+                          type: string
+                        promotionCode:
+                          type: string
+                        type:
+                          type: string
+                        source:
+                          type: string
+                        image:
+                          type: object
+                          properties:
+                            url:
+                              type: string
+  /api/promotion/v2/get-price:
+    get:
+      summary: Lây giá sau khi apply khuyến mãi 
+      tags:
+        - Gọi Đặt Khám
+      parameters:
+        - in: query
+          name: orderType
+          schema:
+            type: string
+          description: enum [video_call_schedule]
+          required: true
+        - in: query
+          name: doctor_schedule_id
+          schema:
+            type: string
+          description: doctor's schedule id
+          required: true
+        - in: query
+          name: exchangeId
+          schema:
+            type: string
+          description: exchange's id
+          required: true
+        - in: header
+          name: oh_token
+          schema:
+            type: string
+          required: true
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjVkYWZiYjZlZTY3YTNiNjg4NTE4N2RkOSIsImlhdCI6MTU3MTc5Nzg3MH0.SJRJLA2uPJFrVN48-_YpY_O73qEe1JFwhGimTZt59qU
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                        example: Áp dụng mà khuyến mãi thành công.
+                      price:
+                        type: integer
+                        example: 1000000
+                      discount:
+                        type: integer
+                        example: 400000
+                      payment:
+                        type: integer
+                        example: 600000
+components:
+  schemas:
+    Response:
+      type: object
+      required:
+        - result
+        - one_health_msg
+        - error
+      properties:
+        result:
+          type: string
+          enum: [true, false]
+        one_health_msg:
+          type: object
+        error:
+          type: object
+          properties:
+            name: string
+            status: integer
+            description: string
+            statusCode: integer

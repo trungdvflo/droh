@@ -1,0 +1,60 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <form ng-submit="Create()" ng-model="drugstoreCreate">
+        <!-- ******************************************** HEADER ******************************************** -->
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="close()" aria-hidden="true">
+                &times;
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Thêm mới nhà thuốc</h4>
+        </div>
+        <!-- ******************************************** BODY ******************************************** -->
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-xs-6">
+                    <h2 class="modal-title m-b">Thông tin chung&nbsp;</h2>
+                    <div class="form-group">
+                        <label class="title">Tên nhà thuốc: <strong>{{ currentDrugstore.name }}</strong></label>
+                    </div>
+                    <div class="form-group">
+                        <label class="title">Kho: <strong>{{ currentDrugstore.code_pha }}</strong></label>
+                    </div>
+                    <div class="form-group m-b">
+                        <label class="title">Hoạt động: <strong>{{ currentDrugstore.active === true ? 'Hoạt động' : 'Không hoạt đông' }}</strong></label>
+                    </div>
+                    <div class="form-group m-b">
+                        <label class="title">Ngày tạo: <strong>{{ currentDrugstore.created_time | date : 'MM/dd/yyyy hh:mm a'  }}</strong></label>
+                    </div>
+                    <div class="form-group m-b">
+                        <label class="title">Người tạo: <strong>{{ currentDrugstore.modified_user }}</strong></label>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <h2 class="modal-title m-b">Địa chỉ&nbsp;</h2>
+                    <div class="form-group">
+                        <label class="title">Tỉnh/Thành: <strong>{{ currentDrugstore.location && currentDrugstore.location.province.vi_name ? currentDrugstore.location.province.vi_name : '' }}</strong></label>
+                    </div>
+                    <div class="form-group">
+                        <label class="title">Quận/Huyện: <strong>{{ currentDrugstore.location && currentDrugstore.location.district.vi_name ? currentDrugstore.location.district.vi_name : '' }}</strong></label>
+                    </div>
+                    <div class="form-group">
+                        <label class="title">Phường/Xã: <strong>{{ currentDrugstore.location && currentDrugstore.location.ward.vi_name ? currentDrugstore.location.ward.vi_name : '' }}</strong></label>
+                    </div>
+                    <div class="form-group">
+                        <label class="title">Địa chỉ: <strong>{{ currentDrugstore.location ? currentDrugstore.location.address : '' }}</strong></label>
+                    </div>
+                    <div class="form-group">
+                        <label class="title">Địa chỉ đầy đủ: <strong>{{ currentDrugstore.location && currentDrugstore.location.address_full ? currentDrugstore.location.address_full : '' }}</strong></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ******************************************** FOOTER ******************************************** -->
+        <div class="modal-footer">
+            <div class="clearfix"></div>
+            <div class="clearfix"></div>
+            <!-- <div class="alert alert-danger fade in alert-dismissible" style="text-align:left" ng-show="errMessage && errMessage != '' ">{{ errMessage.message }}</div> -->
+            <!-- <button type="submit" class="btn btn-primary"></i>Thêm mới</button> -->
+            <button type="button" class="btn btn-danger" ng-click="close()"><i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+    </form>
+</div>

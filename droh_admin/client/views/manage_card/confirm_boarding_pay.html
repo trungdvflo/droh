@@ -1,0 +1,23 @@
+<div class="modal-content modal-lg" style="width: 550px" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Tạm ứng nội trú</h4>
+    </div>
+    <div class="modal-body">
+        <div>
+            <div class="col-md-12 col-xs-12">
+                <div class="form-group">
+                    <h5>Nhập số tiền tạm ứng</h5>
+                    <input class="form-control" placeholder="Số tiền tạm ứng" ng-model="amount_suggest" ng-change="moneyChange(amount_suggest)">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" ng-click="submit()"></i>Thanh toán</button>
+        <button type="button" class="btn btn-primary" ng-click="close()"></i>Đóng</button>
+    </div>
+</div>

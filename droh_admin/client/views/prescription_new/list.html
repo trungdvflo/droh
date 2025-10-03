@@ -1,0 +1,467 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header
+    id="header"
+    class="app-header navbar"
+    role="menu"
+    ng-include="'header'"
+  ></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside
+    id="aside"
+    ng-include="'leftMenu'"
+    class="app-aside hidden-xs bg-dark"
+  ></aside>
+  <!-- / aside -->
+
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="app.settings.asideFolded=false;app.settings.asideDock=false"
+      >
+        <!-- main -->
+        <div ng-controller="PrescriptionNewCtrl">
+          <div class="col-lg-12 page-content" ng-init="init()">
+            <div class="col-md-12">
+              <div class="form-group">
+                <div class="col-sm-3">
+                  <button class="btn btn-primary" ng-click="addPres()">
+                    Add prescription
+                  </button>
+                </div>
+              </div>
+              <br />
+              <div class="form-group table-reponsive">
+                <br />
+
+                <table class="table table-bordered table-hover" width="100%">
+                  <thead>
+                    <tr>
+                      <th>No.</th>
+                      <th>Order</th>
+                      <th>PHA Order</th>
+                      <th>Date</th>
+                      <th>User</th>
+                      <th>Customer</th>
+                      <th>Address</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr ng-repeat="item in data">
+                      <td>
+                        {{ $index + 1 + pagingInfo.currentPage * 10 - 10 }}
+                      </td>
+                      <td>{{ item.MDH }}</td>
+                      <td>{{ item.order_code || "Not found" }}</td>
+                      <td>{{ item.createdAt | date: "dd/MM/yyyy" }}</td>
+                      <td>
+                        {{ item.buyer.last_name || "" }}
+                        {{ item.buyer.first_name || "" }} <br />
+                        <span class="badge badge-teal">
+                          {{ item.buyer.username }}</span
+                        >
+                      </td>
+                      <td>
+                        {{ item.info.last_name }} {{ item.info.first_name }}
+                        <br />
+                        <span class="badge badge-teal">{{
+                          item.info.phone
+                        }}</span>
+                      </td>
+                      <td>{{ item.address }}</td>
+
+                      <td>
+                        <span
+                          class="badge badge-success"
+                          ng-if="item.status == 'DELIVERING'"
+                        >
+                          Đang giao hàng
+                        </span>
+                        <span
+                          class="badge badge-success"
+                          ng-if="item.status == 'CONFIRMED'"
+                        >
+                          Đã xác nhận
+                        </span>
+                        <span
+                          class="badge badge-primary"
+                          ng-if="item.status == 'NEW'"
+                        >
+                          Mới
+                        </span>
+                        <span
+                          class="badge badge-warning"
+                          ng-if="item.status == 'WAITING'"
+                        >
+                          Chờ xác nhận
+                        </span>
+                        <span
+                          class="badge badge-dark"
+                          ng-if="item.status == 'CANCELLED'"
+                        >
+                          Đã huỷ
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-danger"
+                          ng-click="detailPres(item)"
+                          type="button"
+                        >
+                          <i class="fa fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <ul class="pagination">
+                  <li ng-disable="pagingInfo.currentPage == currentPage">
+                    <a
+                      class="previous"
+                      ng-click="go2Page(pagingInfo.currentPage - 1)"
+                      >«</a
+                    >
+                  </li>
+                  <li
+                    ng-repeat="i in getRange(currentPage)"
+                    ng-class="{active: pagingInfo.currentPage == i}"
+                  >
+                    <a class="" ng-click="go2Page(i)">{{ i }}</a>
+                  </li>
+                  <li
+                    class="disabled"
+                    ng-if="(pagingInfo.totalPage - currentPage) > 5"
+                  >
+                    <a>…</a>
+                  </li>
+                  <li ng-if="(pagingInfo.totalPage - currentPage) > 5">
+                    <a ng-click="go2Page(pagingInfo.totalPage)" class="">{{
+                      pagingInfo.totalPage
+                    }}</a>
+                  </li>
+                  <li>
+                    <a
+                      ng-click="currentPage != pagingInfo.totalPage && go2Page(pagingInfo.currentPage + 1)"
+                      >»</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- / footer -->
+</div>
+<style>
+  .badge-pill {
+    padding-right: 0.6em;
+    padding-left: 0.6em;
+  }
+
+  .badge-primary {
+    color: #fff;
+    background-color: #20a8d8;
+  }
+  .badge-primary[href]:hover,
+  .badge-primary[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #1985ac;
+  }
+
+  .badge-secondary {
+    color: #151b1e;
+    background-color: #a4b7c1;
+  }
+  .badge-secondary[href]:hover,
+  .badge-secondary[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #869fac;
+  }
+
+  .badge-success {
+    color: #fff;
+    background-color: #4dbd74;
+  }
+  .badge-success[href]:hover,
+  .badge-success[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #3a9d5d;
+  }
+
+  .badge-info {
+    color: #151b1e;
+    background-color: #63c2de;
+  }
+  .badge-info[href]:hover,
+  .badge-info[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #39b2d5;
+  }
+
+  .badge-warning {
+    color: #151b1e;
+    background-color: #ffc107;
+  }
+  .badge-warning[href]:hover,
+  .badge-warning[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #d39e00;
+  }
+
+  .badge-danger {
+    color: #fff;
+    background-color: #f86c6b;
+  }
+  .badge-danger[href]:hover,
+  .badge-danger[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #f63c3a;
+  }
+
+  .badge-light {
+    color: #151b1e;
+    background-color: #f0f3f5;
+  }
+  .badge-light[href]:hover,
+  .badge-light[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #d1dbe1;
+  }
+
+  .badge-dark {
+    color: #fff;
+    background-color: #29363d;
+  }
+  .badge-dark[href]:hover,
+  .badge-dark[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #151b1f;
+  }
+
+  .badge-blue {
+    color: #fff;
+    background-color: #20a8d8;
+  }
+  .badge-blue[href]:hover,
+  .badge-blue[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #1985ac;
+  }
+
+  .badge-indigo {
+    color: #fff;
+    background-color: #6610f2;
+  }
+  .badge-indigo[href]:hover,
+  .badge-indigo[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #510bc4;
+  }
+
+  .badge-purple {
+    color: #fff;
+    background-color: #6f42c1;
+  }
+  .badge-purple[href]:hover,
+  .badge-purple[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #59339d;
+  }
+
+  .badge-pink {
+    color: #fff;
+    background-color: #e83e8c;
+  }
+  .badge-pink[href]:hover,
+  .badge-pink[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #d91a72;
+  }
+
+  .badge-red {
+    color: #fff;
+    background-color: #f86c6b;
+  }
+  .badge-red[href]:hover,
+  .badge-red[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #f63c3a;
+  }
+
+  .badge-orange {
+    color: #151b1e;
+    background-color: #f8cb00;
+  }
+  .badge-orange[href]:hover,
+  .badge-orange[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #c5a100;
+  }
+
+  .badge-yellow {
+    color: #151b1e;
+    background-color: #ffc107;
+  }
+  .badge-yellow[href]:hover,
+  .badge-yellow[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #d39e00;
+  }
+
+  .badge-green {
+    color: #fff;
+    background-color: #4dbd74;
+  }
+  .badge-green[href]:hover,
+  .badge-green[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #3a9d5d;
+  }
+
+  .badge-teal {
+    color: #fff;
+    background-color: #20c997;
+  }
+  .badge-teal[href]:hover,
+  .badge-teal[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #199d76;
+  }
+
+  .badge-cyan {
+    color: #151b1e;
+    background-color: #63c2de;
+  }
+  .badge-cyan[href]:hover,
+  .badge-cyan[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #39b2d5;
+  }
+
+  .badge-gray-100 {
+    color: #151b1e;
+    background-color: #f0f3f5;
+  }
+  .badge-gray-100[href]:hover,
+  .badge-gray-100[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #d1dbe1;
+  }
+
+  .badge-gray-200 {
+    color: #151b1e;
+    background-color: #c2cfd6;
+  }
+  .badge-gray-200[href]:hover,
+  .badge-gray-200[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #a4b7c2;
+  }
+
+  .badge-gray-300 {
+    color: #151b1e;
+    background-color: #a4b7c1;
+  }
+  .badge-gray-300[href]:hover,
+  .badge-gray-300[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #869fac;
+  }
+
+  .badge-gray-400 {
+    color: #151b1e;
+    background-color: #869fac;
+  }
+  .badge-gray-400[href]:hover,
+  .badge-gray-400[href]:focus {
+    color: #151b1e;
+    text-decoration: none;
+    background-color: #688797;
+  }
+
+  .badge-gray-500 {
+    color: #fff;
+    background-color: #678898;
+  }
+  .badge-gray-500[href]:hover,
+  .badge-gray-500[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #526d7a;
+  }
+
+  .badge-gray-600 {
+    color: #fff;
+    background-color: #536c79;
+  }
+  .badge-gray-600[href]:hover,
+  .badge-gray-600[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #3e515b;
+  }
+
+  .badge-gray-700 {
+    color: #fff;
+    background-color: #3e515b;
+  }
+  .badge-gray-700[href]:hover,
+  .badge-gray-700[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #29363d;
+  }
+
+  .badge-gray-800 {
+    color: #fff;
+    background-color: #29363d;
+  }
+  .badge-gray-800[href]:hover,
+  .badge-gray-800[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: #151b1f;
+  }
+
+  .badge-gray-900 {
+    color: #fff;
+    background-color: #151b1e;
+  }
+  .badge-gray-900[href]:hover,
+  .badge-gray-900[href]:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: black;
+  }
+</style>

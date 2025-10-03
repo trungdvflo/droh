@@ -1,0 +1,147 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+  <!-- / aside -->
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="
+                          app.settings.asideFolded = false;
+                          app.settings.asideDock = false;
+                       "
+      >
+        <!-- main -->
+        <div class="row" ng-controller="SendSMSController">
+          <div class="col-lg-12 page-content">
+            <div class="col-md-12">
+              <div class="panel wrapper">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="tab-setting">
+                      <div class="tab-container">
+                        <ul class="nav nav-tabs" role="tablist">
+                          <li class="pull-left">
+                            <h1 class="text-success">Danh sách nhóm</h1>
+                          </li>
+                          <br /><br />
+                        </ul>
+                        <div class="tab-content tab-content-1">
+                          <div class="tab-pane active">
+                            <div class="row">
+                              <div class="col-md-6">
+                                <button class="btn btn-rounded btn-success" ng-click="createOrUpdatePopup()">
+                                  <i class="fa fa-plus"></i>Thêm nhóm mới
+                                </button>
+                              </div>
+                              <div class="col-md-6">
+                                <form ng-submit="searchGroup()">
+                                  <div class="form-group col-md-5">
+                                    <input
+                                      type="text"
+                                      ng-model="txtSearchPhone"
+                                      class="form-control rounded"
+                                      placeholder="Tìm theo số điện thoại"
+                                    />
+                                  </div>
+                                  <div class="form-group col-md-5">
+                                    <input
+                                      type="text"
+                                      ng-model="txtSearchGroupName"
+                                      class="form-control rounded"
+                                      placeholder="Tìm theo tên nhóm"
+                                    />
+                                  </div>
+                                  <div class="form-group col-md-2">
+                                    <input type="submit" class="btn btn-success rounded" value="Tìm" />
+                                  </div>
+                                </form>
+                              </div>
+                              <div class="clearfix"></div>
+                              <br />
+                              <div class="col-lg-12">
+                                <div class="table-responsive">
+                                  <table class="table table-striped b-t b-light">
+                                    <thead>
+                                      <tr>
+                                        <th style="width:80px; text-align: center">#</th>
+                                        <th style="text-align: center">Tên Nhóm</th>
+                                        <th style="text-align: center">Loại Hoá Đơn</th>
+                                        <th style="text-align: center">Trạng Thái Hoá Đơn</th>
+                                        <th style="text-align: center">Cập Nhật Lần Cuối</th>
+                                        <th style="width:150px; text-align: center">Status</th>
+                                        <th style="width:150px; text-align: center"></th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr ng-repeat="listItem in list.data">
+                                        <td style="text-align: center">{{ $index + 1 }}</td>
+                                        <td style="text-align: center">{{ listItem.groupName }}</td>
+                                        <td style="text-align: center">{{ getClearOrderType(listItem.orderType) }}</td>
+                                        <td style="text-align: center">
+                                          {{ getClearOrderStatus(listItem.orderStatus) }}
+                                        </td>
+                                        <td style="text-align: center">
+                                          {{ convertDateToString(listItem.updatedAt) }}
+                                        </td>
+                                        <td style="text-align: center">
+                                          <div ng-show="listItem.active == true">
+                                            <i class="fa fa-circle text-success text-xs"></i>&nbsp;Hoạt động
+                                          </div>
+                                          <div ng-show="listItem.active == false">
+                                            <i class="fa fa-circle text-dark text-xs"></i>&nbsp;Không hoạt động
+                                          </div>
+                                        </td>
+                                        <td style="text-align: center">
+                                          <!-- <a href="" class="active" ui-toggle-class="" ng-click="">
+                                            <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                                              <i class="fa fa-search-plus"></i>
+                                            </button>
+                                          </a> -->
+                                          <button
+                                            class="btn btn-rounded btn-sm btn-success btn-icon btn-default"
+                                            ng-click="createOrUpdatePopup($index,listItem._id)"
+                                          >
+                                            <i class="icon icon-pencil"></i>
+                                          </button>
+                                          <button
+                                            class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"
+                                            ng-click="deleteGroup($index,listItem._id)"
+                                          >
+                                            <i class="glyphicon glyphicon-trash"></i>
+                                          </button>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <div class="col-lg-12" paging></div>
+                                <footer class="panel-footer no-border">
+                                  <div class="row"></div>
+                                </footer>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Page View -->
+          </div>
+        </div>
+        <!-- / main -->
+      </div>
+    </div>
+  </div>
+  <!-- / content -->
+  <!-- footer -->
+  <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+  <!-- / footer -->
+</div>

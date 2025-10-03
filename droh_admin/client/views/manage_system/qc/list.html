@@ -1,0 +1,292 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header
+    id="header"
+    class="app-header navbar"
+    role="menu"
+    ng-include="'header'"
+  ></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside
+    id="aside"
+    ng-include="'leftMenu'"
+    class="app-aside hidden-xs bg-dark"
+  ></aside>
+  <!-- / aside -->
+
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         "
+      >
+        <!-- main -->
+
+        <div class="row" ng-controller="AdvertisementController">
+          <div class="col-lg-12 page-content">
+            <div class="col-md-12">
+              <div class="panel wrapper">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="tab-setting">
+                      <div class="tab-container">
+                        <ul class="nav nav-tabs" role="tablist">
+                          <li class="pull-left">
+                            <h1 class="text-success">Quảng cáo</h1>
+                          </li>
+                          <br />
+                          <br />
+                        </ul>
+                        <div class="tab-content tab-content-1" ng-init="init()">
+                          <div class="tab-pane active" id="tab_1">
+                            <div class="row">
+                              <div class="col-lg-12">
+                                <form name="searchForm">
+                                  <div class="date-filter m-r-sm">
+                                    <input
+                                      type="text"
+                                      id="date_start"
+                                      use-current="true"
+                                      date-to="date_end"
+                                      ng-model="filterQuery.date_start"
+                                      format="DD/MM/YYYY"
+                                      datepickerstartend
+                                      name="from_date"
+                                      value=""
+                                      class="form-control rounded w-xs inline"
+                                      placeholder="Từ ngày"
+                                    />
+                                    <input
+                                      type="text"
+                                      id="date_end"
+                                      use-current="true"
+                                      date-from="date_start"
+                                      datepickerstartend
+                                      ng-model="filterQuery.date_end"
+                                      format="DD/MM/YYYY"
+                                      name="to_date"
+                                      value=""
+                                      class="form-control rounded w-xs inline"
+                                      placeholder="Đến ngày"
+                                    />
+                                    <button
+                                      type="button"
+                                      class="btn btn-success btn-filter btn-rounded inline"
+                                      ng-click="Search()"
+                                      style="margin-top:0"
+                                    >
+                                      Search
+                                    </button>
+                                  </div>
+
+                                  <div class="form-group pull-right m-r-xs">
+                                    <div class="">
+                                      <select
+                                        data-rel="select2"
+                                        class="w-sm form-control rounded"
+                                        ng-model="filterQuery.status"
+                                        ng-options="status.value as status.key for status in listStatus"
+                                        name=""
+                                        id=""
+                                      >
+                                        <option value="">Trạng thái</option>
+                                      </select>
+                                    </div>
+                                  </div>
+                                  <div class="form-group pull-right m-r-xs">
+                                    <div>
+                                      <button
+                                        class="btn btn-primary btn-rounded m-r-sm"
+                                        type="button"
+                                        ng-click="create()"
+                                      >
+                                        Tạo Mới
+                                      </button>
+                                    </div>
+                                  </div>
+                                  <div class="form-group pull-right m-r-xs">
+                                    <div class="input-group">
+                                      <input
+                                        type="number"
+                                        min="1"
+                                        class="form-control"
+                                        placeholder="Số quảng cáo hiển thị"
+                                        ng-model="showNumber"
+                                      />
+                                      <span class="input-group-btn">
+                                        <button
+                                          class="btn btn-default"
+                                          type="button"
+                                          ng-click="setShowNumber()"
+                                        >
+                                          Nhập
+                                        </button>
+                                      </span>
+                                    </div>
+                                    <!-- /input-group -->
+                                  </div>
+                                </form>
+                              </div>
+                              <div class="clearfix"></div>
+                              <br />
+                              <div class="col-lg-12">
+                                <div class="table-responsive">
+                                  <table
+                                    class="table table-striped b-t b-light"
+                                  >
+                                    <thead>
+                                      <tr>
+                                        <th>No.</th>
+                                        <th>Tiêu đề</th>
+                                        <th>Loại</th>
+                                        <th style="text-align: center">
+                                          Độ ưu tiên
+                                        </th>
+                                        <th>Chế độ</th>
+                                        <th style="text-align: center">
+                                          Bắt đầu
+                                        </th>
+                                        <th style="text-align: center">
+                                          Kết thúc
+                                        </th>
+                                        <th style="text-align: center">
+                                          Trạng thái
+                                        </th>
+                                        <th style="text-align: center">
+                                          Ngày tạo
+                                        </th>
+                                        <th style="text-align: center">
+                                          Thao tác
+                                        </th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr ng-repeat="item in data">
+                                        <td>
+                                          {{
+                                            $index + 1 + current_page * 20 - 20
+                                          }}
+                                        </td>
+                                        <td>{{ item.title }}</td>
+                                        <td>{{ item.extra_data.type }}</td>
+                                        <td style="text-align: center">
+                                          {{ item.priority }}
+                                        </td>
+                                        <td>{{ item.mode }}</td>
+                                        <td style="text-align: center">
+                                          {{
+                                            item.startDate | date: "dd-MM-yyyy"
+                                          }}
+                                        </td>
+                                        <td style="text-align: center">
+                                          {{
+                                            item.endDate | date: "dd-MM-yyyy"
+                                          }}
+                                        </td>
+                                        <td style="text-align: center">
+                                          <span
+                                            class="label label-success"
+                                            ng-show="item.active"
+                                            >Hoạt Động</span
+                                          >
+                                          <span
+                                            class="label label-danger"
+                                            ng-show="!item.active"
+                                            >Không Hoạt Động</span
+                                          >
+                                        </td>
+                                        <td style="text-align: center">
+                                          {{
+                                            item.createdAt
+                                              | date: "dd/MM/yyyy HH:MM"
+                                          }}
+                                        </td>
+                                        <td>
+                                          <button
+                                            class="btn btn-primary"
+                                            ng-click="edit(item)"
+                                          >
+                                            <i class="fa fa-edit"></i>
+                                          </button>
+                                          <button
+                                            class="btn btn-danger"
+                                            ng-click="delete(item,$index)"
+                                          >
+                                            <i class="fas fa-trash"></i>
+                                          </button>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+
+                                <div
+                                  class="col-lg-12"
+                                  page
+                                  ng-show="pages.length > 1"
+                                ></div>
+                                <footer class="panel-footer no-border">
+                                  <div class="row"></div>
+                                </footer>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Page View -->
+          </div>
+        </div>
+
+        <!-- / main -->
+      </div>
+    </div>
+  </div>
+  <!-- / content -->
+
+  <!-- footer -->
+  <footer
+    id="footer"
+    class="app-footer"
+    role="footer"
+    ng-include="'footer'"
+  ></footer>
+  <!-- / footer -->
+</div>
+
+<script type="text/javascript">
+  $(function() {
+    $('[data-rel="select2"]').select2();
+
+    /* ------ Datetime ------*/
+    $("#date_start").datetimepicker({
+      format: "DD/MM/YYYY",
+      ignoreReadonly: true
+    });
+    $("#date_end").datetimepicker({
+      format: "DD/MM/YYYY",
+      ignoreReadonly: true,
+      useCurrent: false //Important! See issue #1075
+    });
+
+    $("#date_start").on("dp.change", function(e) {
+      $("#date_end")
+        .data("DateTimePicker")
+        .minDate(e.date);
+    });
+    $("#date_end").on("dp.change", function(e) {
+      $("#date_start")
+        .data("DateTimePicker")
+        .maxDate(e.date);
+    });
+  });
+</script>

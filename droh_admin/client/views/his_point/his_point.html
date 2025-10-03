@@ -1,0 +1,77 @@
+<div>
+    <div class="col-lg-12 col-md-12 col-xs-12">
+        <div class="pull-left">
+            <h5>Chi tiết báo cáo</h5>
+        </div>
+        <div class="pull-right inline">  
+            <h5 class="float-left ng-binding">tổng tiền: {{ hisPointAcc.report.total_money | currency : '' : '' }} &nbsp;</h5>
+            <h5 class="float-left margin-left10 ng-binding">Tổng điểm: {{ hisPointAcc.report.total_point_deposit | currency : '' : ''  }}</h5>
+            <h5></h5>
+        </div>
+    </div>
+    <div class="row">
+        <div class="table-responsive col-lg-12 col-md-12 col-xs-12">
+            <table class="table table-striped b-t b-light">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tài khoản</th>
+                        <th class="maxInvoiceCode">Hóa đơn</th>
+                        <th>Nội dung</th>
+                        <th>Ngày</th>
+                        <th>Người cộng từ hệ thống</th>
+                        <th>Số tiền</th>
+                        <th>Giao Dịch Điểm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="hisPoint in hisPointAcc.data">
+                        <td>{{$index+1+(current_page * 20) - 20}}</td>
+                        <td>
+                            <span> {{ hisPoint.user.username }}</span>
+                            <br>
+                            <span ng-show="hisPoint.user.last_name && hisPoint.user.first_name"> {{
+                                hisPoint.user.last_name
+                                }} {{ hisPoint.user.first_name }}</span>
+                        </td>
+                        <td class="maxInvoiceCode">
+                            {{ hisPoint.other_inv_code }}
+                        </td>
+                        <td>
+                            {{hisPoint.createdBy ? '' : hisPoint.content}}
+                            <b ng-show="!hisPoint.createdBy"> {{ hisPoint.type_des }}</b>
+                            <b ng-show="hisPoint.createdBy">
+                                Cộng trực tiếp từ hệ thống
+                                <br>
+                                {{ hisPoint.type_des }}
+                            </b>
+                        </td>
+
+                        <td>
+                            {{ hisPoint.created_time | date:"MM/dd/yyyy 'at' h:mm a"}}
+                        </td>
+                        <td>
+                            {{hisPoint.createdBy.first_name}} {{hisPoint.createdBy.last_name}}
+                        </td>
+                        <td>
+                            {{ hisPoint.amount | currency : '' : ''  }}
+                        </td>
+                        <td>
+                            <span ng-show="hisPoint.deposit">+ {{hisPoint.deposit}} </span>
+                            <span ng-show="!hisPoint.deposit"> {{hisPoint.withdraw}}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <input id="last_id" value="2302" type="hidden">
+        </div>
+    </div>
+    <div class="col-lg-12" paging></div>
+
+
+</div>
+<style>
+    .maxInvoiceCode {
+        max-width: 80px;
+    }
+</style>

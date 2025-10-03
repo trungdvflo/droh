@@ -1,0 +1,14 @@
+<div class="modal-content modal-sm" ng-init="init()">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ title }}</h4>
+  </div>
+  <div class="modal-body">
+    <h5>{{ message }}</h5>
+    <div style="display: flex; justify-content: space-between">
+      <button style="width: 95px" class="btn btn-success" ng-click="close('accept')">Chấp nhận</button>
+      <button style="width: 95px" class="btn btn-danger" ng-click="close('cancel')">Huỷ</button>
+    </div>
+  </div>
+
+  <style></style>
+</div>

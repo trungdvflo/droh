@@ -1,0 +1,189 @@
+<div class="container" ng-controller="LogController" ng-init="init()">
+    <div class="panel panel-default col-12">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-1">
+                <div class="form-group">
+                    <h5>Lúc</h5>
+                    <select class="form-control" ng-model="fromHour"
+                        ng-options="item.key as item.name for item in hours" placeholder="HH"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-1">
+                <div class="form-group">
+                    <h5>Phút</h5>
+                    <select class="form-control" ng-model="fromMin" placeholder="MM"
+                        ng-options="item.key as item.name for item in mins"></select>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-1">
+                <div class="form-group">
+                    <h5>Lúc</h5>
+                    <select class="form-control" ng-model="toHour" ng-options="item.key as item.name for item in hours"
+                        placeholder="HH"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-1">
+                <div class="form-group">
+                    <h5>Phút</h5>
+                    <select class="form-control" ng-model="toMin" placeholder="MM"
+                        ng-options="item.key as item.name for item in mins"></select>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Level</h5>
+                    <select class="form-control" ng-model="logLevel"
+                        ng-options="item.key as item.name for item in levels" placeholder="level"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Loại</h5>
+                    <select class="form-control" ng-model="logType" ng-options="item.key as item.name for item in types"
+                        placeholder="Loại"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Hàm</h5>
+                    <input class="form-control" ng-model="logFuc" placeholder="Nhập hàm tìm kiếm">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>File</h5>
+                    <input class="form-control" ng-model="logFile" placeholder="Nhập tên file">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Keyword</h5>
+                    <input class="form-control" ng-model="logKeyword" placeholder="Nhập từ khoá">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Request ID</h5>
+                    <input class="form-control" ng-model="logRequestID" placeholder="Nhập mã request">
+                </div>
+            </div>
+
+
+
+            <!-- <div class="col-xs-12 col-md-3">
+                        <div class="form-group">
+                            <h5>Nhóm người dùng</h5>
+                            <input class="form-control" ng-model="group" placeholder="Nhập tên nhóm người dùng">
+                        </div>
+                    </div> -->
+            <div class="col-xs-12">
+                <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12 table-responsive">
+        <div class="pull-left" ng-show="from && to">
+            <h5>Báo cáo &nbsp;</h5>
+        </div>
+        <div class="pull-right inline">
+            <h5 style="float: left"> Có tất cả {{ count}} kết quả</h5>
+        </div>
+        <table class="table b-t b-light">
+            <thead>
+                <th></th>
+                <th>#</th>
+                <th>Loại</th>
+                <th>level</th>
+                <th>Hàm</th>
+                <th>file & dòng</th>
+                <th class="max-text">nội dung</th>
+                <th>request id</th>
+                <th>Ngày tạo</th>
+                <th class="max-text">data(Object)</th>
+
+                <td></td>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in list">
+                    <td>
+                        <button type="button" class="btn btn-primary" ng-click="ShowDetail(item)">
+                            Chi tiết</button>
+                    </td>
+                    <td>
+                        {{ $index + 1 }}
+                    </td>
+                    <td>
+                        {{ item.meta.type }}
+                    </td>
+                    <td>
+                        <span class="label label-warning" ng-show="item.level == 'debug'">debug</span>
+                        <span class="label label-danger" ng-show="item.level == 'error'">error</span>
+                        <span class="label label-info" ng-show="item.level == 'info'">info</span>
+                    </td>
+                    <td>{{ item.meta.function }}</td>
+                    <td>{{ item.meta.file }}</td>
+
+                    <td class="max-text">
+                        <div class="max-width">
+                            {{ item.message }}
+                        </div>
+                    </td>
+                    <td>
+                        {{ item.meta.id }}
+                    </td>
+                    <td>{{ item.timestamp | date : 'MM/dd/yyyy hh:mm:s - sss' }}</td>
+                    <td>
+                        <div class="max-text">
+                            {{ item.meta.data }}
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-lg-12" paging></div>
+    <style>
+        .max-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 200px;
+        }
+
+        .max-width {
+            overflow: auto;
+            width: 200px;
+            white-space: normal
+        }
+
+        .max-width-date-picker {
+            width: 65% !important;
+        }
+
+        .max-width-hour-picker {
+            float: left;
+            width: 30px
+        }
+    </style>
+</div>

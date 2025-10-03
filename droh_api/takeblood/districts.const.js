@@ -1,0 +1,31 @@
+var list = [
+	{ long_name: "Quận 1", short_name:"Quận 1", tag:"quan-1", tag_en:"district-1", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 2", short_name:"Quận 2", tag:"quan-2", tag_en:"district-2", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 3", short_name:"Quận 3", tag:"quan-3", tag_en:"district-3", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 4", short_name:"Quận 4", tag:"quan-4", tag_en:"district-4", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 5", short_name:"Quận 5", tag:"quan-5", tag_en:"district-5", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 6", short_name:"Quận 6", tag:"quan-6", tag_en:"district-6", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 7", short_name:"Quận 7", tag:"quan-7", tag_en:"district-7", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 8", short_name:"Quận 8", tag:"quan-8", tag_en:"district-8", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 9", short_name:"Quận 9", tag:"quan-9", tag_en:"district-9", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 10", short_name:"Quận 10", tag:"quan-10", tag_en:"district-10", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 11", short_name:"Quận 11", tag:"quan-11", tag_en:"district-11", province_tag:"ho-chi-minh" },
+	{ long_name: "Quận 12", short_name:"Quận 12", tag:"quan-12", tag_en:"district-12", province_tag:"ho-chi-minh" },
+	{ long_name: "Hóc Môn", short_name:"Hóc Môn", tag:"hoc-mon", tag_en:"hoc-mon", province_tag:"ho-chi-minh" },
+	{ long_name: "Củ Chi", short_name:"Củ Chi", tag:"cu-chi", tag_en:"cu-chi", province_tag:"ho-chi-minh" },
+	{ long_name: "Nhà Bè", short_name:"Nhà Bè", tag:"nha-be", tag_en:"nha-be", province_tag:"ho-chi-minh" },
+	{ long_name: "Cần Giờ", short_name:"Cần Giờ", tag:"can-gio", tag_en:"can-gio", province_tag:"ho-chi-minh" },
+	{ long_name: "Thủ Đức", short_name:"Thủ Đức", tag:"thu-duc", tag_en:"thu-duc", province_tag:"ho-chi-minh" },
+	{ long_name: "Bình Chánh", short_name:"Bình Chánh", tag:"binh-chanh", tag_en:"binh-chanh", province_tag:"ho-chi-minh" },
+	{ long_name: "Gò Vấp", short_name:"Gò Vấp", tag:"go-vap", tag_en:"go-vap", province_tag:"ho-chi-minh" },
+	{ long_name: "Phú Nhuận", short_name:"Phú Nhuận", tag:"phu-nhuan", tag_en:"phu-nhuan", province_tag:"ho-chi-minh" },
+	{ long_name: "Tân Bình", short_name:"Tân Bình", tag:"tan-binh", tag_en:"tan-binh", province_tag:"ho-chi-minh" },
+	{ long_name: "Tân Phú", short_name:"Tân Phú", tag:"tan-phu", tag_en:"tan-phu", province_tag:"ho-chi-minh" },
+	{ long_name: "Bình Tân", short_name:"Bình Tân", tag:"binh-tan", tag_en:"binh-tan", province_tag:"ho-chi-minh" },
+	{ long_name: "Bình Thạnh", short_name:"Bình Thạnh", tag:"binh-thanh", tag_en:"binh-thanh", province_tag:"ho-chi-minh" },
+	{ long_name: "Đồng Nai", short_name:"Đồng Nai", tag:"dong-nai", tag_en:"dong-nai", province_tag:"other" },
+	{ long_name: "Bình Dương", short_name:"Bình Dương", tag:"binh-duong", tag_en:"binh-duong", province_tag:"other" },
+	{ long_name: "Long An", short_name:"Long An", tag:"long-an", tag_en:"long-an", province_tag:"other" }
+];
+
+module.exports = list;

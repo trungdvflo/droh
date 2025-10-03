@@ -1,0 +1,211 @@
+
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content"  role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="EditMysqlServiceController" ng-init="init()">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin dịch vụ:  {{service.vi_name}}</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <!------ MAIN ------>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-8 col-md-offset-2 text-left">
+                                                                <form action="" name="userForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Thông tin</h2>
+                                                                            <br>
+                                                                            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                                                                                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                                                                                ng-bind-html="errorHandle.message">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Tên dịch vụ (Vi)<span class="text-danger">*</span></label>
+                                                                                <input type="text"  name="vi_name"  class="form-control rounded text-left" placeholder="vi_name" ng-model="service.vi_name" required />
+                                                                                <span class="error-field" ng-show="userForm.vi_name.$invalid">
+                                                                                    <span ng-show="userForm.vi_name.$error.required">Tên (Vi) không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Tên dịch vụ (En)<span class="text-danger">*</span></label>
+                                                                                <input type="text"  name="en_name"  class="form-control rounded text-left" placeholder="en_name" ng-model="service.en_name" required />
+                                                                                <span class="error-field" ng-show="userForm.en_name.$invalid">
+                                                                                    <span ng-show="userForm.en_name.$error.required">Tên (En) không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Giá HIS<span class="text-danger">*</span></label>
+                                                                                <input type="text"  name="normal_price"  class="form-control rounded text-left" placeholder="normal_price" ng-model="service.normal_price" required />
+                                                                                <span class="error-field" ng-show="userForm.normal_price.$invalid">
+                                                                                    <span ng-show="userForm.normal_price.$error.required">Giá HIS không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Giá OH<span class="text-danger">*</span></label>
+                                                                                <input type="text"  name="oh_price"  class="form-control rounded text-left" placeholder="oh_price" ng-model="service.oh_price" required />
+                                                                                <span class="error-field" ng-show="userForm.oh_price.$invalid">
+                                                                                    <span ng-show="userForm.oh_price.$error.required">Giá OH< không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Giá DR khoa<span class="text-danger">*</span></label>
+                                                                                <input type="text"  name="drkhoa_price"  class="form-control rounded text-left" placeholder="drkhoa_price" ng-model="service.drkhoa_price" required />
+                                                                                <span class="error-field" ng-show="userForm.drkhoa_price.$invalid">
+                                                                                    <span ng-show="userForm.drkhoa_price.$error.required">Giá DR khoa không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Mã dịch vụ<span class="text-danger">*</span></label>
+                                                                                <input type="text"  disabled name="code"  class="form-control rounded text-left" placeholder="code" ng-model="service.code" required />
+                                                                                <span class="error-field" ng-show="userForm.code.$invalid">
+                                                                                    <span ng-show="userForm.code.$error.required">Tên không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Trạng thái<span class="text-danger">*</span></label>
+                                                                                 <select 
+                                                                                    class="form-control"  
+                                                                                    ng-model="service.disabled"
+                                                                                    required
+                                                                                    ng-options="item.key as item.value for item in listDisable" 
+                                                                                    >
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Chọn loại<span class="text-danger">*</span></label>
+                                                                                 <select class="form-control"  disabled required ng-model="service.item_type"
+                                                                                    ng-options="itemType.key as itemType.value for itemType in itemTypes">
+                                                                                    </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Thanh toán<span class="text-danger">*</span></label>
+                                                                                 <select class="form-control"  disabled required ng-model="service.payment_type"
+                                                                                    ng-options="itemType.key as itemType.value for itemType in paymentType">
+                                                                                    </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Chọn nhóm<span class="text-danger">*</span></label>
+                                                                                 <select class="form-control"  disabled required ng-model="service.service_group_id"
+                                                                                    ng-options="groupService.service_group_id as groupService.vi_name for groupService in groupServices">
+                                                                                    </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!--- buton --->
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <input type="hidden" id="avatar_file_name" name="avatar_file_name" value="20170203140008.jpg">
+                                                                            <hr class="b-success">
+                                                                            <span class="text-danger">*</span> <span class="text-sm text-italic">Trường bắt buộc nhập</span>
+                                                                            <div class="pull-right">
+                                                                                <input type="hidden" value="1" name="user_id">
+                                                                                <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                                <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                                <button type="submit"  ng-disabled="userForm.$invalid" class="btn btn-success btn-rounded m-r-sm" ng-click="Edit($event);">Save</button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!------- END MAIN ---->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+

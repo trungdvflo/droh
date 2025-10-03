@@ -1,0 +1,191 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content"  role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="ShipperListController" >
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Nhân viên lấy máu</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+
+                                                        <div class="row">
+                                                            <form name="searchForm">
+                                                                  <div class="col-lg-12">
+                                                                <a href="#!/shipper-add" class="btn btn-rounded btn-success m-r-sm"><i class="fa fa-plus"></i> Thêm nhân viên</a>
+                                                                <div class="search-bar hien">
+                                                                    <div class="input-group">
+                                                                            <input type="text" name="search_name"  ng-model="search_value" maxlength="60" placeholder="nhập tên hoăc số điện thoại" class="form-control rounded-left">
+                                                                            <span class="input-group-btn">
+                                                                                  <button class="btn btn-default btn-sm rounded-right btn-success" ng-click="Search($event)" type="submit" >Tìm kiếm</button>
+                                                                            </span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group categories pull-right">
+                                                                    <div class="">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            </form>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>Họ tên</th>
+                                                                            <th>Khu vực làm việc</th>
+                                                                            <th>Thời gian làm việc</th>
+                                                                            <th style="width:100px;">Trạng thái Dr.OH</th>
+                                                                            <th style="width:100px;">Trạng thái Locus</th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+
+                                                                        <tr ng-repeat="staff in staffs">
+                                                                            <td>
+                                                                                <div style="float: left">
+                                                                                    <a href="assets/img/userdefault.png" target="_blank" ng-show="!staff.avatar || !staff.avatar.url" class="active" ui-toggle-class="">
+                                                                                        <img  class="thumb-sm img-circle" src="../../assets/img/userdefault.png" >
+                                                                                    </a>
+                                                                                    <a ng-show="staff.avatar.url" target="_blank"  href="{{staff.avatar.url}}">
+                                                                                        <img class="thumb-sm img-circle"  src="{{staff.avatar.url}}" >
+                                                                                    </a>
+                                                                                </div>
+                                                                                <div style="float: left; margin-left: 10px">
+                                                                                    {{ staff.first_name }} {{ staff.last_name}}<br>
+                                                                                    <span style="color: gray;opacity: 0.7">{{staff.username}}</span>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span ng-repeat=" skill in staff.shipper_info.skills">
+                                                                                    <span class="label label-default" > {{skill}}</span>
+                                                                                </span>
+                                                                            </td>
+                                                                            <td>
+                                                                                {{staff.shipper_info.operationShift.startTime}}
+                                                                                - {{staff.shipper_info.operationShift.endTime}}
+                                                                                <br>
+                                                                                    <span ng-repeat=" date_of_week in staff.shipper_info.date_of_week">
+                                                                                        <span ng-switch="date_of_week">
+                                                                                            <span class="label label-default" ng-switch-when="MONDAY"> Thứ 2</span>
+                                                                                            <span class="label label-default" ng-switch-when="TUESDAY"> Thứ 3</span>
+                                                                                            <span class="label label-default" ng-switch-when="WENESDAY"> Thứ 4</span>
+                                                                                            <span class="label label-default" ng-switch-when="THURSDAY"> Thứ 5</span>
+                                                                                            <span class="label label-default" ng-switch-when="FRIDAY"> Thứ 6</span>
+                                                                                            <span class="label label-default" ng-switch-when="SATURDAY"> Thứ 7</span>
+                                                                                            <span class="label label-default" ng-switch-when="SUNDAY"> Chủ nhật</span>
+                                                                                        </span>
+                                                                                    </span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span class="label label-info" ng-show="staff.status == -1">Chờ điền thông tin</span>
+                                                                                <span class="label label-warning" ng-show="staff.status == 1">Chờ Xử Lý</span>
+                                                                                <span class="label label-success" ng-show="staff.status == 2">Đã Hoạt Động</span>
+                                                                                <span class="label label-danger" ng-show="staff.status == 3 ">Không Hoạt Động</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span class="label label-warning" ng-show="staff.shipper_info.locus_status == 'WAIT_REGIS'">Chờ đăng ký Locus</span>
+                                                                                <span class="label label-success" ng-show="staff.shipper_info.locus_status == 'AVAILABLE'">Đã đăng ký</span>
+                                                                                <span class="label label-danger" ng-show="staff.shipper_info.locus_status == 'DISABLED'">Bị khoá</span>
+                                                                                 <span class="label label-danger" ng-show="staff.shipper_info.locus_status == 'BUSY_LOGGED_OUT'">Logout</span>
+                                                                                  <span class="label label-danger" ng-show="staff.shipper_info.locus_status == 'ERROR'">Lỗi</span>
+                                                                                   <span class="label label-danger" ng-show="staff.shipper_info.locus_status == 'BUSY_AUTO' || staff.shipper_info.locus_status == 'BUSY_MANUAL'">Trạng thái Bận</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(staff)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                </a>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="EditStaff(staff)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>
+                                                                                <a href="javascript:void(0)" class="active" ui-toggle-class=""  ng-click="DeleteStaff(staff)" >
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" ng-show="pages.length > 1">
+                                                                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+                                                                        <ul class="pagination">
+                                                                            <li  class="paginate_button previous " ng-class="{'disabled':current_page == 1}" ng-click="PreviousPage()" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+                                                                                <a> < </a>
+                                                                            </li>
+                                                                            <li ng-repeat="page in pages" class="paginate_button" ng-click="SetPage(page)"  ng-class="{'active':page == current_page}" aria-controls="DataTables_Table_0" tabindex="0">
+                                                                                <a>{{ page }}</a>
+                                                                            </li>
+                                                                            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':current_page == total_page}" ng-click="NextPage()" tabindex="0" id="DataTables_Table_0_next">
+                                                                                <a> >></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+<script type="text/javascript">
+    $(function(){
+        $(".line-summary .dropdown-menu li a").click(function(e) {
+            e.preventDefault();
+            $(this).parents(".dropdown").find('.btn').html($(this).text() + '&nbsp;&nbsp;<span class="caret"></span>');
+            $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+        });
+    })
+</script>

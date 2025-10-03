@@ -1,0 +1,96 @@
+<style>
+        .cropArea {
+            background: #E4E4E4;
+            overflow: hidden;
+            width: 500px;
+            height: 350px;
+        }
+    
+        .title {
+            font-weight: bold;
+        }
+    </style>
+    <div class="app app-header-fixed">
+        <!-- header -->
+        <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+        <!-- / header -->
+        <!-- aside -->
+        <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+        <!-- / aside -->
+        <!-- content -->
+        <div id="content" class="app-content" role="main">
+    
+    
+    
+            <div class="app-content-body ">
+                <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+          app.settings.asideFolded = false;
+          app.settings.asideDock = false;
+          ">
+                    <!-- main -->
+                    <div class="row">
+                        <div class="col-lg-12 page-content">
+                            <div class="col-md-12">
+                                <div class="panel wrapper">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="tab-setting">
+                                                <div class="tab-container" ng-controller="PlanDetailController" ng-init="init()">
+                                                    <ul class="nav nav-tabs" role="tablist">
+                                                        <li class="pull-left">
+                                                            <h1 class="text-success">Chi tiết lấy máu ngày: {{by_order.batch.batch_date}}
+                                                            </h1>
+                                                        </li>
+                                                        <br>
+                                                        <br>
+                                                    </ul>
+                                                    <!----------------- Info ------------------>
+                                                        <div class="col-md-12 col-xs-12">
+                                                          <div class="panel panel-default">
+                                                            <div class="panel-body pres_user_info">
+                                                              <br />
+                                                              <div class="col-xs-6 col-md-4">
+                                                                <label>
+                                                                  <b>Ngày lấy máu:</b> {{by_order.batch.batch_date}}
+                                                                </label><br>
+                                                                <label>
+                                                                  <b>Thời gian lập Plan:</b> 
+                                                                  <span>{{by_order.plan.created_time |date : 'dd/MM/yyyy hh:mm:ss'}}</span>
+                                                                </label>
+                                                              </div>
+
+                                                              <div class="col-xs-6 col-md-4">
+                                                                <label><b>Tổng số đơn hàng: </b><span>{{by_order.batch.tasks.length}} đơn</span></label><br>
+                                                                <label><b>Số đơn đã lập plan: </b><span>{{by_order.plan.tasks.length}} đơn</span></label>
+                                                              </div>
+                                                              <div class="col-xs-6 col-md-4">
+                                                                <label ng-show ="plan_meta.tours.length > 0"> <b>Tổng số hành trình (tour):</b> {{plan_meta.tours.length}} tour</label>
+                                                                 <label ng-show ="plan_meta.tours.length == 0"> <b>Tổng số hành trình (tour):</b> Chưa có dữ liệu</label>
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                    <!----------------- End Info ------------------>
+                                                    <div class="tab-content tab-content-1">
+                                                        <!-- Main import -->
+                                                        <div class="tab-pane active" id="tab_1" ng-include="'client/views/manage_service/takeblood_service/plan/plan_detail.html'">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- / Page View -->
+                            </div>
+                        </div>
+                        <!-- / main -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- / content -->
+        <!-- footer -->
+        <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+        <!-- / footer -->
+    </div>

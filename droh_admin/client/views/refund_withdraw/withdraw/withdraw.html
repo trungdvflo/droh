@@ -1,0 +1,227 @@
+<div class="row">
+    &nbsp;
+</div>
+<div class="container-fluid" ng-controller="WithdrawController" ng-init="init()">
+    <form name="mainForm" role="form" ng-model="mainForm" ng-init="findButton = true" enctype="multipart/form-data"
+        method="post" accept-charset="utf-8" ng-submit="QrCodeScanner()">
+        <div class="row">
+            <div class="col-md-3 col-xs-12">
+                <div class="form-group">
+                    <h5>Mã bệnh nhân:</h5>
+                    <div class="input-group">
+                        <input id="patient_code" name="patient_code" type="text" ng-model="patient_code"
+                            class="form-control ng-pristine ng-untouched ng-valid ng-empty"
+                            placeholder="Nhập mã bệnh nhân" aria-invalid="false">
+                        <span class="input-group-btn">
+                            <button class="btn btn-success" ng-click="QrCodeScanner()" type="submit"><span
+                                    class="glyphicon glyphicon-search"></span>Tìm</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-xs-12">
+                <div class="form-group">
+                    <h5>Số điện thoại:</h5>
+                    <div class="input-group">
+                        <input id="patient_code" name="patient_code" type="text" ng-model="textSearch"
+                            class="form-control ng-pristine ng-untouched ng-valid ng-empty"
+                            placeholder="Nhập số điện thoại" aria-invalid="false">
+                        <span class="input-group-btn">
+                            <button class="btn btn-success" ng-click="SearchPhone()" type="button"><span
+                                    class="glyphicon glyphicon-search"></span>Tìm</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <span class="col-xs-12" style="color:red">Chú ý: Trường hợp tìm kiếm mã bệnh nhân có thể không ra số
+                điện thoại</span>
+        </div>
+    </form>
+
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="panel panel-default col-12">
+            <div class="panel-heading">
+                <h5>Thông tin trừ tiền</h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-xs-12 col-md-3">
+                    <h5>Số tiền</h5>
+                    <div class="input-group">
+                        <input id="money" type="text" ng-model="amount" name="money" ng-change="MoneyChange(amount)" ng-focus="FocusAmount()"
+                            class="form-control text-right  ng-pristine ng-untouched ng-valid ng-not-empty ng-valid-required"
+                            required="" aria-invalid="false">
+                        <span class="input-group-addon">VNĐ</span>
+                    </div>
+                    <span style="color:red">{{amountMes}}</span>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <h5>Số dư</h5>
+                    <div class="input-group">
+                        <input id="money" type="text" ng-disabled="true" name="money"
+                            value="{{ balance | currency : '' : '0' }}"
+                            class="form-control text-right  ng-pristine ng-untouched ng-valid ng-not-empty ng-valid-required"
+                            required="" aria-invalid="false">
+                        <span class="input-group-addon">VNĐ</span>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <h5>Phương thức thanh toán</h5>
+                    <div class="input-group">
+                        <select ng-disabled="disableUrBoxUpdate" class="form-control" ng-model="paymentMethod" ng-options="item.key as item.name for item in paymentMethods"></select>
+                        <span>Tiền mặt: <b>{{ withdraw_account.cash | currency :'':0}}đ </b></span>
+                        - <span>ATM: <b>{{ withdraw_account.atm | currency :'':0}}đ </b></span>
+                        - <span>Visa/Master: <b>{{ withdraw_account.visa_master | currency :'':0}}đ</b> </span>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <h5>Mã bệnh nhân</h5>
+                    <div class="form-group">
+                        <select class="form-control" ng-model="selectedProfile" ng-options="item._id as item.name_code for item in profiles" aria-invalid="false"></select>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <h5>Lý do</h5>
+                        <textarea class="form-control ng-pristine ng-untouched ng-valid ng-empty" rows="5" id="dateFrom"
+                            ng-model="reason">
+                        </textarea>
+                    </div>
+                </div>
+                <!--- Payment Bank Account --->
+                <div class="row" ng-show="paymentMethod == 'visa/master' || paymentMethod == 'atm'">
+                    <div class="col-lg-6 col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Tìm</h5>
+                            <md-autocomplete md-no-cache="false" flex="" class="form-control no_padding"
+                                placeholder="Tìm ngân hàng" md-selected-item="selectedBank"
+                                md-items="item in searchBank(text)"
+                                md-selected-item-change="bankChange(selectedBank)" md-search-text="text"
+                                md-item-text="item.customerName">
+                                <span style="height: 32px;">{{ item.customerName }} - {{item.bankName}}</span>
+                            </md-autocomplete>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" ng-show="paymentMethod == 'visa/master' || paymentMethod == 'atm'">
+                    <div class="col-xs-12 col-md-4">
+                        <h5>Họ và tên</h5>
+                        <div class="input-group">
+                            <input id="money" type="text"  name="money"
+                            ng-model="bank_info.customerName"
+                            class="form-control "
+                            required="" aria-invalid="false">
+                            <span class="input-group-addon"></span>
+                        </div>
+                    
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <h5>Số thẻ</h5>
+                        <div class="input-group">
+                            <input id="money" type="text"  name="money"
+                            ng-model="bank_info.cardNumber"
+                            class="form-control "
+                            oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+                            required="" aria-invalid="false">
+                            <span class="input-group-addon"></span>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <h5>Số tài khoản</h5>
+                        <div class="input-group">
+                            <input id="money" type="text"  name="money"
+                            ng-model="bank_info.accountNumber"
+                            oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+                            class="form-control "
+                            required="" aria-invalid="false">
+                            <span class="input-group-addon"></span>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <h5>Chọn ngân hàng</h5>
+                        <div class="input-group">
+                            <select ng-disabled="disableUrBoxUpdate" class="form-control" ng-model="bank_info.bankName" ng-options="item.key as item.name for item in banks"></select>
+                            <span class="input-group-addon"></span>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <h5>Chi nhánh</h5>
+                        <div class="input-group">
+                            <input id="money" type="text"  name="money"
+                            ng-model="bank_info.branchName"
+                            class="form-control "
+                            required="" aria-invalid="false">
+                            <span class="input-group-addon"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-8" ng-show="errorHandle">
+                        <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                            ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                            ng-bind-html="errorHandle.message">
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12">
+                        <button class="btn btn-primary pull-right" ng-click="Submit()">Rút tiền</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="panel panel-default col-12">
+            <div class="panel-heading">
+                <h5>Thông tin bệnh nhân</h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Tài khoản</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            placeholder="Số điện thoại" ng-disabled="true" aria-invalid="false" ng-model="username">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Tên bệnh nhân</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            placeholder="Họ tên" ng-disabled="true" aria-invalid="false" ng-model="name">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Ngày sinh</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            placeholder="Ngày sinh" ng-disabled="true" aria-invalid="false"
+                            value="{{ birthday | date  : 'dd/MM/yyyy' }}">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Giới tính</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            ng-disabled="true" placeholder="Giới tính" aria-invalid="false" value="{{ sex }}">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <h5>Dịa chỉ</h5>
+                        <textarea class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="true"
+                            rows="5" id="dateFrom" ng-model="address">
+                        </textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

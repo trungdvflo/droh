@@ -1,0 +1,144 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết đặt khám</h4>
+    </div>
+    <div class="modal-body">
+        <div class="tab-content tab-content-1">
+            <div class="tab-pane active" id="tab_1">
+                <div class="row">
+
+                    <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                            <h5 class="inline">Mã hóa đơn:</h5>
+                            <h5 class="no-mr inline">
+                                <span>{{ booking.invoice.code }}</span>
+                            </h5>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                            <h5 class="inline">Trạng thái hóa đơn:</h5>
+                            <h5 class="no-mr inline">
+                                <span>{{ booking.invoice.status | INVOICE_STATUS }}</span>
+                            </h5>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                            <h5 class="inline">Trạng thái lịch khám:</h5>
+                            <h5 class="no-mr inline">
+                                <span>{{ booking.invoice.status | INVOICE_STATUS }}</span>
+                            </h5>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                            <h5 class="inline">Tổng tiền:</h5>
+                            <h5 class="no-mr inline">
+                                <span>{{ booking.doctor_schedule.price | currency :'': 0 }} VNĐ</span>
+                            </h5>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12">
+                        <div class="form-group">
+                            <h5 class="inline">Ghi chú hoàn tiền</h5>
+                            <textarea class="form-control" ng-model="refund_note" rows="6" placeholder="Nhập nội dung ghi chú"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-right">
+                            <!-- <button type="button" class="show-button btn btn-primary ng-isolate-scope" notification-title="titleNotify" notification-text="textNotify">Show Notification</button> -->
+                            <button class="btn btn-primary" ng-click="sendNotify()">Gửi thông báo</button>
+                            <button class="btn btn-primary" ng-click="sendNotify(booking)">Gửi thông báo</button>
+                            <button class="btn btn-primary" ng-show="showingCancelBooking" ng-click="cancelBooking()">Huỷ lịch hẹn</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0;
+            margin-right: 0;
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+
+        .title {
+            font-weight: bold;
+        }
+    </style>
+</div>

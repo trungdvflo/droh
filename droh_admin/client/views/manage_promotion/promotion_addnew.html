@@ -1,0 +1,145 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="PromotionCodeAddnewController" >
+
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded = false;app.settings.asideDock = false;">
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thêm mã khuyến mãi</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <form name="form_create_promotioncode">
+                                                            <br />
+                                                            <div class="form-group col-md-6">
+                                                                <label>Mã Khuyến mãi:</label>
+                                                                <input type="text" title="Code" class="form-control rounded" ng-model="item.code" placeholder=""
+                                                                    required ng-trim="true" />
+                                                            </div>
+                                                            <div class="form-group col-md-6">
+                                                                <label>Mô tả:</label>
+                                                                <input type="text" class="form-control rounded" ng-model="item.description" placeholder=""
+                                                                    required ng-trim="true" />
+                                                            </div>
+                                                            <div class="clearfix" ></div>
+                                                            <div class="form-group col-md-6">
+                                                                <label>Credit:</label>
+                                                                <input type="number" min="0" class="form-control rounded" ng-model="item.credit" placeholder=""
+                                                                    required ng-trim="true" />
+                                                            </div>
+                                                            <div class="form-group col-md-6">
+                                                                <label>Trang thái:</label>
+                                                                <select required multiple class="form-control rounded list_status">
+                                                                    <option value=''>Chọn</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="clearfix" ></div>
+                                                            <div class="form-group col-md-6">
+                                                                <label>Giới hạn:</label>
+                                                                <input type="number" min="0" class="form-control rounded" ng-model="item.limit" placeholder=""
+                                                                    required ng-trim="true" />
+                                                            </div>
+                                                            <div class="form-group col-md-6">
+                                                                <label>Sử dụng 1 lần:</label><br />
+                                                                <label class="i-switch m-t-xs text-left">
+                                                                    <input type="checkbox" ng-model="item.once_work" ng-checked="item.once_work" ng-true-value="1" ng-false-value="0" />
+                                                                    <i></i>
+                                                                </label>
+                                                            </div>
+                                                            <div class="clearfix" ></div>
+                                                            <div class="form-group col-md-6" ng-hide="true">
+                                                                <label>Danh sách người dùng:</label>
+                                                                <select multiple required ng-trim="true" class="users form-control rounded" >
+                                                                    <option value="">Chọn user</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="form-group col-md-6">
+                                                                <label>Sự kiện:</label>
+                                                                <input type="text" min="0" class="form-control rounded" ng-model="item.event" placeholder=""
+                                                                    required ng-trim="true" />
+                                                            </div>
+                                                            <div class="clearfix" ></div>
+                                                            <div class="form-group col-md-6">
+                                                                <label class="title">Ngày bắt dầu:</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                    <input ng-model="item.start_time" ng-readonly="true" class="form-control rounded-right start_time datetimepicker" type="text">
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group col-md-6">
+                                                                <label class="title">Ngày hết hạn:</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                    <input ng-model="item.expired_time" ng-readonly="true" class="form-control rounded-right expired_time datetimepicker" type="text">
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix" ></div>   
+                                                            <div class="form-group col-md-6">
+                                                                <label class="title">Gọi video miễn phí:</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                    <input ng-model="item.other_action.free_chat.start_time" ng-readonly="true" class="form-control rounded-right free_video_call_start_time datetimepicker" type="text">
+                                                                </div>
+                                                                <br />
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                    <input ng-model="item.other_action.free_chat.end_time" ng-readonly="true" class="form-control rounded-right free_video_call_end_time datetimepicker" type="text">
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group col-md-6">
+                                                                <label class="title">Chat miễn phí:</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                    <input ng-model="item.other_action.free_video_call.start_time" ng-readonly="true" class="form-control rounded-right free_chat_start_time datetimepicker" type="text">
+                                                                </div>
+                                                                <br />
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                    <input ng-model="item.other_action.free_video_call.end_time" ng-readonly="true" class="form-control rounded-right free_chat_end_time datetimepicker" type="text">
+                                                                </div>
+                                                            </div>
+                                                            <div class="text-right col-md-12">
+                                                                <span class="pull-left text-success" ng-if="addedMessage">Đã lưu thành công</span>
+                                                                <a class="btn btn-default rounded" ng-href="/#!/promotionCode">back</a>
+                                                                <button class="btn btn-success rounded " ng-disabled="form_create_promotioncode.$invalid" ng-click="save()" >Thêm</button>
+                                                            </div>
+                                                            <div class="clearfix" ></div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

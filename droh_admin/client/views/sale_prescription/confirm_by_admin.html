@@ -1,0 +1,25 @@
+<div class="modal-content" ng-init="init()">
+  <div class="modal-header">
+    <h4 class="modal-title">Xác nhận toa thuốc</h4>
+  </div>
+  <div class="modal-body">
+    <div class="radio">
+      <!-- <label class="i-checks margin-left5">
+        <input type="radio" name="rdPaymentType" value="prepay" ng-model="paymentType" disabled />
+        <i></i>
+        Trả trước
+      </label> -->
+      <label class="i-checks margin-left5">
+        <input type="radio" name="rdPaymentType" value="postpaid" ng-model="paymentType" />
+        <i></i>
+        Trả sau
+      </label>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-success" ng-click="close()">Chấp nhận</button>
+    <!-- <button class="btn btn-success" ng-click="close('accept')">
+      Chấp nhận
+    </button> -->
+  </div>
+</div>

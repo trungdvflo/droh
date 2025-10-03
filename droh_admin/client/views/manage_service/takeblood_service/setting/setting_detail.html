@@ -1,0 +1,65 @@
+<div class="col-xs-12" ng-controller="TakeBloodSettingController" ng-init="init()">
+    <div class="panel panel-default col-8">
+        <div class="panel-heading">
+            <h5>Cài đặt mặc định</h5>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-xs-12 col-md-6">
+                    <div class="form-group">
+                        <h5>ClientId</h5>
+                        <span class="label label-primary">{{setting.client_id}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-6">
+                    <div class="form-group">
+                        <h5>Địa điểm chính(Homebase)</h5>
+                        <select class="form-control"  ng-model="setting.default_homebase._id"
+                            ng-options="item._id as item.name for item in setting.list_homebase"></select>
+                        <span class="more_info">{{setting.default_homebase.address}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-6">
+                    <div class="form-group">
+                        <h5>Nhóm nhân viên (Team)</h5>
+                        <select class="form-control"  ng-model="setting.default_team._id"
+                            ng-options="item._id as item.name for item in setting.list_team"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-6">
+                    <div class="form-group">
+                        <h5>Phương tiện (Vehicle)</h5>
+                        <select class="form-control"  ng-model="setting.default_vehicle._id"
+                            ng-options="item._id as item.vehicle_name for item in setting.list_vehicle"></select>
+                        <span class="more_info">Sức chở: {{setting.default_vehicle.high_thresh}} - </span>
+                        <span class="more_info">Loại xe: {{setting.default_vehicle.vehicle_type}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="pull-left col-xs-12 col-md-6" >
+                    <button class="btn btn-primary btn-rounded m-r-sm" disabled onclick="window.history.go(-1); return false;">Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .titleDV {
+        position: relative;
+        width: 80px!important;
+        word-wrap: break-word!important;
+        max-height: 50px!important;
+        height: 40px!important;
+        overflow-y: hidden!important;
+    }
+    .more_info{
+        color: gray; opacity: 0.7;
+    }
+</style>

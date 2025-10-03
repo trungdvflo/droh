@@ -1,0 +1,8 @@
+{
+  "ip": "192.168.1.228",
+  "port": "3306",
+  "database": "dev_drfitness",
+  "user": "dev_droh",
+  "password": "bvdkbotui2020",
+  "promotion_title": "HOI_VIEN_DR_FITNESS"
+}

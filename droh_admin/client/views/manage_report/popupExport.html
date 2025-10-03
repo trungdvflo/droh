@@ -1,0 +1,101 @@
+<div class="modal-content" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Mẫu Export</h4>
+    </div>
+    <div class="modal-body">
+        <div class="col-xs-12">
+            <ul class="list-group">
+                <li class="list-group-item linkExport"  ng-repeat="item in list_template" ng-click="selectTemplate(item)"><b>{{ item.name }}</b></li>
+            </ul>
+        </div>
+        <div class="col-xs-12">
+            <button class="btn btn-default pull-right" ng-click="close()">Hủy</button>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0;
+            margin-right: 0;
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+
+        .title {
+            font-weight: bold;
+        }
+
+        .linkExport {
+            color: blue !important;
+        }
+
+
+        .linkExport:hover {
+            color: green !important;
+        }
+    </style>
+</div>

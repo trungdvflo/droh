@@ -1,0 +1,95 @@
+<div class="modal-content modal-lg" ng-init="init()">
+  <div class="modal-header">
+    <button type="button" class="close" ng-click="cancel()" aria-hidden="true">
+      &times;
+    </button>
+    <h4 class="modal-title" id="myModalLabel">Chọn quà Urbox</h4>
+  </div>
+  <div class="modal-body" style="height: 100%;">
+    <div class="row">
+      <div class="col-lg-3 col-md-2 col-xs-12">
+        <div class="form-group">
+          <h5>Tiêu đề</h5>
+          <input class="form-control rounded" placeholder="Nhập Tiêu đề" ng-model="searchTitle" />
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-2 col-xs-12">
+        <div class="form-group">
+          <h5>Điểm cao nhất</h5>
+          <input type="number" class="form-control rounded" placeholder="Điểm cao nhất" ng-model="searchReward" />
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-2 col-xs-12">
+        <div class="form-group">
+          <h5>Tổng số: {{total_record}}</h5>
+          <input
+            type="button"
+            class="btn btn-success btn-filter btn-rounded"
+            value="Tìm kiếm"
+            ng-click="searchVoucher()"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive" style="height: 100%;">
+      <table class="table b-t b-light" style="overflow-y: scroll;">
+        <thead style="width: 100%;display: contents;overflow: unset;" class="urboxSelector_table_head">
+          <tr>
+            <th>Chọn</th>
+            <!-- <th>Hình Ảnh</th> -->
+            <th>Tiêu Đề</th>
+            <th>Điểm Đổi</th>
+            <th>Giá Tiền</th>
+            <th>Ngày Tạo</th>
+          </tr>
+        </thead>
+        <tbody style="overflow: unset;height: unset;width: unset;display: contents;" class="urboxSelector_table_body">
+          <tr ng-repeat="urboxItem in urboxList" ng-click="selectRow(urboxItem._id)">
+            <td>
+              <input type="checkbox" ng-checked="selectedRowId === urboxItem._id" />
+            </td>
+            <!-- <td>{{$index+1+(current_page - 1)*limit}}</td> -->
+            <!-- <td>
+              <div style="width: 150px;height: 100px;">
+                <img style="width: 100%; height: 100%;" ng-src="{{urboxItem.image}}" alt="UrBox Image" />
+              </div>
+            </td> -->
+            <td>
+              {{urboxItem.title}}
+            </td>
+            <td>
+              {{urboxItem.rewards}}
+            </td>
+            <td>
+              {{urboxItem.price}}
+            </td>
+            <td>
+              {{urboxItem.created_time}}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-lg-12" page ng-show="pages.length > 1"></div>
+  </div>
+  <div class="modal-footer">
+    <button type="submit" class="btn btn-primary" ng-disabled="!selectedRowId" ng-click="confirm()">
+      <i class="fa fa-lg fa-fw x fa fa-floppy-o"></i>Xác nhận
+    </button>
+    <button type="button" class="btn btn-danger" ng-click="cancel()">
+      <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy
+    </button>
+  </div>
+  <style></style>
+</div>
+
+<style>
+  .urboxSelector_table_body tr:hover {
+    cursor: pointer !important;
+    background-color: #39b45a !important;
+  }
+  .urboxSelector_table_head th {
+    font-size: 14px !important;
+    font-weight: bold !important;
+  }
+</style>

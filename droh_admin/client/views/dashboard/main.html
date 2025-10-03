@@ -1,0 +1,283 @@
+<script src="assets/js/ui-jp.js"></script>
+<script src="assets/js/ui-load.js"></script>
+<div class="app app-header-fixed" >
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="DashBoardController" ng-init="init()">
+        <div class="app-content-body">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-show="error==0">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-7">
+                            <!-- tasks -->
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h1 class="text-center text-dark">Hôm nay</h1>
+                                        <div class="row row-sm">
+                                            <div class="col-sm-3 col-xs-6 text-center">
+                                                <div ui-jq="easyPieChart" ui-options="{
+                                                             percent: 55,
+                                                             lineWidth: 6,
+                                                             trackColor: '#f4f4f4',
+                                                             barColor: '#39B45A',
+                                                             scaleColor: false,
+                                                             size: 90,
+                                                             rotate: 0,
+                                                             lineCap: 'butt',
+                                                             animate: 1000
+                                                             }" class="inline m-t">
+                                                    <div>
+                                                        <span class="text-success h1">{{ questionCount }}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="text-muted text-xs m-t m-b">Câu hỏi mới</div>
+                                            </div>
+                                            <div class="col-sm-3 col-xs-6 text-center">
+                                                <div ui-jq="easyPieChart" ui-options="{
+                                                             percent: 50,
+                                                             lineWidth: 6,
+                                                             trackColor: '#f4f4f4',
+                                                             barColor: '#39B45A',
+                                                             scaleColor: false,
+                                                             size: 90,
+                                                             rotate: 0,
+                                                             lineCap: 'butt',
+                                                             animate: 1000
+                                                             }" class="inline m-t">
+                                                    <div>
+                                                        <span class="text-success h1">{{ callCount }}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="text-muted text-xs m-t m-b">Cuộc gọi khám</div>
+                                            </div>
+                                            <div class="col-sm-3 col-xs-6 text-center">
+                                                <div ui-jq="easyPieChart" ui-options="{
+                                                             percent: 95,
+                                                             lineWidth: 6,
+                                                             trackColor: '#f4f4f4',
+                                                             barColor: '#f26c4f',
+                                                             scaleColor: false,
+                                                             size: 90,
+                                                             rotate: 0,
+                                                             lineCap: 'butt',
+                                                             animate: 1000
+                                                             }" class="inline m-t">
+                                                    <div>
+                                                        <span class="text-red h1">{{ prescriptionCount  }}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="text-muted text-xs m-t m-b">Kê toa</div>
+                                            </div>
+                                            <div class="col-sm-3 col-xs-6 text-center">
+                                                <div ui-jq="easyPieChart" ui-options="{
+                                                             percent: 80,
+                                                             lineWidth: 6,
+                                                             trackColor: '#f4f4f4',
+                                                             barColor: '#f68e56',
+                                                             scaleColor: false,
+                                                             size: 90,
+                                                             rotate: 0,
+                                                             lineCap: 'butt',
+                                                             animate: 1000
+                                                             }" class="inline m-t">
+                                                    <div>
+                                                        <span class="text-orange h1">{{ userCount}}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="text-muted text-xs m-t m-b">Đăng kí mới</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / tasks -->
+                        </div>
+                        <!-- Promotion Box -->
+                        <div class="col-md-5">
+                            <!-- tasks -->
+                            <div class="panel wrapper bg-success text-white box-promotion">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h2 class="text-center">Doanh thu</h2>
+                                        <div class="row row-sm">
+                                            <div class="col-sm-4 col-xs-4 text-center">
+                                                <div>
+                                                    <span
+                                                        class="text-white h1">{{ totalRevenueByDrug | currency : "" : 0}}</span>
+                                                </div>
+                                                <div class="text-muted text-white text-xs m-t m-b">Thuốc</div>
+                                            </div>
+                                            <div class="col-sm-4 col-xs-4 text-center">
+                                                <div>
+                                                    <span
+                                                        class="text-white h1">{{ totalParaclinical |  currency : "" : 0 }}</span>
+                                                </div>
+                                                <div class="text-muted text-white text-xs m-t m-b">Dịch vụ</div>
+                                            </div>
+                                            <div class="col-sm-4 col-xs-4 text-center">
+                                                <div>
+                                                    <span
+                                                        class="text-white h1">{{ totalCashIn |  currency : "" : 0 }}</span>
+                                                </div>
+                                                <div class="text-muted text-white text-xs m-t m-b">Nạp tài khoản</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / tasks -->
+                        </div>
+                        <!-- / Promotion Box -->
+                        <div class="clearfix"></div>
+
+                        <!-- Popular Service -->
+                        <div class="col-md-4">
+                            <!-- tasks -->
+                            <div class="panel wrapper box-popular-sv">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h2 class="text-center text-dark">Dịch vụ phổ biến</h2>
+                                        <br />
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-6 p-sv-i" ng-show="!topDoctor">
+                                        Chưa có dữ liệu
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-6 p-sv-i" ng-if="topDoctor"
+                                        ng-repeat="doctor in topDoctor">
+                                        <div class="col-xs-1">
+                                            <span class="badge bg-success">{{ $index  + 1 }}</span>
+                                        </div>
+                                        <div class="col-xs-4">
+                                            <span class="pull-left thumb-md">
+                                                <img class="avatar-50" src="{{ doctor.to.avatar.url }}" alt="..."
+                                                    ng-show="doctor.to.avatar.url ">
+                                                <img class="avatar-50" ng-hide="doctor.to.avatar.url"
+                                                    src="../../assets/img/userdefault.png">
+                                            </span>
+                                        </div>
+                                        <div class="col-xs-6">
+                                            Bác sĩ {{ doctor.to.first_name }} {{ doctor.to.last_name }}
+                                            <br />
+                                            <span class="text-muted">{{ doctor.count }} lượt khám</span>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <br />
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Popular Service -->
+                        <!-- Page View -->
+                        <div class="col-md-8">
+
+                            <!-- tasks -->
+                            <div class="panel box-chart">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-container">
+                                            <br>
+                                            <h4 class="text-success text-center">Biểu đồ doanh thu năm</h4>
+                                            <br>
+                                            <div class="tab-content">
+                                                <div class="tab-pane active" id="tab3">
+                                                    <!-- <div class="row">
+                                                        <div
+                                                            class="col-sm-12 bg-success text-white text-center summary-head">
+                                                            <div class="col-sm-4">
+                                                                <h1>{{ cashInStat.total_cash |  currency : "" : 0 }}
+                                                                </h1>
+                                                                <span class="text-xs">Năm</span>
+                                                                <div class="clearfix"></div>
+                                                                <br>
+                                                            </div>
+                                                            <div class="col-sm-4">
+                                                                <h1>{{ cashInStat.total_month |  currency : "" : 0 }}
+                                                                </h1>
+                                                                <span class="text-xs">Tháng</span>
+                                                                <div class="clearfix"></div>
+                                                                <br>
+                                                            </div>
+                                                            <div class="col-sm-4">
+                                                                <h1>{{ cashInStat.total_day |  currency : "" : 0 }}</h1>
+                                                                <span class="text-xs">Ngày</span>
+                                                                <div class="clearfix"></div>
+                                                                <br>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-12">
+                                                            <div id="divChart" ui-jq="plot" ui-options="
+                                                                        [
+                                                                          { data: [ [1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[12,0] ], points: { show: true, radius: 6}, splines: { show: true, tension: 0.45, lineWidth: 5, fill: 0 } }
+                                                                        ],
+                                                                        {
+                                                                          colors: ['#39B45A'],
+                                                                          series: { shadowSize: 3 },
+                                                                          xaxis:{
+                                                                            font: { color: '#ccc' },
+                                                                            position: 'bottom',
+                                                                            ticks: [
+                                                                              [ 1, 'Jan' ], [ 2, 'Feb' ], [ 3, 'Mar' ], [ 4, 'Apr' ], [ 5, 'May' ], [ 6, 'Jun' ], [ 7, 'Jul' ], [ 8, 'Aug' ], [ 9, 'Sep' ], [ 10, 'Oct' ], [ 11, 'Nov' ], [ 12, 'Dec' ]
+                                                                            ]
+                                                                          },
+                                                                          yaxis:{ font: { color: '#ccc' } },
+                                                                          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },
+                                                                          tooltip: true,
+                                                                          tooltipOpts: { content: '%x.1 is %y.4',  defaultTheme: false, shifts: { x: 0, y: 20 } }
+                                                                        }
+                                                                      " style="height:291px">
+                                                            </div>
+                                                        </div>
+                                                    </div> -->
+                                                    <div class="row">
+                                                        <canvas id="line" class="chart chart-line" chart-data="data"
+                                                            chart-labels="labels" chart-series="series"
+                                                            chart-options="options"
+                                                            chart-dataset-override="datasetOverride"
+                                                            chart-click="onClickChart">
+                                                        </canvas </div> </div> </div> </div> </div> </div> </div> </div>
+                                                            <!-- / Page View -->
+                                                    </div>
+                                                </div>
+                                                <div class="row" ng-if="error==1">
+                                                    <div class="col-md-12 text-center">
+                                                        <h2>Bạn không có đủ quyền truy cập vào trang này</h2>
+                                                    </div>
+                                                </div>
+                                                <!-- / main -->
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!-- / content -->
+
+                                    <!-- footer -->
+                                    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'">
+                                    </footer>
+                                    <!-- / footer -->
+                                </div>
+                                <script type="text/javascript">
+                                    $(function () {
+                                        $(".line-summary .dropdown-menu li a").click(function (e) {
+                                            e.preventDefault();
+                                            $(this).parents(".dropdown").find('.btn').html($(this).text() + '&nbsp;&nbsp;<span class="caret"></span>');
+                                            $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+                                        });
+
+                                        //render_ui('questionCount')
+                                        //render_ui_flex('easyPieChart')
+                                    })
+                                </script>
+                                <script src="assets/js/easyPieChart.js"></script>

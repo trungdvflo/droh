@@ -1,0 +1,161 @@
+<div ng-controller="ScheduleAppointmentNewReportController" ng-init="init()" class="row">
+  <div class="panel panel-default col-12">
+    <div class="panel-heading">
+      <h5>Bộ lọc</h5>
+    </div>
+    <div class="panel-body">
+      <br />
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Từ Ngày</h5>
+          <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày"
+          />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Đến Ngày</h5>
+          <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày"
+          />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Bệnh viện</h5>
+          <select class="form-control" ng-model="selectedSource" ng-options="item.key as item.text for item in sources"></select>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Loại</h5>
+          <select class="form-control" ng-model="selectedType" ng-options="item.key as item.text for item in types" ></select>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <input type="text" class="form-control" id="patientCode" ng-model="filterPatientCode" placeholder="Mã bệnh nhân" />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <input type="text" class="form-control" id="orderCode" ng-model="filterOrderCode" placeholder="Mã đặt khám" />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <input type="text" class="form-control" id="invoiceCode" ng-model="filterInvoiceCode" placeholder="Mã hoá đơn"/>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <input type="text" class="form-control" id="userName" ng-model="filterUsername" placeholder="Tài khoản"/>
+        </div>
+      </div>
+      <div class="col-xs-12">
+        <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xs-12">
+    <div class="row">
+      <div class="pull-left">
+       
+      </div>
+      <div class="pull-right inline m-r-xl">
+        <h5 class="float-left">Chi tiết báo cáo theo trang <a style="color: red;">{{ current_page }}</a> : &nbsp;</h5>
+        <h5 class="float-left"> Thực thu: {{ total_payment_by_page | currency: "":0 }}&nbsp; ,</h5>
+        <h5 class="float-left margin-left10">Hoàn tiền: {{ total_refund_by_page | currency: "":0 }}</h5>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="pull-left">
+        <h5></h5>
+      </div>
+      <div class="pull-right inline m-r-xl">
+        <h5 class="float-left">Chi tiết báo cáo tổng: &nbsp;</h5>
+        <h5 class="float-left">Tổng tiền: {{ (report.total_amount | currency: "":0 )|| 0 }}&nbsp; ,</h5>
+        <h5 class="float-left">Tổng phí đặt khám: {{ (report.total_exam_price | currency: "":0 )|| 0 }}&nbsp; ,</h5>
+        <h5 class="float-left">Khuyến Mãi: {{ (report.total_discount | currency: "":0) || 0 }}&nbsp; ,</h5>
+        <h5 class="float-left">Số tiền thanh toán: {{ (report.total_payment | currency: "":0) || 0 }}&nbsp; ,</h5>
+        <h5 class="float-left">Hoàn tiền: {{ (report.total_refund | currency: "":0) || 0 }}&nbsp; ,</h5>
+        <h5 class="float-left">Thực thu: {{ report.total_payment - report.total_refund | currency: "":0 }}</h5>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="table-responsive">
+        <table class="table table-striped b-t b-light">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mã Đặt Khám</th>
+              <th>Mã Bệnh Nhân</th>
+              <th>Bệnh viện</th>
+              <th>Mã Hóa đơn</th>
+              <th>Tài khoản sử dụng</th>
+              <th>Người sử dụng</th>
+              <th>Ngày tạo</th>
+              <th>Phí đăt khám</th>
+              <th>Phí khám</th>
+              <th>Khuyến mãi</th>
+              <th>Số tiền thanh toán</th>
+              <th>Hoàn tiền</th>
+              <th>Mã hoàn tiền</th>
+              <th>Loại</th>
+              <th style="width:150px;">
+                <button class="btn btn-success" ng-click="ExportUitl('excel')">
+                  <i class="fas fa-file-excel"></i>
+                </button>
+                <button class="btn btn-success" ng-click="ExportUitl('pdf')">
+                  <i class="far fa-file-pdf"></i>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="invoice in list">
+              <td>{{ $index + 1 }}</td>
+              <td>
+                  {{ invoice.schedule_appointment_id && invoice.schedule_appointment_id.code ? invoice.schedule_appointment_id.code : '' }}
+              </td>
+              <td>
+                {{ invoice.schedule_appointment_id && invoice.schedule_appointment_id.patient_code ? invoice.schedule_appointment_id.patient_code : '' }}
+              </td>
+              <td>
+                <span>{{ invoice.schedule_appointment_id && invoice.schedule_appointment_id.source ? (invoice.schedule_appointment_id.source | APPOINT_SOURCE) : ''}}</span>
+              </td>
+              <td>{{ invoice.code }}</td>
+              <td>{{ invoice.user.username }}</td>
+              <td>
+                {{ invoice.user.last_name }} {{ invoice.user.first_name }}
+              </td>
+              <td>
+                {{ invoice.created_time | date: "dd/MM/yyyy hh:mm a" }}
+              </td>
+              <td>{{ invoice.book_price ? (invoice.book_price | currency : "" : 0) : 0 }}</td>
+              <td>{{ invoice.item && invoice.item.amount_origin ? (invoice.item.amount_origin | currency: "" : 0 ) : 0 }}</td>
+              <td>{{ invoice.discountCredit | currency: "" : 0 }}</td>
+              <td>
+                <span ng-show="invoice.moneyType == 'payment'">{{ invoice.totalCredit | currency: "":0 }}</span>
+                <span ng-show="invoice.moneyType != 'payment'">0</span>
+              </td>
+              <td>
+                <span ng-show="invoice.moneyType == 'refund'">{{ invoice.totalCredit | currency: "":0 }}</span>
+                <span ng-show="invoice.moneyType != 'refund'">0</span>
+              </td>
+              <td><span>{{ invoice.refund_code }}</span></td>
+              <td><span>{{ invoice.invoiceType | INVOICE_TYPE_VI }}</span></td>
+              <td>
+                <button class="btn btn-primary" ng-show="false" ng-click="Detail(invoice._id)">Chi tiết</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-12" paging></div>
+  <!-- <div class="col-lg-12" page ng-show="pages.length > 1"></div> -->
+</div>

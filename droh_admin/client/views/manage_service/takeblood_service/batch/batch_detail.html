@@ -1,0 +1,174 @@
+<div class="row">
+    <div class="col-lg-12" ng-click="doneHtmlEditing($event)">
+        <div class="clearfix"></div>
+        <hr />
+
+        <!-- TAB --------------->
+        <div class="col-lg-12">
+            <div class="row">
+                <div class="col-xs-4">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(0)"  ng-class="{'bgc-info-click' : selectedTab == 0,'bgc-info' : selectedTab != 0}" >
+                        <span>Theo Task</span>
+                        <h1>{{Customers.length + Fails.length}}</h1>
+                    </div>
+                </div>
+                <div class="col-xs-4">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(1)"  ng-class="{'bgc-success-click' : selectedTab == 1,'bgc-success' : selectedTab != 1}" >
+                        <span>Theo Plan</span>
+                        <h1>{{Customers.length}}</h1>
+                    </div>
+                </div>
+                <div class="col-xs-4">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(2)" ng-class="{'bgc-fail-click' : selectedTab == 2,'bgc-fail' : selectedTab != 2}">
+                        <span>Theo Shipper</span>
+                        <h1>{{Fails.length}}</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <br><br>
+        <!---- End TAB ----->
+
+        <!------- TAB Task ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 0">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Sex</th>
+                            <th>Birthday</th>
+                            <th>Relationship</th>
+                            <th>Phone</th>
+                            <th>Province</th>
+                            <th>District</th>
+                            <th>Ward</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+            </footer>
+        </div>
+         <!-------------- TAB Task ------------------->
+
+         <!------- TAB Plan ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 1">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Mã đăng ký</th>
+                            <th>Phương thức</th>
+                            <th>Tên khách hàng</th>
+                            <th>Số điện thoại</th>
+                            <th>Trạng thái</th>
+                            <th>Thời gian lấy máu</th>
+                            <th>Giá</th>
+                            <th>Giảm giá</th>
+                            <th>Tổng tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+            </footer>
+        </div>
+         <!-------------- TAB Plan ------------------->
+
+         <!------- TAB Shipper ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 2">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Sex</th>
+                            <th>Birthday</th>
+                            <th>Relationship</th>
+                            <th>Phone</th>
+                            <th>Province</th>
+                            <th>District</th>
+                            <th>Ward</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+            </footer>
+        </div>
+         <!-------------- TAB Shipper ------------------->
+
+    </div>
+    <style>
+        .width100 {
+            width: 100%
+        }
+
+        body {
+            height: 3000px !important;
+        }
+
+        .bgc-info{
+            background-color: #007bff;
+        }
+        .bgc-info-click{
+            background-color: #007bff;
+            opacity: 0.5;
+        }
+
+        .bgc-success{
+            background-color: #28a745;
+        }
+
+        .bgc-success-click{
+            background-color: #28a745;
+            opacity: 0.5;
+        }
+
+        .bgc-fail{
+            background-color: #dc3545;
+        }
+        .bgc-fail-click{
+            background-color: #dc3545;
+            opacity: 0.5;
+        }
+        .bgc-text-color{
+            color: white;
+            font-weight: bold;
+        }
+        .bgc-tr-hl-success{
+            background-color: #ff000047;
+        }
+
+        .bgc-tr-hl-fail{
+            background-color: #dff0d8;
+        }
+    </style>
+</div>

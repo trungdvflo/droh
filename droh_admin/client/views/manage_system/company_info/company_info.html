@@ -1,0 +1,109 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="CompanyInfoController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin công ty</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <form name="mainForm" ng-model="mainForm">
+                                                    <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active">
+                                                      <div class="col-md-6 col-md-offset-3">
+                                                        <div class="row">
+                                                          <div class="col-md-12">
+                                                              <div class="form-group">
+                                                                  <label>Tên công ty</label>
+                                                                  <input type="text" name="company_name" required  ng-model="company.name" class="form-control rounded text-left" placeholder="Nhập tên công ty" >
+                                                                  <span class="error-field" ng-show="(mainForm.company_name.$dirty && mainForm.company_name.$invalid) || ( clickSubmit && mainForm.company_name.$invalid )">
+                                                                      <span ng-show="mainForm.company_name.$error">Tên công ty không được bỏ trống</span>
+                                                                  </span>
+                                                              </div>
+                                                          </div>
+                                                          <div class="col-md-12">
+                                                              <div class="form-group">
+                                                                  <label>Địa chỉ</label>
+                                                                  <input type="text" name="address" required ng-model="company.address" class="form-control rounded text-left" placeholder="" >
+                                                                  <span class="error-field" ng-show="(mainForm.address.$dirty && mainForm.address.$invalid) || ( clickSubmit && mainForm.address.$invalid )">
+                                                                      <span ng-show="mainForm.address.$error">Địa chỉ không được bỏ trống</span>
+                                                                  </span>
+                                                              </div>
+                                                          </div>
+                                                          <div class="col-md-12">
+                                                              <div class="form-group">
+                                                                  <label>Email</label>
+                                                                  <input type="email" name="email" required ng-model="company.email" class="form-control rounded text-left" placeholder="" >
+                                                                  <span class="error-field" ng-show="(mainForm.email.$dirty && mainForm.email.$invalid) || ( clickSubmit && mainForm.email.$invalid )">
+                                                                      <span ng-show="mainForm.email.$error">Email không đúng</span>
+                                                                  </span>
+                                                              </div>
+                                                          </div>
+                                                          <div class="col-md-12">
+                                                              <div class="form-group">
+                                                                  <label>Số điện thoại</label>
+                                                                  <input type="text" name="telephone" required ng-model="company.phone"  class="form-control rounded text-left" placeholder="" >
+                                                                  <span class="error-field" ng-show="(mainForm.telephone.$dirty && mainForm.telephone.$invalid) || ( clickSubmit && mainForm.telephone.$invalid )">
+                                                                      <span ng-show="mainForm.telephone.$error">Số điện thoại không đúng</span>
+                                                                  </span>
+                                                              </div>
+                                                          </div>
+                                                          <div class="col-md-12">
+                                                              <div class="form-group">
+                                                                  <label>Website</label>
+                                                                  <input type="text" name="website" ng-model="company.website" class="form-control rounded text-left" placeholder="" >
+                                                              </div>
+                                                          </div>
+                                                          <div class="clearfix"></div>
+                                                          <br><br>
+                                                          <hr class="b-success">
+                                                          <div class="pull-right">
+                                                              <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                              <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                              <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form" value="submit_form" ng-click="Save($event,company)" >Save</button>
+                                                          </div>
+                                                          <div class="clearfix"></div>
+                                                          <br><br>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

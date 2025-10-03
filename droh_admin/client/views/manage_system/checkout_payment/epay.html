@@ -1,0 +1,77 @@
+<div ng-controller="CheckoutPayment">
+  <div class="tab-content clearfix">
+    <div class="col-lg-12">
+      <div class="table-responsive">
+        <form ng-submit="Search('epay')" style="margin-bottom: 5px">
+          <div class="date-filter m-r-sm">
+            <input type="text" ng-model="searchPhone" class="form-control rounded w-sm inline" placeholder="Số điện thoại" />
+            <button type="submit" class="btn btn-success btn-filter btn-rounded inline""
+                  style=" margin-top:0" ng-disabled="!searchPhone || searchPhone === ''">
+              Tìm kiếm
+            </button>
+          </div>
+        </form>
+        <table class="table table-striped b-t b-light onepayTable">
+          <thead>
+            <tr>
+              <th ng-repeat="key in epayShowKey" class="atmShowKey">{{key.value}}</th>
+              <th>Xem Chi Tiết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="epayItem in epayData.data">
+              <td ng-repeat="showKey in epayShowKey" ng-class="{'bold green': showKey.key === 'cashInStatus' && epayItem[showKey.key] === true,'bold red': showKey.key === 'cashInStatus' && epayItem[showKey.key] === false}">
+                {{showKey.key !== 'createdAt' ? (showKey.key === 'amount' ? convertToLocale(epayItem[showKey.key]) : epayItem[showKey.key]) : (epayItem[showKey.key] | date: "dd-MM-yyyy HH:MM")}}
+              </td>
+              <td>
+                <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail('epay', epayItem['onehealthID'])"><button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class=" col-lg-12" ng-show="epayTotalPage > 0">
+        <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+          <ul class="pagination">
+            <li class="paginate_button previous " ng-class="{'disabled':epayCurrentPage == 1}" ng-click="PreviousPage('epay')" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+              <a><< </a>
+            </li>
+            <li ng-repeat="page in onepayATMPages" class="paginate_button" ng-click="SetPage(page, 'epay')" ng-class="{'active':page == epayCurrentPage}" aria-controls="DataTables_Table_0" tabindex="0">
+              <a>{{ page }}</a>
+            </li>
+            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':epayCurrentPage == epayTotalPage}" ng-click="NextPage('epay')" tabindex="0" id="DataTables_Table_0_next">
+              <a> >></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.onepayTable td {
+  text-align: center !important;
+}
+
+.onepayTable tr>th:last-child {
+  text-align: center !important;
+}
+
+.atmShowKey {
+  width: calc(100%/6);
+  text-align: center;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.red {
+  color: red
+}
+
+.green {
+  color: green
+}
+
+</style>

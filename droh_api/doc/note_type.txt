@@ -1,0 +1,87 @@
+- type prescription
+	1 : Bác sĩ kê toa
+	2 : Bệnh nhân xác nhận toa thuốc với tùy chọn không giao thuốc
+	3 : Bệnh nhân xác nhận toa thuốc và thanh toán giao thuốc bằng credit.
+	4 : Bệnh nhân xác nhận toa thuốc và thanh toán giao thuốc trả sau bằng tiền mặt.
+	5 : Đăng kí giao hàng cho nhà thuốc thành công --- Lưu order id vào prescription
+	6 : Giao hàng thành công.
+	7 : Hủy đơn thuốc từ hệ thóng.
+	8 : Hoàn tiền từ hệ thống.
+- payment type prescription 
+  1 : Trả trước
+  2 : Trả sau
+- type paraclinical
+	1 : Bác sĩ yêu cầu cận lâm sàn
+	2 : Bệnh nhân xác nhận cận lâm sàn và thanh toan bằng credit
+	3 : Bệnh nhân xác nhận cận lâm sàn và thanh toán tại bệnh viện
+	4 : Đã đăng kí cận lâm sàn với benh viện
+	5 : Cận lâm sàn có kết quả trả về.
+	6 : Hủy cận lâm sàn.
+- payment type paraclinical
+  1 : Trả trước
+  2 : Trả sau
+- Cash:
+  + Cash in : 
+  1 : Napas
+  2 : Cuộc gọi
+  3 : Chat
+  4 : Kê toa
+  5 : 1 pay (Card Charging)
+  6 : Mã khuyến mãi
+  7 : Nạp thẻ OH
+  8 : Topup từ web.
+  9 : Refund
+  10 : Cộng tiền credit của bác sĩ.
+  + Cash out:
+  1 : Cuộc gọi
+  2 : Chat
+  3 : Toa Thuốc
+  4 : Tiền thuốc + Delivery
+  5 : Cận lâm sàn trả trước
+  6 : Cận lâm sàn trả sau.    
+  7 : Đặt lịch bác sĩ tại nhà.
+  8 : Thanh toan dich vụ.
+- Question :
+  1 : Bệnh nhân hoăc nhân viên đăt câu hỏi.
+  2 : Nhân viên chuyển tiếp về chuyên khoa hoăc trưc tiếp vào bác sỉ của một khoa.
+  3 : Bác sĩ trả lời câu hỏi
+  4 : Hủy
+- Status OH Card
+  1 : Card chưa nap
+  2 : Card đã nạp
+- Status Appointment 
+  1 : Chờ bác sĩ xác nhận.
+  2 : Bác sĩ đã xác nhận - Chờ ngày khám.
+  3 : Hủy.
+  4: Hoàn thành
+  5 : Hến hạn cuộc khám.
+  6 : Refer chuyên khoa khác.
+- Image type:
+  1 : avatar
+  2 : question
+  3 : diploma
+  4 : Chat.
+  5 : Health Service Banner.
+  6 : Icon Group Health Service.
+- Service 
+  type = 1 : Khám tại nhà,
+  type = 2 : Khám tại phòng khám.
+/////
+  Appointment - Order
+-  payment_type
+  1 : Trả sau
+  2 : Trả trước.
+  Paraclinical - Prescription
+  payment_type
+  1 : Trả trước
+  2 : Trả sau
+ Order status
+ 1 : Bệnh nhân đăng kí thành công chờ xác nhận.
+ 2 : Sales xác nhận 
+ 3 : Hủy 
+ 4 : Hủy từ admin.
+ Call history status
+ 1 : incoming call.
+ 2 : success call.
+ 3 : busy call.
+ 4 : miss call.

@@ -1,0 +1,276 @@
+
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="ScheduleEditController" >
+
+
+
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+        app.settings.asideFolded = false;
+        app.settings.asideDock = false;
+        ">
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin Lịch khám</h1>
+                                                    </li>
+                                                    <li>
+                                                        <span href="#tab_2" class="tab-icon ti-info" data-toggle="tab">
+                                                           Thông tin lịch khám
+                                                        </span>
+                                                    </li>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-8 col-md-offset-2 text-left">
+                                                                <form action="" name="userForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Thông tin lịch khám</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Bác sĩ<span class="text-danger">*</span></label>
+                                                                                <input type="text" name="username" readonly value="{{schedule.doctor.last_name}} {{schedule.doctor.first_name}}"  maxlength="50" class="form-control rounded text-left" placeholder="Nhập số điện thoại của bạn">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>&nbsp;</label>
+                                                                                <br>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-right mr-t-5">Không hoạt động</div>
+                                                                                <div class="col-xs-2 col-sm-4 col-lg-2 no-pd">
+                                                                                    <label class="i-switch m-t-xs text-left">
+                                                                                        <input type="checkbox" name="status" ng-model="schedule.disable" ng-checked="schedule.disable != 1" ng-true-value="-1" ng-false-value="1">
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-left mr-t-5">Đang hoạt động</div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label>Chuyên khoa <span class="text-danger">*</span></label>
+                                                                                <div class="clearfix"></div>
+                                                                                <div class="col-xs-6 col-sm-4" ng-if="schedule.doctor.doctor_profile.specialities" ng-repeat="speciality in schedule.doctor.doctor_profile.specialities">
+                                                                                    <div class="checkbox">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="checkbox" value="" disabled checked>
+                                                                                            <i></i>
+                                                                                            {{speciality.name}}
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <h2>Khu vực</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Tỉnh<span class="text-danger">*</span></label>
+                                                                                <select ui-select2 ng-change="ChangeProvice()" ng-model="province" ng-options="province as province.vi_name for  province in provinces track by province.province_id" class="form-control rounded"  data-placeholder="Chọn Tỉnh">
+                                                                                    <option value="">Chọn Tỉnh</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12" ng-show="province">
+                                                                            <div class="form-group">
+                                                                                <label>Quận <span class="text-danger">*</span></label>
+                                                                                <div class="clearfix"></div>
+                                                                                <div class="col-xs-6 col-sm-4" ng-repeat="district in districts">
+                                                                                    <div class="checkbox">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="checkbox" value="district.district_id" ng-checked="schedule.areas.indexOf(district) > -1" disabled>
+                                                                                            <i></i>
+                                                                                            {{district.vi_name}}
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <br>
+                                                                        <div class="col-md-12">
+                                                                            <h2>Thời gian</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <br><br>
+                                                                        <hr class="b-success">
+                                                                        <span class="text-danger">*</span> <span class="text-sm text-italic">Trường bắt buộc nhập</span>
+                                                                        <div class="pull-right">
+                                                                            <input type="hidden" value="1" name="user_id">
+                                                                            <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                            <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                            <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form"  ng-click="EditDcotor($event,doctor)" value="submit_form">Save</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab_2">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <h2 class="text-center">Credit: &nbsp;
+                                                                    &nbsp;<span class="text-danger text-2x" ng-show="accountBalance" >{{ accountBalance }}</span>
+                                                                    &nbsp;<span class="text-danger text-2x" ng-hide="accountBalance" >0</span>
+                                                                </h2>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-left">
+                                                                <br>
+                                                                <div class="text-center">
+                                                                    <input id="date_start" name="start_date" class="form-control rounded w-xs inline" placeholder="Từ ngày" value="" type="text">
+                                                                    <input id="date_end" name="end_date" class="form-control rounded w-xs inline" placeholder="Đến ngày" value="" type="text">
+                                                                    <button type="button" id="get_pt_practice_btn" class="btn btn-success btn-filter btn-rounded inline" ng-click="SubmitDate()" style="margin-top:0">Submit</button>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <br>
+                                                                <div id="history_list">
+                                                                    <div class="col-lg-12">
+                                                                        <div class="table-responsive">
+                                                                            <table class="table table-striped b-t b-light">
+                                                                                <thead>
+                                                                                <tr>
+                                                                                    <th>Nội dung</th>
+                                                                                    <th>Trạng thái</th>
+                                                                                    <th>Ngày</th>
+                                                                                    <th>Credit</th>
+                                                                                </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                <tr ng-repeat="payment in payments">
+                                                                                    <td>
+                                                                                        <span ng-show="payment.cash_in" >
+                                                                                            <span ng-show="payment.cash_in.type == 1">Nạp từ napas</span>
+                                                                                            <span ng-show="payment.cash_in.type == 2">Cuộc gọi video</span>
+                                                                                            <span ng-show="payment.cash_in.type == 3">Chat</span>
+                                                                                            <span ng-show="payment.cash_in.type == 4">Kê toa</span>
+                                                                                            <span ng-show="payment.cash_in.type == 5">Thẻ cào</span>
+                                                                                            <span ng-show="payment.cash_in.type == 6">Mã khuyến mãi</span>
+                                                                                        </span>
+                                                                                        <span ng-show="payment.cash_out" >
+                                                                                            <span ng-show="payment.cash_out.type == 1">Cuộc gọi video</span>
+                                                                                            <span ng-show="payment.cash_out.type == 2">Chat</span>
+                                                                                            <span ng-show="payment.cash_out.type == 3">Toa thuốc</span>
+                                                                                            <span ng-show="payment.cash_out.type == 4">Thanh toán toa thuốc, giao hàng</span>
+                                                                                            <span ng-show="payment.cash_out.type == 5">Cận lâm sàn</span>
+                                                                                        </span>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <span class="badge bg-success" ng-show="payment.state == 'done'">Thành công</span>
+                                                                                        <span class="badge bg-success" ng-hide="payment.state == 'done'">Thất bại</span>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        {{ payment.modified_time | date:"MM/dd/yyyy 'at' h:mm a"}}
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <span ng-show="payment.value > 0">+{{ payment.value }}</span>
+                                                                                        <span ng-show="payment.value == 0">{{ payment.value }}</span>
+                                                                                        <span ng-show="payment.value < 0">-{{ payment.value }}</span>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                            <input id="last_id" value="2302" type="hidden">
+                                                                        </div>
+                                                                        <div class="col-xs-12 noPadding" ng-include="'paging'"></div>
+                                                                        <footer class="panel-footer no-border">
+                                                                            <div class="row">
+                                                                                <div class="col-sm-4 no-pd">
+                                                                                    <h4 ng-show="statPayment && statPayment.count > 0">Tổng cộng {{ statPayment.count }} giao dịch</h4>
+                                                                                    <h4 ng-hide="statPayment && statPayment.count  > 0">Tổng cộng 0 giao dịch</h4>
+                                                                                </div>
+                                                                                <div class="col-sm-8 text-right no-pd">
+                                                                                    <h4>Tổng credit: {{ statPayment.total_credit }}</h4>
+                                                                                </div>
+                                                                                <div class="clearfix"></div>
+                                                                            </div>
+                                                                            <div class="pull-right">
+                                                                                <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form"  ng-click="Export($event)" value="submit_form">Export Excel</button>
+                                                                            </div>
+                                                                        </footer>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+    <script>
+        $(function(){
+            try{
+                var datetimepicker = $("#datebirthday")
+                datetimepicker.datetimepicker({
+                    ignoreReadonly: true,
+                    format: 'MM/DD/YYYY'
+                });
+
+
+            }catch (ex){
+                console.log(ex);
+            }
+
+            /* ------ Datetime ------*/
+            $('#date_start').datetimepicker({
+                format:'MM/DD/YYYY',
+                ignoreReadonly:true
+            });
+            $('#date_end').datetimepicker({
+                format:'MM/DD/YYYY',
+                ignoreReadonly:true,
+                // useCurrent: false //Important! See issue #1075
+            });
+            $("#date_start").on("dp.change", function (e) {
+                $('#date_end').data("DateTimePicker").minDate(e.date);
+            });
+            $("#date_end").on("dp.change", function (e) {
+                $('#date_start').data("DateTimePicker").maxDate(e.date);
+            });
+
+        })
+
+
+        /* function AddImage() {
+         document.getElementById('imgDiploma').click();
+         }*/
+    </script>
+</div>

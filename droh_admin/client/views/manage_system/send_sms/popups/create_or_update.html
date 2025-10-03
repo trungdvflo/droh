@@ -1,0 +1,179 @@
+<div class="modal-content modal-lg" ng-init="init()">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ popupSetting.title }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="form-group">
+      <input
+        type="text"
+        ng-model="newGroupData.name"
+        class="form-control rounded"
+        placeholder="Tên nhóm"
+        required
+      />
+    </div>
+    <div class="row">
+      <div class="col-md-3 form-group">
+        <select
+          ui-select2
+          ng-model="newGroupData.type"
+          ng-options="typeItem.key as typeItem.value for typeItem in orderTypes"
+          class="form-control rounded"
+        >
+          <option value="">Loại hoá đơn</option>
+        </select>
+      </div>
+      <div class="col-md-3 form-group">
+        <select
+          ui-select2
+          ng-model="newGroupData.status"
+          ng-show="orderStatuses && orderStatuses.length > 0"
+          ng-options="orderItem.key as orderItem.value for orderItem in orderStatuses"
+          class="form-control rounded"
+        >
+          <option value="">Trạng thái hoá đơn</option>
+        </select>
+      </div>
+      <div
+        class="col-md-3 form-group"
+        style="display: flex;justify-content:space-around; height: 35px;"
+      >
+        <label style="align-self: center;"><strong>Hoạt động:</strong></label>
+        <label class="switch sm" style="align-self: center;">
+          <input ng-model="newGroupData.active" type="checkbox" />
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="col-md-3 form-group">
+        <div class="input-group">
+          <input
+            type="text"
+            ng-model="newPhoneNumber"
+            class="form-control rounded"
+            placeholder="Số ĐT"
+          />
+          <span class="input-group-btn">
+            <button
+              class="btn btn-success rounded"
+              ng-click="addPhone()"
+              type="button"
+            >
+              Thêm
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12" id="headerWithSearch">
+      <div class="col-md-3">
+        <h4>Danh sách số điện thoại</h4>
+      </div>
+      <div class="col-md-4">
+        <div class="inner-addon right-addon">
+          <i class="glyphicon glyphicon-search"></i>
+          <input
+            type="text"
+            ng-model="txtSearchPhone"
+            ng-keyup="searchPhone()"
+            class="form-control rounded"
+            placeholder="Tìm kiếm..."
+          />
+        </div>
+      </div>
+    </div>
+    <div class="form-group col-md-12">
+      <!-- <div
+        class="chipNotAvt"
+        style="margin:5px;"
+        ng-repeat="phoneItem in newGroupData.phones"
+        ng-show="!popupSetting.groupDetail"
+      >
+        {{ phoneItem }}
+        <span class="closebtn" ng-click="removePhone($index)">&times;</span>
+      </div> -->
+      <div class="phoneList col-md-offset-3 col-md-4">
+        <ul class="list-group" ng-repeat="phoneNumber in newGroupData.phones">
+          <li class="list-group-item">
+            {{ phoneNumber }}
+            <span class="closebtn" ng-click="removePhone($index)">&times;</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer" style="clear:both;">
+    <button class="btn btn-success" ng-click="close('save')">
+      {{ popupSetting.successBtn }}
+    </button>
+    <button class="btn btn-danger" ng-click="close('cancel')">Huỷ</button>
+  </div>
+
+  <style>
+    .inlineBlock {
+      display: inline-block;
+    }
+    /* .phoneList {
+      max-width: 350px;
+      margin: 0 auto;
+      max-height: 200px;
+      overflow-y: scroll;
+    } */
+    .phoneList {
+      padding: 0;
+      overflow-y: scroll;
+      max-height: 200px;
+    }
+    .phoneList ul {
+      margin-bottom: 0;
+    }
+    .phoneList .list-group-item {
+      font-weight: bold;
+      border-color: #39b45a;
+    }
+    .phoneList .list-group-item:hover {
+      background-color: #39b45a;
+    }
+    .inner-addon {
+      position: relative;
+    }
+    .inner-addon .glyphicon {
+      position: absolute;
+      padding: 10px;
+      pointer-events: none;
+    }
+    .right-addon .glyphicon {
+      right: 0px;
+    }
+    .right-addon input {
+      padding-right: 30px;
+    }
+
+    #headerWithSearch {
+      margin-bottom: 10px;
+    }
+
+    #headerWithSearch.col-md-12,
+    #headerWithSearch .col-md-3,
+    #headerWithSearch .col-md-4 {
+      padding: 0;
+    }
+
+    #headerWithSearch h4 {
+      margin: 5px 0 !important;
+    }
+
+    .phoneList .list-group-item .closebtn {
+      position: absolute;
+      right: 0;
+      padding-right: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: large;
+      line-height: 15px;
+    }
+
+    .phoneList .list-group-item .closebtn:hover {
+      color: rgb(245, 8, 0);
+    }
+  </style>
+</div>

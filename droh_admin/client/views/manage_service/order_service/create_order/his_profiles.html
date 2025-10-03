@@ -1,0 +1,98 @@
+<form name="userForm" ng-model="userForm" ng-init="init()">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="close()" aria-hidden="true">
+                &times;
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Danh sách profile tương tự đã tồn tại bên  HIS</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="clearfix"></div>
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped b-t b-light">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No.</th>
+                                    <th>Họ tên</th>
+                                    <th>Ngày sinh</th>
+                                    <th>Giới tính</th>
+                                    <th>Mã bệnh nhân</th>
+                                    <th>Số ĐT</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ngRepeat: item in promotion.targets -->
+                                <tr class="ng-scope" ng-repeat="item in list_profile">
+                                    <td width="5%" class="ng-binding">{{ $index + 1 }}</td>
+                                    <td class="ng-binding max-width160">{{ item.name }}</td>
+                                    <td>
+                                        {{ item.date_of_birth }}
+                                    </td>
+                                    <td class="ng-binding">{{ item.gender }}</td>
+                                    <td class="ng-binding">{{ item.patient_code }}
+                                    </td>
+                                    <td class="ng-binding">
+                                        {{ item.phone_number }}
+                                    </td>
+                                    <td>
+                                        <button class="next" ng-click="ChoosePatient(item)">Chọn &raquo;</button>
+                                    </td>
+                                </tr>
+                                <!-- end ngRepeat: item in promotion.targets -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="clearfix"></div>
+            <span class="float-left"> <strong style="color: yellowgreen">
+                    {{order.registerAgain ? ' Đã đăng kí lại ' : ''}} </strong></span>
+            <div class="clearfix"></div>
+            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+                {{ errorHandle.message }}
+            </div>
+            <button type="submit" ng-disabled='isClicked' class="btn btn-primary" ng-click="createOrder(false)">
+                <i class="icon icon-pencil"></i>
+                </i>Bỏ qua, tiếp tục tạo đơn hàng với Profile mới</button>
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+    $(function () {
+
+        $('#datepopupBirthday').datetimepicker({
+            format : 'DD/MM/YYYY'
+        });
+
+    })
+</script>
+
+<style>
+a {
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 16px;
+}
+
+.next :hover {
+  background-color: #4CAF50;
+  color: white;
+}
+
+
+.next {
+  background-color:#d8d8d8;
+  color: black;
+}
+
+</style>

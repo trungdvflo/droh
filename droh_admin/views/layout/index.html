@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <head>
+        <meta charset="utf-8" />
+        <title>DoctorOH</title>
+        <meta name="description" content="" />
+        <meta name="keywords" content="" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+        <link rel="icon" href="../../assets/img/logo.png" type="image/gif">
+        <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/animate.css/animate.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.min.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/simple-line-icons/css/simple-line-icons.css" type="text/css" />
+        <link rel="stylesheet" href="assets/css/font.css" type="text/css" />
+        <link rel="stylesheet" href="assets/css/app.css" type="text/css" />
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular-route.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular-cookies.js"></script>
+
+    </head>
+
+</head>
+<header ng-include="'header'"></header>
+<body>
+<input type="hidden" id="hdUser" value="">
+    <ng-view></ng-view>
+<script >
+    var app = angular.module("myApp",["ngRoute"]);
+    app.config(function($routeProvider) {
+        $routeProvider
+            .when("/", {
+                templateUrl: "login"
+            })
+            .when("/main", {
+                templateUrl: "dashboard"
+            })
+    });
+</script>
+</body>
+<footer ng-include="'footer'"></footer>
+<!--<script src="helper/js/angular-app.js"></script>-->
+<script src="/client/client_app.js"></script>
+<script src="/client/views/login/SigninFormController.js"></script>
+<script src="/client/views/layout/manageQuestion/question_list/QuestionListController.js"></script>
+<script src="/client/views/layout/manageQuestion/access_question/AccessQuestionController.js"></script>
+<script src="/client/views/layout/manageUser/doctor/doctor_view/DoctorListController.js"></script>
+<script src="/client/views/layout/manageUser/doctor/doctor_access/AccessDoctorController.js"></script>
+<script src="/client/services/userService.js"></script>
+<script src="/client/services/httpService.js"></script>
+<script src="/client/services/questionService.js"></script>
+<script src="/client/services/specialityService.js"></script>
+<script src="bower_components/jquery/dist/jquery.min.js"></script>
+<script src="bower_components/bootstrap/dist/js/bootstrap.js"></script>
+<script src="assets/js/ui-load.js"></script>
+<script src="assets/js/ui-jp.config.js"></script>
+<script src="assets/js/ui-jp.js"></script>
+<script src="assets/js/ui-nav.js"></script>
+<script src="assets/js/ui-toggle.js"></script>
+<script src="assets/js/retina.js"></script>
+</html>

@@ -1,0 +1,43 @@
+<div class="table-responsive">
+    <table class="table table-striped b-t b-light">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Đăng kí cho</th>
+                <th>Mã đợt</th>
+                <th>Người tạo</th>
+                <th>Tài khoản His</th>
+                <th>Tên đợt</th>
+                <th>Ngày tạo</th>
+                <th>Trạng thái</th>
+                <th style="width:80px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="item in series_exam">
+                <td>{{ $index+1+(current_page * limit) - limit}}</td>
+                <th>{{ item.source }}</th>
+                <td>{{ item.code }}</td>
+                <td>{{ item.creator.username}}</td>
+                <td>{{ item.his_user }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.created_time | date : 'dd/MM/yyyy HH:mm ' }}</td>
+                <td>
+                    <span class="label label-info" ng-if="item.status == 'draft'">Chờ xác nhận</span>
+                    <span class="label label-warning" ng-if="item.status == 'wait_regis'">Chờ đăng kí</span>
+                    <span class="label label-success" ng-if="item.status == 'registed'">Đã đăng kí</span>
+                    <span class="label label-danger" ng-if="item.status == 'cancel'">Hủy</span>
+                </td>
+                <td>
+                    <a href="" class="active" ui-toggle-class="" >
+                        <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default" ng-click="Access(item._id)"><i class="icon icon-pencil"></i></button>
+                    </a>
+                    <!--<a ng-hide="true" href="javascript:void(0)" class="active" ui-toggle-class="" ng-click="Delete(paraclinical)">
+                        <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                    </a>-->
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="col-lg-12" paging></div>

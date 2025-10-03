@@ -1,0 +1,93 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết hóa đơn</h4>
+    </div>
+    <div class="modal-body">
+        <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+                <h5>Mã</h5>
+                <input class="form-control" value="INV0012">
+            </div>
+            <div class="form-group">
+                <h5>Tên</h5>
+                <input class="form-control" value="XN-Gan">
+            </div>
+            <div class="form-group">
+                <h5>Giảm giá</h5>
+                <input class="form-control" value="0">
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+                <h5>Loại</h5>
+                <input class="form-control" value="Gói khám">
+            </div>
+            <div class="form-group">
+                <h5>Ngày tạo</h5>
+                <input class="form-control" value="22/08/2018">
+            </div>
+            <div class="form-group">
+                <h5>Giá thanh toán</h5>
+                <input class="form-control" value="100000">
+            </div>
+        </div>
+        <div class="col-md-12">
+            <h5>Dịch vụ</h5>
+            <table class="table table-striped b-t b-light">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Mã</th>
+                        <th>Tên</th>
+                        <th>Giá</th>
+                        <th>Giảm giá</th>
+                        <th>Tổng cộng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>CA-125</td>
+                        <td>Xét nghiệm gan</td>
+                        <td>190 000</td>
+                        <td>32 000</td>
+                        <td>168 000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-12">
+            <h5>Thuốc</h5>
+            <table class="table table-striped b-t b-light">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Mã</th>
+                        <th>Tên Thuốc</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Tổng cộng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>PA-12</td>
+                        <td>Panadol</td>
+                        <td>10 000</td>
+                        <td>5</td>
+                        <td>50 000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+</div>

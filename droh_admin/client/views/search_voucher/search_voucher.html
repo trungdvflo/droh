@@ -1,0 +1,171 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+  <!-- / aside -->
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="app.settings.asideFolded = false;app.settings.asideDock = false;"
+      >
+        <!-- main -->
+        <div class="row" ng-controller="SearchVoucherCtrl">
+          <div class="col-lg-12 page-content">
+            <ul class="nav nav-tabs nav-justified">
+              <li role="presentation" class="active">
+                <a data-toggle="tab" href="#voucher" target="_self">Tra cứu voucher</a>
+              </li>
+              <li role="presentation">
+                <a data-toggle="tab" href="#promotion" target="_self">Tra cứu khuyến mãi tết</a>
+              </li>
+            </ul>
+            <div class="tab-content clearfix">
+              <div class="tab-pane active" id="voucher" ng-include="'searchVoucherInfo'"></div>
+              <div class="tab-pane" id="promotion" ng-include="'searchPromotionInfo'"></div>
+
+              <!-- <div class="app-content-body " ng-controller="SearchVoucherCtrl">
+                <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="init()">
+                  <div class="tab-setting">
+                    <div class="tab-container">
+                      <ul class="nav nav-tabs" role="tablist">
+                        <li class="pull-left">
+                          <h1 class="text-success">Tra cứu Voucher</h1>
+                        </li>
+                      </ul>
+
+                      <br>
+                      <br>
+                      <br>
+                      <div class="form-horizontal">
+                        <div class="form-group">
+                          <div class="col-sm-offset-3 col-sm-2">
+                            <input type="text" class="form-control" ng-model="data.code" ng-keyup="keyUp($event)"
+                              name="" placeholder="Search for voucher code " value="">
+                          </div>
+                          <div class="col-sm-2">
+                            <input type="text" class="form-control" ng-keyup="keyUp($event)" name=""
+                              sng-model="data.phone" placeholder="Search for phone number" value="">
+                          </div>
+                          <div class="col-sm-1">
+                            <button type="button" class="btn btn-success" ng-click="Search()">Search</button>
+                          </div>
+                        </div>
+                        <br />
+                        <br />
+                        <div class="form-group text-center" ng-if="result">
+                          <div class="col-sm-offset-2 col-md-offset-2 col-sm-3 com-md-3">
+                            <h4>Thông tin người dùng</h4>
+                            <br />
+                            <span> <strong> Tên : {{result.user.last_name}} {{result.user.first_name}}
+                              </strong></span>
+                            <br />
+                            <span> <strong>SĐT : {{result.user.username}} </strong></span>
+
+                          </div>
+                          <div class="col-sm-3 col-md-3">
+                            <h4>Thông tin voucher</h4>
+                            </br>
+                            <span><strong>Loại dịch vụ: {{result.promotion.serviceType | SERVICE_TYPE }}</strong></span>
+                            <br />
+                            <span><strong>Tên khuyến mãi: {{result.promotion.title}}</strong></span>
+                            <br />
+                            <span><strong>Giảm giá: {{showDiscount(result.promotion)}}</strong></span>
+                            <br />
+                            <span><strong>Mã: {{result.ex.promotionCode}}</strong></span>
+                            <br />
+                            <span><strong>Ngày hết hạn: {{result.ex.expire | date: 'dd-MM-yyyy'}}</strong></span>
+                            <br />
+                            <span class="label label-success" ng-show="result.ex.status == 'new'">Chưa sử dụng</span>
+                            <span class="label label-danger" ng-show="result.ex.status == 'used'">Đã sử dụng</span>
+                            <span class="label label-warning" ng-show="result.ex.status == 'expire'">Hết hạn sử
+                              dụng</span>
+                            <br />
+                            <br />
+                            <input type="text" ng-disabled="result.ex.status == 'used'" placeholder="Mã hoá đơn"
+                              class="form-control" ng-model="result.ex.invoiceCode" name="" value="">
+                            <br />
+                            <button ng-disabled="!result.ex.invoiceCode" ng-show="result.ex.status == 'new'"
+                              class="btn btn-primary" type="button" ng-click=useVoucher(result.ex)>Sử dụng</button>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+
+    <style>
+      .tab-content {
+        padding: 1rem;
+      }
+
+      ul.nav.nav-justified > li > a {
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      ul.nav.nav-justified > li.active > a {
+        background-color: #39b45a !important;
+      }
+
+      .atmShowKey {
+        width: calc(100% / 6);
+        text-align: center;
+      }
+
+      .onepayATMTable td {
+        text-align: center;
+      }
+
+      .onepayATMTable tr > th:last-child {
+        text-align: center !important;
+      }
+
+      footer {
+        clear: both !important;
+        margin: 0 !important;
+      }
+    </style>
+
+    <script type="text/javascript">
+      $(function() {
+        $('[data-rel="select2"]').select2();
+
+        /* ------ Datetime ------*/
+        $('#date_start').datetimepicker({
+          format: 'DD/MM/YYYY',
+          ignoreReadonly: true
+        });
+        $('#date_end').datetimepicker({
+          format: 'DD/MM/YYYY',
+          ignoreReadonly: true,
+          useCurrent: false //Important! See issue #1075
+        });
+
+        $('#date_start').on('dp.change', function(e) {
+          $('#date_end')
+            .data('DateTimePicker')
+            .minDate(e.date);
+        });
+        $('#date_end').on('dp.change', function(e) {
+          $('#date_start')
+            .data('DateTimePicker')
+            .maxDate(e.date);
+        });
+      });
+    </script>
+  </div>
+</div>

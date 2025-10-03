@@ -1,0 +1,134 @@
+<div ng-controller="ReportTakebloodController" ng-init="init()" class="row">
+  <div class="panel panel-default col-12">
+    <div class="panel-heading">
+      <h5>Bộ lọc</h5>
+    </div>
+    <div class="panel-body">
+      <br>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Từ Ngày</h5>
+          <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Đến Ngày</h5>
+          <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Mã HĐ</h5>
+          <input class="form-control" ng-model="code" placeholder="Nhập mã hóa đơn">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Mã đơn hàng</h5>
+              <input class="form-control" ng-model="order_code" placeholder="Nhập mã đơn hàng">
+          </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Tài khoản xác nhận</h5>
+              <input class="form-control" ng-model="order_user_confirm" placeholder="Nhập tài khoản xác nhân">
+          </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Tài khoản khách hàng</h5>
+              <input class="form-control" ng-model="user" placeholder="Nhập tài khoản khách hàng">
+          </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Chọn ngày lấy máu</h5>
+               <input class="form-control" id="batchDate" ng-model="order_batchDate" datepicker placeholder="Ngày lấy máu">
+          </div>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Nhân viên lấy máu</h5>
+               <input class="form-control" id="shipper" ng-model="order_shipper" placeholder="Nhân viên lấy máu">
+          </div>
+      </div>
+      <div class="col-xs-12 m-b">
+        <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xs-12">
+    <div class="row">
+      <div class="pull-left m-l">
+        <h5>Chi tiết báo cáo</h5>
+      </div>
+      <div ng-if="report" class="pull-right inline m-r-lg m-b">
+        <h5 class="pull-right">Tổng hoá đơn: <span style="color: gray;opacity: 0.7">{{ report.totalInvoice || 0 }}</span>&nbsp;</h5>
+        <h5 class="pull-right">Tổng tiền thanh toán: <span style="color: gray;opacity: 0.7">{{ (report.totalPayment | currency :'':0) || 0 }}</span>&nbsp;</h5>
+        <h5 class="pull-right">Tổng tiền hoàn trả: <span style="color: gray;opacity: 0.7">{{ (report.totalRefund | currency :'':0) || 0 }}</span>&nbsp;</h5>
+        <h5 class="pull-right" >Tổng tiền thực thu : <span style="color: gray;opacity: 0.7">{{ (report.totalCreditActuallyCollected | currency :'':0) || 0 }}</span>&nbsp;</h5>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped b-t b-light">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="text-center">Mã Hóa đơn/ĐK</th>
+            <th class="text-center">Khách hàng</th>
+            <th class="text-center">Nhân viên lấy máu</th>
+            <th class="text-center">Ngày tạo/Ngày lấy máu</th>
+            <th class="text-center">Người tạo hoá đơn</th>
+            <th class="text-center">Số tiền thanh toán</th>
+            <th class="text-center">Hoàn tiền</th> 
+            <th class="text-center">Mã hoàn tiền</th>
+            <th class="text-center">Loại hoá đơn</th>
+            <th>
+              <button class="btn btn-success" ng-click="Search(null, 1, 'excel')"><i class="fas fa-file-excel"></i>
+              <button class="btn btn-success m-l-sm" ng-click="Search(null, 1, 'pdf')"><i class="far fa-file-pdf"></i></button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="invoice in list">
+            <td class="text-center">{{ $index+1 }} </td>
+            <td class="text-center">
+              {{ invoice.code }}<br>
+              <span style="color: gray;opacity: 0.7">{{ invoice.order.code }}</span>
+            </td>
+            <td class="text-center">
+              {{ invoice.user.last_name }} {{ invoice.user.first_name }}<br>
+              <span style="color: gray;opacity: 0.7">{{ invoice.user.username }}</span>
+            </td>
+            <td class="text-center">
+              {{ invoice.shipper.last_name }} {{ invoice.shipper.first_name }}<br>
+              <span style="color: gray;opacity: 0.7">{{ invoice.shipper.username }}</span>
+            </td>
+            <td class="text-center">{{ invoice.created_time | date : 'dd/MM/yyyy hh:mm' }}<br>
+              <span style="color: gray;opacity: 0.7">{{ invoice.order.takeblood_info.date_appointment | date : 'dd/MM/yyyy' }}</span>
+            </td>
+            <td class="text-center">
+              {{ invoice.creator.last_name }} {{ invoice.creator.first_name }}<br>
+              <span style="color: gray;opacity: 0.7">{{ invoice.creator.username }}</span>
+            </td>
+            <td class="text-right">{{ !invoice.refundCode ? (invoice.totalCredit | currency :'':0) : 0 }}</td>
+            <td class="text-right">{{ invoice.refundCode  ? (invoice.totalCredit | currency :'':0) : 0 }}</td>
+            <td class="text-center" ng-init="indexRefundCode = listCodeRefund.indexOf(invoice.code)" >
+                <span ng-if="invoice.refundCode" >HĐ hoàn tiền : {{ invoice.refundCode || '' }}</span>
+                <span ng-if="indexRefundCode > -1" >HĐ thanh toán : {{ listInvoiceRefund[indexRefundCode] }}</span>
+            </td>
+            <td class="text-center">{{ invoice.invoiceType | INVOICE_TYPE_VI }}</td>
+            <td>
+              <button class="btn btn-primary" ng-click="Detail(invoice._id)">Chi tiết</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-lg-12" paging></div>
+  </div>
+</div>

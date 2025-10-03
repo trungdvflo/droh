@@ -1,0 +1,283 @@
+<div class="row" ng-controller="ReportDebitWithdrawController" ng-init="init()">
+  <div class="panel panel-default col-12">
+    <div class="panel-heading">
+      <h5>Bộ lọc</h5>
+    </div>
+    <div class="panel-body">
+      <br />
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Từ Ngày</h5>
+          <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày" />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Đến Ngày</h5>
+          <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày" />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Mã HĐ</h5>
+          <input class="form-control" ng-model="inputInvoiceCode" placeholder="Nhập mã hóa đơn" />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Tài khoản tạo</h5>
+          <input class="form-control" ng-model="inputPhoneCreator" placeholder="Nhập số điện thoại tạo" />
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Tài khoản người dùng</h5>
+          <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại" />
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Nhóm người dùng</h5>
+          <md-autocomplete
+            md-no-cache="true"
+            flex=""
+            class="form-control no_padding"
+            md-selected-item="userGroup"
+            md-items="groupItem in searchGroup(searchGroupNameText)"
+            md-search-text="searchGroupNameText"
+            md-item-text="groupItem.name"
+            md-selected-item-change="selectGroupInfo(userGroup)"
+            md-delay="500"
+            md-autoselect="true"
+          >
+            <span style="height: 32px;">{{ groupItem.name }}</span>
+          </md-autocomplete>
+        </div>
+      </div>
+
+      <div class="col-xs-12">
+        <div class="col-sx-6" style="display:inline-block">
+          Hiển thị:
+        </div>
+        <div class="col-sx-6" style="display:inline-block">
+          <select
+            class="form-control"
+            ng-model="limits"
+            ng-options="item.value as item.name for item in pageNumberSetttings"
+            ng-change="pageNumberChange(limits)"
+          ></select>
+        </div>
+        <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xs-12">
+    <div class="col-xs-12">
+      <div class="pull-left">
+        <h5>Chi tiết báo cáo</h5>
+      </div>
+      <div class="pull-right inline">
+        <h5 class="float-left">Thanh toán credit: {{ report.totalPayCredit | currency : '' : 0 }}&nbsp;</h5>
+      </div>
+    </div>
+
+    <div class="col-xs-12">
+      <div class="table">
+        <table class="table table-responsive table-bordered table-striped">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th>Tài khoản trả tiền</th>
+              <th>Tên người trả tiền</th>
+              <th>Tổng Tiền</th>
+              <th>Số Hoá Đơn</th>
+              <th>Số Trang</th>
+              <th>Hành động</th>
+              <th>
+                <button class="btn btn-success" ng-click="Search(null, 1, 'excel')">
+                  <i class="fas fa-file-excel"></i>
+                </button>
+                <button class="btn btn-success" ng-click="Search(null, 1, 'pdf')">
+                  <i class="fas fa-file-pdf"></i>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat-start="invoice in list">
+              <td>
+                {{ $index + 1 }}
+              </td>
+              <td>
+                {{ invoice.creator.username }}
+              </td>
+              <td>
+                {{ invoice.creator.last_name }} {{ invoice.creator.first_name }}
+              </td>
+              <td>
+                <span ng-show="invoice.moneyType == 'payment'">{{ invoice.totalCredit | currency :'':0 }}</span>
+                <span ng-show="invoice.moneyType != 'payment'">0</span>
+              </td>
+              <td>
+                {{ invoice.totalInvoice }}
+              </td>
+              <td>
+                <select class="form-control" ng-model="rowLimit" ng-options="item.value as item.name for item in pageNumberSetttings" ng-change="innerPageNumChange(invoice,rowLimit,$index)"></select>
+              </td>
+              <td class="text-center">
+                <button style="border-radius: 50%; width: 40px; height: 40px;" class="btn btn-info" data-toggle="collapse" ng-init="isExpanded = !expanded" ng-click="expanded = !expanded; rowClicked(invoice, rowLimit, $index)" expand>
+                  <i ng-class="expanded == false ? 'glyphicon glyphicon-plus' : 'glyphicon glyphicon-minus' " class=""></i>
+                </button>
+                <!-- <span class="button accordion-toggle collapsed" data-toggle="collapse" ng-init="isExpanded = !expanded" ng-click="expanded = !expanded; rowClicked(invoice, rowLimit, $index)" expand></span> -->
+              </td>
+              <td></td>
+            </tr>
+            <tr ng-repeat-end ng-init="position = $index" ng-show="expanded">
+              <td colspan="8">
+                  <table class="table table-striped table-bordered b-t b-light">
+                    <thead>
+                      <tr>
+                        <th class="text-center">#</th>
+                        <th class="text-center">Mã Hóa Đơn</th>
+                        <th class="text-center">Người Sử Dụng</th>
+                        <th class="text-center">Hình Thức Trả Tiền</th>
+                        <th class="text-center">Số Tiền Rút</th>
+                        <th class="text-center">Ngày Tạo</th>
+                        
+                        <th class="text-center">Số tiền Chuyển/trả KH</th>
+                        <th class="text-center">Số tiền chiết khấu</th>
+                        <th class="text-center">Thông tin ngân hàng</th>
+                        <th class="text-center">Ghi Chú</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr dir-paginate="innerItem in list[position].details | itemsPerPage: itemsPerPageChild" total-items="list[position].totalPageChild" pagination-id="list[position].idHtml">
+                        <td>{{ $index+1 }}</td>
+                        <td>{{innerItem.code}}</td>
+                        <td>{{ innerItem.user.username }} <br />
+                          {{ innerItem.user.last_name }} {{ innerItem.user.first_name }}
+                        </td>
+                        <td>{{ innerItem.debit_info && innerItem.debit_info.payment_method ? (innerItem.debit_info.payment_method | PAYMENT_METHOD) : "" }}</td>
+                        <td class="text-right">{{ innerItem.totalCredit | currency :'':0 }}</td>
+                        <td>{{ innerItem.created_time | date : 'MM/dd/yyyy hh:mm a' }}</td>
+
+                        <td class="text-right">
+                          {{ innerItem.keep_draw_money && innerItem.keep_draw_money.return_amount ? (innerItem.keep_draw_money.return_amount | currency :'':0) : 0 }}
+                        </td>
+                        <td class="text-right">
+                          {{ innerItem.keep_draw_money && innerItem.keep_draw_money.keep_amount ? (innerItem.keep_draw_money.keep_amount | currency :'':0) : 0 }}
+                          <br>
+                          <span style="color: gray;opacity: 0.5">
+                             {{innerItem.keep_draw_money.rate.draw_type ? (innerItem.keep_draw_money.rate.draw_type | DRAW_TYPE) : '' }}: {{innerItem.keep_draw_money.rate.draw_type ? (innerItem.keep_draw_money.rate.draw_value) : '' }} 
+                          </span>
+                        </td>
+                        <td class="text-right">
+                          <span ng-show="innerItem.debit_info.bank_info.customerName">{{innerItem.debit_info.bank_info.customerName}},</span> <br>
+                          <span ng-show="innerItem.debit_info.bank_info.cardNumber">Số thẻ: {{innerItem.debit_info.bank_info.cardNumber}},</span> <br>
+                          <span ng-show="innerItem.debit_info.bank_info.accountNumber">STK: {{innerItem.debit_info.bank_info.accountNumber}},</span> <br>
+                          <span ng-show="innerItem.debit_info.bank_info.bankName">Ngân hàng: {{innerItem.debit_info.bank_info.bankName}}</span>
+                          </span>
+                        </td>
+                        <td>{{ innerItem.note }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <dir-pagination-controls class="text-center" auto-hide="false" class="text-center" on-page-change="changPage(newPageNumber,list[position], position)" pagination-id="list[position].idHtml" direction-links="true" max-size="5" boundary-links="true"></dir-pagination-controls>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-12" paging></div>
+  </div>
+</div>
+
+<style>
+  #debitWithdrawWrap .expand-button {
+    width: 22px;
+    height: 22px;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: white;
+    display: flex !important;
+    justify-content: center;
+    font-weight: 600;
+  }
+
+  #debitWithdrawWrap .accordion-toggle.collapsed .expand-button {
+    font-size: 20px !important;
+  }
+
+  #debitWithdrawWrap .accordion-toggle .expand-button {
+    font-size: 30px !important;
+  }
+
+  #debitWithdrawWrap .expand-button:after {
+    align-self: center;
+  }
+
+  #debitWithdrawWrap .accordion-toggle .expand-button:after {
+    /* position: absolute !important;
+    left: 0.75rem !important;
+    top: 50% !important;
+    transform: translate(0, -50%) !important; */
+    content: '-' !important;
+  }
+  #debitWithdrawWrap .accordion-toggle.collapsed .expand-button:after {
+    content: '+' !important;
+  }
+
+  #debitWithdrawWrap .accordion-toggle {
+    display: table-row !important;
+  }
+
+  #debitWithdrawWrap .table > tbody > tr > td,
+  #debitWithdrawWrap .table > tfoot > tr > td {
+    padding: 8px 15px !important;
+    border-top: 1px solid #e1e1e1 !important;
+  }
+
+  #debitWithdrawWrap .innerTableHeader div {
+    font-weight: bold;
+  }
+
+  .innerTableBody .row:hover {
+    background-color: #dff0d8;
+  }
+
+  .innerTableBody .row {
+    font-size: 14px;
+  }
+
+  #debitWithdrawWrap .pagination > li > a,
+  #debitWithdrawWrap .pagination > li > span {
+    border: 2px solid #dff0d8 !important;
+    color: black !important;
+  }
+
+  #debitWithdrawWrap .pagination > .active > a,
+  #debitWithdrawWrap .pagination > .active > span,
+  #debitWithdrawWrap .pagination > .active > a:hover,
+  #debitWithdrawWrap .pagination > .active > span:hover,
+  #debitWithdrawWrap .pagination > .active > a:focus,
+  #debitWithdrawWrap .pagination > .active > span:focus {
+    background-color: #dff0d8 !important;
+  }
+
+  .innerTableFooter > nav {
+    text-align: center;
+  }
+
+  .panel-default > .panel-heading,
+  .panel-default > .panel-footer {
+    border-color: #dff0d8 !important;
+  }
+
+  .panel-default .panel-heading {
+    background-color: #dff0d8 !important;
+  }
+</style>

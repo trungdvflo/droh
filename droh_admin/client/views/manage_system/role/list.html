@@ -1,0 +1,52 @@
+<div class="row">
+    <div class="col-lg-12">
+        <br />
+        <div>
+            <a ng-if="permissions.indexOf('manage_system.roles.add')!=-1" href="" class="btn btn-rounded btn-success m-r-sm" ng-href="#!/roles/addnew" ><i class="fa fa-plus"></i> Thêm nhóm quyền </a>
+            <div class="search-bar hien">
+                <div class="input-group">
+                    <input type="text" ng-model="searchvalue" maxlength="60" 
+                        ng-keyup="$event.keyCode == 13 && search(searchvalue)"   
+                        placeholder="" class="form-control rounded-left" />
+                    <span class="input-group-btn">
+                        <button class="btn btn-default btn-sm rounded-right btn-success" ng-click="search(searchvalue)">Tìm kiếm</button>
+                    </span>
+                </div>
+            </div>
+            <a class="btn btn-rounded btn-success m-r-sm"  ng-click="searchvalue='';clearFilter()" > Reset </a>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <br>
+    <div class="col-lg-12">
+        <div class="table-responsive">
+            <table class="table table-striped b-t b-light">
+                <thead>
+                    <tr>
+                        <th width="150px">Name</th>
+                        <th>Description</th>     
+                                       
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in items | orderBy:'type'">
+                        <td>{{item.name}}</td>
+                        <td>{{item.description}}</td>
+                        
+                        <td>
+                            <a ng-if="permissions.indexOf('manage_system.roles.update')!=-1" class="active" ui-toggle-class="" ng-click="edit(item)" >
+                                <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                            </a>
+                            <a ng-if="permissions.indexOf('manage_system.roles.remove')!=-1" class="active" ui-toggle-class="" ng-click="remove(item)" >
+                                <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <page></page>
+        <footer class="panel-footer no-border"><div class="row"></div></footer>
+    </div>
+</div>

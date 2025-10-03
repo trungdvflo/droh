@@ -1,0 +1,25 @@
+﻿- type prescription
+	1 : Bác sĩ kê toa
+	2 : Bệnh nhân xác nhận toa thuốc với tùy chọn không giao thuốc
+	3 : Bệnh nhân xác nhận toa thuốc và thanh toán giao thuốc bằng credit.
+	4 : Bệnh nhân xác nhận toa thuốc và thanh toán giao thuốc trả sau bằng tiền mặt.
+	5 : Đăng kí giao hàng cho nhà thuốc thành công --- Lưu order id vào prescription
+- type paraclinical
+	1 : Bác sĩ yêu cầu cận lâm sàn
+	2 : Bệnh nhân xác nhận cận lâm sàn và thanh toan bằng credit
+	3 : Bệnh nhân xác nhận cận lâm sàn và thanh toán tại bệnh viện
+	4 : Bệnh nhân không thực hiện cận lâm sàn.
+	5 : Cận lâm sàn có kết quả trả về.
+- Cash:
+  + Cash in : 
+  1 : Napas
+  2 : Cuộc gọi
+  3 : Chat
+  4 : Kê toa
+  5 : 1 pay (Card Charging)
+  + Cash out:
+  1 : Cuộc gọi
+  2 : Chat
+  3 : Toa Thuốc
+  4 : Tiền thuốc + Delivery
+  5 : Cận lâm sàn    

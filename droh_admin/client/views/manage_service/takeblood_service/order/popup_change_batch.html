@@ -1,0 +1,284 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">
+            Chuyển đơn hàng
+        </h4>
+        <div class="alert alert-danger fade in alert-dismissible" style="text-align:left" ng-show="errMessage && errMessage != ''">
+            <!-- <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a> -->
+            {{ errMessage }}
+        </div>
+    </div>
+    <div class="modal-body" style="font-size: 16px;padding-left: : 50px; padding-right: 50px">
+        <div class="row form-group">
+            <div class="col-xs-12">
+                <ul class="nav nav-pills nav-justified thumbnail setup-panel">
+                    <li class="active"><a href="#step-1">
+                        <h4 class="list-group-item-heading">Bước 1</h4>
+                        <p class="list-group-item-text">Chọn ngày lấy máu</p>
+                    </a></li>
+                    <li class="disabled"><a href="#step-2">
+                        <h4 class="list-group-item-heading">Bước 2</h4>
+                        <p class="list-group-item-text">Chọn Batch (Tập đơn hàng)</p>
+                    </a></li>
+                    <li class="disabled"><a href="#step-3">
+                        <h4 class="list-group-item-heading">Bước 3</h4>
+                        <p class="list-group-item-text">Xác nhận hoàn thành</p>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="row setup-content" id="step-1">
+            <div class="col-xs-12">
+                <div class="col-md-12 well text-center">
+                        <div class="row">
+                            <div class="form-group"> 
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <label>Ngày lấy máu</label>
+                                                <md-datepicker
+                                                  name="pickup_date"
+                                                  ng-model="pickup_time.date"
+                                                  ng-change="checkSchedule()"
+                                                  md-open-on-focus
+                                                  md-min-date="today">
+                                                </md-datepicker>
+                                            </div>
+                                            <div class="alert fade in alert-dismissible col-md-12" ng-show="errorTimeHandle"
+                                                ng-class="{'alert-danger' : errorTimeHandle.type == 'error' , 'alert-success' : errorTimeHandle.type == 'success' }"
+                                                ng-bind-html="errorTimeHandle.message">
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+                                    <div class="col-md-8">
+                                        <label>Thời gian lấy máu</label><br>
+                                        <span 
+                                            ng-repeat="time in pickup_time.times"
+                                            ng-show="pickup_time.times.length > 0"
+                                        >
+                                            <button 
+                                                type="button" 
+                                                class="{{pickup_time.time == time ? 'btn btn-success' : 'btn btn-default' }}"
+                                                style="margin:2px;font-size: 12px" 
+                                                ng-disabled ="{{is_current_day && current_hour >= time ? true : false}}" 
+                                                ng-click="chooseTime(time)"
+                                             >
+                                                {{time}}
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <br>
+                            </div>
+                        </div>
+                    <button id="activate-step-2" class="btn btn-primary" ng-show="pickup_time.times.length >0" ng-click="step2Click()">Tiếp tục</button>
+                </div>
+            </div>
+        </div>
+        <div class="row setup-content" id="step-2">
+            <div class="col-xs-12">
+                <div class="col-md-12  well text-center">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table text-left">
+                              <thead>
+                                <tr>
+                                  <th scope="col">#</th>
+                                  <th scope="col">Tên tập </th>
+                                  <th scope="col">Số đơn</th>
+                                  <th scope="col">Chi tiết đơn</th>
+                                </tr>
+                              </thead>
+                              <tbody ng-repeat="item in pickup_batch.batchs">
+                                <tr>
+                                  <th scope="row"><input type="radio" ng-disabled="pickup_batch.current_batch == item._id || item.status != 'NEW'" name="optradio" ng-model="pickup_batch.new_batch._id" ng-change="selectBatch(item)" value="{{item._id}}"></th>
+                                  <td>
+                                    {{item.batch_date || item.batch_name}} <br>
+                                    <span style="color: gray;opacity: 0.7">{{item.code}}</span>
+                                  </td>
+                                  <td>{{item.tasks.length}}</td>
+                                  <td>
+                                      <span class="label label-primary" ng-repeat="task in item.tasks">{{task.code}}</span>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button id="back-step-1" class="btn btn-info " ng-click="back1Click()">Quay lại</button>
+                    <button id="activate-step-3" class="btn btn-primary " ng-click="step3Click()">Tiếp tục</button>
+                </div>
+            </div>
+        </div>
+        <div class="row setup-content" id="step-3">
+            <div class="col-xs-12">
+                <div class="col-md-12 well text-center">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-12">
+                            <table class="table text-left table-borderless">
+                              <tbody>
+                                <tr>
+                                    <th scope="row">Ngày lấy máu</th>
+                                    <td>{{pickup_time.date | date:'yyyy-MM-dd' }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Thời gian</th>
+                                    <td>{{pickup_time.time}}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Tập đơn hàng:</th>
+                                    <td>{{
+                                            pickup_batch.new_batch.action &&  pickup_batch.new_batch.action == 'CREATE'
+                                            ? 'Tập mới: '  + pickup_batch.new_batch.batch_name
+                                            : 'Tập có sẵn: ' + pickup_batch.new_batch.batch_date
+                                        }}<br>
+                                        <span style="color: gray;opacity: 0.7">{{pickup_batch.new_batch.code}}</span>
+                                    </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button id="back-step-2" class="btn btn-info " ng-click="back2Click()">Quay lại</button>
+                    <button class="btn btn-primary " id="btnComplete" ng-click="changeBatchOrder($event)">Hoàn thành</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="clearfix"></div>
+        <div class="clearfix"></div>
+        <div class="alert alert-danger fade in alert-dismissible" style="text-align:left" ng-show="errMessage && errMessage != ''">
+            <!-- <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a> -->
+            {{ errMessage }}
+        </div>
+        <div class="alert alert-success fade in alert-dismissible" style="text-align:left" ng-show="successMessage && successMessage != ''">
+            <!-- <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a> -->
+            {{ successMessage }}
+        </div>
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+
+
+    <style>
+        .text-right: {
+            text-align: right !important;
+        }
+        .text-left: {
+            text-align: left !important;
+        }
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0px;
+            margin-left: 0px
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0px;
+            margin-right: 0px
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+    </style>
+    <script type="text/javascript">
+        "use strict"
+        jQuery(document).ready(function() {
+            
+            var navListItems = $('ul.setup-panel li a'),
+                allWells = $('.setup-content');
+
+            allWells.hide();
+
+            navListItems.click(function(e)
+            {
+                e.preventDefault();
+                var $target = $($(this).attr('href')),
+                    $item = $(this).closest('li');
+                
+                if (!$item.hasClass('disabled')) {
+                    navListItems.closest('li').removeClass('active');
+                    $item.addClass('active');
+                    allWells.hide();
+                    $target.show();
+                }
+            });
+            
+            $('ul.setup-panel li.active a').trigger('click');
+            
+            // // DEMO ONLY //
+            // $('#activate-step-2').on('click', function(e) {
+            //     $('ul.setup-panel li:eq(1)').removeClass('disabled');
+            //     $('ul.setup-panel li a[href="#step-2"]').trigger('click');
+            //     $(this).remove();
+            // })   
+            
+            // $('#activate-step-3').on('click', function(e) {
+            //     $('ul.setup-panel li:eq(2)').removeClass('disabled');
+            //     $('ul.setup-panel li a[href="#step-3"]').trigger('click');
+            //     $(this).remove();
+            // })    
+        });
+    </script>
+</div>

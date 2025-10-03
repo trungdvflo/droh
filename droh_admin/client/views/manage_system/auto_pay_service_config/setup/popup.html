@@ -1,0 +1,137 @@
+<div class="modal-content modal-lg drugPreview" ng-init="init()">
+  <div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">{{popup_info.title}}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-xs-12 col-md-9 form-group" style="padding-left: 0;padding-right: 0;">
+        <form ng-submit="getProfiles()">
+          <div class="form-group col-xs-12 col-md-4">
+            <div class="input-group">
+              <input
+                type="text"
+                ng-model="filter.username"
+                placeholder="Số điện thoại"
+                class="form-control rounded-left"
+                style="height: 30px !important"
+                required
+                ng-disabled="isUpdate"
+              />
+              <span class="input-group-btn">
+                <button class="btn btn-default btn-sm rounded-right btn-success" type="submit" ng-disabled="isUpdate">
+                  Tìm kiếm
+                </button>
+              </span>
+            </div>
+          </div>
+          <div class="col-xs-12 col-md-2">
+            <select
+              class="form-control rounded"
+              ng-change="hosChange()"
+              ng-model="filter.source"
+              ng-options="hosSource.key as hosSource.name for hosSource in sourceList"
+              required
+              ng-disabled="isUpdate"
+            >
+            </select>
+          </div>
+          <div class="col-xs-12 col-md-3">
+            <select
+              class="form-control rounded"
+              ng-model="updateData.is_active"
+              ng-options="sttItem.key as sttItem.name for sttItem in statusList"
+            >
+            </select>
+          </div>
+          <div class="form-group col-xs-12 col-md-3">
+            <select class="form-control rounded" ng-change="confirmServiceChange(updateData.confirm_service)" ng-model="updateData.confirm_service" required>
+              <option value="true">Đồng ý</option>
+              <option value="false">Không đồng ý</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="col-xs-12 col-md-3 form-group">
+        <select
+          class="form-control rounded"
+          ng-model="user_info.profile_id"
+          ng-change="profileChange()"
+          ng-options="proItem._id as getProfileOption(proItem) for proItem in user_info.profiles"
+          ng-disabled="!user_info.user_id || isUpdate"
+        >
+          <option value="">Chọn hồ sơ</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 contentWrap">
+        <div class="not-found-wrap" ng-if="!user_info.profile">
+          <div class="not-found-image-wrap">
+            <i class="fas fa-clipboard-list"></i>
+            <p class="not-found-text">Không tìm thấy hồ sơ !</p>
+          </div>
+        </div>
+        <div ng-if="user_info.profile">
+          <h5>Thông tin hồ sơ</h5>
+          <div class="user-info-wrap">
+            <div class="form-group col-xs-6 col-md-3">
+              <span><strong>Họ tên:</strong></span>
+              <span>{{user_info.profile.last_name || ''}} {{user_info.profile.first_name || ''}}</span>
+            </div>
+            <div class="form-group col-xs-6 col-md-4">
+              <span><strong>Mã bệnh nhân:</strong></span>
+              <span
+                >{{user_info.profile.his_profile && user_info.profile.his_profile.patient_code ?
+                user_info.profile.his_profile.patient_code : 'Không tìm thấy'}}</span
+              >
+            </div>
+            <div class="form-group col-xs-6 col-md-2">
+              <span><strong>Giới tính:</strong></span>
+              <span>{{getClearSex(user_info.profile.sex)}}</span>
+            </div>
+            <div class="form-group col-xs-6 col-md-3">
+              <span><strong>Mối quan hệ:</strong></span>
+              <span>{{getClearRelationship(user_info.profile.relationship)}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger rounded" ng-click="close('cancel')">Huỷ</button>
+    <button class="btn btn-success rounded" ng-click="close('accept')" ng-disabled="hasNewUpdate() === false">
+      Chấp nhận
+    </button>
+  </div>
+
+  <style>
+    .contentWrap {
+      height: 300px;
+      overflow-y: scroll;
+    }
+    .not-found-wrap {
+      display: flex;
+      height: 100%;
+    }
+    .not-found-image-wrap {
+      margin: auto;
+      width: 150px;
+      height: 150px;
+      opacity: 0.2;
+    }
+    .not-found-image-wrap svg {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .not-found-text {
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 1rem 0;
+    }
+    .user-info-wrap * {
+      font-size: 14px !important;
+    }
+  </style>
+</div>

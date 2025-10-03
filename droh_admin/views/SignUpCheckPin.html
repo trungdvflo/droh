@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Check Pin</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Less css -->
+    <link type="text/css" rel="stylesheet" href="../helper/css/style.css">
+    <!-- Less scrip -->
+    <script src="../helper/js/less.min.js"></script>
+</head>
+<body>
+    <div class="container">
+    <div style="clear: both;width: 100%">&nbsp;</div>
+    <div class="panel panel-primary loginForm">
+        <div class="panel-heading title">Đăng Ký</div>
+        <div class="panel-body">
+            <form class="form-group"  >
+                <h4>Số điện thoại<span class="redRequire">*</span></h4>
+                <select class="form-control">
+                    <option value="+84" selected="true">Việt Nam (+84)</option>
+                </select>
+                <div style="width: 100%;margin-top:10px">
+                    <input id="txtPhone" class="form-control" type="text" required="true" placeholder="Nhập số điện thoại" >
+                </div>
+                <div style="width: 100%;margin-top:10px" id="divPinCode">
+                    <input id="txtPin" class="form-control" type="text" required="true" placeholder="Nhập mã Pin" >
+                </div>
+                <div style="width:100%;margin-top: 10px" align="center">
+                    <input type="button" id="btnSendPin" class="btn btn-primary" value="Nhận mã Pin">
+                    <input type="button"  id="btnInputPin" class="btn btn-primary" value="Tiếp Tục">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    $(function () {
+        var $btnSendPin = $("#btnSendPin");
+        var $txtPhone = $("#txtPhone");
+        var $divPinCode = $("#divPinCode");
+        var $btnInputPin = $("#btnInputPin");
+        var $txtPin = $("#txtPin");
+
+        var pinCode = null;
+      //  $divPinCode.hide();
+     //   $btnInputPin.hide();
+        $btnSendPin.click(function (e) {
+            try {
+                console.log("Send pin click");
+                var body = {
+                    one_health_msg : {
+                        phone: $txtPhone.val()
+                    }
+                }
+                console.log(body);
+                $.ajax({
+                    type: "POST",
+                    url: "http://localhost:3000/verify",
+                    data: body
+                }).done(function (res) {
+                    if (!res) {
+                        alert("send pin problem.");
+                        return;
+                    }
+
+                    if (res.result == "true") {
+                        alert("Send Pin Success!!!");
+                        $btnSendPin.val("Nhận lại mã pin")
+                        $divPinCode.show();
+                        $btnInputPin.show();
+                    }
+
+                })
+                    .fail(function (rhx, status) {
+                        alert("Send pin code fail.");
+                        console.log(status);
+                        return
+                    })
+            }catch (ex){
+                console.error("btnSendPin error")
+                console.error(ex);
+            }
+        })
+
+        $btnInputPin.click(function (e) {
+            console.log("btn Input Pin click");
+            var body = {
+                one_health_msg: {
+                    verify_code: {
+                        phone: $txtPhone.val(),
+                        pin_code: $txtPin.val()
+                    }
+                }
+            }
+           $.ajax({
+                url: "http://localhost:3000/verify/check",
+                type: "POST",
+                data: body
+            }).done(function (res) {
+                if (!res){
+                    alert("Check pin fail!!!");
+                    return;
+                }
+
+                if (!res.result || res.result == "false" ){
+                    alert("Check pin fail!!!");
+                    console.log(res);
+                    return;
+                }
+
+                console.log(res);
+                if (res.one_health_msg.verify == "false"){
+                    alert("Please check pin code or resend new pin, because pin code could be expire.");
+                    return
+                }
+
+                if (res.one_health_msg.verify == "true"){
+                    alert("Pin code check success!!!");
+                    location.href = "SignUp?phone="+$txtPhone.val();
+                }
+
+            }).fail(function (hrx,status) {
+                alert("Check pin fail!!!");
+                console.error(status);
+            })
+
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+    "url_server" : "https://admin.droh.co/",
+    "url_server_mobile" : "https://mobile.droh.co/droh-api",
+    "database": {
+      "user" : "mobile",
+      "password" : "onehealth",
+      "host": "10.1.32.2",
+      "port": 27017,
+      "database_name" : "OneHealthDB"
+    },
+    "use_cache" : true,
+    "oh_foundation_server" : "http://10.1.0.4:4222",
+    "social_api_server" : "http://10.1.0.4:8000",
+    "droh_api" : "http://10.1.0.4:3030",
+    "server" : {
+      "port" : 3004
+    },
+    "log" :{
+      
+      "path" : "/logs/doctor-oneHealth.log",
+       "log_level" : "info",
+       "log_dir" : "/var/project/droh_admin/log_new"
+    },
+    "image" : {
+       "url" : "https://chat.droh.co/",
+       "physical_path" : "/usr/share/nginx/",
+       "gallery" : "/usr/share/nginx/images/"
+    },
+    "separateFolder" : "/",
+    "sms" : {
+        "active" : 1
+    },
+    "token_check" : 1,
+    "check_https" : 0,
+    "mysql": {
+      "host" : "10.1.32.2",
+      "user" : "mobile",
+      "password" : "onehealth",
+      "database" : "bvhd_sync"
+    },
+    "https_setup" : {
+      "key" :"/var/key/_.onehealth.vn.key",
+      "cert": "/var/key/onehealthvn.crt",
+      "ca_bundle":  "/var/key/_.onehealth.vn-bundle.crt"
+    },
+    "notification_message" : {
+      "new_prescription" : {
+        "title" : "Bạn có một toa thuốc mới.",
+        "body" : "Bác sĩ kê toa: @name@"
+      },
+      "cash_in_napas" : {
+        "title" : "Bạn đã nạp tiền thành công.",
+        "body" : "Bạn đã nạp thành công @value@ credit vào tài khoản."
+      },
+      "receive_question" : {
+        "title" : "Bạn nhận được một câu hỏi",
+        "body" : "bạn nhận đươc một câu hỏi từ bệnh nhân"
+      },
+      "receive_answer" :{
+        "title" : "Bạn nhận được một câu trả lời",
+        "body" : "bạn nhận đươc một câu trả lời từ bác sĩ"
+      },
+      "receive_answer_staff" :{
+        "title" : "Bạn nhận được một câu trả lời",
+        "body" : "bạn nhận đươc một câu trả lời từ @name@"
+      },
+      "have_video_call":{
+        "title": "Cuộc gọi video...",
+        "body": "Người gọi @name@"
+      },
+      "end_call" : {
+        "title": "Kết thúc cuộc gọi video...",
+        "body": "Kết thúc cuộc gọi..."
+      },
+      "account_not_enough" : {
+        "title": "Tài khoản không đủ credit",
+        "body": "Tài khoản của bạn không đủ credit. Bạn hảy nạp thêm để tiếp tục sử dụng dịch vụ."
+      },
+      "message_image" : {
+        "title": "@name@ đã gửi bạn tin nhắn",
+        "body": "Tin nhắn hình ảnh"
+      },
+      "new_message" :{
+        "title": "@name@ đã gửi bạn tin nhắn",
+        "body": "@body@"
+      },
+      "cash_promotion_code" :{
+        "title": "Bạn đã nạp thành công",
+        "body": "Bạn đã nạp thành công @value@ điểm thông qua mã khuyến mãi"
+      },
+      "new_paraclinical" : {
+        "title": "Bạn đã được chỉ định cận lâm sàn",
+        "body": "Bác sĩ chỉ định : @name@"
+      },
+      "active_doctor" :{
+        "title": "Tài khoản của bạn đã hoạt dộng",
+        "body": "Tài khoản của bạn đã đươc xác nhận."
+      },
+      "doctor_cash_in_prescription" : {
+        "title" : "Tài khoản của bạn đã được cộng điểm",
+        "body" : "Tài khoản của bạn vừa đươc cộng @value@ credit"
+      }
+    },
+    "paging_option" : {
+       "limit" : 25
+    },
+    "prescriontion_cash" : {
+       "cash_out" : 50,
+       "cash_in" : 30
+    },
+    "deloy" : {
+       "type" : "debug"
+    },
+    "ping" : {
+      "timeout" : 15
+    },
+     "plusPoint":{
+      "prePay" : 20000,
+      "postPaid" :20000
+    },
+    "environment" : "test",
+    "news_json_path" : "/usr/share/nginx/json/",
+    "social_url" : "https://mobile.droh.co/droh-social",
+    "redis_port" : 6379,
+    "redis_server" : "10.1.0.4",
+    "log_db" : "mongodb://10.1.32.2/log",
+    "socialUrlDB" :"mongodb://mobile:onehealth@10.1.32.2/social_network_oh"
+  }

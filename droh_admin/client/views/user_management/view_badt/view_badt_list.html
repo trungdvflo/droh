@@ -1,0 +1,130 @@
+<div class="col-xs-12" ng-controller="ViewBADTController" ng-init="init()">
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="pull-left">
+            <h1 class="text-success">Danh sách yêu cầu xem bệnh án</h1>
+        </li>
+        <br><br>
+    </ul>
+    <div class="panel panel-default col-8">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <div class="col-lg-12 col-md-8">
+                <div class="search-bar hien" style="margin-top: -25px">
+                    <div class="input-group">
+                        <input type="text" name="username" maxlength="60" placeholder="Nhập tên hoăc số điện thoại"class="form-control rounded-left" ng-model="username">
+                        <span class="input-group-btn">
+                             <button class="btn btn-default btn-sm rounded-right btn-success" type="button" ng-click="SearchPhone()">Tìm Kiếm</button>
+                        </span>
+                    </div>
+                </div>
+                
+               <div  style="display: inline-block;">
+                    <div class="" style="float:left">
+                       <input id="dateFrom" name="dateFrom" class="form-control rounded w-xs inline" datepicker ng-model="dateFrom"  placeholder="Từ ngày" value="" type="text" >
+                        <input id="dateTo" name="dateTo" class="form-control rounded w-xs inline" datepicker ng-model="dateTo" placeholder="Đến ngày" value="" type="text" style="float:left">
+                    </div>
+                    <div style="float:left">
+                            <select class="form-control"  ng-model="status"
+                                        ng-options="item.key as item.value for item in list_status" ></select>
+                        </div>
+                        <button type="button" class="btn btn-success btn-filter btn-rounded inline" ng-click="Search(null,1)" style="margin-top:0; float:left">Submit</button>
+                </div>
+                <div class="categories pull-right">
+
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-8">
+            </div>
+            <div class="clearfix"></div>
+    </div>
+    </div>
+
+    <div class="col-xs-12 table-responsive">
+        <div class="pull-left" ng-show="from && to">
+            <h5>Báo cáo &nbsp;</h5>
+        </div>
+        <div class="pull-right inline">
+            <h5 style="float: left"> Có tất cả {{ count}} kết quả</h5>
+        </div>
+        <table class="table b-t b-light">
+            <thead>
+                <th>#</th>
+                <th>Người yêu cầu</th>
+                <th>Bệnh nhân</th>
+                <th>Mã bệnh nhân</th>
+                <th>Trạng thái</th>
+                <th>Bệnh viện</th>
+                <th>Ngày tạo</th>
+                <td>Hành động</td>
+                <td></td>
+            </thead>
+            <tbody ng-show="list && list.length > 0" ng-repeat="item in list">
+                <tr  style= "max-height: 50px" ng-class="{'bgc-tr-hl-success' : item.status == 'NEW'}">
+                    <td>{{ $index + 1 }}</td>
+                    <td>
+                        {{item.user.first_name}} {{item.user.last_name}}
+                        <br>
+                        <span style="color: gray;opacity: 0.7">{{item.user.username}}</span>
+                    </td>
+                    <td>
+                        {{item.name}}
+                        <br>
+                        <span style="color: gray;opacity: 0.7">{{item.phone}}</span>
+                    </td>
+                    <td>
+                        {{item.patient_code}}
+                        <br>
+                        <span style="color: gray;opacity: 0.7">{{item.birthday | date : 'dd/MM/yyyy'}}</span>
+                    </td>
+                    <td>
+                        <span class="label label-success"
+                          ng-show="item.is_approved.status == 'APPROVE'">Đã duyệt</span>
+
+                        <span class="label label-danger"
+                          ng-show="item.is_approved.status == 'REJECT'">Đã từ chối</span>
+
+                          <span class="label label-info"
+                              ng-show="item.is_approved.status == 'REQUEST'">Yêu cầu</span>
+                    </td>
+                    <td>
+                        <span ng-show="item.source == 'drkhoa'">Dr Khoa</span>
+                        <span ng-show="item.source == 'hong_duc'">Hồng đức</span>
+                    </td>
+                    <td>
+                        {{item.created_time | date : 'dd/MM/yyyy hh:mm:ss'}}
+                    </td>
+                    <td>
+                        <!-- <input type="checkbox" ng-model="item.is_approved.status == 'APPROVE' || item.is_view" ng-change="ChangeBenhAnView(item)"> -->
+                        <input type="radio" ng-model="item.is_approved.status" value="APPROVE" ng-change="ChangeBenhAnView(item)" ng-mousedown="confirmOption(item, 'APPROVE')">Duyệt
+                        <input type="radio" ng-model="item.is_approved.status" value="REJECT" ng-change="ChangeBenhAnView(item)" ng-mousedown="confirmOption(item, 'REJECT')">Từ chối
+                        <!-- <input type="checkbox" ng-model="item.is_view" ng-change="ChangeBenhAnView(item)"> -->
+                    </td>
+                </tr>
+            </tbody>
+            <tbody ng-hide="list && list.length > 0">
+                <tr>
+                    <td colspan="15" align="center">
+                        <h5 style="margin:auto;max-width: 100px;">Không có dữ liệu</h5>
+                    </td>
+                </tr>
+            </tbody>
+                            
+        </table>
+    </div>
+    <div class="col-lg-12" paging></div>
+</div>
+<style>
+    .titleDV {
+        position: relative;
+        width: 80px!important;
+        word-wrap: break-word!important;
+        max-height: 50px!important;
+        height: 40px!important;
+        overflow-y: hidden!important;
+    }
+     .bgc-tr-hl-success{
+        background-color: #00ff4221;
+    }
+</style>

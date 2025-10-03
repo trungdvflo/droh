@@ -1,0 +1,79 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="Close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Lịch gọi bác sĩ</h4>
+        <div class="col-xs-12">
+            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                ng-bind-html="errorHandle.message">
+            </div>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-1">
+                    </div>
+                    <div class="col-md-11">
+                        <ul class="subTab">
+                            <li class="sub" ng-click="TabHandle('info')"  ng-class="{'active' : selectedTab == 'info'}">
+                                <span data-toggle="tab" href=".info.tab-pane" >Thông tin chung</span>
+                            </li>
+                            <li ng-if="week.monday.status" class="sub" ng-click="TabHandle('monday')"  ng-class="{'active' : selectedTab == 'monday'}">
+                                <span data-toggle="tab dynamic" href=".monday.tab-pane" >Thứ 2</span>
+                            </li>
+                            <li ng-if="week.tuesday.status " class="sub" ng-click="TabHandle('tuesday')"  ng-class="{'active' : selectedTab == 'tuesday'}">
+                                <span data-toggle="tab dynamic" href=".tuesday.tab-pane" >Thứ 3</span>
+                            </li>
+                            <li ng-if="week.wednesday.status " class="sub" ng-click="TabHandle('wednesday')"  ng-class="{'active' : selectedTab == 'wednesday'}">
+                                <span data-toggle="tab dynamic" href=".wednesday.tab-pane">Thứ 4</span>
+                            </li>
+                            <li ng-if="week.thursday.status" class="sub" ng-click="TabHandle('thursday')"  ng-class="{'active' : selectedTab == 'thursday'}">
+                                <span data-toggle="tab dynamic" href=".thursday.tab-pane" >Thứ 5</span>
+                            </li>
+                            <li ng-if="week.friday.status" class="sub" ng-click="TabHandle('friday')"  ng-class="{'active' : selectedTab == 'friday'}">
+                                <span data-toggle="tab dynamic" href=".friday.tab-pane" >Thứ 6</span>
+                            </li>
+                            <li ng-if="week.saturday.status" class="sub" ng-click="TabHandle('saturday')"  ng-class="{'active' : selectedTab == 'saturday'}">
+                                <span data-toggle="tab dynamic" href=".saturday.tab-pane" >Thứ 7</span>
+                            </li>
+                            <li ng-if="week.sunday.status" class="sub" ng-click="TabHandle('sunday')"  ng-class="{'active' : selectedTab == 'sunday'}">
+                                <span data-toggle="tab dynamic" href=".sunday.tab-pane" >CN</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12" >
+                <div class="row">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-11" ng-include="'client/views/manage_call_schedule/doctor_schedule/list/part/popup_tab.html'"></div>
+                </div>
+            </div>
+    </div>
+    </div>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="col-xs-12">
+                <button class="btn btn-primary pull-right" ng-click="setSchedule($event)" >Submit</button>
+                <button class="btn btn-default pull-right m-r" ng-click="Close()">Hủy</button>
+            </div>
+        </div>
+    </div>
+    <style>
+        @media (min-width: 992px){
+            .modal-lg {
+                width: 900px;
+            }
+        }
+        @media (min-width: 1300px){
+            .modal-lg {
+                width: 1200px;
+            }
+        }
+    </style>
+</div>

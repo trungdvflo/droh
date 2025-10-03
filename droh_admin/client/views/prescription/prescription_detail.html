@@ -1,0 +1,278 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+  <!-- / aside -->
+  <!-- content -->
+  <div id="content" class="app-content" role="main" ng-controller="PrescriptionDetailController" >  
+    <div class="app-content-body ">
+      <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded = false;app.settings.asideDock = false;">
+      <!-- main -->
+      <div class="row">
+        <div class="col-lg-12 page-content">
+          <div class="col-md-12">
+            <div class="panel wrapper">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="tab-setting">
+                    <div class="tab-container"><span class="glyphicon glyphicon-print icon-big pull-right text-default" ng-click="printElement('.app-content-body')"></span>
+                      <ul class="nav nav-tabs" role="tablist">
+                        <li class="pull-left">
+                          <h1 class="text-success">Thông tin toa thuốc</h1>
+                        </li>
+                      </ul>
+                      <div class="tab-content tab-content-1">
+                        <div class="tab-pane active" id="tab_1">
+                          <div class="row">
+                            <div class="col-md-4">
+                              <h2 class="color">Thông tin bệnh nhân</h2> 
+                              <div class="form-group">
+                                <label class="title">Tài khoản:</label>
+                                {{ prescription.patient.username  }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Tên:</label>
+                                {{ prescription.patient.first_name }} {{ prescription.patient.last_name  }}
+                              </div>
+                              <div class="form-group">
+                                  <label class="title">Tuổi:</label>
+                                  {{ prescription.patient.birthday | ageFilter }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Giới tính:</label>
+                                <span ng-if="prescription.patient.sex == 1">Nam</span>
+                                <span ng-if="prescription.patient.sex == 2">Nữ</span>
+                                <span ng-if="!prescription.patient.sex">Không xác định</span>
+                                <span ng-if="prescription.patient.sex == 3">Không xác định</span>
+                              </div>
+                              <div class="form-group">
+                                  <label class="title">Địa chỉ:</label>
+                                  {{ prescription.patient.address }}, 
+                                  {{ prescription.patient.ward.vi_name }},
+                                  {{ prescription.patient.district.vi_name }},
+                                  {{ prescription.patient.province.vi_name }}
+                              </div>
+                              <br>
+                              <h2>Bác sĩ kê đơn</h2>
+                              <div class="form-group">
+                                <label class="title">Tài khoản:</label>
+                                {{ prescription.doctor.username  }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Chuyên Khoa:</label>
+                                <label  style="width:100%" ng-repeat="speciality in prescription.doctor.doctor_profile.specialities" > {{ speciality.name }}</label>
+                              </div>
+                            </div>
+                            <div class="col-md-8">
+                              <div class="col-md-6 col-xs-12 noPadding">
+                                <h2>Thông tin kê đơn</h2>
+                                <div class="form-group">
+                                    <label class="title">Mã:</label>
+                                     {{prescription.code }}
+                                </div>
+                                <div class="form-group">
+                                  <label class="title">Ngày kê đơn:</label>
+                                  {{prescription.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                </div>
+                                <div class="form-group">
+                                  <label class="title">Trạng thái:</label>
+                                  <span class="label label-info" ng-if="prescription.status == 1">Chờ xác nhận</span>
+                                  <span class="label label-warning" ng-if="prescription.status == 2">Mới tạo</span>
+                                  <span class="label label-success" ng-if="prescription.status == 3">Xác nhận thanh toán</span>
+                                  <span class="label label-success" ng-if="prescription.status == 4 ">Xác nhận thanh toán</span>
+                                  <span class="label label-waiting" ng-if="prescription.status == 5 ">Chờ giao hàng</span>
+                                  <span class="label label-primary" ng-if="prescription.status == 6 ">Hoàn thành</span>
+                                  <span class="label label-danger" ng-if="prescription.status == 7">Hủy</span>
+                                  <span class="label label-danger" ng-if="prescription.status == 8">Đã Hoàn tiền</span>
+                                </div>
+                                <div class="form-group">
+                                  <label class="title">Đơn giá:</label>
+                                  <h5 class="no-mr inline">{{ prescription.total | currency : '': 0 }}</h5>
+                                </div>
+                                <div class="form-group" ng-if="prescription.invoice">
+                                    <label class="title">Giảm giá:</label>
+                                    <h5 class="no-mr inline" ng-if="prescription.invoice">{{ prescription.invoice.discountCredit | currency : "" :
+                                        0 }}VNĐ</h5>
+                                </div>
+                                <div class="form-group">
+                                    <label class="title">Giá thanh toán:</label>
+                                    <h5 class="no-mr inline" ng-if="!prescription.invoice">{{ prescription.total_money | currency : "" : 0 }}VNĐ</h5>
+                                    <h5 class="no-mr inline" ng-if="prescription.invoice">{{ prescription.invoice.totalCredit | currency : "" : 0
+                                        }}VNĐ</h5>
+                                </div>
+                                <div class="form-group" ng-if="prescription.invoice">
+                                    <label class="title">Mã hóa đơn</label>
+                                    <h5 class="no-mr inline" ng-if="prescription.invoice.code">{{ prescription.invoice.code }}</h5>
+                                </div>
+                                <div class="form-group" ng-if="prescription.invoice.promotion">
+                                    <label class="title">khuyến mãi</label>
+                                    <h5 class="no-mr inline" ng-if="prescription.invoice.promotion">{{ prescription.invoice.promotion.title }}</h5>
+                                </div>
+                                <div class="form-group">
+                                  <label class="title">Hình thức thanh toán:</label>
+                                  <h5 class="no-mr inline">
+                                    <span  ng-if="prescription.payment_type == 1">Trả trước</span>
+                                    <span  ng-if="prescription.payment_type == 2">Trả sau</span>
+                                    <span  ng-if="prescription.payment_type != 1 && prescription.payment_type != 2">Chưa thanh toán</span>
+                                  </h5>
+                                </div>
+                                <div class="form-group">
+                                  <label class="title">Thanh toán:</label>
+                                  <h5 class="no-mr inline">
+                                    <span  ng-if="prescription.invoice.status == 'paid'">Đã thanh toán</span>
+                                    <span  ng-if="prescription.invoice.status != 'paid'">Chưa thanh toán</span>
+                                  </h5>
+                                </div>
+                              </div>
+                              <div class="col-md-6 col-xs-12">
+                                <h2>Thông tin đơn hàng</h2>
+                                <div class="form-group">
+                                  <label class="title">Mã đơn hàng:</label>
+                                  <span>{{prescription.order_code}}</span>
+                                  <span ng-if="!prescription.order_code">Chưa có mã đơn hàng</span>
+                                </div>
+                                <div class="form-group">
+                                  <label class="title">Tình trạng đơn hàng:</label>
+                                  <span ng-if="prescription.order_status == 'draft'">Chưa thu tiền</span>
+                                  <span ng-if="prescription.order_status == 'processing'">Đã thu tiền</span>
+                                  <span ng-if="prescription.order_status == 'pending'">Đã xuất kho</span>
+                                  <span ng-if="prescription.order_status == 'on-hold'">Tạm giữ</span>
+                                  <span ng-if="prescription.order_status == 'completed'">Khách đã nhận</span>
+                                  <span ng-if="prescription.order_status == 'shipped'">Đã chuyển hàng</span>
+                                  <span ng-if="prescription.order_status == 'canceled'">Đã huỷ</span>
+                                  <span ng-if="prescription.order_status == 'refunded'">Đã hoàn tiền</span>
+                                  <span ng-if="prescription.order_status == 'return-to-pha'">Đã hoàn kho</span>
+                                  <span ng-if="prescription.order_status == 'deleted'">Đã xoá</span>
+                                  <span ng-if="!prescription.order_status">Chưa có trạng thái</span>  
+                                </div>
+                              </div>
+                              <div class="form-group" ng-if="deliveryinfo">
+                                  <label class="title">Địa chỉ giao hàng:</label>
+                                  {{ deliveryinfo.address }}, 
+                                  {{ deliveryinfo.ward.vi_name }},
+                                  {{ deliveryinfo.district.vi_name }},
+                                  {{ deliveryinfo.province.vi_name }}
+                              </div>
+                              <div class="clearfix"></div>
+                              <br>
+                              <h2>Đơn thuốc</h2>
+                              <div class="form-group">
+                                <label class="title">Chuẩn đoán:</label>
+                                <h5 class="no-mr inline">{{ prescription.diagnose }}</h5>
+                              </div>
+                              <div class="form-group" ng-if="prescription.icd10 && prescription.icd10.length > 0">
+                                  <label class="title">Chuẩn đoán ICD:</label>
+                                  <h5 class="no-mr" ng-repeat="icd in prescription.icd10" >
+                                      <span>{{ icd.code }}-></span>
+                                      <span>{{ icd.description }}</span>
+                                  </h5>
+                              </div>
+                              <!-- Check if exits Note in Prescriptions -->
+                              <div
+                                ng-if="prescription.summary_note" class="form-group">
+                                <label class="title">Dặn dò:</label>
+                                {{ prescription.summary_note }}
+                              </div>
+                              
+                              <table class="table">
+                                <thead>
+                                  <tr>
+                                    <th>STT</th>
+                                    <th>Tên thuốc & Liều dùng</th>
+                                    <th>Số lượng & Cách dùng</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+
+                                <!-- Listing all drugs in each precription -->
+                                  <tr
+                                    ng-repeat="prescription in prescription.prescription"
+                                    ng-init="sumOfDrugs = 0">
+                                    <td width="10%">{{$index + 1}}</td>
+                                    <td width="80%">
+                                      <h5 class="no-mr">
+                                        {{ prescription.drug.proprietary_name }}
+                                      </h5>
+
+                                      <table class="no-border w-full">
+                                        <tr>
+                                          <td>
+                                            Sáng: {{ prescription.how_use.morning.quantity }} {{ prescription.unit }}
+                                            <span ng-if="prescription.how_use.morning.note"> - {{ prescription.how_use.morning.note }}</span>
+                                          </td>
+                                          <td>
+                                            Trưa: {{ prescription.how_use.afternoon.quantity }} {{ prescription.unit }}
+                                            <span ng-if="prescription.how_use.afternoon.note"> - {{ prescription.how_use.afternoon.note }}</span>
+                                          </td>
+                                          <td>
+                                            Chiều: {{ prescription.how_use.evening.quantity }} {{ prescription.unit }}
+                                            <span ng-if="prescription.how_use.evening.note"> - {{ prescription.how_use.evening.note }}</span>
+                                          </td>
+                                          <td>
+                                            Tối: {{ prescription.how_use.night.quantity }} {{ prescription.unit }}
+                                            <span ng-if="prescription.how_use.night.note"> - {{ prescription.how_use.night.note }}</span>
+                                          </td>
+                                        </tr>
+                                      </table>
+
+                                    </td>
+                                    <td width="10%">
+                                      {{ prescription.total_quantity }} {{ prescription.unit }}
+                                      <br>Uống
+                                    </td>
+                                  </tr>
+                                <!-- End listing all drugs in each precription -->
+
+                                </tbody>
+                              </table>
+                            </div>
+                            <div class="clearfix"></div>
+                            <br><br>
+                            <div class="col-md-12">
+                              <hr class="b-success">
+                              <div class="pull-right">
+                                <input type="hidden" value="1" name="user_id">
+                                <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Page View -->
+          </div>
+        </div>
+        <!-- / main -->
+      </div>
+    </div>
+  </div>
+</div>
+<!-- / content -->
+<!-- footer -->
+<footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+<!-- / footer -->
+<script>
+$(function(){
+  try{
+    var datetimepicker = $("#datebirthday")
+    datetimepicker.datetimepicker({
+      ignoreReadonly: true,
+      format: 'MM/DD/YYYY'
+    });
+  }catch (ex){
+    console.log(ex);
+  }
+})
+
+
+        /* function AddImage() {
+         document.getElementById('imgDiploma').click();
+         }*/
+    </script>
+</div>

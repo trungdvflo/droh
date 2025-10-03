@@ -1,0 +1,207 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header
+    id="header"
+    class="app-header navbar"
+    role="menu"
+    ng-include="'header'"
+  ></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside
+    id="aside"
+    ng-include="'leftMenu'"
+    class="app-aside hidden-xs bg-dark"
+  ></aside>
+  <!-- / aside -->
+
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="
+                          app.settings.asideFolded = false;
+                          app.settings.asideDock = false;
+                       "
+      >
+        <!-- main -->
+        <div class="row" ng-controller="LuckyMoneyCtrl">
+          <div class="col-lg-12 page-content">
+            <div class="col-md-12">
+              <div class="panel wrapper">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="tab-setting">
+                      <div class="tab-container">
+                        <ul class="nav nav-tabs" role="tablist">
+                          <li class="pull-left">
+                            <h1 class="text-success">Danh sách lì xì tết</h1>
+                          </li>
+                          <li>
+                            <h4 class="pull-right" style="margin-left: 20px">
+                              Tổng cộng:
+                              <span
+                                ng-hide="question_count"
+                                aria-hidden="true"
+                                class="ng-hide"
+                                style=""
+                                >{{ totalRecords }} Lì xì</span
+                              >
+                            </h4>
+                          </li>
+                          <br />
+                          <br />
+                        </ul>
+                        <div class="tab-content tab-content-1">
+                          <div class="tab-pane active" id="tab_1">
+                            <div class="row">
+                              <br />
+                              <div class="clearfix"></div>
+                              <div class="col-lg-12">
+                                <form name="searchForm">
+                                  <div
+                                    class="date-filter m-r-sm"
+                                    style="width: 500px"
+                                  >
+                                    <input
+                                      type="text"
+                                      id="date_start"
+                                      use-current="true"
+                                      date-to="date_end"
+                                      ng-model="date_start"
+                                      datepickerstartend
+                                      name="from_date"
+                                      value=""
+                                      class="form-control rounded w-xs inline"
+                                      placeholder="Từ ngày"
+                                    />
+                                    <input
+                                      type="text"
+                                      id="date_end"
+                                      use-current="true"
+                                      date-from="date_start"
+                                      datepickerstartend
+                                      ng-model="date_end"
+                                      name="to_date"
+                                      value=""
+                                      class="form-control rounded w-xs inline"
+                                      placeholder="Đến ngày"
+                                    />
+                                    <input
+                                      type="text"
+                                      name="searchValue"
+                                      ng-model="searchValue"
+                                      maxlength="60"
+                                      placeholder="Tìm số điện thoại"
+                                      class="form-control rounded inline"
+                                      style="width: 125px"
+                                    />
+                                    <select
+                                      data-rel="select3"
+                                      class="inline form-control rounded"
+                                      ng-change="serviceTypeChanged()"
+                                      ng-model="selectType"
+                                      ng-options="type.key as type.value for type in serviceTypes"
+                                      name=""
+                                      id="serviceType"
+                                      style="width: 90px"
+                                    >
+                                      <option value="">Tất cả</option>
+                                    </select>
+                                    <button
+                                      class="btn rounded btn-success"
+                                      type="submit"
+                                      ng-click="SearchByParam()"
+                                    >
+                                      Tìm kiếm
+                                    </button>
+                                  </div>
+                                </form>
+                              </div>
+                              <div class="clearfix"></div>
+                              <br />
+                              <div class="col-lg-12">
+                                <div class="table-responsive">
+                                  <table
+                                    class="table table-striped b-t b-light"
+                                  >
+                                    <thead>
+                                      <tr>
+                                        <th ng-repeat="col in tableCols">
+                                          {{ col }}
+                                        </th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr ng-repeat="dt in list">
+                                        <td>{{ dt.fromUser }}</td>
+                                        <td>{{ dt.toUser }}</td>
+                                        <td>{{ dt.message }}</td>
+                                        <td>
+                                          {{
+                                            dt.serviceType === "service"
+                                              ? "Dịch vụ"
+                                              : "Tiền"
+                                          }}
+                                        </td>
+                                        <td>{{ dt.amount }}</td>
+                                        <td>
+                                          {{
+                                            dt.status === "sent"
+                                              ? "Thành công"
+                                              : "Thất bại"
+                                          }}
+                                        </td>
+                                        <td>{{ dt.createdDate }}</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <div class="col-lg-12" paging></div>
+                                <footer class="panel-footer no-border">
+                                  <div class="row"></div>
+                                </footer>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Page View -->
+          </div>
+        </div>
+        <!-- / main -->
+      </div>
+    </div>
+  </div>
+  <!-- / content -->
+
+  <!-- footer -->
+  <footer
+    id="footer"
+    class="app-footer"
+    role="footer"
+    ng-include="'footer'"
+  ></footer>
+  <!-- / footer -->
+</div>
+<script type="text/javascript">
+  $(function() {
+    $(".line-summary .dropdown-menu li a").click(function(e) {
+      e.preventDefault();
+      $(this)
+        .parents(".dropdown")
+        .find(".btn")
+        .html($(this).text() + '&nbsp;&nbsp;<span class="caret"></span>');
+      $(this)
+        .parents(".dropdown")
+        .find(".btn")
+        .val($(this).data("value"));
+    });
+  });
+</script>

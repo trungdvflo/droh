@@ -1,0 +1,329 @@
+<div class="row">
+    <div class="col-lg-12" ng-click="doneHtmlEditing($event)">
+        <div class="clearfix"></div>
+        <hr />
+
+        <!-- TAB --------------->
+        <div class="col-lg-12">
+            <div class="row">
+                <div class="col-xs-4">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(0)"  ng-class="{'bgc-info-click' : selectedTab == 0,'bgc-info' : selectedTab != 0}" >
+                        <span>Danh sách đã lập Plan</span>
+                        <h1>{{by_order.count}}</h1>
+                    </div>
+                </div>
+                <div class="col-xs-4">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(1)"  ng-class="{'bgc-success-click' : selectedTab == 1,'bgc-success' : selectedTab != 1}" >
+                        <span>Danh sách chưa lập Plan</span>
+                        <h1>{{by_order.batch.tasks.length - by_order.count}}</h1>
+                    </div>
+                </div>
+                <div class="col-xs-4">
+                    <div class="block text-center bc-sumary bgc-text-color" ng-click="TabHandle(2)" ng-class="{'bgc-fail-click' : selectedTab == 2,'bgc-fail' : selectedTab != 2}">
+                        <span>Danh sách các hành trình (Tour)</span>
+                        <h1>{{plan_meta.tours.length}}</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <br><br>
+        <!---- End TAB ----->
+
+        <!------- TAB Task ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 0">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <tr>
+                            <th>Mã đăng ký</th>
+                            <th>Phương thức</th>
+                            <th>Tên Khách hàng</th>
+                            <th>SĐT Khách hàng</th>
+                            <th>Địa chỉ giao </th>
+                            <th>Trạng thái DR.OH</th>
+                            <th>Trạng thái Locus</th>
+                            <th>Thời gian lấy máu</th>
+                            <th align="right">
+                                <span class="float-right">
+                                    Gía
+                                </span>
+                            </th>
+                            <th align="right">
+                                <span class="float-right">
+                                    Giảm giá 
+                                </span>
+                            </th>
+                            <th align="right">
+                                <span class="float-right">
+                                    Tổng tiền
+                                </span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="task in by_order.list">
+                            <td align="left">
+                                {{task.code}}
+                            </td>
+                            <td align="left">
+                                {{ task.payment_type == 1 ? 'Trả sau' : 'Trả trước' }}
+                            </td>
+                            <td align="left">
+                                {{task.first_name}} {{ task.last_name}}
+                            </td>
+                            <td align="left">
+                                {{ task.phone  }}
+                            </td>
+                            <td align="left">
+                                {{ task.takeblood_info.address  }}
+                            </td>
+                            <td>
+                                <span class="label label-warning"
+                                          ng-show="task.order_status == 'draft'">Chưa xác nhận</span>
+                                <span class="label label-warning"
+                                      ng-show="task.order_status == 'call_regis' ">Đã gọi điện XN, chờ XN Dr.OH</span>
+                                <span class="label label-success"
+                                      ng-show="task.order_status == 'registed'">Đã
+                                        xác nhận Dr.OH</span>
+                                <span class="label label-primary"
+                                      ng-show="task.order_status == 'reg_locus' ">Đã đăng ký Locus</span>
+                                <span class="label label-info"
+                                      ng-show="task.order_status == 'done' ">Hoàn
+                                        thành
+                                    </span>
+                                <span class="label label-danger"
+                                      ng-show="task.order_status == 'cancel' ">Đã huỷ
+                                    </span>
+                                <span class="label label-danger"
+                                      ng-show="task.order_status == 'expired' ">Đã hết hạn
+                                    </span>
+                            </td>
+                            <td>
+                                <span class="label label-warning"
+                                          ng-show="task.takeblood_info.locus_status == 'WAIT_REGIS'">Chờ
+                                        đăng ký</span>
+                                <span class="label label-success"
+                                          ng-show="task.takeblood_info.locus_status == 'RECEIVED'">Đã nhận</span>
+                                <span class="label label-primary"
+                                          ng-show="task.takeblood_info.locus_status == 'WAITING'">Chờ Planing</span>
+
+                                <span class="label label-primary"
+                                          ng-show="task.takeblood_info.locus_status == 'ACCEPTED'">Nhân viên đã nhận</span>
+                                <span class="label label-primary"
+                                          ng-show="task.takeblood_info.locus_status == 'STARTED'">Bắt đầu đi/đang đi</span>
+                                <span class="label label-info"
+                                          ng-show="task.takeblood_info.locus_status == 'COMPLETED'">Đã hoàn thành</span>
+                                <span class="label label-danger"
+                                          ng-show="task.takeblood_info.locus_status == 'CANCELLED'">Đã huỷ</span>
+                                <span class="label label-danger"
+                                          ng-show="task.takeblood_info.locus_status == 'ERROR'">Đã bị lỗi</span>
+                            </td>
+
+
+                            <td align="left">
+                                {{ task.takeblood_info.date_appointment |date : 'dd/MM/yyyy' }} - {{task.takeblood_info.time_appointment}}
+                            </td>
+                            <td align="right">
+                                <span ng-show="task.credit">{{ task.credit ? task.credit : 0 }}</span>
+                                <span ng-show="!task.credit">0</span>
+                            </td>
+                            <td align="right">
+                                <span ng-show="task.discount">{{ task.discount ? task.discount : 0 }}</span>
+                                <span ng-show="!task.discount">0</span>
+                            </td>
+                            <td align="right">
+                                <span ng-show="task.total_credit">{{ task.total_credit ? task.total_credit : 0 }}</span>
+                                <span ng-show="!task.total_credit">0</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12" paging></div>
+            <footer class="panel-footer no-border">
+            </footer>
+
+        </div>
+         <!-------------- TAB Task ------------------->
+
+         <!------- TAB Unplan------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 1">
+            <div class="table-responsive">
+                <table class="table b-t b-light">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" ng-model="all" ng-change="onUnPlanCheckAll()"> Chọn tất cả<br><br></th>
+                            <th>Mã đăng ký</th>
+                            <th>Phương thức</th>
+                            <th>Tên Khách hàng</th>
+                            <th>SĐT Khách hàng</th>
+                            <th>Địa chỉ giao </th>
+                            <th>Trạng thái</th>
+                            <th>Thời gian lấy máu</th>
+                            <th align="right">
+                                <span class="float-right">
+                                    Gía
+                                </span>
+                            </th>
+                            <th align="right">
+                                <span class="float-right">
+                                    Giảm giá 
+                                </span>
+                            </th>
+                            <th align="right">
+                                <span class="float-right">
+                                    Tổng tiền
+                                </span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="(key, task) in by_unplan_order">
+                            <td>
+                                <input ng-if="task.order_status == 'registed'" type="checkbox" ng-checked="all" ng-model="key" ng-change="onUnPlanCheck(key, task)">
+                                 <input ng-disabled="task.order_status != 'registed'" type="checkbox" ng-checked="none">
+                            </td>
+                            <td align="left">
+                                {{task.code}}
+                            </td>
+                            <td align="left">
+                                {{ task.payment_type == 1 ? 'Trả sau' : 'Trả trước' }}
+                            </td>
+                            <td align="left">
+                                {{task.first_name}} {{ task.last_name}}
+                            </td>
+                            <td align="left">
+                                {{ task.phone  }}
+                            </td>
+                            <td align="left">
+                                {{ task.takeblood_info.address  }}
+                            </td>
+                            <td>
+                                <span class="label label-warning"
+                                          ng-show="task.status == 1">Chờ
+                                        xác nhận</span>
+                                <span class="label label-success"
+                                      ng-show="task.status == 2 ">Đã
+                                        xác nhận</span>
+                                <span class="label label-danger"
+                                      ng-show="task.status == 3 ">Bệnh
+                                        nhân hủy</span>
+                                <span class="label label-danger"
+                                      ng-show="task.status == 4 ">Hủy
+                                        từ web</span>
+                                <span class="label label-info"
+                                      ng-show="task.status == 5 ">Hoàn
+                                        thành
+                                    </span>
+                                <span class="label label-info"
+                                      ng-show="task.status == 6 ">Đã huỷ
+                                    </span>
+                                <div class="clearfix"></div>
+                                <span ng-show="task.order_status == 'call_regis'">Đã gọi điện xác nhận</span>
+                                <span ng-show="task.order_status == 'reg_locus'">Đã đăng kí Locus</span>
+                                <span ng-show="task.order_status == 'expired'">Đã hết hạn</span>
+                            </td>
+                            <td align="left">
+                                {{ task.takeblood_info.date_appointment |date : 'dd/MM/yyyy' }} - {{task.takeblood_info.time_appointment}}
+                            </td>
+                            <td align="right">
+                                <span ng-show="task.credit">{{ task.credit ? task.credit : 0 }}</span>
+                                <span ng-show="!task.credit">0</span>
+                            </td>
+                            <td align="right">
+                                <span ng-show="task.discount">{{ task.discount ? task.discount : 0 }}</span>
+                                <span ng-show="!task.discount">0</span>
+                            </td>
+                            <td align="right">
+                                <span ng-show="task.total_credit">{{ task.total_credit ? task.total_credit : 0 }}</span>
+                                <span ng-show="!task.total_credit">0</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+<!--                             <button ng-show="re_plans.length > 0" type="submit" class="btn btn-primary" ng-click="ShowConfirmPopup('new')">
+                            <i class="icon icon-pencil">Lập Plan mới</i></button> -->
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+            </footer>
+        </div>
+         <!-------------- TAB Plan ------------------->
+
+         <!------- TAB Shipper ------------->
+        <div id="tblCustomers" class="col-lg-12" ng-show="selectedTab == 2">
+            <!--- Tour -->
+            <div id="tour" ng-include="'client/views/manage_service/takeblood_service/plan/tour.html'"></div>
+            
+            <div class="col-lg-12" page ng-show="pages.length > 1">
+
+            </div>
+            <footer class="panel-footer no-border">
+            </footer>
+        </div>
+         <!-------------- TAB Shipper ------------------->
+
+    </div>
+    <style>
+        .width100 {
+            width: 100%
+        }
+
+        body {
+            height: 3000px !important;
+        }
+
+        .bgc-info{
+            background-color: #007bff;
+        }
+        .bgc-info-click{
+            background-color: #007bff;
+            opacity: 0.5;
+        }
+
+        .bgc-success{
+            background-color: #28a745;
+        }
+
+        .bgc-success-click{
+            background-color: #28a745;
+            opacity: 0.5;
+        }
+
+        .bgc-fail{
+            background-color: #dc3545;
+        }
+        .bgc-fail-click{
+            background-color: #dc3545;
+            opacity: 0.5;
+        }
+        .bgc-text-color{
+            color: white;
+            font-weight: bold;
+        }
+        .bgc-tr-hl-success{
+            background-color: #ff000047;
+        }
+
+        .bgc-tr-hl-fail{
+            background-color: #dff0d8;
+        }
+        .task-num:hover{
+            background-color: #4fc5e0;
+        }
+        .dot {
+          height: 25px;
+          width: 25px;
+          background-color: #bbb;
+          border-radius: 50%;
+          display: inline-block;
+        }
+    </style>
+</div>

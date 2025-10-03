@@ -1,0 +1,299 @@
+<div class="row" ng-controller="SignUpController" ng-init="init()">
+    <div class="col-lg-6 col-md-6 col-xs-12">
+        <h5 class="noPadding col-lg-12 col-md-12 col-xs-12">
+            Tra cứu số điên thoại
+            <span class="requireSymbol">*</span>
+        </h5>
+        <div class="clearfix"></div>
+        <div class="noPadding col-lg-8 col-md-8 col-xs-8">
+            <div class="form-group">
+                <input class="form-control" placeholder="Nhập số điện thoại" ng-model='phone'>
+            </div>
+        </div>
+        <div class="col-lg-4 col-mg-4 col-xs-4">
+            <button class="btn btn-primary" ng-click="findPhone()">Tìm kiếm</button>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="alert fade in alert-dismissible" ng-show="errorHandleFindPhone" ng-class="{'alert-danger' : errorHandleFindPhone.type == 'error' , 'alert-success' : errorHandleFindPhone.type == 'success' }">
+        {{ errorHandleFindPhone.message }}
+    </div>
+    <div class="clearfix"></div>
+    <div class="panel-group">
+        <!-- Panel Thong tin bệnh nhân -->
+        <div class="panel panel-default" ng-show="user || add">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin bệnh nhân
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <form name="userForm" ng-model="userForm">
+                    <div class="clearfix"></div>
+                    <div class="col-md-12 col-xs-12">
+                        <div class="col-md-12 col-xs-12 noPadding">
+                            <div class="form-group">
+                                <h5>
+                                    Tên
+                                    <span class="requireSymbol">*</span>
+                                </h5>
+                                <input class="form-control" ng-disabled="preventEditProfile" ng-required="true"
+                                    placeholder="Tên bệnh nhân" ng-model="user.name">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4 col-xs-6">
+                        <div class="form-group">
+                            <h5>
+                                Giới tính
+                                <span class="requireSymbol">*</span>
+                            </h5>
+                            <div class="radio paddingTop5">
+                                <label class="i-checks margin-left5">
+                                    <input type="radio" name="rdSex" ng-disabled="preventEditProfile" value="male"
+                                        ng-model="user.sexStr">
+                                    <i></i>
+                                    Nam
+                                </label>
+                                <label class="i-checks margin-left5">
+                                    <input type="radio" name="rdSex" ng-disabled="preventEditProfile" value="female"
+                                        ng-model="user.sexStr">
+                                    <i></i>
+                                    Nữ
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-6">
+                        <div class="form-group">
+                            <h5>
+                                Ngày sinh
+                                <span class="requireSymbol">*</span>
+                            </h5>
+                            <input id="userBirthday" ng-disabled="preventEditProfile"  ng-keydown="user.birthday = TextChange($event, user.birthday)" class="form-control"
+                                placeholder="DD/MM/YYYY"
+                                input-format-date
+                                ng-model="user.birthday">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-xs-12">
+                        <div class="form-group">
+                            <h5>
+                                Số điện thoại
+                                <span class="requireSymbol">*</span>
+                            </h5>
+                            <input class="form-control" ng-disabled="true" ng-required="true" placeholder="Số điện thoại"
+                                ng-model="user.username">
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Thành phố/Tỉnh  <span class="requireSymbol">*</span></h5>
+                            <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                md-selected-item="selectedProvince" md-items="province in searchProvince(provinceName)"
+                                md-search-text="provinceName" md-item-text="province.vi_name">
+                                <span style="height: 32px;">{{ province.vi_name }}</span>
+                            </md-autocomplete>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Quận/Huyện  <span class="requireSymbol">*</span></h5>
+                            <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                md-selected-item="selectedDistrict" md-items="item in SearchDistrict(searchDistrict)"
+                                md-search-text="searchDistrict" md-item-text="item.vi_name">
+                                <span style="height: 32px;">{{ item.vi_name }}</span>
+                            </md-autocomplete>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Phường/Xã  <span class="requireSymbol">*</span></h5>
+                            <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                md-selected-item="selectedWard" md-items="item in SearchWard(searchWard)"
+                                md-search-text="searchWard" md-item-text="item.vi_name">
+                                <span style="height: 32px;">{{ item.vi_name }}</span>
+                            </md-autocomplete>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Địa chỉ  <span class="requireSymbol">*</span></h5>
+                            <input class="form-control" placeholder="Chủ sở hữu" ng-model="address">
+                        </div>
+                    </div>
+
+
+                    <div class="clearfix"></div>
+                    <div class="alert fade in alert-dismissible" ng-show="errorHandleFrmProfile" ng-class="{'alert-danger' : errorHandleFrmProfile.type == 'error' , 'alert-success' : errorHandleFrmProfile.type == 'success' }">
+                        {{ errorHandleFrmProfile.message }}
+                    </div>
+                    <div class="btn btn-default pull-right" ng-show="newProfile" ng-click="clearDataProfile(false)">Hủy</div>
+                    <div class="btn btn-primary pull-right" ng-show="newProfile" ng-click="addProfile()">Lưu</div>
+                </form>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Tác vụ thêm
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <form name="otherActionForm" ng-model="otherActionForm">
+                    <div class="clearfix"></div>
+                    <div class="col-md-12 col-xs-12">
+                        <div class="col-md-12 col-xs-12 noPadding">
+                            <div class="form-group">
+                                <h5></h5>
+                                <select class="form-control" ng-options="item.value as item.key for item in otherActions"
+                                    ng-model="selectedAction"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-12 col-xs-12" ng-show="selectedAction == 'pluspoint'">
+                        <form name="actionForm">
+                            <div class="col-md-6 col-xs-6 noPadAndMarLeft">
+                                <div class="form-group">
+                                    <h5>
+                                        Số tiền
+                                        <span class="requireSymbol">*</span>
+                                    </h5>
+                                    <input type="number" class="form-control" placeholder="Nhập số tiền"
+                                     ng-blur="amount = formatMoney(amount)"
+
+                                     ng-model="amount">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xs-6 noPadAndMarRight">
+                                <div class="form-group">
+                                    <h5>
+                                        Loại
+                                        <span class="requireSymbol">*</span>
+                                    </h5>
+                                    <select class="form-control" ng-model="selPointType" ng-options="item.key as item.value for item in pointTypes"></select>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-xs-12 noPadding">
+                                <div class="form-group">
+                                    <h5>
+                                        Mã HĐ
+                                        <span class="requireSymbol">*</span>
+                                    </h5>
+                                    <input class="form-control" required placeholder="Nhập mã HĐ" ng-model="invoiceCode">
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-xs-12 noPadding">
+                                <div class="form-group">
+                                    <h5>Ghi chú</h5>
+                                    <textarea rows="4" ng-model="note" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-12 col-xs-12" ng-show="selectedAction == 'plusservice'">
+                        <form name="actionServiceForm" ng-model="actionServiceForm">
+                            <div class="col-md-6 col-xs-6 noPadAndMarLeft">
+                                <div class="form-group">
+                                    <h5>
+                                        Loại
+                                        <span class="requireSymbol">*</span>
+                                    </h5>
+                                    <select class="form-control" ng-model="selPointType" ng-options="item.key as item.value for item in pointTypes"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xs-6 noPadAndMarRight">
+                                <div class="form-group">
+                                    <h5>
+                                        Mã HĐ
+                                        <span class="requireSymbol">*</span>
+                                    </h5>
+                                    <input class="form-control" required placeholder="Nhập mã HĐ" ng-model="invoiceCode">
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <br>
+                            <div class="table-responsive">
+                                <table class="table table-striped b-t b-light">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Tiêu đề</th>
+                                            <th>Bắt đầu</th>
+                                            <th>Kết Thúc</th>
+                                            <th>Ngày Tạo</th>
+                                            <th>Số Lượng</th>
+                                            <th>Đã Mua</th>
+                                            <th>Điểm Quy Đổi</th>
+                                            <th>Trạng Thái</th>
+                                            <th>Hành Động</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+
+                                        <tr ng-repeat="item in data">
+                                            <td>{{$index+1+(current_page * 20) - 20}}</td>
+                                            <td>{{item.title}}</td>
+                                            <td>{{item.start | date: 'dd-MM-yyyy'}}</td>
+                                            <td>{{item.end | date: 'dd-MM-yyyy'}}</td>
+                                            <td>{{item.created_time | date: 'dd-MM-yyyy'}}</td>
+                                            <td>{{item.total}}</td>
+                                            <td>{{item.used || '0'}}</td>
+                                            <td>{{item.rewards}} điểm</td>
+
+                                            <td>
+
+                                                <span class="label label-success" ng-show="item.active">Hoạt Động</span>
+                                                <span class="label label-danger" ng-show="!item.active">Không Hoạt Động</span>
+                                            </td>
+
+                                            <td>
+                                                <button class="btn btn-success" ng-click="viewSendVoucher(item)">
+                                                    <i class="fa fa-arrow-circle-right"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                                <footer class="panel-footer no-border">
+                                    <div class="row">
+
+                                    </div>
+                                </footer>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="clearfix"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12" ng-show="selectedAction == 'plusservice' || selectedAction == 'pluspoint' ||  selectedAction == 'noaction' ">
+        <hr class="b-success">
+        <div class="alert fade in alert-dismissible" ng-show="errorHandle" ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+            ng-bind-html="errorHandle.message">
+        </div>
+        <div class="clearfix"></div>
+        <div class="class-md-6 pull-right" ng-show="selectedAction == 'pluspoint' ||  selectedAction == 'noaction'">
+            <input type="hidden" value="1" name="user_id">
+            <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+            <button class="btn btn-success btn-rounded m-r-sm" ng-click="save()">Save</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .requireSymbol {
+        color: red
+    }
+</style>

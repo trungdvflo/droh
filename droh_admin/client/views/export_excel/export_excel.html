@@ -1,0 +1,23 @@
+<div class="container" ng-controller="ExportExcelController">
+    <div class="row">
+        <div class="col-md-3 col-xs-6">
+            <div class="form-group">
+                <h5>Từ Ngày</h5>
+                <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+            </div>
+        </div>
+        <div class="col-md-3 col-xs-6">
+            <div class="form-group">
+                <h5>Đến Ngày</h5>
+                <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+            </div>
+        </div>
+    </div>
+    <div layout="row" layout-wrap="">
+        <div flex="33" ng-repeat="item in templates">
+            <button ng-if="permissions.indexOf(item.key) !== -1" class="btn btn-primary m-t" ng-click="Export(item.key,item.name)">
+                {{ item.name }}
+            </button>
+        </div>
+    </div>
+</div>

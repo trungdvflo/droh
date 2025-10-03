@@ -1,0 +1,188 @@
+
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content"  role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="DiceGiftAddController" ng-init="init()">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thêm mới qùa tặng</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <!------ MAIN ------>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-8 col-md-offset-2 text-left">
+                                                                <form action="" name="userForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Thông tin</h2>
+                                                                            <br>
+                                                                            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                                                                                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                                                                                ng-bind-html="errorHandle.message">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Tên qùa tặng<span class="text-danger">*</span></label>
+                                                                                <input type="text"  name="name"  class="form-control rounded text-left" placeholder="name" ng-model="gift.name" required />
+                                                                                <span class="error-field" ng-show="userForm.name.$invalid">
+                                                                                    <span ng-show="userForm.name.$error.required">Tên không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Mô tả<span class="text-danger">*</span></label>
+                                                                                <textarea rows="4" cols="50" name="description"  class="form-control rounded text-left" placeholder="description" ng-model="gift.description" required ></textarea>
+                                                                                <span class="error-field" ng-show="userForm.description.$invalid">
+                                                                                    <span ng-show="userForm.description.$error.required">Mô tả không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Trạng thái<span class="text-danger">*</span></label>
+                                                                                 <select 
+                                                                                    class="form-control"  
+                                                                                    ng-model="statusSelect"
+                                                                                    required
+                                                                                    ng-options="item.key as item.value for item in listStatus" 
+                                                                                    >
+                                                                                    <option value="">Chọn trạng thái</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Chọn loại<span class="text-danger">*</span></label>
+                                                                                 <select class="form-control"  required ng-model="typeSelect"
+                                                                                    ng-options="typeSelect.key as typeSelect.value for typeSelect in listType">
+                                                                                        <option value="">Chọn loại</option>
+                                                                                    </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Chọn cấp độ<span class="text-danger">*</span></label>
+                                                                                 <select class="form-control"  required ng-model="levelSelect"
+                                                                                    ng-options="levelSelect.key as levelSelect.value for levelSelect in listLevel">
+                                                                                        <option value="">Chọn cấp độ</option>
+                                                                                    </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <h5>Khuyến mãi<span style="color:red">*</span></h5>
+                                                                                <md-autocomplete md-no-cache="true" required flex=""
+                                                                                    class="form-control no_padding" md-selected-item="selectedPromotion"
+                                                                                    md-items="promotion in searchPromotion(promotionName)" md-search-text="promotionName"
+                                                                                    md-item-text="promotion.title">
+                                                                                    <span style="height: 32px;">{{ promotion.title }}</span>
+                                                                                </md-autocomplete>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <span ng-show="selectedPromotion.gifts.length > 0"><strong style="color:red">Cảnh báo: Khuyến mãi đã được liên kết ({{selectedPromotion.gifts[0].name}})</strong></span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Ảnh qùa tặng</label>
+                                                                                <div class="form-group">
+                                                                                    <button type="button" class="btn btn-success btn-  m-r-sm" ng-click="AddImage($event)"></button>
+                                                                                    <input type="file" style="display: none" id="imgGift"> Thêm hình ảnh
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <ng-image-gallery images="service_img" methods="methods" conf="conf" on-open="opened();" on-delete="delete(img,cb);" on-close="closed();"></ng-image-gallery>
+                                                                                </div>
+                                                                                <span class="error-field" ng-show="clickSubmit && service_img == 0">
+                                                                                    <span>Bạn phải chọn hình ảnh</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!--- buton --->
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <input type="hidden" id="avatar_file_name" name="avatar_file_name" value="20170203140008.jpg">
+                                                                            <hr class="b-success">
+                                                                            <span class="text-danger">*</span> <span class="text-sm text-italic">Trường bắt buộc nhập</span>
+                                                                            <div class="pull-right">
+                                                                                <input type="hidden" value="1" name="user_id">
+                                                                                <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                                <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                                <button type="submit"  ng-disabled="userForm.$invalid" class="btn btn-success btn-rounded m-r-sm" ng-click="Add($event);">ADD</button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!------- END MAIN ---->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+

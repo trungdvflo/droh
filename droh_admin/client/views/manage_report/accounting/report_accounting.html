@@ -1,0 +1,100 @@
+<div class="col-xs-12" ng-controller="AccoutingReportController" ng-init="init()">
+    <div class="panel panel-default col-8">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-4">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <div class="form-group">
+                    <h5>Mã hóa đơn</h5>
+                    <input class="form-control" ng-model="inv_code" placeholder="Nhập mã hóa đơn">
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <button class="pull-right btn btn-primary" ng-click="Search($event,1)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12 table-responsive">
+        <div class="pull-left" ng-show="from && to">
+            <h5>Báo cáo &nbsp;
+                Từ ngày {{ dateFrom }} - Đến ngày {{ dateTo }}</h5>
+        </div>
+        <div class="pull-right inline">
+            <h5 style="float: left"> {{ report.totalAccounting || 0 }} Hạch toán, </h5>
+            <h5 style="float: left"> {{ report.totalTypeAccouting.revenue || 0 }} Thu, </h5>
+            <h5 style="float: left"> {{ report.totalTypeAccouting.expenditure  || 0 }} Chi, </h5>
+            <h5 style="float: left"> {{ report.totalTypeAccouting.accreditative_mb_bank  || 0 }} MB-Bank, </h5>
+            <h5 style="float: left"> {{ report.totalTypeAccouting.accreditative_vcb_bank  || 0 }} VCB-Bank</h5>
+        </div>
+        <table class="table table-striped b-t b-light">
+            <thead>
+                <th><md-checkbox class="green" ng-checked="existsAll()" ng-click="CheckAll()" aria-label=" "></md-checkbox></th>
+                <th>STT</th>
+                <th>Mã hoạch toán</th>
+                <th>Loại</th>
+                <th>Tổng tiền</th>
+                <th>Tổng hoá đơn</th>
+                <th>Tài khoản xác nhận</th>
+                <th>Ngày tạo</th>
+                <th>Ngày in phiếu</th>
+                <th>
+                    <button class=" btn btn-success" ng-click="Search(null, 1, 'excel-export')"><i class="fas fa-file-excel"></i>
+                </th>
+            </thead>
+            <tbody>
+                <tr  style= "max-height: 50px" ng-show="list && list.length > 0" ng-repeat="item in list">
+                    <td>
+                        <md-checkbox class="green" ng-checked="exists(item)" ng-click="toggle(item)" aria-label=" "></md-checkbox>
+                        <!-- <md-checkbox ng-if="invoice.isAccounting" ng-checked="true" ng-disabled="true" ng-disabled="true"
+                          class="disable" aria-label=" "></md-checkbox> -->
+                    </td>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ item.code }}</td>
+                    <td>{{ item.acc_type }}</td>
+                    <td>{{ item.totalInvoiecCredit |  currency :'':0 }}</td>
+                    <td>{{ item.invoices ? item.invoices.length : 0}}</td>
+                    <td>{{ item.confirm_user.username }}
+                        <br> {{ item.confirm_user.last_name }} {{ item.confirm_user.first_name }}
+                      </td>
+                    <td>{{ item.created_time | date : 'dd/MM/yyyy hh:mm' }}</td>
+                    <td>{{ item.export_time | date : 'dd/MM/yyyy hh:mm' }}</td>
+                    <td>
+                        <button class="btn btn-primary" ng-click="DetailInvoice(item, item.totalInvoiecCredit)">Chi tiết hoá đơn</button>
+                        <button class="btn btn-primary" ng-click="ExportAccouting(item)">Xuất hạch toán</button>
+                    </td>
+                </tr>
+                <tr ng-hide="list && list.length > 0" >
+                    <td colspan="15" align="center">
+                        <h5 style="margin:auto;max-width: 100px;">Không có dữ liệu</h5>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-lg-12" paging></div>
+</div>
+<style>
+    .titleDV {
+        position: relative;
+        width: 80px!important;
+        word-wrap: break-word!important;
+        max-height: 50px!important;
+        height: 40px!important;
+        overflow-y: hidden!important;
+    }
+</style>

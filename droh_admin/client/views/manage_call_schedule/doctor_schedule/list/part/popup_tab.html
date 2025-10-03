@@ -1,0 +1,664 @@
+<div class="tab-content tab_days" style="margin-top: 20px;">
+    <!---- active init -->
+    <div class="info tab-pane" ng-class="{'active' : selectedTab == 'info'}">
+        <div class="row">
+            <h4>Thông tin chung</h4>
+            <!-- Lịch cố định-->
+            <div class="form-group">
+                <label>Lịch cố định</label>
+                <div class="row">
+                    <div class="col-md-6">
+                            <button 
+                                type="button" 
+                                class="btn btn-default btn-sm" 
+                                ng-class="{'btn-success' : week.monday.status}" 
+                                style="margin:3px;" ng-disabled ="false" 
+                                ng-click="changeDayofWeekStatus('monday')" >
+                                Thứ 2
+                            </button>
+
+                            <button 
+                            type="button" 
+                            class="btn btn-default btn-sm" 
+                            style="margin:3px;" ng-disabled ="false" 
+                            ng-click="changeDayofWeekStatus('tuesday')" 
+                            ng-class="{'btn-success' : week.tuesday.status}">
+                                Thứ 3
+                            </button>
+                            <button 
+                            type="button" 
+                            class="btn btn-default btn-sm" 
+                            style="margin:3px;" 
+                            ng-disabled ="false" 
+                            ng-click="changeDayofWeekStatus('wednesday')" 
+                            ng-class="{'btn-success' : week.wednesday.status}">
+                                Thứ 4
+                            </button>
+                            <button 
+                            type="button" 
+                            class="btn btn-default btn-sm" 
+                            style="margin:3px;" 
+                            ng-disabled ="false" 
+                            ng-click="changeDayofWeekStatus('thursday')" 
+                            ng-class="{'btn-success' : week.thursday.status}">
+                                Thứ 5
+                            </button>
+                            <button 
+                            type="button" 
+                            class="btn btn-default btn-sm" 
+                            style="margin:3px;" 
+                            ng-disabled ="false" 
+                            ng-click="changeDayofWeekStatus('friday')" 
+                            ng-class="{'btn-success' : week.friday.status}">
+                                Thứ 6
+                            </button>
+                            <button 
+                            type="button" 
+                            class="btn btn-default btn-sm" 
+                            style="margin:3px;" 
+                            ng-disabled ="false" 
+                            ng-click="changeDayofWeekStatus('saturday')" 
+                            ng-class="{'btn-success' : week.saturday.status}">
+                                Thứ 7
+                            </button>
+                            <button 
+                            type="button" 
+                            class="btn btn-default btn-sm" 
+                            style="margin:3px;" 
+                            ng-disabled ="false" 
+                            ng-click="changeDayofWeekStatus('sunday')" 
+                            ng-class="{'btn-success' : week.sunday.status}">
+                                Chủ nhật
+                            </button>
+                    </div>
+                </div>
+                <br>
+            </div>
+            <!-- /End Lịch thay đổi-->
+
+            <!-- Lịch thay đổi-->
+            <!-- <div class="form-group">
+                <label>Lịch thay đổi</label>
+                <div class="row">
+                    <div class="col-md-6">
+                           <form class="navbar-form navbar-left" role="search">
+                                  <div class="form-group">
+                                    <input type="text" class="form-control" datepicker ng-model="add_date" placeholder="Chọn ngày">
+                                  </div>
+                                  <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="glyphicon glyphicon-plus"></i></button>
+                            </form> 
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                         <div class="form-group">
+                            <div class="panel panel-default" style="margin-left: 14px" ng-repeat="day in custom_date">
+                                <div class="panel-heading" style="padding: 4px; background: #e6e6e6">
+                                    <div class="row">
+                                        <div style="float: left;padding-left: 20px">
+                                            {{day.date}}
+                                            <i class="glyphicon glyphicon-plus glyphicon-green" ng-click="selectedAddHourIndex($index)"></i>
+                                        </div>
+                                        <div style="float:right;padding-right: 20px">
+                                            <i class="glyphicon glyphicon-menu-down" ng-click="selectedDateIndex($index)"></i>
+                                        </div>
+                                        <div style="float: right;margin-right: -30px;margin-top: -12px;font-size: 15px">
+                                            <i class="remove glyphicon glyphicon-remove-sign glyphicon-white"></i>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-if="selectedAddHour == $index">
+                                        <div class="col-md-5 form-group">
+                                            <br />
+                                            <label>Từ giờ <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                <input type="text" required ng-model="tuesday.from" maxlength="50" 
+                                                    class="form-control rounded tuesday starttime timepicker text-left" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-5 form-group">
+                                            <br />
+                                            <label>Đến giờ <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                <input type="text" required ng-model="tuesday.to" maxlength="50" 
+                                                    class="form-control rounded tuesday endtime timepicker text-left" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 form-group">
+                                            <br /><br />
+                                            <button class="btn btn-default rounded"><span class="glyphicon glyphicon-plus"></span></button>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+                                <div class="panel-body" ng-if="selectedDate == $index">
+                                    <div class="row">
+                                    </div>
+                                    <div class="row">
+                                        <br>
+                                        <span class="tag label label-success" ng-repeat="block in day.blocks">
+                                            <span>{{block.start_time}} - {{block.end_time}}</span>
+                                            <a><i class="remove glyphicon glyphicon-remove-sign glyphicon-white"></i></a> 
+                                        </span>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+            </div> -->
+            <!-- /Lịch thay đổi-->
+
+            <!--- Gía của bác sĩ-->
+            <div class="form-group">
+                <label>Giá</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input placeholder="Giá gọi thoại" 
+                            class="form-control rounded-left ng-pristine ng-untouched ng-valid ng-not-empty" 
+                            ng-model="doctor_schedule.price" 
+                            type="number" 
+                            aria-invalid="false">
+                            <span class="input-group-addon rounded-right">VNĐ/lượt khám</span>
+                        </div>  
+                    </div>
+                </div>
+                <br>
+            </div>
+            <!-- /Giá-->
+
+            <!--- Active -->
+            <div class="form-group">
+                <label>Hoạt động/Khoá</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <label class="i-switch m-t-xs text-left">
+                                <input type="checkbox" name="status" ng-model="doctor_schedule.active"  ng-checked="staff.active" ng-true-value="true" ng-false-value="false">
+                                <i></i>
+                            </label>
+                        </div>  
+                    </div>
+                </div>
+                <br>
+            </div>
+            <!-- /Giá-->
+            
+        </div>
+   </div>
+   <!---- /cctive init -->
+
+    <!---- Monday-->
+    <div class="monday tab-pane in" ng-class="{'active' : selectedTab == 'monday'}">
+        
+        <div class="tab_mondays">
+            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Từ giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="monday.from" maxlength="50" 
+                        class="form-control rounded monday starttime timepicker text-left" />
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Đến giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="monday.to" maxlength="50" 
+                        class="form-control rounded monday endtime timepicker text-left" />
+                </div>
+            </div>
+
+            <div class="col-md-2 form-group">
+                <br /><br />
+                <button class="btn btn-success rounded"  ng-click="addBlocks('monday', monday.from, monday.to)"><span class="glyphicon glyphicon-plus"></span></button>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <span ng-if="msg['day0'].fail" class="text-danger">Vui lòng thử lại</span>
+            </div>
+            <div class="clearfix"></div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="panel" style="padding:10px;border:1px solid #d8d6d6" ng-repeat="block in week.monday.blocks"> 
+                        <h5>
+                            Khung giờ <span class="label label-success">Từ {{block.start_time}} đến {{block.end_time}}</span>
+                            <button class="btn btn-danger rounded"  ng-click="removeBlocks('monday', $index)">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button 
+                                    type="button" 
+                                    ng-repeat="child in block.childs"
+                                    class="btn btn-default btn-sm" 
+                                    style="margin:3px;" ng-class ="{'btn-success': false}" 
+                                    >
+                                    {{child.start_time}} - {{child.end_time}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /monday tab-->
+
+    <!---- tuesday-->
+    <div class="tuesday tab-pane" ng-class="{'active' : selectedTab == 'tuesday'}">
+        
+        <div class="tab_tuesday">
+            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Từ giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="tuesday.from" maxlength="50" 
+                        class="form-control rounded tuesday starttime timepicker text-left" />
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Đến giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="tuesday.to" maxlength="50" 
+                        class="form-control rounded tuesday endtime timepicker text-left" />
+                </div>
+            </div>
+
+            <div class="col-md-2 form-group">
+                <br /><br />
+                <button class="btn btn-success rounded"  ng-click="addBlocks('tuesday', tuesday.from, tuesday.to)"><span class="glyphicon glyphicon-plus"></span></button>
+            </div>
+
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <span ng-if="msg['day1'].fail" class="text-danger">Vui lòng thử lại</span>
+            </div>
+            <div class="clearfix"></div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="panel" style="padding:10px;border:1px solid #d8d6d6" ng-repeat="block in week.tuesday.blocks"> 
+                        <h5>
+                            Khung giờ <span class="label label-success">Từ {{block.start_time}} đến {{block.end_time}}</span>
+                            <button class="btn btn-danger rounded"  ng-click="removeBlocks('tuesday', $index)">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button 
+                                    type="button" 
+                                    ng-repeat="child in block.childs"
+                                    class="btn btn-default btn-sm" 
+                                    style="margin:3px;" ng-class ="{'btn-success': false}" 
+                                    >
+                                    {{child.start_time}} - {{child.end_time}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+    <!-- /tuesday tab-->
+
+    <!---- wednesday-->
+    <div class="wednesday tab-pane" ng-class="{'active' : selectedTab == 'wednesday'}">
+        <div class="tab_wednesday">
+            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Từ giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="wednesday.from" maxlength="50" 
+                        class="form-control rounded wednesday starttime timepicker text-left" />
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Đến giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="wednesday.to" maxlength="50" 
+                        class="form-control rounded wednesday endtime timepicker text-left" />
+                </div>
+            </div>
+
+            <div class="col-md-2 form-group">
+                <br /><br />
+                <button class="btn btn-success rounded"  ng-click="addBlocks('wednesday', wednesday.from, wednesday.to)"><span class="glyphicon glyphicon-plus"></span></button>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <span ng-if="msg['day2'].fail" class="text-danger">Vui lòng thử lại</span>
+            </div>
+            <div class="clearfix"></div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="panel" style="padding:10px;border:1px solid #d8d6d6" ng-repeat="block in week.wednesday.blocks"> 
+                        <h5>
+                            Khung giờ <span class="label label-success">Từ {{block.start_time}} đến {{block.end_time}}</span>
+                            <button class="btn btn-danger rounded"  ng-click="removeBlocks('wednesday', $index)">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button 
+                                    type="button" 
+                                    ng-repeat="child in block.childs"
+                                    class="btn btn-default btn-sm" 
+                                    style="margin:3px;" ng-class ="{'btn-success': false}" 
+                                    >
+                                    {{child.start_time}} - {{child.end_time}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /wednesday tab-->
+
+    <!---- thurday-->
+    <div class="thursday tab-pane" ng-class="{'active' : selectedTab == 'thursday'}">
+        <div class="tab_thurday">
+            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Từ giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="thursday.from" maxlength="50" 
+                        class="form-control rounded thurday starttime timepicker text-left" />
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Đến giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="thursday.to" maxlength="50" 
+                        class="form-control rounded thurday endtime timepicker text-left" />
+                </div>
+            </div>
+
+            <div class="col-md-2 form-group">
+                <br /><br />
+                <button class="btn btn-success rounded"  ng-click="addBlocks('thursday', thursday.from, thursday.to)"><span class="glyphicon glyphicon-plus"></span></button>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <span ng-if="msg['day3'].fail" class="text-danger">Vui lòng thử lại</span>
+            </div>
+            <div class="clearfix"></div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="panel" style="padding:10px;border:1px solid #d8d6d6" ng-repeat="block in week.thursday.blocks"> 
+                        <h5>
+                            Khung giờ <span class="label label-success">Từ {{block.start_time}} đến {{block.end_time}}</span>
+                            <button class="btn btn-danger rounded"  ng-click="removeBlocks('thursday', $index)">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button 
+                                    type="button" 
+                                    ng-repeat="child in block.childs"
+                                    class="btn btn-default btn-sm" 
+                                    style="margin:3px;" ng-class ="{'btn-success': false}" 
+                                    >
+                                    {{child.start_time}} - {{child.end_time}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /thurday tab-->
+
+    <!---- friday-->
+    <div class="friday tab-pane" ng-class="{'active' : selectedTab == 'friday'}">
+        <div class="tab_friday">
+            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Từ giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="friday.from" maxlength="50" 
+                        class="form-control rounded friday starttime timepicker text-left" />
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Đến giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="friday.to" maxlength="50" 
+                        class="form-control rounded friday endtime timepicker text-left" />
+                </div>
+            </div>
+
+            <div class="col-md-2 form-group">
+                <br /><br />
+                <button class="btn btn-success rounded"  ng-click="addBlocks('friday', friday.from, friday.to)"><span class="glyphicon glyphicon-plus"></span></button>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <span ng-if="msg['day4'].fail" class="text-danger">Vui lòng thử lại</span>
+            </div>
+            <div class="clearfix"></div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="panel" style="padding:10px;border:1px solid #d8d6d6" ng-repeat="block in week.friday.blocks"> 
+                        <h5>
+                            Khung giờ <span class="label label-success">Từ {{block.start_time}} đến {{block.end_time}}</span>
+                            <button class="btn btn-danger rounded"  ng-click="removeBlocks('friday', $index)">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button 
+                                    type="button" 
+                                    ng-repeat="child in block.childs"
+                                    class="btn btn-default btn-sm" 
+                                    style="margin:3px;" ng-class ="{'btn-success': false}" 
+                                    >
+                                    {{child.start_time}} - {{child.end_time}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /friday tab-->
+
+    <!---- saturday-->
+    <div class="saturday tab-pane" ng-class="{'active' : selectedTab == 'saturday'}">
+        <div class="tab_saturday">
+            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Từ giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="saturday.from" maxlength="50" 
+                        class="form-control rounded saturday starttime timepicker text-left" />
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Đến giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="saturday.to" maxlength="50" 
+                        class="form-control rounded saturday endtime timepicker text-left" />
+                </div>
+            </div>
+
+            <div class="col-md-2 form-group">
+                <br /><br />
+                <button class="btn btn-success rounded"  ng-click="addBlocks('saturday', saturday.from, saturday.to)"><span class="glyphicon glyphicon-plus"></span></button>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <span ng-if="msg['day5'].fail" class="text-danger">Vui lòng thử lại</span>
+            </div>
+            <div class="clearfix"></div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="panel" style="padding:10px;border:1px solid #d8d6d6" ng-repeat="block in week.saturday.blocks"> 
+                        <h5>
+                            Khung giờ <span class="label label-success">Từ {{block.start_time}} đến {{block.end_time}}</span>
+                            <button class="btn btn-danger rounded"  ng-click="removeBlocks('saturday', $index)">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button 
+                                    type="button" 
+                                    ng-repeat="child in block.childs"
+                                    class="btn btn-default btn-sm" 
+                                    style="margin:3px;" ng-class ="{'btn-success': false}" 
+                                    >
+                                    {{child.start_time}} - {{child.end_time}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /saturday tab-->
+
+    <!---- sunday-->
+    <div class="sunday tab-pane" ng-class="{'active' : selectedTab == 'sunday'}">
+        <div class="tab_sunday">
+            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Từ giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="sunday.from" maxlength="50" 
+                        class="form-control rounded sunday starttime timepicker text-left" />
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <br />
+                <label>Đến giờ <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                    <input type="text" required ng-model="sunday.to" maxlength="50" 
+                        class="form-control rounded sunday endtime timepicker text-left" />
+                </div>
+            </div>
+
+            <div class="col-md-2 form-group">
+                <br /><br />
+                <button class="btn btn-success rounded"  ng-click="addBlocks('sunday', sunday.from, sunday.to)"><span class="glyphicon glyphicon-plus"></span></button>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <span ng-if="msg['day6'].fail" class="text-danger">Vui lòng thử lại</span>
+            </div>
+            <div class="clearfix"></div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="panel" style="padding:10px;border:1px solid #d8d6d6" ng-repeat="block in week.sunday.blocks"> 
+                        <h5>
+                            Khung giờ <span class="label label-success">Từ {{block.start_time}} đến {{block.end_time}}</span>
+                            <button class="btn btn-danger rounded"  ng-click="removeBlocks('sunday', $index)">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button 
+                                    type="button" 
+                                    ng-repeat="child in block.childs"
+                                    class="btn btn-default btn-sm" 
+                                    style="margin:3px;" ng-class ="{'btn-success': false}" 
+                                    >
+                                    {{child.start_time}} - {{child.end_time}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /sunday tab-->
+</div>
+<style type="text/css">
+.tag {
+  font-size: 12px;
+  padding: 0.3em 0.4em 0.3em;
+  margin: 2px 1px !important;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.tag > span {
+  display: inline-block;
+  max-width: 94%;
+  white-space: nowrap;
+  overflow: hidden;
+  -ms-text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+}
+
+.tag a {
+  display: inline-block;
+  color: #bbb;
+  cursor: pointer;
+  opacity: 0.6;
+  margin: 0 0 0 0.3em;
+}
+
+
+.tag a .glyphicon-white {
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.tag .remove {
+  vertical-align: bottom;
+  top: 0;
+}
+</style>

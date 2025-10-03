@@ -1,0 +1,59 @@
+{
+  "url_server" : "http://localhost:3004",
+  "database": {
+    "host": "192.168.3.238",
+    "user" :"mobile",
+    "password": "123456",
+    "port": 27017,
+    "database_name" : "OneHealthDB"
+  },
+  "use_cache" : false,
+  "oh_foundation_server" : "http://localhost:4222",
+  "social_api_server" : "https://dev-mobile.onehealth.vn:8000",
+  "server" : {
+    "port" : 3004
+  },
+  "plusPoint":{
+    "prePay" : 1,
+    "postPaid" :1
+  },
+  "log" :{
+    "path" : "/logs/doctor-oneHealth.log",
+    "log_level" : "info",
+    "log_dir" : "/Users/mac/Desktop/nodejs/project_new/droh_admin/logs_new",
+    "show_console" : true
+  },
+  "droh_api" : "http://localhost:3000",
+  "image" : {
+    "url" : "https://dev-mobile.onehealth.vn/",
+    "physical_path" : "C:\\inetpub\\wwwroot\\images\\",
+    "gallery" : "/var/images/"
+  },
+  "separateFolder" : "\\",
+  "sms" : {
+      "active" : 0
+  },
+  "token_check" : 1,
+  "check_https" : 0,
+  "mysql": {
+    "host" : "192.168.1.190",
+    "user" : "mobile",
+    "password" : "12345678",
+    "database" : "bvhd_sync"
+  },
+  "paging_option" : {
+     "limit" : 25
+  },
+  "prescriontion_cash" : {
+     "cash_out" : 50,
+     "cash_in" : 30
+  },
+  "deloy" : {
+     "type" : "debug"
+  },
+  "ping" : {
+    "timeout" : 15
+  },
+ 
+  "environment" : "test"
+}

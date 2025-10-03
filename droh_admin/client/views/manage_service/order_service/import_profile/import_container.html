@@ -1,0 +1,78 @@
+<style>
+        .cropArea {
+            background: #E4E4E4;
+            overflow: hidden;
+            width: 500px;
+            height: 350px;
+        }
+    
+        .title {
+            font-weight: bold;
+        }
+    </style>
+    <div class="app app-header-fixed">
+        <!-- header -->
+        <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+        <!-- / header -->
+        <!-- aside -->
+        <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+        <!-- / aside -->
+        <!-- content -->
+        <div id="content" class="app-content" role="main">
+    
+    
+    
+            <div class="app-content-body ">
+                <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+          app.settings.asideFolded = false;
+          app.settings.asideDock = false;
+          ">
+                    <!-- main -->
+                    <div class="row">
+                        <div class="col-lg-12 page-content">
+                            <div class="col-md-12">
+                                <div class="panel wrapper">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="tab-setting">
+                                                <div class="tab-container">
+                                                    <ul class="nav nav-tabs" role="tablist">
+                                                        <li class="pull-left">
+                                                            <h1 class="text-success">Import Hồ sơ
+                                                            </h1>
+                                                        </li>
+                                                        <br>
+                                                        <br>
+                                                    </ul>
+                                                    <div class="tab-content tab-content-1">
+                                                        <!-- Main import -->
+                                                        <div class="tab-pane active" id="tab_1" ng-include="'/client/views/manage_service/order_service/import_profile/import_profile.html'">
+                                                        </div>
+                                                        <!-- Model register service -->
+                                                        <!-- Modal -->
+                                                        <div id="registerServiceModal" class="modal fade" role="dialog">
+                                                          <div class="modal-dialog">
+                                                                <div class="modal-content modal-lg" ng-include="'client/views/manage_service/order_service/import_profile/import_register_service.html'">
+                                                                </div>    
+                                                          </div>
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- / Page View -->
+                            </div>
+                        </div>
+                        <!-- / main -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- / content -->
+        <!-- footer -->
+        <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+        <!-- / footer -->
+    </div>

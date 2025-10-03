@@ -1,0 +1,342 @@
+<!-- <div class="modal fade show" tabindex="-1"  role="dialog">
+    <div style="width: 95%;margin: auto" class="modal-dialog" role="document" > -->
+<style>
+.scroll-vertical-table {
+    height: 100px;       /* Just for the demo          */
+    overflow-y: auto;    /* Trigger vertical scroll    */
+    overflow-x: hidden;  /* Hide the horizontal scroll */
+    display: block;
+    width: 350px;
+}
+
+.width-col {
+    width: 300px!important;
+}
+
+.table-width {
+    width: 350px!important;
+    max-width: 350px;
+    display: block
+}
+
+.width-access-col{
+    width: 50px!important
+}
+</style>
+<form name="servicePolicy" novalidate>
+
+    <div class="modal-content modal-lg" ng-controller="serviceDiscountFormController" ng-init="init()">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" ng-click="close()">&times;</button>
+            <h4 class="modal-title" style="font-size: 20px">Chi tiết</h4>
+        </div>
+        <div class="modal-body">
+            <!-- {{ serviceDiscount }} -->
+            <!-- {{services}} -->
+            <div class="clearfix"></div>
+            <div class="panel panel-default">
+                <div class="panel-heading font-bold">
+                    <h5 style="font-size:18px ">Chính sách khuyến mãi
+                        <h5>
+                </div>
+                <div class="panel-body">
+                    <br>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Tiêu đề:</h5>
+                            <input class="form-control" ng-readonly="!edit" ng-required="true" type="text" placeholder="Tiêu đề khuyến mãi" ng-model="service_discount.title"
+                            />
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="form-group">
+                            <h5>Hình thức khuyến mãi</h5>
+                            <select class="form-control" ng-readonly="!edit" ng-model="selectedPromoCategory" ng-options="categoryPromo.value as categoryPromo.key for categoryPromo in categoryPromos">
+                            </select>
+                        </div>
+                        <div class="clearfix"></div>
+                        <!-- Promotion Event  -->
+                        <div class="form-group" ng-show="selectedPromoCategory == 'special'">
+                            <h5>Chọn Chương trình khuyến mãi</h5>
+                            <md-autocomplete md-no-cache="true" required ng-readonly="!edit" flex="" class="form-control no_padding" md-selected-item="selectedPromotion"
+                                md-items="item in searchPromotion(searchTextPromo)" md-search-text="searchTextPromo" md-item-text="item.title">
+                                <span style="height: 32px;">{{ item.title }}</span>
+                            </md-autocomplete>
+                        </div>
+                        <div class="clearfix"></div>
+                        <!-- List Phone  -->
+                        <div class="form-group" ng-show="selectedPromoCategory == 'phone_list'">
+                            <h5>Danh sách số điện thoại</h5>
+                            <div class="col-md-8 col-xs-12 no_padding">
+                                <input class="form-control" placeholder="Nhập số điện thoại" ng-model="inputPhone">
+                            </div>
+                            <div class="col-md-2 col-xs-6">
+                                <button class="btn btn-primary" type="button" ng-click="addPhone()">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="col-md-2 col-xs-6 no_padding">
+                                <button class="btn btn-large btn-block btn-success" type="button" ng-click="chooseFile() ">
+                                    <i class="fa fa-lg fa-fw x fa fa-file"></i>
+                                </button>
+                                <input type="file" accept=".xls,.xlsx,.ods,.csv" fileread="" opts="importFile" multiple="false" style="visibility: hidden; position: absolute;"/>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div>
+                                <br>
+                                <table class="table table-striped table-width">
+                                    <thead >
+                                        <tr>
+                                            <!-- <th>#</th> -->
+                                            <th class="width-col">
+                                                Số điên thoại - Đã đăng kí {{ phones.length }}
+                                            </th>
+                                            <th class="width-access-col"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="scroll-vertical-table">
+                                        <tr>
+                                            <td class="width-col">
+                                                <input  class="form-control" placeholder="Số điên thoại" ng-model="phoneSearch" >
+                                            </td>
+                                            <td class="width-access-col">
+                                                <button class="btn btn-danger" type="button" ng-click="phones =[]">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr ng-repeat="phone in phones" ng-show=" !phoneSearch || phoneSearch == '' || phone.toString().indexOf(phoneSearch) > -1">
+                                            <!-- <td>{{ $index + 1 }}</td> -->
+                                            <td class="width-col">{{ phone }}</td>
+                                            <td class="width-access-col">
+                                                <button class="btn btn-danger" type="button"  ng-click="phones.splice($index,1)">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </td>                                            
+                                        </tr> 
+                                    </tbody>
+                                </table>
+                            </div>
+                            <br>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-md-6 col-xs-12" style="padding-left: 0px">
+                            <div class="form-group">
+                                <h5>Bắt đầu</h5>
+                                <input class="form-control" id="dateStart" ng-required="true" ng-readonly="!edit" date-to="date_end" type="text">
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-12 " ng-required="true" style="padding-right: 0px">
+                            <div class="form-group">
+                                <h5>Kết thúc</h5>
+                                <input class="form-control" id="dateExpire" ng-readonly="!edit" type="text">
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-md-6 col-xs-12 " style="padding-left: 0px">
+                            <div class="form-group">
+                                <h5>Hình thức giảm</h5>
+                                <select class="form-control" ng-readonly="!edit" ng-readonly="!edit" ng-model="selectedPromoType" ng-options="promoType.value as promoType.key for promoType in promotionTypes"></select>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-12 " style="padding-right: 0px">
+                            <div class="form-group">
+                                <h5>Giá trị</h5>
+                                <input type="number" ng-required="true" ng-readonly="!edit" class="form-control" ng-model="service_discount.value">
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="form-group">
+                            <h5>Gói khám</h5>
+                            <md-autocomplete md-no-cache="true" required ng-readonly="!edit" flex="" class="form-control no_padding" md-selected-item="selectedServiceExamination"
+                                md-items="item in searchExamination(searchText)" md-selected-item-change="getDetailExam()" md-search-text="searchText"
+                                md-item-text="item.title">
+                                <span style="height: 32px;">{{ item.title }}</span>
+                            </md-autocomplete>
+                            <!-- <select data-rel="select2" class="form-control" ng-model="">
+                            <option>Chọn một gói khám</option>   
+                        </select> -->
+                        </div>
+
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group ">
+                            <h5>Hoạt động:</h5>
+                            <label class="i-switch m-t-xs m-r" ng-readonly="!edit">
+                                <input type="checkbox" checked="" ng-model="service_discount.active">
+                                <i></i>
+                            </label>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="form-group">
+                            <h5>Điều kiện giảm</h5>
+                            <select class="form-control" ng-model="selectedCategory" ng-options="category.value as category.key for category in categories">
+                                <!-- <option>Giảm bất kì một dich vụ</option>
+                                <option>Giảm theo số lượng dich vụ đăng kí</option>
+                                <option>Giảm khi đăng kí một dich vụ</option> -->
+                            </select>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="form-group" ng-show="selectedCategory == 'quantity'">
+                            <h5>Số lượng để dc khuyến mãi</h5>
+                            <input type="number" ng-readonly="!edit" class="form-control" value="0" ng-model="service_discount.count_reg_service">
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="form-group" ng-show="selectedCategory == 'special'">
+                            <h5>Giảm khi đăng kí</h5>
+                            <div class="col-md-8">
+                                <md-autocomplete md-no-cache="true" ng-readonly="!edit" class="form-control no_padding" md-selected-item="selectedServiceRef"
+                                    md-items="service in examination_services" md-search-text="searchTextService" md-item-text="service.vi_name">
+                                    <span style="height: 32px;">{{ service.vi_name }}</span>
+                                </md-autocomplete>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-primary" ng-click="addServiceRef()">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div ng-show="selectedCategory == 'special'">
+                            <br>
+                            <table class="table table-striped b-t b-light">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Dịch vụ</th>
+                                        <th>
+
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="service in services_ref">
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ service.vi_name }}</td>
+                                        <td>
+                                            <button class="btn btn-danger" ng-click="services_ref.splice($index,1)">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" ng-show="selectedCategory != 'select_all'">
+                <div class="panel-heading font-bold">
+                    <h5 style="font-size:18px">Chính sách áp dụng</h5>
+                </div>
+                <div class="panel-body">
+                    <br>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Hình thức áp dụng</h5>
+                            <select name="applyType" class="form-control" ng-readonly="!edit" ng-model="selectedApplyType" ng-options="applyType.value as applyType.key for   applyType in applyTypes"></select>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-6 col-xs-12" ng-show="selectedApplyType == 'custom'">
+                        <div class="clearfix"></div>
+                        <div class="form-group">
+                            <h5>Dịch vụ áp dụng</h5>
+                            <div class="col-md-8" style="padding-left: 0px">
+                                <md-autocomplete md-no-cache="true" ng-readonly="!edit" class="form-control no_padding" md-selected-item="selectedServiceApply"
+                                    md-items="service in examination_services" md-search-text="searchTextServiceApply" md-item-text="service.vi_name">
+                                    <span style="height: 32px;">{{ service.vi_name }}</span>
+                                </md-autocomplete>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-primary" ng-click="addServiceApply()">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <br>
+                            <table class="table table-striped b-t b-light">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Dịch vụ</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="service in services_discount">
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ service.vi_name }}</td>
+                                        <td>
+                                            <button class="btn btn-danger" ng-click="services_discount.splice($index,1)">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="clearfix"></div>
+                        <div class="form-group">
+                            <h5>Dịch vụ không áp dụng</h5>
+                            <div class="col-md-8" style="padding-left: 0px">
+                                <md-autocomplete md-no-cache="true" ng-readonly="!edit" class="form-control no_padding" md-selected-item="selectedServiceDeny"
+                                    md-items="service in examination_services" md-search-text="searchTextServiceDeny" md-item-text="service.vi_name">
+                                    <span style="height: 32px;">{{ service.vi_name }}</span>
+                                </md-autocomplete>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-primary" ng-click="addsServiceDeny()">
+                                    <i class="fas fa-plus" ></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <br>
+                            <table class="table table-striped b-t b-light">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Dịch vụ</th>
+                                        <td></td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="service in services_exclude">
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ service.vi_name }}</td>
+                                        <td>
+                                            <button class="btn btn-danger" ng-click="services_exclude.splice($index,1)">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" ng-show="edit" class="btn btn-success" ng-click="save()">Save</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="closeOpenedDialog()">Close</button>
+        </div>
+    </div>
+
+</form>
+<script>
+    $("#dateStart").datetimepicker({
+        format: 'DD/MM/YYYY'
+    }).on("dp.change", function (e) {
+        //$("#dateExpire").data("DateTimePicker").minDate(e.date())
+    })
+    $("#dateExpire").datetimepicker({
+        format: 'DD/MM/YYYY'
+    }).on("dp.change", function (e) {
+        //$("#dateStart").date("DateTimePicker").maxDate(e.date());
+    })
+</script>
+<!-- </div>
+</div> -->

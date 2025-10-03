@@ -1,0 +1,417 @@
+<style>
+    .btn span.glyphicon {
+        opacity: 0;
+    }
+
+    .btn.active span.glyphicon {
+        opacity: 1;
+    }
+</style>
+<div class="row" ng-controller="CardReportController" ng-init="init()">
+    <div class="panel panel-default col-12">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã HĐ</h5>
+                    <input class="form-control" ng-model="inputInvoiceCode" placeholder="Nhập mã hóa đơn">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản tạo</h5>
+                    <input class="form-control" ng-model="inputPhoneCreator" placeholder="Nhập số điện thoại tạo">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Số điện thoại</h5>
+                    <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3" ng-show="false">
+                <div class="form-group">
+                    <h5>Loại</h5>
+                    <div class="radio paddingTop">
+                        <select class="form-control" ng-model="selectedCate"
+                            ng-options="item.key as item.value for item in cashtypes"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3" ng-show="false">
+                <div class="form-group">
+                    <h5>Thanh toán</h5>
+                    <div class="radio paddingTop">
+                        <select class="form-control" ng-model="selectedPayment"
+                            ng-options="item.key as item.value for item in payments"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Dịch vụ</h5>
+                    <select class="form-control" ng-model="selectedType" ng-options="item.key as item.value for item in types"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nạp từ</h5>
+                    <md-select class="md-select-custom" ng-model="selectedSources" ng-disabled="['top-up','debit'].indexOf(selectedType) === -1 " multiple>
+                        <md-optgroup label="">
+                            <md-option  ng-value="source.key" ng-repeat="source in sources">{{source.name}}</md-option>
+                        </md-optgroup>
+                    </md-select>
+                    <!-- <select class="form-control" ng-disabled="selectedType != 'top-up'" ng-model="cash_in_source" ng-options="item.key as item.name for item in sources"></select> -->
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nhóm tài khoản tạo</h5>
+                    <md-autocomplete md-no-cache="true" flex=""  md-selected-item="group" md-search-text="searchText" md-items="item in SearchGroup(searchText)" md-item-text="item.name">
+                        <span md-highlight-text="searchText">{{item.name}}</span>
+                      </md-autocomplete>
+                    <!-- <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                        md-selected-item="selectedWard" md-items="item in SearchGroup(searchGroup)"
+                        md-search-text="searchGroup" md-item-text="item.name">
+                        <span style="height: 32px;">{{ item.name }}</span>
+                    </md-autocomplete> -->
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Hạch toán</h5>
+                    <div class="radio paddingTop">
+                    <select class="form-control" ng-model="selectedAccounting" ng-options="item.key as item.value for item in isAccountings"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+              <div class="form-group">
+                <h5>Hoá đơn hiển thị</h5>
+                <select class="form-control center-block" ng-model='limits' ng-change="Search(null,1)">
+                    <option ng-value=10>10</option>
+                  <option ng-value=25>25</option>
+                  <option ng-value=200>200</option>
+                  <option ng-value=250>250</option>
+                  <option ng-value=300>300</option>
+                </select>
+              </div>
+            </div>
+            <!-- <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nhóm người dùng</h5>
+                    <input class="form-control" ng-model="group" placeholder="Nhập tên nhóm người dùng">
+                </div>
+            </div> -->
+            <div class="col-xs-12"> 
+                <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('accounting-report') !== -1" ng-click="ConfirmAccounting()" ng-disabled="selectedAccountings && selectedAccountings.length !== 0 ? false : true">Hạch toán</button>
+                <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('accounting-report') !== -1" ng-click="ResetAccounting()" >Huỷ hạch toán</button> 
+                <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('accounting-report') !== -1" ng-click="toggle(null, selectedAccountings, 'select_all')" >Chọn tất cả hoá đơn</button> 
+                <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12">
+        <div class="row">
+            <!-- <div class="pull-left m-l">
+                <h5>Chi tiết báo cáo</h5>
+            </div> -->
+            <!-- <div class="col-xs-3">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th >Loại hoá đơn</th>
+                            <th>Thanh toán</th>
+                            <th>Hoàn tiền</th>
+                            <th>Thực thu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nạp tiền</td>
+                            <td>{{ report.totalCashIn | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Top up</td>
+                            <td>{{ report_recharge.top_up | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Napas(ATM)</td>
+                            <td>{{ report_recharge.napas | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>ePay(ATM)</td>
+                            <td>{{ report_recharge.epay_bank | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Ngân Lượng(Visa/Master)</td>
+                            <td>{{ report_recharge.nganluong | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Thẻ OH</td>
+                            <td>{{ report_recharge.oh_card | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Thẻ cào</td>
+                            <td>{{ report_recharge.one_pay | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>OnePay Visa</td>
+                            <td>{{ report_recharge.onepay_visa | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>OnePay ATM</td>
+                            <td>{{ report_recharge.onepay_atm | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Tiền mặt</td>
+                            <td>{{ report_recharge.cash | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Chuyển khoản</td>
+                            <td>{{ report_recharge.transfer | currency : '' : 0 }}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Trừ tiền</td>
+                            <td></td>
+                            <td>{{ report_recharge.debit | currency : '' : 0 }}</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Tổng cộng</td>
+                            <td></td>
+                            <td>{{ report_recharge.debit | currency : '' : 0 }}</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div> -->
+            <div class="col-xs-12 m-b">
+                <h5>Tổng báo cáo nạp tài khoản từ ngày {{ dateFrom }} đến ngày {{ dateTo }}</h5>
+                <div class="table-responsive  table-bordered">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th style="min-width: 80px;" class="text-center">#</th>
+                                <th style="min-width: 80px;" class="text-center">Nạp tiền</th>
+                                <th style="min-width: 80px;" class="text-center">Trừ tiền</th>
+                                <th style="min-width: 80px;" class="text-center">Top up</th>
+                                <th style="min-width: 80px;" class="text-center">Napas(ATM)</th>
+                                <th style="min-width: 80px;" class="text-center">ePay(ATM)</th>
+                                <th style="min-width: 80px;" class="text-center">Ngân Lượng(Visa/Master)</th>
+                                <th style="min-width: 80px;" class="text-center">Thẻ OH</th>
+                                <th style="min-width: 80px;" class="text-center">Thẻ cào</th>
+                                <th style="min-width: 80px;" class="text-center">OnePay Visa</th>
+                                <th style="min-width: 80px;" class="text-center">OnePay ATM</th>
+                                <th style="min-width: 80px;" class="text-center">Tiền mặt</th>
+                                <th style="min-width: 80px;" class="text-center">Chuyển khoản</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Thanh toán</td>
+                                <td class="text-center">{{ (report.totalCashIn || 0) | currency : '' : 0 }}</td>
+                                <td>&nbsp;</td>
+                                <td class="text-center">{{ (report_recharge.top_up || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ (report_recharge.napas || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ (report_recharge.epay_bank || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ (report_recharge.nganluong || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ (report_recharge.oh_card || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ (report_recharge.one_pay || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ (report_recharge.onepay_visa || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ (report_recharge.onepay_atm || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">{{ report_recharge.cash || '0' }}/lần</td>
+                                <td class="text-center">{{ report_recharge.transfer || '0' }}/lần</td>
+                            </tr>
+                            <tr>
+                                <td>Hoàn tiền</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">{{ (report_recharge.debit || 0) | currency : '' : 0 }}</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                                <td class="text-center">&nbsp;</td>
+                            </tr>
+                        </tbody>
+                        <td style="font-weight: bold">Thực thu : {{ cash_basis | currency : '' : 0 }}</td>
+                    </table>
+                </div>
+            </div>
+            <!-- <div class="pull-right inline m-r-xl">
+                <h5 class="float-left">Nạp tiền: {{ report.totalCashIn | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Trừ tiền: {{ report_recharge.debit | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Top up: {{ report_recharge.top_up | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Napas(ATM): {{ report_recharge.napas | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">ePay(ATM): {{ report_recharge.epay_bank | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Ngân Lượng(Visa/Master): {{ report_recharge.nganluong | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Thẻ OH: {{ report_recharge.oh_card | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Thẻ cào: {{ report_recharge.one_pay | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">OnePay Visa: {{ report_recharge.onepay_visa | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">OnePay ATM: {{ report_recharge.onepay_atm | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Tiền mặt: {{ report_recharge.cash | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Chuyển khoản: {{ report_recharge.transfer | currency : '' : 0 }}&nbsp;</h5>
+            </div> -->
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <h5>Chi tiết báo cáo</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped table-responsive b-t b-light">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th ng-show="permission.indexOf('accounting-report') !== -1">Hạch toán</th>
+                                <th>Mã Hóa đơn</th>
+                                <th>Người tạo</th>
+                                <th>Người sử dụng</th>
+                                <th>Ngày tạo</th>
+                                <th>Loại</th>
+                                <th>Nạp tiền</th>
+                                <th>Trừ tiền</th>
+                                <th>Nạp từ(Topup)</th>
+                                <th>Trừ tiền hóa đơn</th>
+                                <th>Lý do trừ tiền</th>
+                                <th>Hình thức trừ tiền</th>
+                                <th>
+                                    <button class="btn btn-success" ng-click="ExportUitl('excel')">
+                                        <i class="fas fa-file-excel"></i>
+                                    </button>
+                                    <button class="btn btn-success" ng-show="false" ng-click="ExportUitl('pdf')">
+                                        <i class="far fa-file-pdf"></i>
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody ng-repeat="invoice in list">
+                            <tr>
+                                <td>{{ $index+1 }} </td>
+                                <td ng-show="permission.indexOf('accounting-report') !== -1">
+                                    <md-checkbox class="green" ng-if="!invoice.isAccounting"
+                                        ng-checked="exists(invoice, selectedAccountings)"
+                                        ng-click="toggle(invoice, selectedAccountings)" aria-label=" "></md-checkbox>
+                                    <md-checkbox ng-if="invoice.isAccounting" ng-checked="true" ng-disabled="true"
+                                        ng-disabled="true" class="disable" aria-label=" "></md-checkbox>
+                                </td>
+                                <td>{{ invoice.code }}</td>
+                                <td>
+                                    {{ invoice.creator.username }}
+                                    <br> {{ invoice.creator.last_name }} {{ invoice.creator.first_name }}
+                                </td>
+                                <td>
+                                    {{ invoice.user.username }}
+                                    <br> {{ invoice.user.last_name }} {{ invoice.user.first_name }}
+                                </td>
+                                <td>
+                                    {{ invoice.created_time | date : 'MM/dd/yyyy hh:mm a' }}
+                                </td>
+                                <td>
+                                    <span ng-if="invoice.invoiceType == 'top-up'">Top up</span>
+                                    <span ng-if="invoice.invoiceType == 'one_pay'">Nạp thẻ cào</span>
+                                    <span ng-show="false" ng-if="invoice.invoiceType == 'napas'">Nạp thẻ ATM/Visa</span>
+                                    <span ng-if="invoice.invoiceType == 'oh_card'">Nạp OH
+                                        Card<br>({{ invoice.ohSerial }})</span>
+                                    <span ng-if="invoice.invoiceType == 'epay_bank'">Nạp thẻ ATM - Epay</span>
+                                    <span ng-if="invoice.invoiceType == 'nganluong'">Nạp thẻ (Visa/Master)-NL</span>
+                                    <span ng-if="invoice.invoiceType == 'oh_foundation'">Nạp thẻ DR.OH</span>
+                                    <span ng-if="invoice.invoiceType == 'onepay_atm'">OnePay ATM</span>
+                                    <span ng-if="invoice.invoiceType == 'onepay_visa'">OnePay VISA</span>
+                                    <span ng-if="invoice.invoiceType == 'debit'">Trừ tiền</span>
+                                </td>
+                                <td>
+                                    <span
+                                        ng-show="invoice.invoiceType != 'debit'">{{ invoice.totalCredit  | currency : '' : 0 }}</span>
+                                    <span ng-show="invoice.invoiceType == 'debit'">0</span>
+                                </td>
+                                <td>
+                                    <span
+                                        ng-show="invoice.invoiceType == 'debit'">{{ invoice.totalCredit  | currency : '' : 0 }}</span>
+                                    <span ng-show="invoice.invoiceType != 'debit'">0</span>
+                                </td>
+                                <td>
+                                    <span ng-if="invoice.cash_in_source == 'in_cash'">Tiền mặt</span>
+                                    <span ng-if="invoice.cash_in_source == 'transfer'">Chuyển khoản</span>
+                                    <span ng-if="invoice.cash_in_source == 'cash'">Tiền mặt (New)</span>
+                                    <span ng-if="invoice.cash_in_source == 'atm'">ATM</span>
+                                    <span ng-if="invoice.cash_in_source == 'visa/master'">Visa/Master</span>
+                                    <span ng-if="!invoice.cash_in_source || invoice.cash_in_source == '' ">Không</span>
+                                </td>
+                                <td>
+                                    <span class="text-center"    ng-show="invoice.inv_debit.code">HĐ nạp tiền: {{invoice.inv_debit.code}}</span>
+                                    <span class="text-center"    ng-show="invoice.debit_by.code">HĐ trừ tiền: {{invoice.debit_by.code}}</span>
+                                </td>
+                                <td><span class="text-center" ng-show="invoice.debit_info.payment_method">{{invoice.debit_info.payment_method | PAYMENT_METHOD}}</span></td>
+                                <td><span class="text-center" ng-show="invoice.debit_info.reason"><b>{{invoice.debit_info.reason}}</b></span></td>
+                                
+                                <td></td>
+                            </tr>
+                            <!-- <tr ng-show="selectedIndex == $index">
+                                                      <td colspan="8">
+                                                          <div class="col-xs-6 ">
+                                                              <div class="form-group">
+                                                                  <label class="pull-left"><b>Mã giao dịch:</b> {{ invoiceDetail.tran  }}</label>
+                                                              </div>
+                                                          </div>
+                                                      </td>
+                                                  </tr> -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12" paging></div>
+    </div>
+
+</div>
+<style>
+    .width100 {
+        width: 100%
+    }
+
+    body {
+        height: 3000px !important;
+    }
+</style>

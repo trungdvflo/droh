@@ -1,0 +1,282 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm">
+                <!-- main -->
+                <div class="row" ng-controller="InvoiceListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12" ng-init="init()">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Quản lý hóa đơn</h1>
+                                                    </li>
+                                                    <br>
+                                                    <br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <div class="search-bar hien m-r-sm">
+                                                                        <div class="input-group">
+                                                                            <input type="text" name="search_name"
+                                                                                   ng-model="search_value" required
+                                                                                   ng-change="ChangeSearch()"
+                                                                                   maxlength="60"
+                                                                                   placeholder="Mã HĐ, số điện thoại"
+                                                                                   class="form-control rounded-left">
+                                                                            <span class="input-group-btn">
+                                                                                <button class="btn btn-default btn-sm rounded-right btn-success"
+                                                                                        type="submit"
+                                                                                        ng-click="Search()">Tìm kiếm</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="date-filter m-r-sm">
+                                                                        <input type="text" id="date_start"
+                                                                               use-current="true"
+                                                                               date-to="date_end"
+                                                                               format="{{format_date}}"
+                                                                               ng-model="date_start" datepickerstartend
+                                                                               name="from_date"
+                                                                               value=""
+                                                                               class="form-control rounded w-xs inline"
+                                                                               placeholder="Từ ngày" />
+                                                                        <input type="text" id="date_end"
+                                                                               use-current="true"
+                                                                               date-from="date_start"
+                                                                               datepickerstartend
+                                                                               ng-model="date_end"
+                                                                               name="to_date"
+                                                                               format="{{format_date}}"
+                                                                               value=""
+                                                                               class="form-control rounded w-xs inline"
+                                                                               placeholder="Đến ngày" />
+                                                                        <button type="button"
+                                                                                class="btn btn-success btn-filter btn-rounded inline"
+                                                                                ng-click="Search()"
+                                                                                style="margin-top:0">Submit
+                                                                        </button>
+                                                                    </div>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right"
+                                                                       style="margin-top:0" title="Xuất ra Excel file">
+                                                                        <i class="icon icon-action-redo"></i>
+                                                                    </a>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right m-r-xs"
+                                                                       style="margin-top:0" title="In">
+                                                                        <i class="icon icon-printer"></i>
+                                                                    </a>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="">
+                                                                            <select data-rel="select2"
+                                                                                    class="w-sm form-control rounded"
+                                                                                    ng-change="StatusChange()"
+                                                                                    ng-model="statusSelected"
+                                                                                    ng-options="status.value as status.key for status in listStatus"
+                                                                                    name="" id="">
+                                                                                <option value="">Trạng thái</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="">
+                                                                            <select data-rel="select3"
+                                                                                    class="w-sm form-control rounded"
+                                                                                    ng-change="typeInvoiceChange()"
+                                                                                    ng-model="typeSelected"
+                                                                                    ng-options="type.value as type.key for type in listInvoiceTypes"
+                                                                                    name="" id="selectService">
+                                                                                <option value="">Loại</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="md-col-12 col-xs-12">
+                                                                <div class="pull-right">
+                                                                    <h5>
+                                                                        Cận lân sàn {{report.totalParaclinical}},
+                                                                        Dịch vụ {{report.totalService}},
+                                                                        Tổng tiền {{report.totalCredit | currency : '' :
+                                                                        0}},
+                                                                        Chưa thanh toán {{ report.totalNewInvoice }},
+                                                                        Đã thanh toán {{ report.totalPaidInvoice }}
+                                                                    </h5>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>#</th>
+                                                                            <th>Mã Hóa đơn</th>
+                                                                            <th>Người tạo</th>
+                                                                            <th>Người sử dụng</th>
+                                                                            <th>Ngày tạo</th>
+                                                                            <th>Giá Thanh Toán</th>
+                                                                            <th>Loại</th>
+                                                                            <th>Hình thức</th>
+                                                                            <th>Trạng thái</th>
+                                                                            <th style="width:80px">Kế toán xác nhận</th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr ng-repeat="invoice in list">
+                                                                            <td>{{$index+1+(current_page * limit) -
+                                                                                limit}}
+                                                                            </td>
+                                                                            <td>{{ invoice.code }}</td>
+                                                                            <td>
+                                                                                {{ invoice.creator.username }}
+                                                                                <br> {{ invoice.creator.first_name }} {{
+                                                                                invoice.creator.last_name }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ invoice.user.username }}
+                                                                                <br> {{ invoice.user.first_name }} {{
+                                                                                invoice.user.last_name
+                                                                                }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ invoice.created_time | date :
+                                                                                'MM/dd/yyyy hh:mm a' }}
+                                                                            </td>
+                                                                            <td>
+                                                                                {{ invoice.totalCredit | currency :'':0
+                                                                                }}
+                                                                            </td>
+                                                                            <td>
+                                                                                <span ng-if="invoice.invoiceType == 'prescription'">Toa thuốc</span>
+                                                                                <span ng-if="invoice.invoiceType == 'paraclinical'">Cận lâm sàn</span>
+                                                                                <span ng-if="invoice.invoiceType == 'service'">Dịch vụ</span>
+                                                                                <span ng-if="invoice.invoiceType == 'appointment'">Lịch khám</span>
+                                                                                <span ng-if="invoice.invoiceType == 'chat'">Chat</span>
+                                                                                <span ng-if="invoice.invoiceType == 'call_his'">Gọi thoại</span>
+                                                                                <span ng-if="invoice.invoiceType == 'top-up'">Top up</span>
+                                                                                <span ng-if="invoice.invoiceType == 'one_pay'">Nạp thẻ cào</span>
+                                                                                <span ng-if="invoice.invoiceType == 'napas'">Nạp thẻ ATM/Visa</span>
+                                                                                <span ng-if="invoice.invoiceType == 'oh_card'">Nạp OH Card</span>
+                                                                                <span ng-if="invoice.invoiceType == 'epay_bank'">Nạp thẻ Epay</span>
+                                                                                <span ng-if="invoice.invoiceType == 'nganluong'">Nạp thẻ bằng tài khoản Ngân lượng</span>
+                                                                                <span ng-if="invoice.invoiceType == 'oh_foundation'">Nạp thẻ DR.OH</span>
+                                                                                <span ng-if="invoice.invoiceType == 'schedule_appointment'">Dời lịch khám</span>
+                                                                                <span ng-if="invoice.invoiceType == 'refund_schedule_appointment'">Hoàn tiền dời lịch khám</span>
+                                                                                <span ng-if="invoice.invoiceType == 'refund_prescription'">Hoàn tiền toa thuốc</span>
+                                                                                <span ng-if="invoice.invoiceType == 'refund_paraclinical'">Hoàn tiền cận lâm sàn</span>
+                                                                                <span ng-if="invoice.invoiceType == 'refund_service'">Hoàn tiền dịch vụ</span>
+                                                                                <span ng-if="invoice.invoiceType == 'refund_appointment'">Hoàn tiền lich khám</span>
+                                                                                <span ng-if="invoice.invoiceType == 'refund_other'">Hoàn tiền khác</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span ng-if="invoice.cashType == 'out' && invoice.payment == 'prepay'">Thanh toán - Trả Trước</span>
+                                                                                <span ng-if="invoice.cashType == 'out' && invoice.payment == 'postpaid'">Thanh toán - Trả sau</span>
+                                                                                <span ng-if="invoice.cashType == 'in'">Nhận tiền</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span class="label label-warning"
+                                                                                      ng-show="invoice.status == 'new'">Chưa thanh toán</span>
+                                                                                <span class="label label-success"
+                                                                                      ng-show="invoice.status == 'paid' ">Đã thanh toán</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <div class="checkbox">
+                                                                                    <label class="i-checks">
+                                                                                        <input type="checkbox"
+                                                                                               ng-model="invoice.accountant_verify"
+                                                                                               ng-disabled="true">
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td>
+                                                                                <!--<a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(invoice)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                                                                                        <i class="fa fa-search-plus"></i>
+                                                                                    </button>
+                                                                                </a>-->
+                                                                                <a href="" class="active"
+                                                                                   ui-toggle-class=""
+                                                                                   ng-click="ShowDetailPopup(invoice)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                                                                                        <i class="fa fa-search-plus"></i>
+                                                                                    </button>
+                                                                                </a>
+                                                                                <a href="" class="active"
+                                                                                   ui-toggle-class=""
+                                                                                   ng-click="Edit(invoice)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default">
+                                                                                        <i class="icon icon-pencil"></i>
+                                                                                    </button>
+                                                                                </a>
+                                                                                <!--<a href="javascript:void(0)" class="active" ui-toggle-class="" ng-hide="true" ng-click="Delete(healthService)">
+                                                                                <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                            </a>-->
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" paging>
+
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br />
+                <br />
+                <br />
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-rel="select2"]').select2();
+    })
+</script>

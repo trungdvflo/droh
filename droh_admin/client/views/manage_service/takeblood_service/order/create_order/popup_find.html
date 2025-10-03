@@ -1,0 +1,139 @@
+<form name="userForm" ng-model="userForm" ng-init="init()">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="close()" aria-hidden="true">
+                &times;
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Thông tin tài khoản</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="clearfix"></div>
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="col-lg-12 col-md-12">
+                        <h5>Số điện thoại chưa tồn tại, vui lòng tạo tài khoản trước.</h5>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <br>
+                <div class="col-lg-12 col-md-12 col-xs-12">
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-12 col-xs-12 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Tên<span style="color:red">*</span></h5>
+                                <input class="form-control" ng-required="true" placeholder="Tên bệnh nhân"
+                                    ng-model="name">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-6 col-xs-6 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Giới tính<span style="color:red">*</span></h5>
+                                <div class="radio paddingTop5">
+                                    <label class="i-checks margin-left5">
+                                        <input type="radio" name="rdSex" value="male" ng-model="sex">
+                                        <i></i>
+                                        Nam
+                                    </label>
+                                    <label class="i-checks margin-left5">
+                                        <input type="radio" name="rdSex" value="female" ng-model="sex">
+                                        <i></i>
+                                        Nữ
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-6 noPadAndMarLeft form-group">
+                            <h5>Ngày sinh<span style="color:red">*</span></h5>
+                            <div class='input-group date' id='datepopupBirthday'>
+                                <input id="dateUserBirthday" class="form-control" placeholder="DD/MM/YYYY"
+                                    ng-model="birthday">
+                                <span class="input-group-addon btn btn-primary">
+                                    <span class=" glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Số điện thoại<span style="color:red">*</span></h5>
+                                <input class="form-control" placeholder="Số điện thoại" ng-disbled='true'
+                                    ng-model="phone">
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-xs-6 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Thành phố/Tỉnh<span style="color:red">*</span></h5>
+                                <md-autocomplete md-no-cache="true" required flex="" class="form-control no_padding"
+                                    md-selected-item="selectedProvince"
+                                    md-items="province in searchProvince(provinceName)" md-search-text="provinceName"
+                                    md-item-text="province.vi_name">
+                                    <span style="height: 32px;">{{ province.vi_name }}</span>
+                                </md-autocomplete>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-6 col-xs-6 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Quận/Huyện<span style="color:red">*</span></h5>
+                                <md-autocomplete md-no-cache="true" required flex="" class="form-control no_padding"
+                                    md-selected-item="selectedDistrict"
+                                    md-items="item in SearchDistrict(searchDistrict)" md-search-text="searchDistrict"
+                                    md-item-text="item.vi_name">
+                                    <span style="height: 32px;">{{ item.vi_name }}</span>
+                                </md-autocomplete>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-6 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Phường/Xã<span style="color:red">*</span></h5>
+                                <md-autocomplete md-no-cache="true" required flex="" class="form-control no_padding"
+                                    md-selected-item="selectedWard" md-items="item in SearchWard(searchWard)"
+                                    md-search-text="searchWard" md-item-text="item.vi_name">
+                                    <span style="height: 32px;">{{ item.vi_name }}</span>
+                                </md-autocomplete>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Địa chỉ<span style="color:red">*</span></h5>
+                            <input class="form-control" ng-required="true" placeholder="Chủ sở hữu" ng-model="address">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="clearfix"></div>
+            <span class="float-left"> <strong style="color: yellowgreen">
+                    {{order.registerAgain ? ' Đã đăng kí lại ' : ''}} </strong></span>
+            <div class="clearfix"></div>
+            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+                {{ errorHandle.message }}
+            </div>
+            <button type="submit" class="btn btn-primary" ng-click="save()">
+                <i class="icon icon-pencil"></i>
+                </i>Lưu</button>
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+    $(function () {
+
+        $('#datepopupBirthday').datetimepicker({
+            format : 'DD/MM/YYYY'
+        });
+
+    })
+</script>

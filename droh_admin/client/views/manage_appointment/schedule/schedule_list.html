@@ -1,0 +1,174 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="ScheduleListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Quản lý lịch khám</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <div class="search-bar hien m-r-sm">
+                                                                        <div class="input-group">
+                                                                            <input type="text" name="search_name" ng-model="search_value" required ng-change="ChangeSearch()" maxlength="60" placeholder="Mã GD, series, số phone" class="form-control rounded-left">
+                                                                            <span class="input-group-btn" >
+                                                                                <button class="btn btn-default btn-sm rounded-right btn-success"  type="submit" ng-click="Find($event)">Tìm kiếm</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="date-filter m-r-sm">
+                                                                        <input type="text" id="date_start" use-current="true" date-to="date_end" ng-model="date_start" datepickerstartend name="from_date" value="" class="form-control rounded w-xs inline" placeholder="Từ ngày" />
+                                                                        <input type="text" id="date_end" use-current="true" date-from="date_start" datepickerstartend ng-model="date_end" name="to_date" value="" class="form-control rounded w-xs inline" placeholder="Đến ngày" />
+                                                                        <button type="button" class="btn btn-success btn-filter btn-rounded inline" ng-click="SubmitDate()" style="margin-top:0">Submit</button>
+                                                                    </div>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right" style="margin-top:0" title="Xuất ra Excel file"><i class="icon icon-action-redo"></i></a>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right m-r-xs" style="margin-top:0" title="In"><i class="icon icon-printer"></i></a>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="">
+                                                                            <select data-rel="select2" class="w-sm form-control rounded" ng-change="StatusChange()" ng-model="statusSelected" ng-options="status.value as status.key for status in statuses" name="" id="">
+                                                                                <option value="">Trạng thái</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>Bác sĩ</th>
+                                                                            <th>Chuyên Khoa</th>
+                                                                            <th>Lặp theo tuần</th>
+                                                                            <th>Ngày bắt đầu</th>
+                                                                            <th>Ngày hết hạn</th>
+                                                                            <th>Active</th>
+                                                                            <th>Giá tiền</th>
+                                                                            <th>Trạng thái</th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr  ng-repeat="schedule in schedules" >
+                                                                            <td>{{ schedule.doctor.first_name }} {{ schedule.doctor.last_name }}</td>
+                                                                            <td>
+                                                                                <span ng-repeat="speciality in schedule.doctor.doctor_profile.specialities">
+                                                                                    <span ng-if="$index > 0">,{{speciality.name }}</span>
+                                                                                    <span ng-if="$index == 0">{{speciality.name }}</span>
+                                                                                </span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span ng-show="schedule.repeat_week ==1">Lặp theo tuần</span>
+                                                                                <span ng-hide="schedule.repeat_week ==1">Không Lặp theo tuần</span>
+                                                                            </td>
+                                                                            <td>{{schedule.active_time | date : 'MM/dd/yyyy hh:mm a'  }}</td>
+                                                                            <td>{{schedule.expire_time | date : 'MM/dd/yyyy hh:mm a'  }}</td>
+                                                                            <td>
+                                                                                <span ng-show="schedule.disabled ==1">Active</span>
+                                                                                <span ng-hide="schedule.disabled ==1">Disable</span>
+                                                                            <td>{{ schedule.amount | currency : "" : 0}}</td>
+                                                                            <td>
+                                                                                <span class="label label-warning" ng-show="schedule.status == 1">Chờ xác nhận</span>
+                                                                                <span class="label label-success" ng-show="schedule.status == 2 ">Đã xác nhận</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(schedule)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                </a>
+                                                                                <!--<a href="" class="active" ui-toggle-class="" ng-click="Edit(prescription)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>-->
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="Edit(schedule)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>
+                                                                                <a href="javascript:void(0)" class="active" ui-toggle-class="" ng-hide="true" ng-click="Delete(schedule)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" ng-show="pages.length > 1">
+                                                                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+                                                                        <ul class="pagination">
+                                                                            <li  class="paginate_button previous " ng-class="{'disabled':current_page == 1}" ng-click="PreviousPage()" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+                                                                                <a> < </a>
+                                                                            </li>
+                                                                            <li ng-repeat="page in pages" class="paginate_button" ng-click="SetPage(page)"  ng-class="{'active':page == current_page}" aria-controls="DataTables_Table_0" tabindex="0">
+                                                                                <a>{{ page }}</a>
+                                                                            </li>
+                                                                            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':current_page == total_page}" ng-click="NextPage()" tabindex="0" id="DataTables_Table_0_next">
+                                                                                <a> >></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br/><br/><br/>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+
+<script type="text/javascript">
+    $(function(){
+        $('[data-rel="select2"]').select2();
+    })
+</script>

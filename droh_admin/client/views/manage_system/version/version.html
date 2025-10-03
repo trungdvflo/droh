@@ -1,0 +1,29 @@
+<div class="app app-header-fixed">
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <div id="content" class="app-content" role="main" ng-controller="VersionController" >
+        <div class="app-content-body">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded = false; app.settings.asideDock = false;">
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="nav nav-tabs" role="tablist">
+                                            <li class="pull-left">
+                                                <h1 class="text-success">Quản lý phiên bản</h1>
+                                                <br />
+                                            </li>
+                                        </ul>
+                                        <div ng-include="'views/manage_system/version/'+tmpl+'.html'" ></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

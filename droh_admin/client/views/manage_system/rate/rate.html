@@ -1,0 +1,220 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded=false;app.settings.asideDock=false">
+                <!-- main -->
+                <div class="row" ng-controller="RateController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thiết lập</h1>
+                                                    </li>
+                                                </ul>
+                                                <br /><br />
+                                                <div class="clearfix"></div>
+                                                <div class="">
+                                                    <div class="tab-container">
+                                                        <ul class="subTab">
+                                                            <li class="sub active"><span data-toggle="tab dynamic" href=".cashinfo.tab-pane"> Tỉ lệ qui đổi </span></li>
+                                                            <!--<li class="sub"><span data-toggle="tab dynamic" href=".pac_server.tab-pane"> Pac server </span></li>
+                                                            <li class="sub"><span data-toggle="tab dynamic" href=".his_server.tab-pane"> His server </span></li>-->
+                                                        </ul>
+                                                        <div class="tab-content tab_configs tab-content-1">
+                                                            <div class="tab-pane cashinfo active">
+                                                                <form name="tabCashInfo">
+                                                                    <div class="col-md-6">
+                                                                        <label>VNĐ/credit</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="money_per_credit" ng-min="0" required disabled="disabled" class="form-control rounded" ng-model="cash_info.money_per_credit" />
+                                                                            <span class="input-group-addon rounded-right">đ/credit</span>
+                                                                        </div>
+                                                                        <label>Giao nhận</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="delivery" required class="form-control rounded" ng-model="cash_info.delivery" />
+                                                                            <span class="input-group-addon rounded-right">đ/credit</span>
+                                                                        </div>
+                                                                        <label>Điều kiện gọi thoại</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="min_accept_video" required class="form-control rounded" ng-model="cash_info.min_accept_video" />
+                                                                            <span class="input-group-addon rounded-right">đ/credit</span>
+                                                                        </div>
+                                                                        <label>Điều kiện chatting</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="text" name="min_accept_chat" required class="form-control rounded" ng-model="cash_info.min_accept_chat" />
+                                                                            <span class="input-group-addon rounded-right">đ/credit</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <h4>Gọi video</h4> <br />
+                                                                            <label>Chi phí</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input type="number" name="credit_per_secord" ng-min="0" required class="form-control rounded" ng-model="cash_info.video_call.credit_per_secord" />
+                                                                                <span class="input-group-addon rounded-right">credit/giây</span>
+                                                                            </div>
+                                                                            <label>Bác sĩ nhận</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input type="number" name="rate_doctor_receive" required class="form-control rounded" ng-model="cash_info.video_call.rate_doctor_receive" />
+                                                                                <span class="input-group-addon rounded-right">%</span>
+                                                                            </div>
+                                                                        <div class="row text-left">
+                                                                            <div class="col-md-12"> <br /> <h5>Giới hạn</h5> </div>
+                                                                            <div class="col-md-4">Đánh giá</div>
+                                                                            <div class="col-md-4">Max</div>
+                                                                            <div class="col-md-4">Min</div>
+                                                                        </div>
+                                                                        <div ng-repeat="limit_item in cash_info.video_call.limit">
+                                                                            <div class="row text-left">
+                                                                                <div class="col-md-4">{{ limit_item.rate }}</div>
+                                                                                <div class="col-md-4">{{ limit_item.max }}</div>
+                                                                                <div class="col-md-4">{{ limit_item.min }}</div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <br /><br /><br />
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-6">
+                                                                        <br /><br />
+                                                                        <h4>Appointment</h4> <br />
+                                                                        <label>Phí hủy</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="patient_cancel" ng-min="0"  required  class="form-control rounded" ng-model="cash_info.appointment.patient_cancel.rate" />
+                                                                            <span class="input-group-addon rounded-right">credit</span>
+                                                                        </div>
+                                                                        <label>Giới hạn</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="patient_limit" required class="form-control rounded" ng-model="cash_info.appointment.patient_cancel.limit" />
+                                                                            <span class="input-group-addon rounded-right">credit</span>
+                                                                        </div>
+                                                                        <label>Hoàn tiền</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="cash_info_refund" required class="form-control rounded" ng-model="cash_info.appointment.refund" />
+                                                                            <span class="input-group-addon rounded-right">credit</span>
+                                                                        </div>
+                                                                        <label>Hoàn tất</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="cash_info_complete" required class="form-control rounded" ng-model="cash_info.appointment.complete" />
+                                                                            <span class="input-group-addon rounded-right">credit</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <br /><br />
+                                                                        <h4>Prescriontion cash</h4> <br />
+                                                                        <label>Cash out</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="cash_out" required class="form-control rounded" ng-model="cash_info.prescriontion_cash.cash_out" />
+                                                                            <span class="input-group-addon rounded-right">credit</span>
+                                                                        </div>
+                                                                        <label>Cash in</label>
+                                                                        <div class="input-group m-b">
+                                                                            <input type="number" name="cash_in" required class="form-control rounded" ng-model="cash_info.prescriontion_cash.cash_in" />
+                                                                            <span class="input-group-addon rounded-right">credit</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <!----- Draw money ------>
+                                                                    <div class="col-md-6">
+                                                                        <br /><br />
+                                                                        <h4>Draw money</h4> <br />
+                                                                        <h5>Cash</h5><br>
+                                                                        <div class="row">
+                                                                            <div class="col-md-6">
+                                                                                <label>Loại chiết khấu</label>
+                                                                                <select class="form-control" required ng-model="draw_money.cash.draw_type"  data-placeholder="Chọn loại">
+                                                                                    <option value="">Chọn</option>
+                                                                                    <option value="percent">Phần trăm</option>
+                                                                                    <option value="amount">Số tiền</option>
+                                                                                  </select>
+                                                                            </div>
+                                                                            <div class="col-md-6">
+                                                                                <label>Giá trị</label>
+                                                                                <div class="input-group m-b">
+                                                                                    <input type="number" name="draw_value" required class="form-control rounded" ng-model="draw_money.cash.draw_value" />
+                                                                                    <span class="input-group-addon rounded-right">{{draw_money.cash.draw_type == 'percent' ? '%' : 'vnđ'}}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <h5>ATM</h5><br>
+                                                                        <div class="row">
+                                                                            <div class="col-md-6">
+                                                                                <label>Loại chiết khấu</label>
+                                                                                <select class="form-control" required ng-model="draw_money.atm.draw_type"  data-placeholder="Chọn loại">
+                                                                                    <option value="">Chọn</option>
+                                                                                    <option value="percent">Phần trăm</option>
+                                                                                    <option value="amount">Số tiền</option>
+                                                                                  </select>
+                                                                            </div>
+                                                                            <div class="col-md-6">
+                                                                                <label>Giá trị</label>
+                                                                                <div class="input-group m-b">
+                                                                                    <input type="number" name="draw_value" required class="form-control rounded" ng-model="draw_money.atm.draw_value" />
+                                                                                    <span class="input-group-addon rounded-right">{{draw_money.atm.draw_type == 'percent' ? '%' : 'vnđ'}}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                         <h5>VISA</h5><br>
+                                                                        <div class="row">
+                                                                            <div class="col-md-6">
+                                                                                <label>Loại chiết khấu</label>
+                                                                                <select class="form-control" required ng-model="draw_money.visa.draw_type"  data-placeholder="Chọn loại">
+                                                                                    <option value="">Chọn</option>
+                                                                                    <option value="percent">Phần trăm</option>
+                                                                                    <option value="amount">Số tiền</option>
+                                                                                  </select>
+                                                                            </div>
+                                                                            <div class="col-md-6">
+                                                                                <label>Giá trị</label>
+                                                                                <div class="input-group m-b">
+                                                                                    <input type="number" name="draw_value" required class="form-control rounded" ng-model="draw_money.visa.draw_value" />
+                                                                                    <span class="input-group-addon rounded-right">{{draw_money.visa.draw_type == 'percent' ? '%' : 'vnđ'}}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <!----- End Draw ----->
+                                                                    <div class="clearfix"></div>
+
+                                                                    <div class="text-right">
+                                                                        <br /><br />
+                                                                        <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                        <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                        <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form" ng-click="saveCashInfo($event)">Save</button>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <!--<div class="tab-pane pac_server"></div>
+                                                            <div class="tab-pane his_server"></div>-->
+                                                        </div>
+                                                    </div>
+                                                </div>            
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

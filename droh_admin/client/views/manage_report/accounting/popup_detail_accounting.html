@@ -1,0 +1,118 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="Close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết Hạch toán</h4>
+    </div>
+    <div class="modal-body">
+        <div class="tab-content tab-content-1">
+            <div class="tab-pane active" id="tab_1">
+                <div class="row">
+                    <h4 class="title m-b m-l">Tổng tiền : {{ totalInvoiecCredit |  currency :'':0 }}</h4>
+                    <h4 class="title m-b m-l">Hoá đơn :</h4>
+                    <div ng-repeat="invoice in invoices">
+                        <div class="col-xs-6 m-b">
+                            <span><strong>Mã hoá đơn : </strong>{{invoice.code}}</span>
+                            <br>
+                            <span><strong>Mã hoá đơn bệnh viện : </strong>{{ ininvoice.his_meta && invoice.his_meta.invoice ? invoice.his_meta.invoice.his_invoice : "" }}</span>
+                            <br>
+                            <span class="title"><strong>Số tiền : </strong>{{ invoice.invoiceRefund || invoice.invoiceType === 'debit' ? '- ' + (invoice.totalCredit |  currency :'':0) : (invoice.totalCredit |  currency :'':0) }}</span>
+                            <br>
+                            <span><strong>Ngày tạo : </strong>{{invoice.created_time | date : 'dd/MM/yyyy hh:mm'}}</span>
+                        </div>
+                        <div class="col-xs-6 m-b">
+                            <span><strong>Loại hoá đơn : </strong>{{ commonService.invoiceType(invoice.invoiceType)}}</span>
+                            <br>
+                            <span><strong>Mã ticket : </strong>{{invoice.his_meta && invoice.his_meta.ticket ? invoice.his_meta.ticket.ticket_id : "" }}</span>
+                            <br>
+                            <span><strong>Mã bệnh nhân : </strong>{{invoice.his_meta && invoice.his_meta.patient_info ? invoice.his_meta.patient_info.patient_code : ""}}</span>
+                            <br>
+                            <span><strong>&nbsp;</span>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="col-xs-12">
+                <button class="btn btn-primary pull-right" ng-click="InvoiceExport()">Xuất hoá đơn</button>
+                <button class="btn btn-primary pull-right m-r" ng-click="InvoiceExportPDF()">Xuất hoá đơn PDF</button>
+                <button class="btn btn-default pull-right m-r" ng-click="Close()">Đóng</button>
+            </div>
+        </div>
+    </div>
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0;
+            margin-right: 0;
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+
+        .title {
+            font-weight: bold;
+        }
+    </style>
+</div>

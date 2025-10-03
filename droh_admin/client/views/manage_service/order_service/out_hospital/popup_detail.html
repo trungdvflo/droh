@@ -1,0 +1,444 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết dịch vụ</h4>
+    </div>
+    <div class="modal-body">
+        <div class="col-xs-6">
+            <div class="form-group">
+                <label class="title">Mã:&nbsp;</label>
+                <h5 class="no-mr inline">{{ order.code }} </h5>
+            </div>
+            <div class="form-group">
+                <label class="title">Tên:&nbsp;</label>
+                <h5 class="no-mr inline">{{ order.service.title }}</h5>
+            </div>
+            <div class="form-group">
+                <label class="title">
+                    Trạng thái:&nbsp;
+                </label>
+                <select class="form-control max-width inline" ng-model="selectedStatus" ng-options="item.value as item.key for item in listStatus"></select>
+            </div>
+            <div class="clearfix"></div>
+            <div class="form-group">
+                <label class="title">Thanh toán:&nbsp;</label>
+                <div class="checkbox inline">
+                    <label class="i-checks ng-binding">
+                        <input type="checkbox" ng-disabled="disabledEditPaid || selectedStatus != 2"  value="true" checked="checked"  ng-model="chkPaid">
+                        <i></i>
+                        Đã thu tiền
+                    </label>
+                </div>
+            </div>
+            <div class="form-group" ng-show="true">
+                <label class="title">Đợt khám:&nbsp;</label>
+                <select class="form-control max-width inline" ng-model="selectedSerial" ng-disabled="preventEditSerial"  ng-options="item._id as item.name for item in listSeries"></select>
+            </div>
+        </div>
+        <div class="col-xs-6">
+            <div class="form-group">
+                <label class="title">Mã HĐ:&nbsp;</label>
+                <h5 class="no-mr inline"> {{ order.invoice.code }}</h5>
+            </div>
+            <div class="form-group">
+                <label class="title">Hình thức:&nbsp;</label>
+                <h5 class="no-mr inline" ng-show="order.invoice.payment == 'prepay'">Trả trước</h5>
+                <h5 class="no-mr inline" ng-show="order.invoice.payment == 'postpaid'">Trả sau</h5>
+            </div>
+            <div class="form-group">
+                <label class="title">Giá gốc:&nbsp;</label>
+                <h5 class="no-mr inline"> {{ order.invoice.originMoney | currency : '' : 0 }} VNĐ</h5>
+            </div>
+            <div class="form-group">
+                <label class="title">Giảm giá:&nbsp;</label>
+                <h5 class="no-mr inline">{{ order.invoice.discountMoney | currency : '' : 0 }} VNĐ</h5>
+            </div>
+            <div class="form-group">
+                <label class="title">Tổng tiền:&nbsp;</label>
+                <h5 class="no-mr inline"> {{ order.invoice.totalMoney | currency : '' : 0 }} VNĐ</h5>
+            </div>
+            <div class="form-group" ng-show="order.invoice.promotion">
+                <label class="title">Mã khuyến mãi:&nbsp;</label>
+                <h5 class="no-mr inline"> {{ order.invoice.promotion.title }}</h5>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <br>
+        <div class="clearfix"></div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin bệnh nhân
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="clearfix"></div>
+
+                <div class="col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Tên</h5>
+                        <input class="form-control" ng-disabled="!editProfile" placeholder="Tên bệnh nhân" ng-model="profile.name">
+                    </div>
+                </div>
+                <div class="col-md-2 col-xs-12">
+                    <div class="form-group">
+                        <h5>Mã bệnh nhân</h5>
+                        <input class="form-control"  placeholder="Mã bệnh nhân" ng-disabled="!root" ng-model="profile.his_profile.patient_code">
+                    </div>
+                </div>
+
+
+                <div class="col-md-2 col-xs-12">
+                    <div class="form-group">
+                        <h5>Giới tính</h5>
+                        <div class="radio paddingTop5">
+                            <label class="i-checks ">
+                                <input type="radio" name="rdSex" ng-disabled="!editProfile" value="male" ng-model="profile.sex">
+                                <i></i>
+                                Nam
+                            </label>
+                            <label class="i-checks margin-left5">
+                                <input type="radio" name="rdSex" ng-disabled="!editProfile" value="female" ng-model="profile.sex">
+                                <i></i>
+                                Nữ
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-xs-12">
+                    <div class="form-group">
+                        <h5>Ngày sinh</h5>
+                        <input id="dateBirthday" ng-disabled="!editProfile" class="form-control" datepicker placeholder="DD/MM/YYYY" ng-model="profileBirthday">
+                    </div>
+                </div>
+                <div class="col-md-2 col-xs-12 ">
+                    <div class="form-group">
+                        <h5>Mối quan hệ</h5>
+                        <select class="form-control" ng-disabled="!editProfile" ng-model="selectedRelation" ng-options="item.value as item.key for item in relation"></select>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-md-2 col-xs-12">
+                    <div class="form-group">
+                        <h5>Số điện thoại</h5>
+                        <input class="form-control" ng-disabled="!editProfile" placeholder="Số điện thoại" ng-model="profile.phone">
+                    </div>
+                </div>
+                <div class="col-md-4 col-xs-12">
+                    <div class="form-group">
+                        <h5>Thành phố/Tỉnh</h5>
+                        <md-autocomplete ng-disabled="!editProfile" md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedProvince" md-items="province in searchProvince(provinceName)"
+                            md-search-text="provinceName" md-item-text="province.vi_name">
+                            <span style="height: 32px;">{{ province.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+
+
+                <div class="col-md-3 col-xs-12">
+                    <div class="form-group">
+                        <h5>Quận/Huyện</h5>
+                        <md-autocomplete ng-disabled="!editProfile" md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedDistrict" md-items="item in SearchDistrict(searchDistrict)"
+                            md-search-text="searchDistrict" md-item-text="item.vi_name">
+                            <span style="height: 32px;">{{ item.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <div class="col-md-3 col-xs-12">
+                    <div class="form-group">
+                        <h5>Phường/Xã</h5>
+                        <md-autocomplete ng-disabled="!editProfile" md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedWard" md-items="item in SearchWard(searchWard)"
+                            md-search-text="searchWard" md-item-text="item.vi_name">
+                            <span style="height: 32px;">{{ item.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+
+                <div class="clearfix"></div>
+                <div class="col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <h5>Địa chỉ</h5>
+                        <input class="form-control" ng-disabled="!editProfile" placeholder="Chủ sở hữu" ng-model="profile.location.address">
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="alert alert-danger fade in alert-dismissible" style="text-align:left" ng-show="errMessageRegProfile && errMessageRegProfile != ''">
+                    <!-- <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a> -->
+                    {{ errMessageRegProfile }}
+                </div>
+                <div class="col-xs-12">
+                    <button class="btn btn-primary pull-right" ng-show="!profile.his_profile.patient_code || profile.his_profile.patient_code == ''" ng-click="regHis()">Lấy mã bệnh nhân</button>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="panel panel-default" ng-show="order.status < 2">
+            <div class="panel-heading">
+                <div class="width100">
+                    <div>
+                        <label>{{ exam.title }}</label>
+                        <div class="pull-right marginChk">
+                            <div class="checkbox">
+                                <label class="i-checks">
+                                    <input type="checkbox" ng-disabled="disabledEditService" ng-model="chkAllService" ng-click="CheckAllService($event)">
+                                    <i></i>
+                                    Tất cả
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <br>
+            <div class="panel-body">
+                <div ng-repeat="item in exam.services" class="col-md-4 col-xs-4" ng-show="(viewAll && $index > 2) || $index <= 2">
+                    <div class="checkbox">
+                        <label class="i-checks">
+                            <input type="checkbox" ng-disabled="disabledEditService" ng-click="CheckService($index,$event.target.checked)" value="{{item.code}}"
+                                ng-checked="bookedCode.indexOf(item.code) > -1">
+                            <i></i>
+                            {{item.vi_name}} ({{ item.code }})
+                        </label>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="pull-right" ng-show="exam.services.length > 3">
+                    <button ng-click="viewAll = !viewAll" class="btn btn-primary">
+                        <span ng-show="viewAll">
+                            Thu gọn
+                        </span>
+                        <span ng-show="!viewAll">
+                            Hiển thị tất cả
+                        </span>
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="panel panel-default" ng-show="add || edit">
+            <div class="panel-heading">
+                <h5>
+                    Chỉnh sữa dịch vụ
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="clearfix"></div>
+                <div class="col-md-6 col-xs-12" ng-show="!hideSearchService">
+                    <div class="form-group">
+                        <h5>Tìm kiếm dịch vụ</h5>
+                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedSearchService" md-items="service in SearchService(serviceName)"
+                            md-search-text="serviceName" md-item-text="service.vi_name">
+                            <span style="height: 32px;">{{ service.vi_name }}</span>
+                        </md-autocomplete>
+                    </div>
+                </div>
+                <!-- <div class="col-md-2 col-xs-4">
+                    <br>
+                    <button class="btn btn-primary margin-top7px">Tìm kiếm</button>
+                </div> -->
+                <br>
+                <div class="clearfix"></div>
+                <div class="col-md-6 col-xs-12">
+                    <h5>Mã dịch vụ
+                        <h5>
+                            <input class="form-control" placeholder="Nhập mã dịch vụ" ng-model="selectedSearchService.code">
+                </div>
+                <div class="col-md-6 col-xs-12">
+                    <h5>Tên dịch vụ
+                        <h5>
+                            <input class="form-control" placeholder="Tên dịch vụ" ng-model="selectedSearchService.vi_name">
+                </div>
+                <div class="col-xs-6 col-xs-12">
+                    <h5>Đơn giá
+                        <h5>
+                            <input class="form-control" placeholder="Nhập đơn giá" ng-model="selectedSearchService.normal_price">
+                </div>
+                <div class="col-xs-6 col-xs-12">
+                    <h5>Giảm giá
+                        <h5>
+                            <input class="form-control" placeholder="Nhập giá giảm" ng-model="serviceDicount">
+                </div>
+                <div class="col-xs-6 col-xs-12">
+                    <div class="width100">
+                        <h5>Giá gốc: {{ selectedSearchService.his_price | currency : '' : 0 }}
+                            <h5>
+                    </div>
+                    <div class="width100">
+                        <h5>Giá thanh toán: {{ selectedSearchService.normal_price - ( serviceDicount || 0 ) | currency :
+                            '' : 0 }}</h5>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-xs-12">
+                    <button class="btn btn-primary" ng-click="SaveService()">Lưu</button>
+                    <button class="btn btn-danger" ng-click="CloseEditFrm()">Hủy</button>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-md-12">
+            <br>
+            <h5>Tổng dịch vụ {{ countPara }},Tổng tiền: {{ total }} </h5>
+            <br>
+            <div class="table-responsive">
+                <table class="table table-striped b-t b-light">
+                    <thead>
+                        <tr>
+                            <th width="5%">No.</th>
+                            <th>CLS</th>
+                            <th>Trạng Thái</th>
+                            <th>Dịch vụ chính</th>
+                            <!-- <th>giá bảo hiểm</th>
+                                <th>Giá không bảo hiểm</th> -->
+                            <th align="right">Giá ban đầu</th>
+                            <th align="right">Giảm giá</th>
+                            <th align="right">Giá thanh toán</th>
+                            <th>Đã gữi bệnh nhân</th>
+                            <th>
+                                <button class="btn btn-primary" ng-hide="true" ng-click="AddService()">Đăng kí thêm</button>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: item in promotion.targets -->
+                        <tr class="ng-scope" ng-repeat="item in order.paraclinicals" ng-hide="item.delete">
+                            <td width="5%" class="ng-binding">{{ $index + 1 }}</td>
+                            <td class="ng-binding max-width160">{{ item.services[0].vi_name }}</td>
+                            <th>
+                                <span ng-if="item.paraclinical_status == 'draft'">Chờ xác nhận</span>
+                                <span ng-if="item.paraclinical_status == 'wait_regis'">Chờ xác nhận</span>
+                                <span ng-if="item.paraclinical_status == 'registed'">Đã tới bệnh viện</span>
+                                <span ng-if="item.paraclinical_status == 'cancel'">Đã hủy</span>
+                                <span ng-if="item.paraclinical_status == 'refund'">Đã hoàn tiền</span>
+                                <span ng-if="item.paraclinical_status == 'done'">Có kêt quả</span>
+                            </th>
+                            <td class="ng-binding max-width80">
+                                <input type="checkbox" style="margin: auto" ng-disabled="true" ng-checked="item.services[0].type == 'primary'" ng-model="checkPrimary[item.service_id]"
+                                    ng-true-value="'primary'" ng-false-value="'option'">
+                            </td>
+                            <!-- <td class="ng-binding">
+                                    <span ng-if="!edit[item.service_id]">{{ item.services[0].insurance_price }}</span>
+                                </td>
+                                <td >{{ item.services[0].normal_price }}</td> -->
+                            <td class="ng-binding" align="right">{{ item.inv_item.amount_origin }}</td>
+                            <td class="ng-binding" align="right">{{ item.inv_item.amount_discount }}</td>
+                            <td class="ng-binding" align="right">
+                                {{ item.inv_item.amount_total }}
+                            </td>
+                            <th>
+                                <span ng-if="item.send_patient">Đã gữi</span>
+                                <span ng-if="!item.send_patient">Chưa gữi</span>
+                            </th>
+                            <td class="width120">
+                                <button type="button" class="btn btn-sm btn-primary" ng-hide="order.invoice.payment == 'prepay' || hide || !root" ng-click="EditService(item)">
+                                    <i class="icon icon-pencil"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-success" ng-click="searchParaclinical(item)">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-danger" ng-hide="order.invoice.payment == 'prepay' || hide || !root" ng-click="CancelServiceFrm(item,index)">
+                                    <i class="glyphicon glyphicon-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- end ngRepeat: item in promotion.targets -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="clearfix"></div>
+        <span class="float-left"> <strong style="color: yellowgreen"> {{order.registerAgain ? ' Đã đăng kí lại ' : ''}} </strong></span>
+        <div class="clearfix"></div>
+        <div class="alert alert-danger fade in alert-dismissible" style="text-align:left" ng-show="errMessage && errMessage != ''">
+            <!-- <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a> -->
+            {{ errMessage }}
+        </div>
+        <button ng-if="order.order_status == 'cancel'" class="btn btn-danger m-r-sm" ng-click="createAgain(order)">Đăng kí
+            lại
+        </button>
+        <button type="submit" class="btn btn-primary" ng-click="SaveExam()">
+            <i class="icon icon-pencil"></i>
+            </i>Cập nhật</button>
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+
+
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0px;
+            margin-left: 0px
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0px;
+            margin-right: 0px
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+    </style>
+</div>

@@ -1,0 +1,330 @@
+<div class="app app-header-fixed">
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="ParaclinicalListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Phiếu Cận Lâm Sàng</h1>
+                                                    </li>
+
+                                                    <li>
+                                                         <a href="#!/out-paraclinical" class="tab-icon ti-info"> Ngoại viện</a>
+                                                    </li>
+                                                    <li class="active">
+                                                        <span href="#tab_2" class="tab-icon ti-info" data-toggle="tab">
+                                                            Mặc định
+                                                        </span>
+                                                    </li>
+
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12" listheader></div>
+                                                            <div class="col-lg-12">
+                                                                <div class="col-md-3 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Kết quả</h5>
+                                                                        <select class="form-control"
+                                                                            ng-model="selectedResultFull">
+                                                                            <option value="">Chọn tùy chọn</option>
+                                                                            <option value="result_not_full">Chờ kiểm tra
+                                                                            </option>
+                                                                            <option value="result_full">Đủ kết quả
+                                                                            </option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-3 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Bệnh viện</h5>
+                                                                        <select class="form-control"
+                                                                            ng-model="source">
+                                                                            <option value="">Chọn tùy chọn</option>
+                                                                            <option value="hong_duc">Hồng Đức 
+                                                                            </option>
+                                                                            <option value="drkhoa">Dr Khoa
+                                                                            </option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-3 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Mã bệnh nhân</h5>
+                                                                        <input class="form-control"
+                                                                            ng-model="patient_code"
+                                                                            placeholder="Nhập mã bệnh nhân HIS">
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-3 col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <h5>Tài khoản</h5>
+                                                                        <input class="form-control" ng-model="username"
+                                                                            placeholder="Nhập tài khoản">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-xs-12">
+                                                                <h5 class="pull-right">Chờ kết quả:
+                                                                    {{ report.wait_result || 0 }}&nbsp;,Chờ kiểm tra:
+                                                                    {{ report.wait_valid || 0 }} </h5>
+                                                            </div>
+                                                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>#</th>
+                                                                                <th>Mã</th>
+                                                                                <th>Bệnh nhân</th>
+                                                                                <th style="min-width: 80px">Bác sĩ</th>
+                                                                                <th>Tên</th>
+                                                                                <th>Mã HIS</th>
+                                                                                <th>Ngày tạo</th>
+                                                                                <th>Gữi bệnh nhân</th>
+                                                                                <th>Trạng thái</th>
+                                                                                <th style="width:80px;"></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr
+                                                                                ng-repeat="paraclinical in paraclinicals">
+                                                                                <td>{{$index+1+(current_page * limit) - limit}}
+                                                                                </td>
+                                                                                <td>{{ paraclinical.code }}</td>
+                                                                                <td>
+                                                                                    <span
+                                                                                        ng-show="!paraclinical.profile">
+                                                                                        {{paraclinical.patient.first_name }}
+                                                                                        {{paraclinical.patient.last_name }}</span>
+                                                                                    <span
+                                                                                        ng-show="paraclinical.profile">{{ paraclinical.profile.name }}
+                                                                                        -
+                                                                                        {{ paraclinical.profile.his_profile.patient_code }}</span>
+                                                                                    <br>
+                                                                                    {{ paraclinical.patient.username }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span
+                                                                                        ng-if="paraclinical.categoryType != 'examination'">
+                                                                                        {{paraclinical.doctor.first_name }}
+                                                                                        {{paraclinical.doctor.last_name }}
+                                                                                        <br>
+                                                                                        {{ paraclinical.doctor.username }}
+                                                                                    </span>
+                                                                                    <span
+                                                                                        ng-if="paraclinical.categoryType == 'examination'">
+                                                                                        Gói khám
+                                                                                    </span>
+                                                                                </td>
+                                                                                <td style="max-width: 130px">
+                                                                                    <span>{{paraclinical.services[0].vi_name }}</span>&nbsp;
+                                                                                    <span
+                                                                                        ng-show="paraclinical.services[0].vi_group_name">-
+                                                                                        {{paraclinical.services[0].vi_group_name}}&nbsp;</span>
+                                                                                    <span
+                                                                                        ng-show="paraclinical.services[0].pac_result.labData && paraclinical.services[0].pac_result.labData.isResultLater == true && paraclinical.paraclinical_status == 'done'"
+                                                                                        style="color:red">
+                                                                                        Kết quả chưa đầy đủ
+                                                                                    </span>
+                                                                                </td>
+                                                                                <td>{{paraclinical.services[0].code }}
+                                                                                </td>
+                                                                                </td>
+                                                                                <td>{{paraclinical.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="checkbox"
+                                                                                        ng-checked="paraclinical.send_patient"
+                                                                                        ng-disabled="true" />
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span class="label label-info"
+                                                                                        ng-if="paraclinical.status == 1">Chờ
+                                                                                        xác nhận</span>
+                                                                                    <span class="label label-warning"
+                                                                                        ng-if="paraclinical.status == 2">Chờ
+                                                                                        đến bênh viện</span>
+                                                                                    <span class="label label-warning"
+                                                                                        ng-if="paraclinical.status == 3">Chờ
+                                                                                        đến bênh viện</span>
+                                                                                    <span class="label label-success"
+                                                                                        ng-if="paraclinical.status == 4 ">Chờ
+                                                                                        kết quả</span>
+                                                                                    <span class="label label-danger"
+                                                                                        ng-if="paraclinical.status == 6 ">Hủy</span>
+                                                                                    <span class="label label-default"
+                                                                                        ng-if="paraclinical.status == 7 ">Đã
+                                                                                        hoàn tiền</span>
+                                                                                    <span class="label label-primary"
+                                                                                        ng-if="paraclinical.status == 5 ">Hoàn
+                                                                                        thành</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <a href="" class="active"
+                                                                                        ui-toggle-class=""
+                                                                                        ng-click="ShowDetail(paraclinical)">
+                                                                                        <button
+                                                                                            class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i
+                                                                                                class="fa fa-search-plus"></i></button>
+                                                                                    </a>
+                                                                                    <a href="" class="active"
+                                                                                        ui-toggle-class=""
+                                                                                        ng-click="Edit(paraclinical)">
+                                                                                        <button
+                                                                                            class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i
+                                                                                                class="icon icon-pencil"></i></button>
+                                                                                    </a>
+                                                                                    <a href="" class="active"
+                                                                                        ui-toggle-class=""
+                                                                                        ng-click="Detail(paraclinical)">
+                                                                                        <button
+                                                                                            class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i
+                                                                                                class="icon icon-pencil"></i></button>
+                                                                                    </a>
+                                                                                    <!--<a ng-hide="true" href="javascript:void(0)" class="active" ui-toggle-class="" ng-click="Delete(paraclinical)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>-->
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" paging></div>
+
+                                                                <div class="table-responsive table_to_print">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>Bệnh nhân</th>
+                                                                                <th>Bác sĩ</th>
+                                                                                <th>Mã Khám</th>
+                                                                                <th>Mã</th>
+                                                                                <th>BHYT</th>
+                                                                                <th>Ngày tạo</th>
+                                                                                <th>Hình thức thanh toán</th>
+                                                                                <th>Trạng thái</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr
+                                                                                ng-repeat="paraclinical in paraclinicals_print">
+                                                                                <td>{{paraclinical.patient.first_name }}
+                                                                                    {{paraclinical.patient.last_name }}
+                                                                                </td>
+                                                                                <td>{{paraclinical.doctor.first_name }}
+                                                                                    {{paraclinical.doctor.last_name }}
+                                                                                </td>
+                                                                                <td>{{paraclinical.simple_code }}</td>
+                                                                                <td>{{paraclinical.services[0].code }}
+                                                                                </td>
+                                                                                <td>{{paraclinical.services[0].code_insurance }}
+                                                                                </td>
+                                                                                <td>{{paraclinical.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span
+                                                                                        ng-if="paraclinical.payment_type == 2">Trả
+                                                                                        trước</span>
+                                                                                    <span
+                                                                                        ng-if="paraclinical.payment_type == 1">Trả
+                                                                                        sau</span>
+                                                                                    <span
+                                                                                        ng-if="paraclinical.payment_type !=1 && paraclinical.payment_type !=2">Chưa
+                                                                                        thanh toán</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span class="label label-info"
+                                                                                        ng-if="paraclinical.status == 1">Chờ
+                                                                                        xác nhận</span>
+                                                                                    <span class="label label-warning"
+                                                                                        ng-if="paraclinical.status == 2">Chờ
+                                                                                        đến bênh viện</span>
+                                                                                    <span class="label label-success"
+                                                                                        ng-if="paraclinical.status == 3">Chờ
+                                                                                        đến bênh viện</span>
+                                                                                    <span class="label label-danger"
+                                                                                        ng-if="paraclinical.status == 4 ">Chờ
+                                                                                        kết quả</span>
+                                                                                    <span class="label label-primary"
+                                                                                        ng-if="paraclinical.status == 5 ">Hoàn
+                                                                                        thành</span>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row"></div>
+                                                                </footer>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br /><br /><br />
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+<style type="text/css">
+    .tab-setting .nav-tabs>li>a.ti-info {
+        background-image: url(/assets/img/ms-2.png);
+        background-position: center top;
+        background-repeat: no-repeat;
+    }
+    .tab-setting .nav-tabs>li.active>a.ti-info {
+        background-color: unset;
+        border-bottom: 4px solid #39b45a !important;
+    }
+   
+    .tab-setting .nav-tabs>li>a.tab-icon {
+        display: block;
+        width: 125px;
+        margin-top: 4px;
+        padding: 38px 0 0 0;
+        text-align: center;
+        color: #45d46b;
+        border: none;
+        height: 70px;
+        margin-right: 0;
+        margin-left: 1px;
+        cursor: pointer;
+    }
+</style>

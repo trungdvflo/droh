@@ -1,0 +1,171 @@
+<style>
+    .cropArea {
+        background: #E4E4E4;
+        overflow: hidden;
+        width:500px;
+        height:350px;
+    }
+
+    .title {
+        font-weight: bold;
+    }
+</style>
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="AppointmentDetailController" >
+
+
+
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+      app.settings.asideFolded = false;
+      app.settings.asideDock = false;
+      ">
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin đăng kí khám</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <h2>Thông tin khách hàng</h2>
+                                                                <br>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tên:</label>
+                                                                    {{ appointment.first_name }} {{ appointment.last_name  }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Số điện thoại:</label>
+                                                                    <span ng-show="appointment.phone">
+                                                                       {{ appointment.phone  }}
+                                                                    </span>
+                                                                </div>
+                                                               <!-- <div class="form-group">
+                                                                    <label class="title">Giới tính:</label>
+                                                                    <span ng-show="appointment.patient.sex == 1">Nam</span>
+                                                                    <span ng-show="appointment.patient.sex == 2">Nữ</span>
+                                                                    <span ng-hide="appointment.patient.sex">Không xác định</span>
+                                                                    <span ng-show="appointment.patient.sex == 3">Không xác định</span>
+                                                                </div>-->
+                                                                <div class="form-group">
+                                                                    <label class="title">Địa chỉ:</label>
+                                                                    {{ appointment.location.address }}, {{ appointment.location.ward.vi_name }}, {{ appointment.location.district.vi_name }}, {{ appointment.location.province.vi_name }}
+                                                                </div>
+                                                                <br>
+                                                                <h2>Bác sĩ</h2>
+                                                                <br>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tên bác sĩ:</label>
+                                                                    {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tài khoản</label>
+                                                                    {{ appointment.doctor.username }}
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <h2>Thông tin thanh toán</h2>
+                                                                <br>
+                                                                <div class="form-group">
+                                                                    <label class="title">Ngày tạo:</label>
+                                                                    {{appointment.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title" style="float: left;margin-top: 10px">Trạng thái:</label>
+                                                                    <select ng-disabled="true"  ui-select2 class="w-sm form-control rounded" style="float: left;margin:0px -10px 10px 10px!important " ng-change="StatusChange()" ng-model="statusSelected" ng-options="status.value as status.key for status in listStatus" name="" id="">
+                                                                        <option value="">Trạng thái</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Hình thức thanh toán:</label>
+                                                                    <h5 class="no-mr inline">
+                                                                        <span  ng-show="appointment.payment_type == 1">Trả sau</span>
+                                                                        <span  ng-show="appointment.payment_type == 2">Trả trước</span>
+                                                                        <span  ng-hide="appointment.payment_type">Chưa thanh toán</span>
+                                                                    </h5>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Đơn giá:</label>
+                                                                    <h5 class="no-mr inline">{{ appointment.invoice.originCredit | currency : "" : 0 }}VNĐ</h5>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Giảm giá:</label>
+                                                                    <h5 class="no-mr inline">{{ appointment.invoice.discountCredit | currency : "" : 0 }}VNĐ</h5>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Tổng tiền:</label>
+                                                                    <h5 class="no-mr inline">{{ appointment.invoice.totalCredit | currency : "" : 0 }}VNĐ</h5>
+                                                                </div>
+                                                                <div class="form-group">Mã hóa đơn:</label>
+                                                                    <h5 class="no-mr inline">{{ appointment.invoice.code }}</h5>
+                                                                </div>
+                                                                <h2>Thông tin đăng kí</h2>
+                                                                <br>
+                                                                <div class="form-group">
+                                                                    <label class="title">Mã đăng kí:</label>
+                                                                    {{appointment.code  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title" >Ngày khám:</label>
+                                                                    {{appointment.appointment_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                                                </div>
+
+                                                                <div class="form-group" ng-show="appointment.reason">
+                                                                    <label class="title">Lí do:</label>
+                                                                    {{appointment.reason  }}
+                                                                </div>
+                                                                <div class="form-group"  ng-show="appointment.note" >
+                                                                    <label class="title" >Lời nhắn:</label>
+                                                                    {{appointment.note  }}
+                                                                </div>
+                                                                <br>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br><br>
+                                                            <div class="col-md-12">
+                                                                <hr class="b-success">
+                                                                <div class="pull-right">
+                                                                    <input type="hidden" value="1" name="user_id">
+                                                                    <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

@@ -1,0 +1,138 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                                        app.settings.asideFolded = false;
+                                        app.settings.asideDock = false;
+                                     ">
+                <!-- main -->
+
+                <div class="row" ng-controller="ListUserInGroups">
+                    <div class="col-lg-12 " ng-init="init()">
+                        <div class="tab-setting">
+                            <div class="tab-container">
+                                <ul class="nav nav-tabs" role="tablist">
+                                    <li class="pull-left">
+                                        <h1 class="text-success">Danh sách người dùng thuộc nhóm: {{info.name}}</h1>
+                                    </li>
+                                    <li>
+                                        <h1> Tổng số thành viên: {{totals}}</h1>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <button ng-click="Import() " class="btn btn-success m-r-sm">
+                                        <i class="fa fa-lg fa-fw x fa fa-plus"></i>Thêm thành viên</button>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12 col-sm-12 form-gourp">
+                                <div class="table-responsive">
+                                    <table class="table table-striped b-t b-light">
+                                        <thead>
+                                            <tr style="font-family: initial">
+                                                <th width="10%">No.</th>
+                                                <th width="30%">Tên</th>
+                                                <th width="30%">Số điện thoại</th>
+                                                <th width="30%">Trạng thái</th>
+                                                <th width="10%">Xoá</th>
+                                            </tr>
+
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="item in data">
+                                                <td>{{$index+1+(current_page * 20) - 20}}</td>
+                                                <td width="30%">{{item.user.last_name}} {{item.user.first_name}}</td>
+                                                <td width="30%">{{item.user.username}}</td>
+                                                <td width="30%">
+                                                    <div ng-show="item.user.status == 2">
+                                                        <i class="fa fa-circle text-success text-xs"></i>&nbsp;Active
+                                                    </div>
+                                                    <div ng-hide="item.user.status == 2">
+                                                        <i class="fa fa-circle text-dark text-xs"></i>&nbsp;Not Active
+                                                    </div>
+                                                </td>
+                                                <td width="10%">
+                                                    <a href="javascript:void(0)" class="active" ng-show="!group.active" ui-toggle-class="" ng-click="RemoveGroup(item)">
+                                                        <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default">
+                                                            <i class="glyphicon glyphicon-trash"></i>
+                                                        </button>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                                <div class="col-lg-12" page ng-show="pages.length > 1">
+
+                                </div>
+                                <footer class="panel-footer no-border">
+                                    <div class="row">
+
+                                    </div>
+                                </footer>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+
+
+
+
+                </div>
+
+                <!-- / main -->
+
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-rel="select2"]').select2();
+
+        /* ------ Datetime ------*/
+        $('#date_start').datetimepicker({
+            format: 'DD/MM/YYYY',
+            ignoreReadonly: true
+        });
+        $('#date_end').datetimepicker({
+            format: 'DD/MM/YYYY',
+            ignoreReadonly: true,
+            useCurrent: false //Important! See issue #1085
+        });
+
+        $("#date_start").on("dp.change", function (e) {
+            $('#date_end').data("DateTimePicker").minDate(e.date);
+        });
+        $("#date_end").on("dp.change", function (e) {
+            $('#date_start').data("DateTimePicker").maxDate(e.date);
+        });
+    })
+</script>
+<style>
+</style>

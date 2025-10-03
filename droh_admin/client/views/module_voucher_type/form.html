@@ -1,0 +1,177 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                                    app.settings.asideFolded = false;
+                                    app.settings.asideDock = false;
+                                 ">
+                <!-- main -->
+
+                <div class="row" ng-controller="VoucherTypeDetailCtrl">
+
+                    <div class="col-lg-12 page-content" ng-init="init()">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">{{path}}</h1>
+                                                    </li>
+                                                </ul>
+
+                                                <div class="tab-content form-horizontal">
+                                                    <div class="col-sm-12 col-md-12">
+                                                        <!-- left -->
+                                                        <div class="col-sm-6 col-md-6">
+                                                            <div class="form-group">
+                                                                <label class="control-label col-sm-3 col-md-3"> Tiêu đề </label>
+                                                                <div class="col-sm-8 col-md-8">
+                                                                    <input type="text" class="form-control text-left" ng-model="voucher.title">
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                              <div class="col-sm-offset-3 col-md-offset-3 col-sm-8 col-md-8">
+                                                                  <label>
+                                                                      <input type="checkbox" ng-model="voucher.active">
+                                                                      <span>Hoạt động</span>
+                                                                  </label>
+                                                              </div>
+                                                          </div>
+                                                          <div class="form-group" ng-if="voucher.isUrBox">
+                                                              <label class="control-label col-sm-3 col-md-3">Id UrBox </label>
+                                                            <div class="col-sm-8 col-md-8">
+                                                                <input type="text" class="form-control text-left" ng-model="voucher.idUrBox">
+                                                            </div>
+                                                        </div>
+                                                            <div class="form-group">
+                                                              <label class="control-label col-sm-3 col-md-3">Image</label>
+                                                              <div class="col-sm-5 col-md-5">
+                                                                  <!-- <button type="button" class="btn btn-primary  m-r-sm" ng-click="AddImageBanner($event)"> -->
+                                                                      <input type="file" id="imgVoucherType">
+                                                                  <!-- </button> -->
+                                                              </div>
+                                                              <div class="form-group">
+                                                                  <ng-image-gallery images="banner_img" methods="methodBanner" conf="conf" on-open="opened();" on-delete="delete(img,cb);"
+                                                                      on-close="closed();"></ng-image-gallery>
+                                                              </div>
+
+                                                          </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-12">
+
+                                                        <div class="form-group text-center">
+
+                                                            <button class="btn btn-success" ng-disabled="!voucher.title || (voucher.isUrBox && !voucher.idUrBox)" type="button" ng-click="save()">
+                                                                <i class="fa fa-chek"></i> Hoàn Tất
+                                                            </button>
+
+                                                            <button class="btn btn-danger" type="button" ng-click="cancel()">
+                                                                <i class="fa fa-chek"></i> Huỷ
+                                                            </button>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+
+                <!-- / main -->
+
+            </div>
+        </div>
+    </div>
+
+    <webeditorplugin />
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-rel="select2"]').select2();
+
+        /* ------ Datetime ------*/
+        $('#date_start').datetimepicker({
+            format: 'DD/MM/YYYY',
+            ignoreReadonly: true
+        });
+        $('#date_end').datetimepicker({
+            format: 'DD/MM/YYYY',
+            ignoreReadonly: true,
+            useCurrent: false //Important! See issue #1085
+        });
+
+        $("#date_start").on("dp.change", function (e) {
+            $('#date_end').data("DateTimePicker").minDate(e.date);
+        });
+        $("#date_end").on("dp.change", function (e) {
+            $('#date_start').data("DateTimePicker").maxDate(e.date);
+        });
+    })
+</script>
+<style>
+    table {
+        width: 500px;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: block;
+        width: 500px;
+        overflow: auto;
+    }
+
+    tbody {
+        display: block;
+        width: 500px;
+        height: 200px;
+        overflow: auto;
+    }
+
+    th,
+    td {
+        padding: .5em 1em;
+        text-align: left;
+        vertical-align: top;
+        border-left: 1px solid #fff;
+    }
+
+    #total {
+        position: relative;
+        min-height: 240px;
+    }
+
+    #header-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+</style>

@@ -1,0 +1,24 @@
+<div class="modal-content modal-lg" style="width: 550px" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Thanh toán tự động</h4>
+    </div>
+
+    <div class="modal-body">
+            <b>
+                <strong>
+                    <a ng-if="isCreated === false && isActivce === false">Tạo</a>
+                    <a ng-if="isCreated === true && isActivce === false">Mở</a>
+                    <a ng-if="isCreated === true && isActivce === true">Khoá</a> thanh toán tự động cho tài khoản {{customer.username}}
+                </strong>
+            </b>
+    </div>
+    <div class="clearfix"></div>
+    <div class="modal-footer">
+        <button type="button" ng-if="isCreated === false && isActivce === false" class="btn btn-primary" ng-click="autoPay()"></i>Tạo</button>
+        <button type="button" ng-if="isCreated === true && isActivce === false" class="btn btn-primary" ng-click="unlockedAutoPay()"></i>Mở</button>
+        <button type="button" ng-if="isCreated === true && isActivce === true" class="btn btn-primary" ng-click="lockAutoPay()"></i>Khoá</button>
+    </div>
+</div>

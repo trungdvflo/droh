@@ -1,0 +1,157 @@
+<style>
+    .cropArea {
+        background: #E4E4E4;
+        overflow: hidden;
+        width:500px;
+        height:350px;
+    }
+
+    .title {
+        font-weight: bold;
+    }
+</style>
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="PromotionCodeDetailController" >
+
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+      app.settings.asideFolded = false;
+      app.settings.asideDock = false;
+      ">
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Chi tiết mã khuyến mãi</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <h2>Mã:  {{ promotion_code.code }}</h2>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label class="title">Trạng thái:</label>
+                                                                    <span class="label label-success" ng-show="promotion_code.status == 1">Đang hoạt động</span>
+                                                                    <span class="label label-danger" ng-show="promotion_code.status != 1">Không hoạt động</span>
+                                                                    <br>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Giới hạn:</label>
+                                                                     {{ promotion_code.limit }}
+                                                                    <br>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Số lượng:</label>
+                                                                    {{ promotion_code.users.length }}
+                                                                    <br>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label class="title">Ngày tạo</label>
+                                                                    {{promotion_code.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                                                    <br>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label class="title">Ngày hết hạn:</label>
+                                                                    {{promotion_code.expired_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                                                                    <br>
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <div class="col-md-6">
+                                                                <h2>Danh sách khách nạp:</h2>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <input type="text" name="search_name" ng-model="search.username"  style="max-width: 300px" required maxlength="60" placeholder="Nhập số điện thoại để tìm nhanh" class="form-control rounded">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>#</th>
+                                                                            <th>Số điện thoại</th>
+                                                                            <th>Tên </th>
+                                                                            <th>Ngày sinh</th>
+                                                                            <th>IP</th>
+                                                                            <th>Mã giới thiệu</th>
+                                                                            <th style="width:150px;display: none"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr ng-repeat="user in promotion_code.users | filter : search" >
+                                                                            <td>{{ $index + 1 }}</td>
+                                                                            <td>{{ user.username }}</td>
+                                                                            <td>{{user.first_name }} {{ user.last_name }}</td>
+                                                                            <td>{{user.birthday  | date : 'MM/dd/yyyy hh:mm a'  }}</td>
+                                                                            <td>{{user.ref_ip }}</td>
+                                                                            <td>{{user.ref_code }}</td>
+                                                                            <td style="display: none">
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(promotion_code)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                </a>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="Edit(paraclinical)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>
+                                                                                <a ng-hide="true" href="javascript:void(0)" class="active" ui-toggle-class="" ng-click="Delete(paraclinical)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br><br>
+                                                            <div class="col-md-12">
+                                                                <hr class="b-success">
+                                                                <div class="pull-right">
+                                                                    <input type="hidden" value="1" name="user_id">
+                                                                    <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                    <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form"  ng-click="Export($event)" value="submit_form">Export Excel</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

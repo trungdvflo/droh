@@ -1,0 +1,221 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="ListServiceController" ng-init="init()">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Quản lý dịch vụ</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <a href=""
+                                                                        class="btn btn-rounded btn-success m-r-sm"
+                                                                        ng-href="#!/takeblood_service/add"><i
+                                                                            class="fa fa-plus"></i> Thêm dịch vụ</a>
+                                                                    <div class="search-bar hien m-r-sm">
+                                                                        <div class="input-group">
+                                                                            <input type="text" name="search_name"
+                                                                                ng-model="search_value" required
+                                                                                ng-change="ChangeSearch()"
+                                                                                maxlength="60"
+                                                                                placeholder="Mã DV, Tên DV"
+                                                                                class="form-control rounded-left">
+                                                                            <span class="input-group-btn">
+                                                                                <button
+                                                                                    class="btn btn-default btn-sm rounded-right btn-success"
+                                                                                    type="submit"
+                                                                                    ng-click="Search()">Tìm
+                                                                                    kiếm</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="date-filter m-r-sm">
+                                                                        <input type="text" id="date_start"
+                                                                            use-current="true" date-to="date_end"
+                                                                            ng-model="date_start" datepickerstartend
+                                                                            name="from_date" value=""
+                                                                            class="form-control rounded w-xs inline"
+                                                                            placeholder="Từ ngày" />
+                                                                        <input type="text" id="date_end"
+                                                                            use-current="true" date-from="date_start"
+                                                                            datepickerstartend ng-model="date_end"
+                                                                            name="to_date" value=""
+                                                                            class="form-control rounded w-xs inline"
+                                                                            placeholder="Đến ngày" />
+                                                                        <button type="button"
+                                                                            class="btn btn-success btn-filter btn-rounded inline"
+                                                                            ng-click="Search()"
+                                                                            style="margin-top:0">Submit</button>
+                                                                    </div>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right"
+                                                                        style="margin-top:0"
+                                                                        title="Xuất ra Excel file"><i
+                                                                            class="icon icon-action-redo"></i></a>
+                                                                    <a class="btn btn-default btn-rounded inline pull-right m-r-xs"
+                                                                        style="margin-top:0" title="In"><i
+                                                                            class="icon icon-printer"></i></a>
+                                                                    <div class="form-group pull-right m-r-xs">
+                                                                        <div class="">
+                                                                            <select data-rel="select2"
+                                                                                class="w-sm form-control rounded"
+                                                                                ng-change="StatusChange()"
+                                                                                ng-model="statusSelected"
+                                                                                ng-options="status.value as status.key for status in listStatus"
+                                                                                name="" id="">
+                                                                                <option value="">Trạng thái</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="col-xs-3">
+                                                                <div class="form-group">
+                                                                    <h5>Cảnh báo</h5>
+                                                                    <select class="form-control" ng-model="selectedWarning" ng-options="item.key as item.name for item in warningOpts"></select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-12">
+                                                                <div class="pull-right">
+                                                                    <!-- <h5>Cảnh báo: {{ report.warning  }} dịch vụ</h5> -->
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>#</th>
+                                                                                <th>Tên dịch vụ</th>
+                                                                                <th>Mã dịch vụ</th>
+                                                                                <th>Nhóm dịch vụ</th>
+                                                                                <th>Ngày tạo</th>
+                                                                                <th>Giá tiền</th>
+                                                                                <th>Trạng thái</th>
+                                                                                <th style="width:100px">Cảnh báo</th>
+                                                                                <th style="width:150px;"></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr
+                                                                                ng-repeat="healthService in listHealthServices">
+                                                                                <td>{{$index+1+(current_page * limit) - limit}}
+                                                                                </td>
+                                                                                <td>{{ healthService.title }}</td>
+                                                                                <td>{{ healthService.code }}</td>
+                                                                                <td>{{ healthService.group.name }}</td>
+                                                                                <td>{{ healthService.created_time | date : 'MM/dd/yyyy hh:mm a' }}
+                                                                                </td>
+                                                                                <td>{{ healthService.price |  currency : "" : 0 }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span class="label label-warning"
+                                                                                        ng-show="healthService.status == -1">Không
+                                                                                        Hoạt động</span>
+                                                                                    <span class="label label-success"
+                                                                                        ng-show="healthService.status == 1 ">Hoạt
+                                                                                        động</span>
+                                                                                </td>
+                                                                                <th>
+                                                                                    <span
+                                                                                        style="color:red;font-weight: bold"
+                                                                                        ng-show="healthService.warning">
+                                                                                        Dịch vụ cần check</span>
+                                                                                    <span
+                                                                                        ng-show="!healthService.warning">Không
+                                                                                        có cảnh báo</span>
+                                                                                </th>
+                                                                                <td>
+                                                                                    <a href="" class="active"
+                                                                                        ui-toggle-class="" ng-if="false"
+                                                                                        ng-click="ShowDetail(healthService)">
+                                                                                        <button
+                                                                                            class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i
+                                                                                                class="fa fa-search-plus"></i></button>
+                                                                                    </a>
+                                                                                    <a href="" class="active"
+                                                                                        ui-toggle-class=""
+                                                                                        ng-click="Edit(healthService)">
+                                                                                        <button
+                                                                                            class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i
+                                                                                                class="icon icon-pencil"></i></button>
+                                                                                    </a>
+                                                                                    <!--<a href="javascript:void(0)" class="active" ui-toggle-class="" ng-hide="true" ng-click="Delete(healthService)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>-->
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" page ng-show="pages.length > 1">
+
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br /><br /><br />
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-rel="select2"]').select2();
+    })
+</script>

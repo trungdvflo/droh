@@ -1,0 +1,9 @@
+Nhóm triêu chứng
+1 : Hay gặp
+2 : Toàn thân
+3 : Đầu mặt cổ
+4 : Ngực
+5 : tiêu hóa
+6 : tiết niệu & sinh dục
+7 : Cơ xương khớp
+8 : Da

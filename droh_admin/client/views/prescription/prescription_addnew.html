@@ -1,0 +1,339 @@
+<div class="app app-header-fixed">
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <div id="content" class="app-content" role="main" ng-controller="PrescriptionAddnewController" >
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded = false; app.settings.asideDock = false;">
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin toa thuốc</h1>
+                                                    </li>
+                                                    <br /><br />
+                                                </ul>
+                                                <div class="tab-content tab-drug-general">
+                                                    <div class="row">
+                                                    <form name="form_drug_general">
+                                                        <div class="col-md-4">
+                                                            <h2>Thông tin bệnh nhân</h2>
+                                                            <br>
+                                                            <div class="form-group">
+                                                                <label class="title">Bệnh nhân:</label>
+                                                                <select ui-select2 required ng-trim="true" class="form-control rounded widthauto" ng-options="patient as (patient.last_name+' '+patient.first_name) for patient in patients" ng-model="item" ng-change="selectPatient(item)">
+                                                                    <option value="">Chọn bệnh nhân</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="form-group" ng-if="prescription.patient">
+                                                                <label class="title">Tên:</label>
+                                                                {{ selectedPatient.last_name  }} {{ selectedPatient.first_name }}
+                                                            </div>
+                                                            <div class="form-group" ng-if="prescription.patient">
+                                                                <label class="title">Tuổi:</label>
+                                                                {{ selectedPatient.age }}
+                                                            </div>
+                                                            <div class="form-group" ng-if="prescription.patient">
+                                                                <label class="title">Giới tính:</label>
+                                                                {{ sex[selectedPatient.sex] }}
+                                                            </div>
+                                                            <div class="form-group" ng-if="prescription.patient">
+                                                                <label class="title">Địa chỉ:</label>
+                                                                {{ selectedPatient.address }}
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <h2>Bác sĩ kê đơn</h2>
+                                                            <br />
+                                                            <div class="form-group">
+                                                                <label class="title">Bác sĩ:</label>
+                                                                <select placeholder="chọn bác sĩ" ui-select2 class="form-control rounded" ng-options="doctor as (doctor.last_name+' '+doctor.first_name) for doctor in doctors" ng-model="item" ng-change="selectDoctor(item)">
+                                                                    <option value="">Chọn bác sĩ</option>
+                                                                </select>
+                                                            </div>                                                                   
+                                                            <div class="form-group" ng-if="prescription.doctor">
+                                                                <label class="title">Tên bác sĩ:</label>
+                                                                {{ selectedDoctor.last_name  }} {{ selectedDoctor.first_name }}
+                                                            </div>
+                                                            <div class="form-group" ng-if="prescription.doctor">
+                                                                <label class="title">Chuyên Khoa:</label>
+                                                                <span ng-repeat="speciality in selectedDoctor.doctor_profile.specialities" > {{ speciality.name }} | </span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <h2>Thông tin kê đơn</h2>
+                                                            <br />
+                                                            <div class="form-group">
+                                                                <label class="title">Ngày kê đơn:</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                    <input ng-change="" ng-model="created_time" ng-readonly="true" date-readonly-check  id="createdDate" class="form-control rounded-right" type="text">
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <div class="col-xs-12 col-md-12 noPadding">
+                                                                    <label class="title">Trạng thái:</label>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <div class="col-xs-12 col-md-12 noPadding">
+                                                                    <select ui-select2 required ng-trim="true" ng-model="prescription.status" class="form-control rounded"  ng-options="status.value as status.key for status in listStatus" data-placeholder="Select status">
+                                                                        <option value="">Vui lòng chọn</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label class="title">Hình thức thanh toán:</label>
+                                                                <select ui-select2 required ng-trim="true" ng-model="prescription.payment_type" class="form-control rounded"  ng-options="payment.value as payment.key for payment in payment_types" data-placeholder="Select status">
+                                                                        <option value="">Vui lòng chọn</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-md-12">
+                                                            <h2>Chuẩn đoán ICD 10</h2>
+                                                            <table class="table table-list" ng-if="prescription.icd10.length">
+                                                                <tr ng-repeat="icditem in prescription.icd10">
+                                                                    <td>{{$index + 1}}</td>
+                                                                    <td>{{ icditem.code }}</td>
+                                                                    <td>{{ icditem.description }}</td>
+                                                                    <td width="150">
+                                                                        <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default" ng-click="unSelectIcd(icditem)"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                    </td>
+                                                                </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            <div class="row">
+                                                                <div class="text-right">
+                                                                    <button class="btn btn-success rounded" ng-click="toggleTabs('.tab-icd10-lookup', '.tab-content')"><i class="glyphicon glyphicon-plus"></i>Thêm mã ICD 10</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-md-12">
+                                                            <h2>Chuẩn đoán</h2>
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <textarea placeholder="Nội dung chuẩn đoán" rows="4" required ng-trim="true" class="form-control rounded noscroll" ng-model="prescription.diagnose"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <div class="col-md-12">
+                                                            <h2>Đơn thuốc</h2>
+                                                                <table class="table table-list">
+                                                                    <thead>
+                                                                    <tr>
+                                                                        <th width="5%">STT</th>
+                                                                        <th width="55%">Tên thuốc & Liều dùng</th>
+                                                                        <th width="">Số lượng & Cách dùng</th>
+                                                                        <th width="150"></th>
+                                                                    </tr>
+                                                                    </thead>
+                                                                    <tbody>
+
+                                                                    <!-- Listing all drugs in each precription -->
+                                                                    <tr ng-repeat="prescriptionitem in prescription.prescription" ng-init="sumOfDrugs = 0" >
+                                                                        <td>{{$index + 1}}</td>
+                                                                        <td>
+                                                                            <h5 class="no-mr">
+                                                                                {{ prescriptionitem.drug.proprietary_name }}
+                                                                            </h5>
+                                                                            <table class="no-border w-full">
+                                                                                <tr>
+                                                                                    <td>
+                                                                                        Sáng: {{ prescriptionitem.how_use.morning.quantity }} {{ prescriptionitem.unit }}
+                                                                                        <span ng-if="prescriptionitem.how_use.morning.note"> - {{ prescriptionitem.how_use.morning.note }}</span>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        Trưa: {{ prescriptionitem.how_use.afternoon.quantity }} {{ prescriptionitem.unit }}
+                                                                                        <span ng-if="prescriptionitem.how_use.afternoon.note"> - {{ prescriptionitem.how_use.afternoon.note }}</span>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        Tối: {{ prescriptionitem.how_use.evening.quantity }} {{ prescriptionitem.unit }}
+                                                                                        <span ng-if="prescriptionitem.how_use.evening.note"> - {{ prescriptionitem.how_use.evening.note }}</span>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                        <td>
+                                                                            {{ prescriptionitem.total_quantity }} {{ prescriptionitem.unit }} Uống
+                                                                        </td>
+                                                                        <td>
+                                                                            <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default" ng-click="unSelectDrug(prescriptionitem)"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <!-- End listing all drugs in each precription -->
+
+                                                                    </tbody>
+                                                                </table>
+                                                            <div class="col-md-12 text-right">
+                                                                <button class="btn btn-success rounded" ng-click="toggleTabs('.tab-drug-lookup', '.tab-content')"><i class="glyphicon glyphicon-plus"></i>Thêm thuốc</button>
+                                                            </div>
+                                                            <!-- Check if exits Note in Prescriptions -->
+                                                            <div ng-if="prescription.summary_note"
+                                                                    class="form-group" >
+                                                                <label class="title">Dặn dò:</label>
+                                                                {{ prescription.summary_note }}
+                                                            </div>
+                                                        </div>
+                                                            <br><br>
+                                                            <div class="col-md-12">
+                                                                <hr class="b-success">
+                                                                <div class="pull-right">
+                                                                    <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                    <button class="btn btn-success btn-rounded m-r-sm" ng-click="savePrescription()" ng-disabled="form_drug_general.$invalid || (prescription.prescription.length==0)" ><i class="glyphicon glyphicon-floppy-save"></i>Lưu toa thuốc</button>
+                                                                </div>
+                                                                <div class="showSuccessMsg text-success"> Đã lưu toa thuốc mới </div>
+                                                            </div>
+                                                        </form>
+                                                        
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="tab-content tab-drug-lookup no_display">
+                                                    <div>
+                                                        <form name="form_drug_lookup">
+                                                            <h2>Tìm thuốc</h2>
+                                                            <div class="form-group col-md-4">
+                                                                <input required ng-trim="true" class="form-control rounded" ng-model="proprietary_name" placeholder="tên thuốc" />
+                                                            </div>
+                                                            <div class="form-group col-md-4">
+                                                                <input required ng-trim="true" class="form-control rounded" ng-model="original_search" placeholder="thuộc tính thuốc" />
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <button class="btn btn-default rounded" ng-click="toggleTabs('.tab-drug-general', '.tab-content')"> Back </button>
+                                                                <button class="btn btn-success rounded" ng-disabled="form_drug_lookup.$invalid" ng-click="searchDrug(proprietary_name, original_search)"> <i class="glyphicon glyphicon-search"></i>Tìm </button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                    
+                                                    <div class="row" ng-show="foundDrugs.length">
+                                                        <div class="col-md-12">
+                                                            <h5>Kết quả</h5>
+                                                            <ul class="list-group">
+                                                                <li ng-repeat="drug in foundDrugs" class="list-group-item" ng-click="selectDrug(drug)" ng-if="drug.price"> 
+                                                                    <span class="text-muted">Tên thuốc: {{ drug.proprietary_name }} </span><br/>
+                                                                    Hoạt tính: {{ drug.original_name }}
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="tab-content tab-icd10-lookup no_display">
+                                                    <div>
+                                                        <form name="form_icd10_lookup">
+                                                            <h2>Tìm mã ICD 10</h2>
+                                                            <div class="form-group col-md-4">
+                                                                <input required ng-trim="true" class="form-control rounded" ng-model="icd_code" placeholder="mã icd 10" />
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <button class="btn btn-default rounded" ng-click="toggleTabs('.tab-drug-general', '.tab-content')"> Back </button>
+                                                                <button class="btn btn-success rounded" ng-disabled="form_icd10_lookup.$invalid" ng-click="searchICD10(icd_code)"> <i class="glyphicon glyphicon-search"></i>Tìm</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                    
+                                                    <div class="row" ng-show="foundIcds.length">
+                                                        <div class="col-md-12">
+                                                            <h5>Kết quả</h5>
+                                                            <ul class="list-group">
+                                                                <li ng-repeat="icd in foundIcds" class="list-group-item" ng-click="saveSelectedIcd10(icd)"> 
+                                                                    <span class="text-muted">Mã: {{ icd.code }} </span><br/>
+                                                                    Mô tả: {{ icd.description }}
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="tab-content tab-drug-dosage no_display">
+                                                    <h2>Kê toa</h2>
+                                                    <div class="row" ng-if="selectedDrug">
+                                                        <div class="panel-group" id="accordion">
+                                                            <div class="col-md-6">
+                                                                <div class="panel-heading" data-target=".drug_info">
+                                                                    <strong class="panel-title" title="hidden closed">
+                                                                        Thông tin thuốc
+                                                                    </strong>
+                                                                </div>
+                                                                <div class="collapse drug_info in">
+                                                                    <div class="panel-body">
+                                                                        <br />
+                                                                        <p><span>Tên thuốc<span> : <span>{{ selectedDrug.drug.proprietary_name}}<span></p>
+                                                                        <span>Hoạt tính<span> : <span>{{ selectedDrug.drug.original_name}}<span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="panel-heading" data-target=".drug_quantity">
+                                                                    <strong class="panel-title" title="hidden closed">
+                                                                        Số lượng
+                                                                    </strong>
+                                                                </div>
+                                                                <div class="collapse drug_quantity in">
+                                                                    <div class="panel-body">
+                                                                        <br />
+                                                                        <p><span>Số lượng<span> : <span> <input type="number"  min="0" class="form-control rounded small" ng-model="selectedDrug.total_quantity" /><span></p>
+                                                                        <p><span>Đơn vị<span> : <span> {{ selectedDrug.unit }} <span></p>
+                                                                        <span>Cách dùng<span> : <span> {{ selectedDrug.usage }} <span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="panel-heading" data-target=".drug_dosage">
+                                                                    <strong class="panel-title" title="hidden closed">
+                                                                        Liều dùng
+                                                                    </strong>
+                                                                </div>
+                                                                <div class="collapse drug_dosage in">
+                                                                    <div class="panel-body">
+                                                                        <span><input type="radio" checked="checked" /> Theo toa sau</span>
+                                                                        <br /><br />
+                                                                        <p>
+                                                                            <span>Sáng</span> : <input type="number" min="0" class="form-control rounded small" ng-model="selectedDrug.how_use.morning.quantity" />
+                                                                            <span>Trưa</span> : <input type="number" min="0" class="form-control rounded small" ng-model="selectedDrug.how_use.afternoon.quantity" />
+                                                                            <span>Chiều</span> : <input type="number" min="0" class="form-control rounded small" ng-model="selectedDrug.how_use.evening.quantity" />
+                                                                            <span>Tối</span> : <input type="number" min="0" class="form-control rounded small" ng-model="selectedDrug.how_use.night.quantity" />
+                                                                        </p>
+                                                                        <p><span>Dặn dò thêm<span><br />
+                                                                            <textarea rows="4" class="form-control rounded" ng-model="selectedDrug.note"></textarea>
+                                                                        </p>
+                                                                        <p><span>Cách dùng khác<span><br />
+                                                                            <textarea rows="4" class="form-control rounded" ng-model="selectedDrug.other_use"></textarea>
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <div class="text-right">
+                                                                <button class="btn btn-default rounded" ng-click="toggleTabs('.tab-drug-lookup', '.tab-content')"> Back </button>
+                                                                <button class="btn btn-success rounded" ng-click="saveSelectedDrug()"> Xong </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

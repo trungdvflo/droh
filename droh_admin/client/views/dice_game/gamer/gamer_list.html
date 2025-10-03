@@ -1,0 +1,76 @@
+<div ng-controller="GamerController" ng-init="init()" class="row">
+    <div class="panel panel-default col-12">
+      <div class="panel-heading">
+        <h5>Bộ lọc</h5>
+      </div>
+      <div class="panel-body">
+        <div class="col-xs-12 col-md-3 m-t">
+          <div class="form-group">
+            <h5>Sắp xếp theo</h5>
+            <div class="radio paddingTop">
+              <select class="form-control" ng-model="sortBy" ng-options="item.key as item.value for item in sortByList"></select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-xs-12 col-md-3 m-t">
+          <div class="form-group">
+            <h5>Số điện thoại</h5>
+            <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại">
+          </div>
+        </div>
+        
+        <div class="col-xs-12 m-b">
+          <!-- <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('accounting-report') !== -1" ng-click="ConfirmAccounting()" ng-disabled="selectedAccountings && selectedAccountings.length !== 0 ? false : true">Hạch toán</button> -->
+          <button class="pull-right btn btn-primary" ng-click="Submit($event)">Áp dụng</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="col-xs-12">
+      <div class="row">
+        <div class="col-xs-12">
+          <h5>Chi tiết báo cáo</h5>
+          <div class="table-responsive">
+            <table class="table table-striped b-t b-light">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="text-center">Người chơi</th>
+                  <th class="text-center">Tổng số lượt chơi</th>
+                  <th class="text-center">Số lượt chơi hiện tại</th>
+                  <th class="text-center">Số lượt đã chơi</th>
+                  <th class="text-center">Số lần reset lượt chơi</th>
+                  <th class="text-center">Tổng quà</th>
+                  <th class="text-center">Banned</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="item in list">
+                  <td>{{ $index+1 }} </td>
+                  <td class="text-center" style="color: black; font-size: 14px" ng-if="item.user">
+                    <span>{{ item.user.last_name }} {{ item.user.first_name }}</span>
+                    </br>
+                    <span>{{ item.user.username }}</span>
+                  </td>
+                  <td class="text-center" style="color: red; font-size: 14px">{{ item.total_turn }}</td>
+                  <td class="text-center" style="color: red; font-size: 14px">{{ item.current_turn }}</td>
+                  <td class="text-center" style="color: red; font-size: 14px">{{ item.played_turn }}</td>
+                  <td class="text-center" style="color: red; font-size: 14px">{{ item.reset_turn }}</td>
+                  <td class="text-center" style="color: red; font-size: 14px">{{ item.giftSize }}</td>
+                  <td class="text-center" style="font-size: 16px"><span class="label label-danger">{{ item.banned | DICE_GAMER_BANNED }}</span></td>
+                  <td>
+                    <button class="btn btn-primary" ng-show="permission.indexOf('dice_game_gamer_detail') !== -1" ng-click="Detail(item._id)">Chi tiết</button>
+                    <button class="btn btn-primary" ng-show="!item.banned && permission.indexOf('dice_game_gamer_banned')  !== -1" ng-click="Banned(item._id, item.user.username,true)">Khoá tài khoản</button>
+                    <button class="btn btn-primary" ng-show="item.banned && permission.indexOf('dice_game_gamer_banned')  !== -1" ng-click="Banned(item._id, item.user.username,false)">Mở tài khoản</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-12" paging></div>
+    </div>
+  </div>
+  

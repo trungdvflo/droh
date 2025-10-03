@@ -1,0 +1,90 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Đăng kí dịch vụ</h4>
+    </div>
+    <div class="modal-body">
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>Số điện thoại</h5>
+            <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="selectedPhone" md-items="item in phones"
+                md-search-text="searchPhone" md-item-text="item.phone">
+                <span style="height: 32px;">{{ item.phone }}</span>
+            </md-autocomplete>
+        </div>
+        <div class="col-md-6 col-xs-12 form-group" ng-show="profiles.length > 0">
+            <h5>Profile</h5>
+            <select class="form-control"  ng-model="selectedProfile" ng-change="SelectProfile()"  ng-options="profile as profile.last_name + ' '+ profile.first_name for profile in profiles "></select>
+        </div>
+        <div class="col-md-6 col-xs-12" ng-show="profiles.length > 0">
+            <div class="form-group">
+                <h5>Tên</h5>
+                <input class="form-control" placeholder="Tên" ng-model="profileFullName">
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12" ng-show="profiles.length == 0">
+            <div class="form-group">
+                <h5>Mối quan hệ</h5>
+                <select class="form-control">
+                    <option>Tôi</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <h5>Giới tính</h5>
+            <select class="form-control" ng-model="profileSex" ng-options="sex.value as sex.text for sex in sexs"></select>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <h5>Ngày sinh</h5>
+            <input class="form-control" placeholder="Tên">
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <h5>Tỉnh/Thành phố</h5>
+            <select class="form-control">
+                <option>Hồ Chí Minh</option>
+                <option>Hà nội</option>
+            </select>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <h5>Quận</h5>
+            <select class="form-control">
+                <option>Quận 1</option>
+                <option>Quận 2</option>
+            </select>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <h5>Phường</h5>
+            <select class="form-control">
+                <option>Phường 3</option>
+                <option>Phường Bến Thành</option>
+            </select>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <h5>Phường</h5>
+            <input class="form-control" placeholder="Địa chỉ">
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>Chọn dịch vụ</h5>
+            <md-autocomplete md-no-cache="true" required ng-readonly="!edit" flex="" class="form-control no_padding" md-selected-item="selectedPromotion"
+                md-items="item in searchPromotion(searchTextPromo)" md-search-text="searchTextPromo" md-item-text="item.title">
+                <span style="height: 32px;">{{ item.title }}</span>
+            </md-autocomplete>
+        </div>
+        <div class="col-md-6 col-xs-12 form-group">
+            <h5>Nhập mã khuyến mãi</h5>
+            <input class="form-control" type="text" placeholder="Nhập mã khuyến mãi">
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" ng-disabled="!selectedServices || selectedServices.length == 0" ng-click="SaveService()">
+            <i class="fa fa-lg fa-fw x fa fa-floppy-o"></i>Đăng kí</button>
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+
+
+    <style>
+    </style>
+</div>

@@ -1,0 +1,107 @@
+<div class="tab-content tab-content-1" ng-init="initSocial()">
+    <div class="tab-pane active" id="tab_1">
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- <form name="searchForm">
+                    <a href="" class="btn btn-rounded btn-success m-r-sm" ng-href="#!/health-service-add">
+                        <i class="fa fa-plus"></i> Thêm dịch vụ</a>
+                    <div class="search-bar hien m-r-sm">
+                        <div class="input-group">
+                            <input type="text" name="search_name" ng-model="search_value" required ng-change="ChangeSearch()" maxlength="60" placeholder="Mã DV, Tên DV"
+                                class="form-control rounded-left">
+                            <span class="input-group-btn">
+                                <button class="btn btn-default btn-sm rounded-right btn-success" type="submit" ng-click="Search()">Tìm kiếm</button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="date-filter m-r-sm">
+                        <input type="text" id="date_start" use-current="true" date-to="date_end" ng-model="date_start" datepickerstartend name="from_date"
+                            value="" class="form-control rounded w-xs inline" placeholder="Từ ngày" />
+                        <input type="text" id="date_end" use-current="true" date-from="date_start" datepickerstartend ng-model="date_end" name="to_date"
+                            value="" class="form-control rounded w-xs inline" placeholder="Đến ngày" />
+                        <button type="button" class="btn btn-success btn-filter btn-rounded inline" ng-click="Search()" style="margin-top:0">Submit</button>
+                    </div>
+                    <a class="btn btn-default btn-rounded inline pull-right" style="margin-top:0" title="Xuất ra Excel file">
+                        <i class="icon icon-action-redo"></i>
+                    </a>
+                    <a class="btn btn-default btn-rounded inline pull-right m-r-xs" style="margin-top:0" title="In">
+                        <i class="icon icon-printer"></i>
+                    </a>
+                    <div class="form-group pull-right m-r-xs">
+                        <div class="">
+                            <select data-rel="select2" class="w-sm form-control rounded" ng-change="StatusChange()" ng-model="statusSelected" ng-options="status.value as status.key for status in listStatus"
+                                name="" id="">
+                                <option value="">Trạng thái</option>
+                            </select>
+                        </div>
+                    </div>
+                </form> -->
+            </div>
+            <div class="clearfix"></div>
+            <br>
+            <div class="col-lg-12">
+                <div class="table-responsive">
+                    <table class="table table-striped b-t b-light">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Số điện thoại</th>
+                                <th>Tên người đăng</th>
+                                <th>Nội dung</th>
+                                <th>Thời gian đăng</th>
+                                <!-- <th>Số lần gửi thông báo</th>
+                                <th>Đối tượng đã gửi</th> -->
+                                <th>Gửi thông báo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in listPosts">
+                                <td>{{$index + 1}}</td>
+                                <td>{{item.creator.username}}</td>
+                                <td>{{showName(item)}}</td>
+                                <td>
+                                    <div class="truncate">
+                                        {{item.content}}
+                                    </div>
+                                </td>
+                                <td>{{item.created_time | date : 'dd-MM-yyyy HH:mm'}}</td>
+                                <!-- <td></td>
+                                <td></td> -->
+                                <td>
+                                    <button class="btn btn-sm btn-success btn-icon btn-default" ng-click="sendNotiSocial(item)">
+                                        <i class="glyphicon glyphicon-plus"></i>
+                                    </button>
+                                </td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-12" page ng-show="pages.length > 1">
+
+                </div>
+                <footer class="panel-footer no-border">
+                    <div class="row">
+
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .truncate {
+        width: 250px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-rel="select2"]').select2();
+    })
+</script>

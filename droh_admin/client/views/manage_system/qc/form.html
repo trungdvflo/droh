@@ -1,0 +1,636 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header
+    id="header"
+    class="app-header navbar"
+    role="menu"
+    ng-include="'header'"
+  ></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside
+    id="aside"
+    ng-include="'leftMenu'"
+    class="app-aside hidden-xs bg-dark"
+  ></aside>
+  <!-- / aside -->
+
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="
+                                app.settings.asideFolded = false;
+                                app.settings.asideDock = false;
+                             "
+      >
+        <!-- main -->
+
+        <div class="row" ng-controller="AdvertisementFormCtrl">
+          <div class="col-lg-12 page-content" ng-init="init()">
+            <div class="col-md-12">
+              <div class="panel wrapper">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="tab-setting">
+                      <div class="tab-container">
+                        <ul class="nav nav-tabs" role="tablist">
+                          <li class="pull-left">
+                            <h1 class="text-success">{{ path }}</h1>
+                          </li>
+                        </ul>
+                        <div class="tab-content form-horizontal">
+                          <div class="col-sm-12 col-md-12">
+                            <!-- left -->
+                            <div class="col-sm-6 col-md-6">
+                              <div class="form-group">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Tiêu đề</label
+                                >
+                                <div class="col-sm-8 col-md-8">
+                                  <input
+                                    type="text"
+                                    class="form-control text-left"
+                                    ng-model="ad.title"
+                                  />
+                                </div>
+                              </div>
+
+                              <!-- <div class="form-group">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Nội dung
+                                </label>
+                                <div class="col-sm-8 col-md-8">
+                                  <textarea
+                                    type="text"
+                                    class="form-control text-left"
+                                    ng-model=""
+                                    rows="5"
+                                  >
+                                  </textarea>
+                                </div>
+                              </div> -->
+
+                              <div class="form-group">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Loại
+                                </label>
+                                <div class="col-sm-8 col-md-8">
+                                  <select
+                                    class="form-control"
+                                    ng-model="ad.extraData.type"
+                                    ng-options="item.value as item.name for item in allTypes"
+                                    ng-change="typeChanged(ad.extraData.type)"
+                                  >
+                                  </select>
+                                </div>
+                              </div>
+
+                              <div class="form-group">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Độ ưu tiên
+                                </label>
+                                <div class="col-sm-8 col-md-8">
+                                  <input
+                                    type="number"
+                                    min="0"
+                                    max="10"
+                                    class="form-control text-left"
+                                    ng-model="ad.priority"
+                                  />
+                                </div>
+                              </div>
+
+                              <div class="form-group" ng-show="showHosList">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Bệnh viện
+                                </label>
+                                <div class="col-sm-8 col-md-8">
+                                  <select class="form-control" ng-change="hospitalChanged(ad.extraData.detail.id)" ng-model="ad.extraData.detail.id" ng-options="item.key as item.name for item in hospitalList">
+                                  </select>
+                                </div>
+                              </div>
+
+                              <div class="form-group" ng-show="showServiceList">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Loại dịch vụ
+                                </label>
+                                <div class="col-sm-8 col-md-8">
+                                  <select class="form-control" ng-change="serviceTypeChanged(ad.extraData.detail.id)" ng-model="ad.extraData.detail.id"
+                                    ng-options="item._id as item.name for item in serviceList">
+                                  </select>
+                                </div>
+                              </div>
+
+                              <div class="form-group" ng-show="ad.extraData.type === 'dich_vu' && ad.extraData.detail.id && ad.extraData.detail.id !== 'all'">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Tên dịch vụ
+                                </label>
+                                <div class="col-sm-8 col-md-8">
+                                  <select class="form-control" ng-model="ad.extraData.detail.detailId"
+                                    ng-options="item._id as 'Tên: ' + item.title + ' - Giá: ' + item.price + ' VNĐ' for item in serviceDetailList">
+                                    <option value="" ng-selected="!ad.extraData.detail.detailId" >Tất cả</option>
+                                  </select>
+                                </div>
+                              </div>
+
+                              <!-- choose phone targets -->
+
+                              <div
+                                class="form-group"
+                                ng-show="promotion.targetType == 'special'"
+                              >
+                                <label class="control-label col-sm-3 col-md-3"
+                                  >SĐT</label
+                                >
+                                <div class="col-sm-5">
+                                  <input
+                                    type="text"
+                                    name="phone"
+                                    ng-keyup="keyUp($event)"
+                                    ng-model="phone"
+                                    required
+                                    class="form-control"
+                                    placeholder="nhập số điên thoại"
+                                  />
+                                </div>
+
+                                <div class=" col-sm-1 col-md-1">
+                                  <button
+                                    type="button"
+                                    ng-click="addTarget()"
+                                    class="btn btn-sm btn-primary btn-icon btn-default"
+                                  >
+                                    <i class="glyphicon glyphicon-plus"></i>
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div
+                                class="form-group"
+                                ng-if="promotion.targetType == 'special'"
+                              >
+                                <label class="control-label col-sm-3 col-md-3"
+                                  >Nhóm</label
+                                >
+                                <div class="col-sm-5">
+                                  <select
+                                    ui-select2
+                                    class="form-control"
+                                    data-placeholder="Nhóm người dùng"
+                                    ng-model="group"
+                                    ng-change="changeGroup(group)"
+                                    ng-options="group._id as group.name for group in groups"
+                                  >
+                                    <option value=""></option>
+                                  </select>
+                                </div>
+
+                                <div class=" col-sm-1 col-md-1">
+                                  <button
+                                    type="button"
+                                    ng-click="addUserGroup()"
+                                    class="btn btn-sm btn-primary btn-icon btn-default"
+                                  >
+                                    <i class="glyphicon glyphicon-plus"></i>
+                                  </button>
+                                </div>
+                              </div>
+
+                              <!-- end choose phone targerts -->
+                            </div>
+
+                            <!-- right -->
+                            <div class="col-sm-6 col-md-6">
+                              <div class="form-group">
+                                <label class="control-label col-sm-3 col-md-3"
+                                  >Bắt đầu</label
+                                >
+                                <div class="col-sm-3 col-md-3">
+                                  <input
+                                    type="text"
+                                    id="startDate"
+                                    name="date"
+                                    class="form-control text-left"
+                                    datepickerstartend
+                                    ng-model="ad.startDate"
+                                    format="DD/MM/YYYY"
+                                    is-open="opened"
+                                    close-text="Close"
+                                    ng-change="changeStartDate(ad.startDate)"
+                                  />
+                                </div>
+
+                                <label class="control-label col-sm-2"
+                                  >Kết thúc</label
+                                >
+                                <div class="col-sm-3 col-md-3">
+                                  <input
+                                    type="text"
+                                    id="endDate"
+                                    name="date"
+                                    class="form-control text-left"
+                                    datepickerstartend
+                                    ng-model="ad.endDate"
+                                    format="DD/MM/YYYY"
+                                    is-open="opened"
+                                    close-text="Close"
+                                    ng-change="changeEndDate(ad.endDate)"
+                                  />
+                                </div>
+                              </div>
+                              <div class="form-group">
+                                <label class="control-label col-sm-3 col-md-3">
+                                  Chế độ
+                                </label>
+                                <div class="col-sm-8 col-md-8">
+                                  <select
+                                    class="form-control"
+                                    ng-model="ad.mode"
+                                    ng-options="item.value as item.name for item in allModes"
+                                  >
+                                  </select>
+                                </div>
+                              </div>
+
+                              <div class="form-group">
+                                <div class="col-sm-offset-3 col-sm-5 col-md-5">
+                                  <label>
+                                    <input
+                                      type="checkbox"
+                                      ng-model="ad.active"
+                                    />
+
+                                    <span>Hoạt Động</span>
+                                  </label>
+                                </div>
+                              </div>
+
+                              <!-- end select service -->
+
+                              <div class="form-group">
+                                <label class="control-label col-sm-3 col-md-3"
+                                  >Banner</label
+                                >
+                                <div class="col-sm-5 col-md-5">
+                                  <button
+                                    type="button"
+                                    class="btn btn-primary  m-r-sm"
+                                    ng-click="AddImageBanner($event)"
+                                  >
+                                    Thêm hình ảnh banner
+                                  </button>
+                                </div>
+                                <input
+                                  type="file"
+                                  accept=".jpg, .jpeg, .png"
+                                  style="display: none"
+                                  id="imgBannerPromotion"
+                                />
+                                <div class="form-group">
+                                  <ng-image-gallery
+                                    images="banner_img"
+                                    methods="methodBanner"
+                                    conf="conf"
+                                    on-open="opened()"
+                                    on-delete="delete(img, cb)"
+                                    on-close="closed()"
+                                  ></ng-image-gallery>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- table list targets -->
+
+                          <!-- end table -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group">
+                    <div
+                      class="col-sm-12 col-md-12"
+                      ng-show="promotion.targetType == 'special'"
+                    >
+                      <div class="form-group">
+                        <br />
+                        <label class="control-label col-sm-offset-4">
+                          <strong
+                            style="text-decoration: underline;color:red; font-size: 16px"
+                            >Danh sách đối tượng nhận khuyến mãi</strong
+                          >
+                        </label>
+                      </div>
+
+                      <div class="form-group table-reponsive ">
+                        <div class="col-sm-4">
+                          <table
+                            class="table table-striped b-t b-light"
+                            width="100%"
+                          >
+                            <thead>
+                              <tr>
+                                <th width="40%">Nhóm người dùng</th>
+                                <th width="20%">Xoá</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr ng-repeat="item in groups">
+                                <td
+                                  ng-show="promotion.userGroups.indexOf(item._id)>-1"
+                                  width="40%"
+                                >
+                                  {{ item.name }}
+                                </td>
+                                <td
+                                  ng-show="promotion.userGroups.indexOf(item._id)>-1"
+                                  width="20%"
+                                >
+                                  <button
+                                    type="button"
+                                    class="btn btn-sm btn-danger"
+                                    ng-click="removeGroup(item._id)"
+                                  >
+                                    <i class="fa fa-trash"></i>
+                                  </button>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <div
+                          style="border-left: 2px solid"
+                          class="col-sm-offset-1 col-md-6"
+                        >
+                          <table
+                            class="table table-striped b-t b-light"
+                            width="100%"
+                          >
+                            <thead>
+                              <tr>
+                                <th width="5%">No.</th>
+                                <th width="50%">Phone</th>
+                                <th ng-show="promotion._id" width="25%">
+                                  Áp dụng
+                                </th>
+                                <th width="20%">Xoá</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr ng-repeat="item in promotion.targets">
+                                <td width="5%">{{ $index + 1 }}</td>
+                                <td width="50%">{{ item }}</td>
+                                <td ng-show="promotion._id" width="25%">
+                                  <button
+                                    type="button"
+                                    ng-disabled="expire"
+                                    class="btn btn-sm btn-success"
+                                    ng-click="applyCodeForPhoneNumber(item)"
+                                  >
+                                    Apply Trực Tiếp
+                                  </button>
+                                </td>
+                                <td width="20%">
+                                  <button
+                                    type="button"
+                                    class="btn btn-sm btn-danger"
+                                    ng-click="promotion.targets.splice($index,1)"
+                                  >
+                                    <i class="fa fa-trash"></i>
+                                  </button>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <div class="col-sm-1 col-md-1">
+                          <div id="total">
+                            <div
+                              ng-if="promotion.targets.length"
+                              id="header-content"
+                            >
+                              <strong>
+                                Total: {{ promotion.targets.length }}
+                              </strong>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group">
+                    <div
+                      class="col-sm-12 col-md-12"
+                      ng-show="promotion.promotionCodes"
+                    >
+                      <div class="form-group table-reponsive ">
+                        <label class="control-label col-sm-offset-3">
+                          <strong style="text-decoration: underline;color:red"
+                            >Mã khuyến mãi
+                          </strong>
+                        </label>
+
+                        <label class="control-label col-sm-offset-2">
+                          <strong
+                            style="text-align: right;color:red"
+                            ng-show="promotion.count"
+                          >
+                            Số lượng được sử dụng :
+                            {{ promotion.count }}</strong
+                          >
+                        </label>
+                        <br />
+                        <div class="col-sm-offset-3 col-sm-8 col-md-6">
+                          <table
+                            class="table table-striped b-t b-light"
+                            width="100%"
+                          >
+                            <thead>
+                              <tr>
+                                <th width="20%">No.</th>
+                                <th width="45%">Mã</th>
+                                <th width="20%">Trạng thái</th>
+                                <th width="10%"></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr
+                                ng-repeat="item in promotion.promotionCodes | limitTo:limitLoad"
+                              >
+                                <td width="5%">{{ $index + 1 }}</td>
+                                <td width="50%">{{ item.code }}</td>
+                                <td
+                                  width="25%"
+                                  ng-show="promotion.options == 'one for all'"
+                                >
+                                  Đã sử dụng : {{ promotion.used }}
+                                </td>
+                                <td
+                                  width="25%"
+                                  ng-show="promotion.options == 'only one'"
+                                >
+                                  {{
+                                    item.isUsed ? "Đã sử dụng" : "Chưa sử dụng"
+                                  }}
+                                </td>
+                                <td width="10%">
+                                  <button
+                                    type="button"
+                                    class="btn btn-sm btn-danger"
+                                    ng-click="promotion.promotionCodes.splice($index,1)"
+                                  >
+                                    <i class="fa fa-trash-o"></i>
+                                  </button>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <div class="col-sm-1 col-md-1">
+                          <div id="total">
+                            <div
+                              ng-if="promotion.promotionCodes.length"
+                              id="header-content"
+                            >
+                              <strong>
+                                Total: {{ promotion.promotionCodes.length }}
+                              </strong>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="form-group col-sm-offset-8"
+                    ng-show="promotion.promotionCodes.length > limitLoad"
+                  >
+                    <a ng-click="loadMore()" style="color: blue">Xem Thêm</a>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group text-center">
+                    <span> Nội Dung Quảng Cáo </span>
+                  </div>
+                  <div class="form-group">
+                    <webeditor myeditorname="editorcontent" myeditorcontent="{{ad.content}}" />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group text-center">
+                    <button
+                      class="btn btn-success"
+                      ng-disabled="!ad.extraData.type || ((ad.extraData.type === 'dat_kham_benh_vien' || ad.extraData.type === 'dich_vu') && !ad.extraData.detail.id)"
+                      type="button"
+                      ng-click="save()"
+                    >
+                      <i class="fa fa-chek"></i> Hoàn Tất
+                    </button>
+
+                    <button
+                      class="btn btn-danger"
+                      type="button"
+                      ng-click="cancel()"
+                    >
+                      <i class="fa fa-chek"></i> Huỷ
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Page View -->
+          </div>
+        </div>
+
+        <!-- / main -->
+      </div>
+    </div>
+  </div>
+  <!-- / content -->
+  <webeditorplugin />
+  <!-- footer -->
+  <footer
+    id="footer"
+    class="app-footer"
+    role="footer"
+    ng-include="'footer'"
+  ></footer>
+  <!-- / footer -->
+</div>
+
+<script type="text/javascript">
+  $(function() {
+    $('[data-rel="select2"]').select2();
+
+    /* ------ Datetime ------*/
+    $("#startDate").datetimepicker({
+      format: "DD/MM/YYYY",
+      ignoreReadonly: true
+    });
+    $("#endDate").datetimepicker({
+      format: "DD/MM/YYYY",
+      ignoreReadonly: true,
+      useCurrent: false //Important! See issue #1085
+    });
+
+    $("#startDate").on("dp.change", function(e) {
+      $("#endDate")
+        .data("DateTimePicker")
+        .minDate(e.date);
+    });
+    $("#endDate").on("dp.change", function(e) {
+      $("#startDate")
+        .data("DateTimePicker")
+        .maxDate(e.date);
+    });
+  });
+</script>
+<style>
+  table {
+    width: 500px;
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: block;
+    width: 500px;
+    overflow: auto;
+  }
+
+  tbody {
+    display: block;
+    width: 500px;
+    height: 200px;
+    overflow: auto;
+  }
+
+  th,
+  td {
+    padding: 0.5em 1em;
+    text-align: left;
+    vertical-align: top;
+    border-left: 1px solid #fff;
+  }
+
+  #total {
+    position: relative;
+    min-height: 240px;
+  }
+
+  #header-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+</style>

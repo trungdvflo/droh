@@ -1,0 +1,915 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="EditDoctorController">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded=false; app.settings.asideDock=false">
+                <!-- main -->
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin bác sĩ</h1>
+                                                    </li>
+                                                    <li>
+                                                        <span href="#tab_3" class="tab-icon ti-redemption" data-toggle="tab">
+                                                            Khám tại nhà
+                                                        </span>
+                                                    </li>
+                                                    <li>
+                                                        <span href="#tab_2" class="tab-icon ti-info" data-toggle="tab">
+                                                            Lịch sử giao dịch
+                                                        </span>
+                                                    </li>
+                                                    <li class="active">
+                                                        <span href="#tab_1" class="tab-icon ti-account" data-toggle="tab">
+                                                            Thông tin
+                                                        </span>
+                                                    </li>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-4 col-md-offset-4 text-center">
+                                                                <div class="form-group" id="crop-avatar">
+                                                                    <div class="avatar-view" title="" data-original-title="Đổi avatar" data-toggle="modal" data-target="#avatar-modal">
+                                                                        <a  ng-show="!doctor.avatar || !doctor.avatar.url" class="active" ui-toggle-class="">
+                                                                            <img ng-show="imgAvatar == ''" class="avatar-150" src="../../assets/img/userdefault.png" >
+                                                                            <img ng-show="imgAvatar != ''" class="avatar-150" ng-src="{{imgAvatar}}" >
+                                                                        </a>
+
+                                                                        <a  ng-show="doctor.avatar && doctor.avatar.url" class="active" ui-toggle-class="">
+                                                                            <img ng-show="doctor.avatar.url && imgAvatar == ''" class="avatar-150" ng-src="{{doctor.avatar.url}}" >
+                                                                            <img ng-show="imgAvatar != ''" class="avatar-150" ng-src="{{imgAvatar}}" >
+                                                                        </a>
+                                                                        <br>
+
+                                                                        <!-- onchange="angular.element(this).scope().ImgChange(this)" -->
+                                                                    </div>
+                                                                    <!-- Cropping modal -->
+                                                                    <div class="modal fade" id="avatar-modal" aria-hidden="true" aria-labelledby="avatar-modal-label" role="dialog" tabindex="-1">
+                                                                        <div class="modal-dialog modal-lg">
+                                                                            <div class="modal-content">
+                                                                                <form class="avatar-form" action="http://drfitness.onehealth.vn/ManageUser/crop" enctype="multipart/form-data" method="post">
+                                                                                    <div class="modal-header">
+                                                                                        <button type="button" class="close" data-dismiss="modal">×</button>
+                                                                                        <h4 class="modal-title" id="avatar-modal-label">Đổi Avatar</h4>
+                                                                                    </div>
+                                                                                    <div class="modal-body">
+                                                                                        <div class="avatar-body">
+
+                                                                                            <!-- Upload image and data -->
+                                                                                            <div class="avatar-upload">
+                                                                                                <input type="hidden" class="avatar-src" name="avatar_src">
+                                                                                                <input type="hidden" class="avatar-data" name="avatar_data">
+                                                                                                <label for="fileInput">Chọn đường dẫn file hình</label>
+                                                                                                <input class="avatar-input" type="file" id="fileInput" />
+                                                                                            </div>
+
+
+                                                                                            <!-- Crop and preview -->
+                                                                                            <div class="row">
+                                                                                                <div class="col-md-9">
+                                                                                                    <div class="cropArea">
+                                                                                                        <img-crop image="myImage" result-image-size="500" result-image="myCroppedImage"></img-crop>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="col-md-3">
+                                                                                                    <div class="avatar-preview preview-lg">
+                                                                                                        <img ng-src="{{myCroppedImage}}" />
+                                                                                                    </div>
+                                                                                                    <div class="avatar-preview preview-md">
+                                                                                                        <img ng-src="{{myCroppedImage}}" />
+                                                                                                    </div>
+                                                                                                    <div class="avatar-preview preview-sm">
+                                                                                                        <img ng-src="{{myCroppedImage}}" />
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+
+                                                                                            <div class="row avatar-btns">
+                                                                                                <div class="col-md-9"></div>
+                                                                                                <div class="col-md-3">
+                                                                                                    <button type="button" data-dismiss="modal" class="btn btn-primary btn-block avatar-save" ng-click="ChangeAvatar()">Hoàn thành</button>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <!-- <div class="modal-footer">
+                                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                                  </div> -->
+                                                                                </form>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div><!-- /.modal -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-8 col-md-offset-2 text-left">
+                                                                <form action="" name="userForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Thông tin tài khoản</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Số điện thoại<span class="text-danger">*</span></label>
+                                                                                <input type="number" name="username" ng-model="doctor.username" readonly value="" required ng-maxlength="15" class="form-control rounded text-left" placeholder="Nhập số điện thoại của bạn" />
+                                                                                <span class="error-field" ng-show="userForm.username.$dirty && userForm.username.$invalid">
+                                                                                    <span ng-show="userForm.username.$error.required">Số điện thoại không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>&nbsp;</label>
+                                                                                <br>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-right mr-t-5">Không hoạt động</div>
+                                                                                <div class="col-xs-2 col-sm-4 col-lg-2 no-pd">
+                                                                                    <label class="i-switch m-t-xs text-left">
+                                                                                        <input type="checkbox" name="status" ng-model="doctor.status" ng-change="ChangeStatus()" ng-checked="doctor.status == 2" ng-true-value="2" ng-false-value="3">
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-left mr-t-5">Đang hoạt động</div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Họ<span class="text-danger">*</span></label>
+                                                                                <input type="text" name="firstName" required ng-model="doctor.first_name" value="" maxlength="50" class="form-control rounded text-left" placeholder="Nhập họ của bạn" >
+                                                                                <span class="error-field" ng-show="userForm.firstName.$dirty && userForm.firstName.$invalid">
+                                                                                    <span ng-show="userForm.firstName.$error.required">Đây là trường không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Tên<span class="text-danger">*</span></label>
+                                                                                <input type="text" name="lastName" value="" required ng-model="doctor.last_name" maxlength="50" class="form-control rounded text-left" placeholder="Nhập tên của bạn" >
+                                                                                <span class="error-field" ng-show="userForm.lastName.$dirty && userForm.lastName.$invalid">
+                                                                                    <span ng-show="userForm.lastName.$error.required">Tên của bạn không đươc bỏ trống</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Mật khẩu<span class="text-danger">*</span></label>
+                                                                                <!-- mat khau phải chứa 1 sô , 1 chử thường 1 chữ hoa và it nhất 8 kí tự -->
+                                                                                <input type="password" ng-pattern="/^[0-9a-zA-Z]{6,}$/" id="inputPassword" ng-change="ModifiyPassword()" required name="password" ng-model="doctor.password" value=""  maxlength="100" class="form-control rounded text-left" placeholder="Nhập mật khẩu">
+                                                                                <span class="error-field" ng-show="userForm.password.$dirty && userForm.password.$invalid">
+                                                                                    <span ng-show="userForm.password.$error.required">Mật khẩu không được bỏ trống</span>
+                                                                                    <span ng-show="userForm.password.$error.pattern">Mật khẩu không đúng</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Email</label>
+                                                                                <input type="text" name="email"  ng-model="doctor.email" value="" maxlength="50" class="form-control rounded text-left" placeholder="email@abc.com">
+                                                                            </div>
+                                                                        </div>
+                                                                        <br>
+                                                                        <div class="col-md-12">
+                                                                            <h2>Profile</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Chức danh <span class="text-danger">*</span></label>
+                                                                                <input type="text" name="doctor_title"  required ng-model="doctor.doctor_profile.doctor_title" value="" maxlength="50" class="form-control rounded text-left" placeholder="chức danh">
+                                                                                <span class="error-field" ng-show="userForm.doctor_title.$dirty && userForm.doctor_title.$invalid">
+                                                                                    <span ng-show="userForm.doctor_title.$error">Chức danh không đươc bỏ trống</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Mã số hành nghề <span class="text-danger">*</span></label>
+                                                                                <input type="text" name="practice_certificate"  required ng-model="doctor.doctor_profile.practice_certificate" value="" maxlength="50" class="form-control rounded text-left" placeholder="Mã số hành nghề">
+                                                                                <span class="error-field" ng-show="userForm.practice_certificate.$dirty && userForm.practice_certificate.$invalid">
+                                                                                    <span ng-show="userForm.practice_certificate.$error">Mã số hành nghề không đươc bỏ trống</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Năm tốt nghiệp<span class="text-danger">*</span></label>
+                                                                                <select ui-select2 ng-model="doctor.doctor_profile.graduation_year" ng-options="year for year in years track by year" class="form-control rounded"  data-placeholder="Select Role">
+                                                                                    <option value="">Chọn năm tốt nghiệp</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                                <label>Chứng chỉ hành nghề </label>
+                                                                                <div class="form-group">
+                                                                                    <button type="button" class="btn btn-success rounded"  ng-click="AddPraticeCertificate($event)" >Thêm hình ảnh</button>
+                                                                                    <input type="file" style="display: none" id="imgPraticeCertificate">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <ng-image-gallery images="images_pratice_certificate" methods="methods1" conf="conf" on-open="opened();" on-delete="delete(img,cb);" on-close="closed();"></ng-image-gallery>
+                                                                                </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label>Chuyên khoa <span class="text-danger">*</span></label>
+                                                                                <div class="clearfix"></div>
+                                                                                <div class="col-xs-6 col-sm-4"  ng-repeat="speciality in specialities">
+                                                                                    <div class="checkbox">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="checkbox" value="speciality._id" ng-checked="selection_specialities.indexOf(speciality._id) > -1" ng-click="SpecialityCheckClick(speciality)">
+                                                                                            <i></i>
+                                                                                            {{speciality.name}}
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12">
+                                                                            <label>Chứng nhận </label>
+                                                                            <div class="form-group">
+                                                                                <button type="button" class="btn btn-success rounded"  ng-click="AddImage($event)" >Thêm hình ảnh chứng nhận</button>
+                                                                                <input type="file" style="display: none" id="imgDiploma">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <ng-image-gallery images="images_diploma" methods="methods" conf="conf" on-open="opened();" on-delete="delete(img,cb);" on-close="closed();"></ng-image-gallery>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <br>
+                                                                        <div class="col-md-12">
+                                                                            <h2>Other</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Ngày sinh <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><i class="icon icon-calendar"></i></span>
+                                                                                    <input  ng-model="doctor.birthday" ng-readonly="true" date-readonly-check  id="datebirthday" name="datebirthday" class="form-control rounded-right"  type="text" placeholder="mm/dd/yyyy">
+                                                                                </div>
+                                                                                <span class="error-field" ng-show="userForm.datebirthday.$touched && userForm.datebirthday.$invalid">
+                                                                                    <span ng-show="userForm.datebirthday.$error">Ngày sinh không được bỏ trống</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group gender">
+                                                                                <label>Giới tính</label>
+                                                                                <div class="clearfix"></div>
+                                                                                <div class="row">
+                                                                                    <div class="radio col-xs-6">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="radio" name="sex"  ng-model="doctor.sex" value="1" ng-checked="doctor.sex == 1" >
+                                                                                            <i></i>
+                                                                                            Nam
+                                                                                        </label>
+                                                                                    </div>
+                                                                                    <div class="radio col-xs-6">
+                                                                                        <label class="i-checks">
+                                                                                            <input type="radio" name="sex" ng-model="doctor.sex"  ng-checked="doctor.sex == 2" value="2" >
+                                                                                            <i></i>
+                                                                                            Nữ
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label>Tỉnh thành:</label>
+                                                                            <select style="width:100%" required name="doctor.province" class="form-control rounded full-width doctor_province" district=".doctor_district">
+                                                                                <option value=''>Chọn</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label>Quận/Huyện:</label>
+                                                                            <select style="width:100%" required  name="doctor.district" class="form-control rounded full-width doctor_district" ward=".doctor_ward">
+                                                                                <option value="">Chọn</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label>Phường/Xã:</label>
+                                                                            <select style="width:100%" required  name="doctor.ward" class="form-control rounded full-width doctor_ward">
+                                                                                <option value="">Chọn</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                          <div class="form-group">
+                                                                            <label>Địa chỉ</label>
+                                                                            <input type="text" name="address" maxlength="120" ng-model="doctor.address" value="" class="form-control rounded text-left" placeholder="Nhập địa chỉ của bạn">
+                                                                          </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>&nbsp;</label>
+                                                                                <br>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-right mr-t-5">Không ưu tiên</div>
+                                                                                <div class="col-xs-2 col-sm-4 col-lg-2 no-pd">
+                                                                                    <label class="i-switch m-t-xs text-left">
+                                                                                        <input type="checkbox" name="priority" id="chkDoctorPriority" ng-model="doctor.priority" ng-checked="doctor.priority > 1" ng-true-value="2" ng-false-value="1">
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-left mr-t-5">Ưu tiên</div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6" ng-show="root">
+                                                                            <div class="form-group">
+                                                                                <select class="form-control" ng-model="selectedType">
+                                                                                    <option value="3">Bệnh nhân</option>
+                                                                                    <option value="2">Bác sĩ</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <br><br>
+                                                                        <hr class="b-success">
+                                                                        <span class="text-danger">*</span> <span class="text-sm text-italic">Trường bắt buộc nhập</span>
+                                                                        <div class="pull-right">
+                                                                            <input type="hidden" value="1" name="user_id">
+                                                                            <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                            <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                            <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form"  ng-click="EditDcotor($event,doctor)" value="submit_form">Save</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab_2">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <h2 class="text-center">Credit: &nbsp;
+                                                                    &nbsp;<span class="text-danger text-2x" ng-show="accountBalance" >{{ accountBalance }}</span>
+                                                                    &nbsp;<span class="text-danger text-2x" ng-hide="accountBalance" >0</span>
+                                                                </h2>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-left">
+                                                                <br>
+                                                                <div class="text-center">
+                                                                    <input id="doctor_edit_date_start" name="start_date" class="form-control rounded w-xs inline" placeholder="Từ ngày" value="" type="text">
+                                                                    <input id="doctor_edit_date_end" name="end_date" class="form-control rounded w-xs inline" placeholder="Đến ngày" value="" type="text">
+                                                                    <button type="button" id="get_pt_practice_btn" class="btn btn-success btn-filter btn-rounded inline" ng-click="SubmitDate()" style="margin-top:0">Submit</button>
+                                                                </div>
+                                                                <div class="clearfix"></div>
+                                                                <br>
+                                                                <div id="history_list">
+                                                                    <div class="col-lg-12">
+                                                                        <div class="table-responsive">
+                                                                            <table class="table table-striped b-t b-light">
+                                                                                <thead>
+                                                                                <tr>
+                                                                                    <th>Nội dung</th>
+                                                                                    <th>Trạng thái</th>
+                                                                                    <th>Ngày</th>
+                                                                                    <th>Credit</th>
+                                                                                </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                <tr ng-repeat="payment in payments">
+                                                                                    <td>
+                                                                                        <span ng-show="payment.cash_in" >
+                                                                                            <span ng-show="payment.cash_in.type == 1">Nạp từ napas</span>
+                                                                                            <span ng-show="payment.cash_in.type == 2">Cuộc gọi video</span>
+                                                                                            <span ng-show="payment.cash_in.type == 3">Chat</span>
+                                                                                            <span ng-show="payment.cash_in.type == 4">Kê toa</span>
+                                                                                            <span ng-show="payment.cash_in.type == 5">Thẻ cào</span>
+                                                                                            <span ng-show="payment.cash_in.type == 6">Mã khuyến mãi</span>
+                                                                                        </span>
+                                                                                        <span ng-show="payment.cash_out" >
+                                                                                            <span ng-show="payment.cash_out.type == 1">Cuộc gọi video</span>
+                                                                                            <span ng-show="payment.cash_out.type == 2">Chat</span>
+                                                                                            <span ng-show="payment.cash_out.type == 3">Toa thuốc</span>
+                                                                                            <span ng-show="payment.cash_out.type == 4">Thanh toán toa thuốc, giao hàng</span>
+                                                                                            <span ng-show="payment.cash_out.type == 5">Cận lâm sàn</span>
+                                                                                        </span>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <span class="badge bg-success" ng-show="payment.state == 'done'">Thành công</span>
+                                                                                        <span class="badge bg-success" ng-hide="payment.state == 'done'">Thất bại</span>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        {{ payment.modified_time | date:"MM/dd/yyyy 'at' h:mm a"}}
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <span ng-show="payment.value > 0">+{{ payment.value }}</span>
+                                                                                        <span ng-show="payment.value == 0">{{ payment.value }}</span>
+                                                                                        <span ng-show="payment.value < 0">-{{ payment.value }}</span>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                            <input id="last_id" value="2302" type="hidden">
+                                                                        </div>
+                                                                        <!--<div class="col-xs-12 noPadding" ng-include="'paging'"></div>-->
+                                                                        <footer class="panel-footer no-border">
+                                                                            <div class="row">
+                                                                                <div class="col-sm-4 no-pd">
+                                                                                    <h4 ng-show="statPayment && statPayment.count > 0">Tổng cộng {{ statPayment.count }} giao dịch</h4>
+                                                                                    <h4 ng-hide="statPayment && statPayment.count  > 0">Tổng cộng 0 giao dịch</h4>
+                                                                                </div>
+                                                                                <div class="col-sm-8 text-right no-pd">
+                                                                                    <h4>Tổng credit: {{ statPayment.total_credit }}</h4>
+                                                                                </div>
+                                                                                <div class="clearfix"></div>
+                                                                            </div>
+                                                                            <div class="pull-right">
+                                                                                <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form"  ng-click="Export($event)" value="submit_form">Export Excel</button>
+                                                                            </div>
+                                                                        </footer>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab_3">
+                                                        <div class="row">
+                                                                <ul class="subTab">
+                                                                    <li class="sub active"><span data-toggle="tab" href=".info.tab-pane">Thông tin chung</span></li>
+                                                                    <li class="sub"><span data-toggle="tab dynamic" href=".monday.tab-pane">Thứ 2</span></li>
+                                                                    <li class="sub"><span data-toggle="tab dynamic" href=".tuesday.tab-pane">Thứ 3</span></li>
+                                                                    <li class="sub"><span data-toggle="tab dynamic" href=".wednesday.tab-pane">Thứ 4</span></li>
+                                                                    <li class="sub"><span data-toggle="tab dynamic" href=".thurday.tab-pane">Thứ 5</span></li>
+                                                                    <li class="sub"><span data-toggle="tab dynamic" href=".friday.tab-pane">Thứ 6</span></li>
+                                                                    <li class="sub"><span data-toggle="tab dynamic" href=".saturday.tab-pane">Thứ 7</span></li>
+                                                                    <li class="sub"><span data-toggle="tab dynamic" href=".sunday.tab-pane">CN</span></li>
+                                                                </ul>
+                                                                <div class="col-md-12">
+                                                                <div class="tab-content tab_days">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Giá</label>
+                                                                            <div class="input-group">
+                                                                                <input placeholder="Giá khám tại nhà" class="form-control rounded-left" ng-model="schedule.amount" ng-change="checkIfInfoValid()" type="number" />
+                                                                                <span class="input-group-addon rounded-right">VNĐ/lượt khám</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <h4>Chọn giờ bạn có thể khám bệnh</h4>
+                                                                    <div class="monday tab-pane in">
+                                                                        
+                                                                        <div class="tab_mondays">
+                                                                            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Từ giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="monday.from" maxlength="50" 
+                                                                                        class="form-control rounded monday starttime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Đến giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="monday.to" maxlength="50" 
+                                                                                        class="form-control rounded monday endtime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br /><br />
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(monday.from && monday.to)" ng-click="addItem(monday, 1)"><span class="glyphicon glyphicon-plus"></span></button>
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(monday.from && monday.to && monday._id)" ng-click="saveItem(monday, 1)"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <span ng-if="msg['day0'].fail" class="text-danger">Vui lòng thử lại</span>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br /><br />
+                                                                            <h4> Giờ bạn đã chọn </h4>
+                                                                            <div class="col-md-6">
+                                                                                <ul class="list-group">
+                                                                                    <li ng-repeat="aitem in scheduletime['day1'].time_set" class="itemday list-group-item">
+                                                                                        Từ {{ aitem.from }} đến {{ aitem.to }} 
+                                                                                        <i class="glyphicon glyphicon-minus smallicon text-danger" ng-click="removeItem(aitem, 1)"></i>
+                                                                                        <i class="glyphicon glyphicon-pencil smallicon text-success" ng-click="editItem(aitem, 'monday')"></i>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div> 
+                                                                        </div>
+                                                                        
+                                                                    </div>
+                                                                    <div class="tuesday tab-pane">
+                                                                        
+                                                                        <div class="tab_tuesday">
+                                                                            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Từ giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="tuesday.from" maxlength="50" 
+                                                                                        class="form-control rounded tuesday starttime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Đến giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="tuesday.to" maxlength="50" 
+                                                                                        class="form-control rounded tuesday endtime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br /><br />
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(tuesday.from && tuesday.to)" ng-click="addItem(tuesday, 2)"><span class="glyphicon glyphicon-plus"></span></button>
+                                                                                    <button class="btn btn-success rounded" ng-disabled="!(tuesday.from && tuesday.to && tuesday._id)" ng-click="saveItem(tuesday, 2)"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <span ng-if="msg['day1'].fail" class="text-danger">Vui lòng thử lại</span>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br /><br />
+                                                                            <h4> Giờ bạn đã chọn </h4>
+                                                                            <div class="col-md-12">
+                                                                               <ul class="list-group">
+                                                                                    <li ng-repeat="aitem in scheduletime['day2'].time_set" class="itemday list-group-item">
+                                                                                        Từ {{ aitem.from }} đến {{ aitem.to }} 
+                                                                                        <i class="glyphicon glyphicon-minus smallicon text-danger" ng-click="removeItem(aitem, 2)"></i>
+                                                                                        <i class="glyphicon glyphicon-pencil smallicon text-success" ng-click="editItem(aitem, 'tuesday')"></i>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                        
+                                                                        
+                                                                    </div>
+                                                                    <div class="wednesday tab-pane">
+                                                                        <div class="tab_wednesday">
+                                                                            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Từ giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="wednesday.from" maxlength="50" 
+                                                                                        class="form-control rounded wednesday starttime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Đến giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="wednesday.to" maxlength="50" 
+                                                                                        class="form-control rounded wednesday endtime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br /><br />
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(wednesday.from && wednesday.to)" ng-click="addItem(wednesday, 3)"><span class="glyphicon glyphicon-plus"></span></button>
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(wednesday.from && wednesday.to && wednesday._id)" ng-click="saveItem(wednesday, 3)"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <span ng-if="msg['day2'].fail" class="text-danger">Vui lòng thử lại</span>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br /><br />
+                                                                            <h4> Giờ bạn đã chọn </h4>
+                                                                            <div class="col-md-12">
+                                                                                <ul class="list-group">
+                                                                                    <li ng-repeat="aitem in scheduletime['day3'].time_set" class="itemday list-group-item">
+                                                                                        Từ {{ aitem.from }} đến {{ aitem.to }} 
+                                                                                        <i class="glyphicon glyphicon-minus smallicon text-danger" ng-click="removeItem(aitem, 3)"></i>
+                                                                                        <i class="glyphicon glyphicon-pencil smallicon text-success" ng-click="editItem(aitem, 'wednesday')"></i>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="thurday tab-pane">
+                                                                        <div class="tab_thurday">
+                                                                            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Từ giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="thurday.from" maxlength="50" 
+                                                                                        class="form-control rounded thurday starttime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Đến giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="thurday.to" maxlength="50" 
+                                                                                        class="form-control rounded thurday endtime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br /><br />
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(thurday.from && thurday.to)" ng-click="addItem(thurday, 4)"><span class="glyphicon glyphicon-plus"></span></button>
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(thurday.from && thurday.to && thurday._id)" ng-click="saveItem(thurday, 4)"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <span ng-if="msg['day3'].fail" class="text-danger">Vui lòng thử lại</span>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br /><br />
+                                                                            <h4> Giờ bạn đã chọn </h4>
+                                                                            <div class="col-md-12">
+                                                                                <ul class="list-group">
+                                                                                    <li ng-repeat="aitem in scheduletime['day4'].time_set" class="itemday list-group-item">
+                                                                                        Từ {{ aitem.from }} đến {{ aitem.to }} 
+                                                                                        <i class="glyphicon glyphicon-minus smallicon text-danger" ng-click="removeItem(aitem, 4)"></i>
+                                                                                        <i class="glyphicon glyphicon-pencil smallicon text-success" ng-click="editItem(aitem, 'thurday')"></i>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="friday tab-pane">
+                                                                        <div class="tab_friday">
+                                                                            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Từ giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="friday.from" maxlength="50" 
+                                                                                        class="form-control rounded friday starttime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Đến giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="friday.to" maxlength="50" 
+                                                                                        class="form-control rounded friday endtime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br /><br />
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(friday.from && friday.to)" ng-click="addItem(friday, 5)"><span class="glyphicon glyphicon-plus"></span></button>
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(friday.from && friday.to && friday._id)" ng-click="saveItem(friday, 5)"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <span ng-if="msg['day4'].fail" class="text-danger">Vui lòng thử lại</span>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br /><br />
+                                                                            <h4> Giờ bạn đã chọn </h4>
+                                                                            <div class="col-md-12">
+                                                                                <ul class="list-group">
+                                                                                    <li ng-repeat="aitem in scheduletime['day5'].time_set" class="itemday list-group-item">
+                                                                                        Từ {{ aitem.from }} đến {{ aitem.to }} 
+                                                                                        <i class="glyphicon glyphicon-minus smallicon text-danger" ng-click="removeItem(aitem, 5)"></i>
+                                                                                        <i class="glyphicon glyphicon-pencil smallicon text-success" ng-click="editItem(aitem, 'friday')"></i>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="saturday tab-pane">
+                                                                        <div class="tab_saturday">
+                                                                            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Từ giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="saturday.from" maxlength="50" 
+                                                                                        class="form-control rounded saturday starttime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Đến giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="saturday.to" maxlength="50" 
+                                                                                        class="form-control rounded saturday endtime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br /><br />
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(saturday.from && saturday.to)" ng-click="addItem(saturday, 6)"><span class="glyphicon glyphicon-plus"></span></button>
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(saturday.from && saturday.to && saturday._id)" ng-click="saveItem(saturday, 6)"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <span ng-if="msg['day5'].fail" class="text-danger">Vui lòng thử lại</span>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br /><br />
+                                                                            <h4> Giờ bạn đã chọn </h4>
+                                                                            <div class="col-md-12">
+                                                                                <ul class="list-group">
+                                                                                    <li ng-repeat="aitem in scheduletime['day6'].time_set" class="itemday list-group-item">
+                                                                                        Từ {{ aitem.from }} đến {{ aitem.to }} 
+                                                                                        <i class="glyphicon glyphicon-minus smallicon text-danger" ng-click="removeItem(aitem, 6)"></i>
+                                                                                        <i class="glyphicon glyphicon-pencil smallicon text-success" ng-click="editItem(aitem, 'saturday')"></i>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="sunday tab-pane">
+                                                                        <div class="tab_sunday">
+                                                                            <!--<button ng-click="getScheduleByDateRange()"> getScheduleByDateRange </button>-->
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Từ giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="sunday.from" maxlength="50" 
+                                                                                        class="form-control rounded sunday starttime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br />
+                                                                                <label>Đến giờ <span class="text-danger">*</span></label>
+                                                                                <div class="input-group">
+                                                                                    <span class="input-group-addon rounded-left"><span class="glyphicon glyphicon-time"></span></span>
+                                                                                    <input type="text" required ng-model="sunday.to" maxlength="50" 
+                                                                                        class="form-control rounded sunday endtime timepicker text-left" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-2 form-group">
+                                                                                <br /><br />
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(sunday.from && sunday.to)" ng-click="addItem(sunday, 0)"><span class="glyphicon glyphicon-plus"></span></button>
+                                                                                <button class="btn btn-success rounded" ng-disabled="!(sunday.from && sunday.to && sunday._id)" ng-click="saveItem(sunday, 0)"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="col-md-12">
+                                                                                <span ng-if="msg['day6'].fail" class="text-danger">Vui lòng thử lại</span>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <br /><br />
+                                                                            <h4> Giờ bạn đã chọn </h4>
+                                                                            <div class="col-md-12">
+                                                                                <ul class="list-group">
+                                                                                    <li ng-repeat="aitem in scheduletime['day0'].time_set" class="itemday list-group-item">
+                                                                                        Từ {{ aitem.from }} đến {{ aitem.to }} 
+                                                                                        <i class="glyphicon glyphicon-minus smallicon text-danger" ng-click="removeItem(aitem, 0)"></i>
+                                                                                        <i class="glyphicon glyphicon-pencil smallicon text-success" ng-click="editItem(aitem, 'sunday')"></i>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    
+                                                                    <div class="info tab-pane active">
+                                                                        <form name="myForm">
+                                                                            <div class="tab_info">
+                                                                            <div class="form-group col-md-6">
+                                                                                <label>Tỉnh thành:</label>
+                                                                                <select style="width:100%" required name="schedule.province" class="form-control rounded full-width schedule_province" district=".schedule_district">
+                                                                                    <option value=''>Chọn</option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="form-group col-md-6">
+                                                                                <label>Quận/Huyện:</label>
+                                                                                <select style="width:100%" required  name="schedule.district" class="form-control rounded full-width schedule_district" ward=".schedule_ward">
+                                                                                    <option value="">Chọn</option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div class="form-group col-md-6">
+                                                                                <label>Phường/Xã:</label>
+                                                                                <select style="width:100%" required  name="schedule.ward" class="form-control rounded full-width schedule_ward">
+                                                                                    <option value="">Chọn</option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="col-md-6">
+                                                                              <div class="form-group">
+                                                                                <label>Địa chỉ</label>
+                                                                                <input type="text" name="address" maxlength="120" ng-model="schedule.address" ng-change="checkIfInfoValid()" class="form-control rounded text-left" placeholder="Nhập địa chỉ của bạn">
+                                                                              </div>
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                                <div class="form-group col-md-6">
+                                                                                    <label>Lập lại theo tuần:</label>
+                                                                                    <label class="i-switch m-t-xs text-left">
+                                                                                        <input type="checkbox" ng-model="schedule.repeat_week" ng-checked="schedule.repeat_week" ng-change="repeatScheduleAction(schedule.repeat_week)" ng-true-value="1" ng-false-value="0" />
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="form-group col-md-6">
+                                                                                    <label>Có hiệu lưc từ </label>
+                                                                                    <input id="appointment_date_start" ng-model="schedule.active_time" name="appointment_start_date" class="form-control rounded w-xs inline" placeholder="Từ ngày" value="" type="text" />
+                                                                                    <label>đến</label>
+                                                                                    <input id="appointment_date_end" ng-model="schedule.expire_time" name="appointment_end_date" class="form-control rounded w-xs inline" placeholder="Đến ngày" value="" type="text" >
+                                                                                </div>
+                                                                            <div class="clearfix"></div>
+                                                                                <div class="form-group col-md-6">
+                                                                                    <label>Đang hoạt động:</label>
+                                                                                    <label class="i-switch m-t-xs text-left">
+                                                                                        <input type="checkbox" ng-model="schedule.status" ng-checked="schedule.status" ng-true-value="1" ng-false-value="-1" />
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                            <div class="clearfix"></div>
+                                                                                <div><h2>Khu vực hỗ trợ:</h2></div>
+                                                                                <div class="form-group col-md-6">
+                                                                                    <label>Tỉnh thành:</label>
+                                                                                    <select style="width:100%" required name="schedule.areas.province" class="form-control rounded full-width schedule_province_area" district=".schedule_district_area">
+                                                                                        <option value=''>Chọn</option>
+                                                                                    </select>
+                                                                                </div>
+                                                                                <div class="form-group col-md-6">
+                                                                                    <label>Quận/Huyện:</label>
+                                                                                    <select style="width:100%" required  multiple class="form-control rounded full-width schedule_district_area">
+                                                                                        <option value="">Chọn</option>
+                                                                                    </select>
+                                                                                </div>
+                                                                                <div class="clearfix"></div>
+                                                                                <div class="form-group col-md-6">
+                                                                                    <label>Thời gian:</label>
+                                                                                    <input type="number" class="form-control rounded" ng-model="schedule.plan_time" ng-change="checkIfInfoValid()" placeholder="" required ng-trim="true" min="0" />
+                                                                                </div>
+                                                                            <div class="clearfix"></div>
+                                                                                <div class="text-right col-md-12">
+                                                                                    <div class="pull-left text-success" ng-if="msg['save_success']">Đã lưu thành công</div>
+                                                                                    <button class="btn btn-default btn-rounded" onclick="window.history.go(-1); return false;">Back</button>
+                                                                                    <button class="btn btn-success rounded btn-do-update-schedule" ng-click="updateSchedule()" >Cập nhật</button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                    <!-- / main -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+<script>
+    $(function(){
+        $('#doctor_edit_date_start').datetimepicker({
+            format:'MM/DD/YYYY',
+            ignoreReadonly:true
+        }).on("dp.change", function (e) {
+            $('#doctor_edit_date_end').data("DateTimePicker").minDate(e.date);
+        })
+        
+        $('#doctor_edit_date_end').datetimepicker({
+            format:'MM/DD/YYYY',
+            ignoreReadonly:true,
+            // useCurrent: false //Important! See issue #1075
+        }).on("dp.change", function (e) {
+            $('#doctor_edit_date_start').data("DateTimePicker").maxDate(e.date);
+        })
+
+        $('#datebirthday').datetimepicker({
+            format:'MM/DD/YYYY',
+            ignoreReadonly:true,
+        })
+    })
+</script>

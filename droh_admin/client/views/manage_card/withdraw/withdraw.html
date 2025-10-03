@@ -1,0 +1,143 @@
+<div class="row">
+    &nbsp;
+</div>
+<div class="container-fluid" ng-controller="WithdrawController" ng-init="init()">
+    <form name="mainForm" role="form" ng-model="mainForm" ng-init="findButton = true" enctype="multipart/form-data"
+        method="post" accept-charset="utf-8" ng-submit="QrCodeScanner()">
+        <div class="row">
+            <div class="col-md-3 col-xs-12">
+                <div class="form-group">
+                    <h5>Mã bệnh nhân:</h5>
+                    <div class="input-group">
+                        <input id="patient_code" name="patient_code" type="text" ng-model="patient_code"
+                            class="form-control ng-pristine ng-untouched ng-valid ng-empty"
+                            placeholder="Nhập mã bệnh nhân" aria-invalid="false">
+                        <span class="input-group-btn">
+                            <button class="btn btn-success" ng-click="QrCodeScanner()" type="submit"><span
+                                    class="glyphicon glyphicon-search"></span>Tìm</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-xs-12">
+                <div class="form-group">
+                    <h5>Số điện thoại:</h5>
+                    <div class="input-group">
+                        <input id="patient_code" name="patient_code" type="text" ng-model="textSearch"
+                            class="form-control ng-pristine ng-untouched ng-valid ng-empty"
+                            placeholder="Nhập số điện thoại" aria-invalid="false">
+                        <span class="input-group-btn">
+                            <button class="btn btn-success" ng-click="SearchPhone()" type="button"><span
+                                    class="glyphicon glyphicon-search"></span>Tìm</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <span class="col-xs-12" style="color:red">Chú ý: Trường hợp tìm kiếm mã bệnh nhân có thể không ra số
+                điện</span>
+        </div>
+    </form>
+
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="panel panel-default col-12">
+            <div class="panel-heading">
+                <h5>Thông tin trừ tiền</h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-xs-12 col-md-4">
+                    <h5>Số tiền</h5>
+                    <div class="input-group">
+                        <input id="money" type="text" ng-model="amount" name="money" ng-change="MoneyChange(amount)" ng-focus="FocusAmount()"
+                            class="form-control text-right  ng-pristine ng-untouched ng-valid ng-not-empty ng-valid-required"
+                            required="" aria-invalid="false">
+                        <span class="input-group-addon">VNĐ</span>
+                    </div>
+                    <span style="color:red">{{amountMes}}</span>
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <h5>Số dư</h5>
+                    <div class="input-group">
+                        <input id="money" type="text" ng-disabled="true" name="money"
+                            value="{{ balance | currency : '' : '0' }}"
+                            class="form-control text-right  ng-pristine ng-untouched ng-valid ng-not-empty ng-valid-required"
+                            required="" aria-invalid="false">
+                        <span class="input-group-addon">VNĐ</span>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <h5>Lý do</h5>
+                        <textarea class="form-control ng-pristine ng-untouched ng-valid ng-empty" rows="5" id="dateFrom"
+                            ng-model="reason">
+                        </textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-8" ng-show="errorHandle">
+                        <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                            ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                            ng-bind-html="errorHandle.message">
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12">
+                        <button class="btn btn-primary pull-right" ng-click="Submit()">Rút tiền</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="panel panel-default col-12">
+            <div class="panel-heading">
+                <h5>Thông tin bệnh nhân</h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Tài khoản</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            placeholder="Số điện thoại" ng-disabled="true" aria-invalid="false" ng-model="username">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Tên bệnh nhân</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            placeholder="Họ tên" ng-disabled="true" aria-invalid="false" ng-model="name">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Ngày sinh</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            placeholder="Ngày sinh" ng-disabled="true" aria-invalid="false"
+                            value="{{ birthday | date  : 'dd/MM/yyyy' }}">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Giới tính</h5>
+                        <input class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="dateFrom"
+                            ng-disabled="true" placeholder="Giới tính" aria-invalid="false" value="{{ sex }}">
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <h5>Dịa chỉ</h5>
+                        <textarea class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="true"
+                            rows="5" id="dateFrom" ng-model="address">
+                        </textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

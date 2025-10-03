@@ -1,0 +1,229 @@
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+  <!-- / aside -->
+
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         "
+      >
+        <!-- main -->
+        <div class="row" ng-controller="HistoryCreditController" ng-init="init()">
+          <div class="col-lg-12 page-content">
+            <div class="col-md-12">
+              <div class="panel wrapper">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="tab-setting">
+                      <div class="tab-container">
+                        <ul class="nav nav-tabs" role="tablist">
+                          <li class="pull-left">
+                            <h1 class="text-success">Quản lý lịch sử nạp tiền</h1>
+                          </li>
+                          <br /><br />
+                        </ul>
+                        <div class="tab-content tab-content-1">
+                          <div class="tab-pane active" id="tab_1">
+                            <div class="row form-group">
+                              <div class="col-xs-12 col-sm-8 col-md-4">
+                                <form class="search-bar hien m-r-sm w-100">
+                                  <div class="input-group">
+                                    <input
+                                      type="text"
+                                      name="search_name"
+                                      ng-model="phone"
+                                      required
+                                      maxlength="60"
+                                      placeholder="Số điện thoại"
+                                      class="form-control"
+                                    />
+                                    <span class="input-group-btn">
+                                      <button
+                                        class="btn btn-default btn-sm btn-success"
+                                        type="submit"
+                                        ng-click="Search()"
+                                      >
+                                        Tìm kiếm
+                                      </button>
+                                    </span>
+
+                                  </div>
+                                </form>
+                                <span style="margin:auto;max-width: 100px;color:red" ng-show="error_msg">({{error_msg}})</span>
+                              </div>
+                            </div>
+                            <!--- Acct info --->
+                            <div class="row" ng-show="user">
+                              <div class="col-lg-4">
+                                <div class="table-responsive">
+                                  <table class="table table-striped b-t b-light">
+                                    <thead>
+                                      <tr>
+                                        <th>Tên Khách hàng</th>
+                                        <th>Số điện thoại</th>
+                                        <th>Tiền mặt</th>
+                                        <th>ATM</th>
+                                        <th>Visa</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>{{user.last_name}} {{user.first_name}}</td>
+                                            <td>{{user.username}}</td>
+                                            <td>{{ acct_withdraw.cash | currency :'':0}}đ</td>
+                                            <td>{{ acct_withdraw.atm | currency :'':0}}đ</td>
+                                            <td>{{ acct_withdraw.visa_master | currency :'':0}}đ</td>
+                                        </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+                            <!--- /Acct info -->
+
+                            <div class="row">
+                              <div class="col-lg-12">
+                                <div class="table-responsive">
+                                  <table class="table table-striped b-t b-light">
+                                    <thead>
+                                      <tr>
+                                        <th>#</th>
+                                        <th>Người tạo</th>
+                                        <th>Mã hoá đơn</th>
+                                        <th>Người sử dụng</th>
+                                        <th>Số tiền</th>
+                                        <th>Nguồn tiền</th>
+                                        <th>Ngày nạp</th>
+                                        <th style="width:150px;"></th>
+                                      </tr>
+                                    </thead>
+                                    <tbody ng-show="list && list.length > 0" ng-repeat="invoice in list">
+                                      <tr>
+                                        <td>{{$index+1}}</td>
+                                        <td>{{invoice.creator.username}} <br> {{invoice.creator.last_name}} {{invoice.creator.first_name}}</td>
+                                        <td>{{invoice.code}}</td>
+                                        <td>{{invoice.user.username}} <br> {{invoice.user.last_name}} {{invoice.user.first_name}}</td>
+                                        <td>{{ invoice.totalCredit  | currency : '' : 0 }}</td>
+                                        <td>
+                                          <span ng-if="invoice.cash_in_source == 'in_cash'">Tiền mặt</span>
+                                          <span ng-if="invoice.cash_in_source == 'transfer'">Chuyển khoản</span>
+                                          <span ng-if="invoice.cash_in_source == 'cash'">Tiền mặt (New)</span>
+                                          <span ng-if="invoice.cash_in_source == 'atm'">ATM</span>
+                                          <span ng-if="invoice.cash_in_source == 'visa/master'">Visa/Master</span>
+                                          <span ng-if="!invoice.cash_in_source || invoice.cash_in_source == '' ">Không</span>
+                                        </td>
+                                        <td>{{ invoice.created_time | date : 'MM/dd/yyyy hh:mm a' }}</td>
+                                        <td ng-if="invoice.history_in_source.length > 0">
+                                          <button class="btn btn-info btn-xs" ng-click="History($index)">Lịch sử</button>
+                                        </td>
+                                        <td>
+                                          <a href="" class="active" ui-toggle-class="" ng-if="thresh_date < invoice.created_time">
+                                            <button class="btn btn-default" ng-click="ShowDetaiPopup(invoice)">
+                                              Thay đổi nguồn tiền
+                                            </button>
+                                          </a>
+                                        </td>
+                                      </tr>
+                                      <tr ng-show="selectedIndex == $index">
+                                        <td colspan="6" align="left">
+                                            <table class="table" style="background-color: #eef5ee">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Hình thức cũ</th>
+                                                        <th>Hình thức mới</th>
+                                                        <th>Ngày</th>
+                                                        <th>Số tiền</th>
+                                                        <th>Lý do</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="his in invoice.history_in_source">
+                                                        <td>
+                                                          <span ng-if="his.before.cash_in_source == 'in_cash'">Tiền mặt</span>
+                                                          <span ng-if="his.before.cash_in_source == 'transfer'">Chuyển khoản</span>
+                                                          <span ng-if="his.before.cash_in_source == 'cash'">Tiền mặt (New)</span>
+                                                          <span ng-if="his.before.cash_in_source == 'atm'">ATM</span>
+                                                          <span ng-if="his.before.cash_in_source == 'visa/master'">Visa/Master</span>
+                                                        </td>
+                                                        <td>
+                                                          <span ng-if="his.after.cash_in_source == 'in_cash'">Tiền mặt</span>
+                                                          <span ng-if="his.after.cash_in_source == 'transfer'">Chuyển khoản</span>
+                                                          <span ng-if="his.after.cash_in_source == 'cash'">Tiền mặt (New)</span>
+                                                          <span ng-if="his.after.cash_in_source == 'atm'">ATM</span>
+                                                          <span ng-if="his.after.cash_in_source == 'visa/master'">Visa/Master</span>
+                                                        </td>
+                                                        <td>{{ his.created_time | date : 'MM/dd/yyyy hh:mm a' }}</td>
+                                                        <td>{{ his.value | currency :'':0}}đ</td>
+                                                        <td>{{ his.reason}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                    <tbody ng-hide="list && list.length > 0">
+                                        <tr>
+                                            <td colspan="15" align="center">
+                                                <h5 style="margin:auto;max-width: 100px;">Không có dữ liệu</h5>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <div class="col-lg-12" paging></div>
+                                <footer class="panel-footer no-border"><div class="row">
+                                </div></footer>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Page View -->
+          </div>
+        </div>
+        <!-- / main -->
+        <br /><br /><br />
+      </div>
+    </div>
+  </div>
+  <!-- / content -->
+
+  <!-- footer -->
+  <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+  <!-- / footer -->
+</div>
+
+<style>
+  .w-100 {
+    width: 100% !important;
+  }
+  .mt-25 {
+    margin-top: 25px !important;
+  }
+  .select2-container--default .select2-selection--single {
+    border-radius: 2px !important;
+  }
+  .select2.select2-container.select2-container--default {
+    width: 100% !important;
+  }
+</style>
+
+<script type="text/javascript">
+  $(function() {
+    $('[data-rel="select2"]').select2();
+  });
+</script>

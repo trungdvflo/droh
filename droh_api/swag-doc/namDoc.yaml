@@ -1,0 +1,207 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Dr.OH API
+  license:
+    name: Dr.OH
+  contact:
+    email: 'khang.tm@onehealth.vn'
+servers:
+  - url: https://dev-mobile.droh.co/nam-api
+paths:
+  #Tìm theo mã
+  /api/promotion/v2/search (Appoinment):
+    get:
+      description: Tìm kiếm danh sách khuyến mãi theo code (Appointment)
+      tags:
+        - Tìm kiếm khuyến mãi theo mã  
+      parameters:
+        - name: source
+          in: query
+          schema:
+            type: string
+            enum: ['hong_duc', 'nhi_dong', 'ung_buou']
+          required: true
+          example: hong_duc 
+        - name: profile
+          in: query
+          schema:
+            type: string
+          required: true
+          example: 5d12eacdd1b88b4b55b6f95a 
+        - name: exam_area
+          in: query
+          schema:
+            type: string
+          required: true
+          example: 5c35aa7e466aec42e793acd2
+        - name: appoint_date
+          in: query
+          schema:
+            type: string
+          required: true
+          example: 2020-02-17t17%3a00%3a00.000z
+        - name: exam_type
+          in: query
+          schema:
+            type: string
+          required: true
+          example: dichvu
+        - name: time
+          in: query
+          schema:
+            type: string
+          required: true
+          example: 16:30
+        - name: payment
+          in: query
+          schema:
+            type: string
+          required: true
+          example: pay_all
+        - name: orderType
+          in: query
+          schema:
+            type: string
+          required: true
+          example: APPOINTMENT
+        - name: code
+          in: query
+          schema:
+            type: string
+          required: true
+          example: BPHVVV
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        key:
+                          type: string
+                        value:
+                          type: string
+  #Tìm lấy về giá khuyến mãi
+  /api/promotion/v2/get-price (Appoinment):
+    get:
+      description: Lấy về giá khuyến mãi của đặt khám
+      tags:
+        - Lấy thông tin về giá khuyến mãi
+      parameters:
+        - name: source
+          in: query
+          schema:
+            type: string
+            enum: ['hong_duc', 'nhi_dong', 'ung_buou']
+          required: true
+          example: hong_duc 
+        - name: orderType
+          in: query
+          schema:
+            type: string
+          required: true
+          example: APPOINTMENT
+        - name: code
+          in: query
+          schema:
+            type: string
+          required: true
+          example: BPHVVV
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        key:
+                          type: string
+                        value:
+                          type: string
+  #Lấy danh sách khuyến mãi hiện có
+  /api/promotion/v2/list-available (Dịch vụ):
+    get:
+      description: Lấy danh sách khuyến mãi của User
+      tags:
+        - Lấy danh sách khuyến mãi  
+      parameters:
+        - name: app_service_id
+          in: query
+          schema:
+            type: string
+          required: true
+          example: 5e0305b9ad31bc3264b86081 
+        - name: services_reg
+          in: query
+          schema:
+            type: array
+          required: true
+        - name: orderType
+          in: query
+          schema:
+            type: string
+          required: true
+          example: APPOINTMENT
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    enum: [true, false]
+                    example: true
+                  one_health_msg:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        key:
+                          type: string
+                        value:
+                          type: string
+components:
+  schemas:
+    Response:
+      type: object
+      required:
+        - result
+        - one_health_msg
+        - error
+      properties:
+        result:
+          type: string
+          enum: [true, false]
+        one_health_msg:
+          type: object
+        error:
+          type: object
+          properties:
+            name: string
+            status: integer
+            description: string
+            statusCode: integer

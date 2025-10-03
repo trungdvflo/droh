@@ -1,0 +1,118 @@
+<div>
+    <table class="table table-responsive">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Transaction ID</th>
+            <th>Bank</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Fee</th>
+            <th>Merchant Free</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ detail.ID || "" }}</td>
+            <td>{{ detail.transID || "" }}</td>
+            <td>{{ detail.bank || "" }}</td>
+            <td>{{ detail.amount || "" }}</td>
+            <td>{{ detail.currency || "" }}</td>
+            <td>{{ detail.fee || "" }}</td>
+            <td>{{ detail.merchantFee || "" }}</td>
+            <td>{{ detail.date || "" }}</td>
+            <td>{{ detail.status || "" }}</td>
+            <td>{{ detail.period || "" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    <div class="col-xs-12">
+        <button class="btn btn-default pull-right" ng-click="close()">Hủy</button>
+    </div>
+    <div class="clearfix"></div>
+</div>
+
+  <style>
+    .marginChk {
+      margin-top: -8px;
+    }
+
+    .margin-top7px {
+      margin-top: 7px;
+    }
+
+    .max-width {
+      max-width: 200px;
+    }
+
+    .max-width160 {
+      max-width: 120px;
+    }
+
+    .float-left {
+      float: left;
+    }
+
+    .float-right {
+      float: right;
+    }
+
+    .margin-left5 {
+      margin-left: 5px;
+    }
+
+    .width80 {
+      width: 80px;
+    }
+
+    .max-width80 {
+      width: 80px;
+    }
+
+    .width120 {
+      width: 160px;
+    }
+
+    .noPadAndMarLeft {
+      padding-left: 0;
+      margin-left: 0;
+    }
+
+    .noPadAndMarRight {
+      padding-right: 0;
+      margin-right: 0;
+    }
+
+    .width100 {
+      width: 100%;
+    }
+
+    .paddingTop5 {
+      padding-top: 5px;
+    }
+
+    .margin-Top10 {
+      margin-top: 10px;
+    }
+
+    .status-padding {
+      padding-top: 7px;
+      padding-left: 7px;
+    }
+
+    .title {
+      font-weight: bold;
+    }
+
+    .linkExport {
+      color: blue !important;
+    }
+
+    .linkExport:hover {
+      color: green !important;
+    }
+  </style>
+</div>

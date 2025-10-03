@@ -1,0 +1,193 @@
+<div class="width-100"  ng-controller="PaymentController" ng-init="init()">
+    <ul class="nav nav-tabs" role="tablist">
+        {{date}}
+        <li class="pull-left">
+            <h1 class="text-success">Thanh toán</h1>
+        </li>
+        <br>
+        <br>
+    </ul>
+
+    <div class="tab-content tab-content-1">
+        <div class="tab-pane active" id="tab_1">
+            <!-- Search info -->
+            <h5 class="padding-left15">Nhập số điện thoại</h5>
+            <div class="clearfix"></div>
+            <div class="col-md-4 col-xs-8" >
+                <div class="form-group">
+                    <input class="form-control" ng-model="phone" placeholder="Nhập số điện thoại">
+                </div>
+            </div>
+
+            <div class="col-md-2 col-xs-4">
+                <button class="btn btn-success min-width80" ng-click="searchPhone(phone)" type="submit">Tìm</button>
+            </div>
+            <div class="clearfix"></div>
+            <br>
+            <!-- View Info Profile -->
+            <div class="panel panel-default">
+                <div class="panel-heading font-bold">
+                    <h5 style="font-size:18px">Thông tin khách hàng</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="panel-body">
+                        <h5>Profile khách hàng</h5>
+                        <table class="table table-striped b-t b-light">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <input type="checkbox">
+                                    </th>
+                                    <th>Tên</th>
+                                    <th>Mối quan hệ</th>
+                                    <th>Giới tính</th>
+                                    <th>Ngày sinh</th>
+                                    <th>Địa chỉ</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="profile in profiles" ng-click="ProfileSelected(profile)">
+                                    <td>
+                                        <input type="checkbox">
+                                    </td>
+                                    <td>
+                                        {{ profile.last_name }} {{ profile.first_name }}
+                                    </td>
+                                    <td>
+                                        {{ profile.relationship }}
+                                    </td>
+                                    <td>
+                                        {{ profile.sex }}
+                                    </td>
+                                    <td>
+                                        {{ profile.birthday | date : 'dd-MM-yyyy' }}
+                                    </td>
+                                    <td class="text-align">
+                                        {{ profile.location.address }}, {{ profile.location.ward.vi_name }}, {{ profile.location.district.vi_name }}, {{ profile.location.province.vi_name
+                                        }}
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-success" ng-click="EditProfile(profile)">Edit</button>
+                                        <button class="btn btn-danger" ng-click="DeleteProfile(profile)">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <br>
+                </div>
+            </div>
+            <!-- View info Payment -->
+            <div class="panel panel-default" ng-show="selectedCategory != 'select_all'">
+                <div class="panel-heading font-bold">
+                    <h5 style="font-size:18px">Thông tin thanh toán</h5>
+                </div>
+                <div class="panel-body">
+                    <table class="table table-striped b-t b-light">
+                        <thead>
+                            <tr>
+                                <th class="max-width-seq">#</th>
+                                <th>Mã</th>
+                                <th>Loại</th>
+                                <th>Tên</th>
+                                <th>Khách hàng</th>
+                                <th class="text-align">Giá</th>
+                                <th class="text-align">SL</th>
+                                <th class="text-align">Giảm giá</th>
+                                <th class="text-align">Tổng cộng</th>
+                                <th class="text-align">Thanh toán</th>
+                                <th class="max-width-payment">Thu tiền</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- <tr>
+                            <td>
+                                <input class="form-control" placeholder="Nhập số thứ tự">
+                            </td>
+                            <td>
+                                <input class="form-control" placeholder="Nhập số mã">
+                            </td>
+                            <td colspan="2">
+                                <select class="form-control">
+                                    <option>Gói khám</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input class="form-control" placeholder="Nhập tên">
+                            </td>
+                            <td colspan="5">
+                                <button class="btn btn-primary" >Tìm Kiếm</button>
+                            </td>
+                            <td>
+                                
+                            </td>
+                        </tr> -->
+                            <tr>
+                                <td class="text-align">1</td>
+                                <td>SV000123</td>
+                                <td>Gói khám</td>
+                                <td>XN Gan - 100</td>
+                                <td>Phạm Hoàng Minh Phú</td>
+                                <td class="text-align">100000</td>
+                                <td class="text-align">1</td>
+                                <td class="text-align">0</td>
+                                <td class="text-align">100000</td>
+                                <td class="text-align">100000</td>
+                                <td align="center">
+                                    <input type="checkbox">
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary" ng-click="showDetailInv(1)">Chi tiết</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="7"></td>
+                                <td colspan="4">
+                                    <span class="float-left">
+                                        <b>Tổng cộng:</b> 300 000 VNĐ
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .float-left {
+        float: left;
+    }
+
+    .padding-left15 {
+        padding-left: 15px
+    }
+
+    .min-width80 {
+        min-width: 80px;
+    }
+
+    .max-width-payment {
+        max-width: 100px !important;
+    }
+
+    .max-width-seq {
+        max-width: 40px;
+    }
+
+    .text-align {
+        text-align: right
+    }
+
+    .width-100 {
+        width: 100%
+    }
+</style>
+
+<script>
+
+</script>

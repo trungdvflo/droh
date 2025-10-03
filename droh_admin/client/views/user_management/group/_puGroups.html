@@ -1,0 +1,42 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Tạo nhóm người dùng</h4>
+    </div>
+    <div class="modal-body">
+
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-3 col-md-3 control-label">Tên nhóm</label>
+                <div class="col-sm-6 col-md-6">
+                    <input type="text" name="" ng-model="group.name" class="form-control">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-offset-3 col-sm-5 col-md-5">
+                    <label>
+                        <input type="checkbox" ng-model="group.active">
+
+                        <span>Hoạt Động</span>
+                    </label>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" ng-disabled="!group.name" ng-click="save()">
+            <i class="fa fa-lg fa-fw x fa fa-save"></i>Lưu</button>
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+
+
+    <style>
+    </style>
+</div>

@@ -1,0 +1,184 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết báo cáo</h4>
+    </div>
+    <div class="modal-body">
+        <div ng-show="!isRefund" class="tab-content tab-content-1">
+            <div class="tab-pane active" id="tab_1">
+                <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                            <label class="title">Tổng số hoá đơn:</label>
+                            <h5 class="no-mr inline">
+                                <span>{{ report.totalNewInvoice }}</span>
+                            </h5>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                            <label class="title">Tổng số hoá đơn trả:</label>
+                            <h5 class="no-mr inline">
+                                <span>{{ report.totalPaidInvoice }}</span>
+                            </h5>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-4" ng-repeat="item in invoiceTypes">
+                        <div class="form-group">
+                            <label class="title">Tổng {{ convertInvoiceType(item) }}:</label>
+                            <h5 class="no-mr inline">
+                                <span>{{ convertValueInvoiceType(item) }}</span>
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-right">
+                            <button class="btn btn-default" ng-click="close()">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-show="isRefund" class="tab-content tab-content-1">
+            <div class="row">
+                <div class="col-md-4 col-xs-12">
+                    <h5>
+                        <label>Hoàn tiền cho HĐ:</label>
+                        {{ invoice.code }}
+                    </h5>
+                </div>
+                <div class="col-md-4 col-xs-12">
+                    <h5>
+                        <label>Tổng tiền đã hoàn:</label>
+                        <span ng-show="invoice.amount_refund">{{ invoice.amount_refund}}</span>
+                        <span ng-show="!invoice.amount_refund">0</span>
+                    </h5>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <h5>Hình thức hoàn tiền</h5>
+                        <select class="form-control" ng-model="selectedTypeRefund" ng-change="typeRefundChange()"
+                            ng-options="item.key as item.value for item in refundOpts"></select>
+                    </div>
+                    <div class="form-group">
+                        <h5>Số tiền hoàn</h5>
+                        <input class="form-control" ng-disabled="selectedTypeRefund == 'all_bill'"
+                            ng-model="refund_amount" placeholder="Nhập số tiền">
+                    </div>
+                </div>
+                <div class="col-md-6 col-xs-12">
+                    <h5>Đơn vị thanh toán</h5>
+                    <select class="form-control" ng-model="selectedUnit"
+                        ng-options="item.value as item.name for item in units"></select>
+                </div>
+                <div class="col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <h5>Tùy chọn ngày</h5>
+                        <select class="form-control" ng-model="selectedDateOpt"
+                            ng-options="item.key as item.value for item in createdDateRefundOtps"></select>
+                    </div>
+                    <div class="form-group" ng-show="selectedDateOpt == 'custom_date'">
+                        <h5>Ngày hoàn tiền</h5>
+                        <input class="form-control" ng-model="dateRefund" id="dateRefund" format="{{format}}" datepicker
+                            placeholder="Nhập ngày hoàn tiền">
+                    </div>
+                </div>
+                <div class="col-md-12 col-xs-12">
+                    <div class="form-group">
+                        <h5>Ghi chú</h5>
+                        <textarea class="form-control" ng-model="refund_note" rows="6"
+                            placeholder="Nhập nội dung ghi chú"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="row" ng-show="errorHandle">
+                <!-- Error handle  -->
+                <div class="col-xs-12">
+                    <div class="alert fade in alert-dismissible"
+                        ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+                        {{ errorHandle.message }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0;
+            margin-right: 0;
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+
+        .title {
+            font-weight: bold;
+        }
+    </style>
+</div>

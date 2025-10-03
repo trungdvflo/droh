@@ -1,0 +1,158 @@
+<style>
+    .btn span.glyphicon {
+        opacity: 0;
+    }
+
+    .btn.active span.glyphicon {
+        opacity: 1;
+    }
+</style>
+<div class="row" ng-controller="ReturnReportController" ng-init="init()">
+    <!----- Filter --->
+    <div class="panel panel-default col-12">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã HĐ</h5>
+                    <input class="form-control" ng-model="inputInvoiceCode" placeholder="Nhập mã hóa đơn">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản tạo</h5>
+                    <input class="form-control" ng-model="inputPhoneCreator" placeholder="Nhập số điện thoại tạo">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Số điện thoại</h5>
+                    <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3" ng-show="false">
+                <div class="form-group">
+                    <h5>Loại</h5>
+                    <div class="radio paddingTop">
+                        <select class="form-control" ng-model="selectedCate"
+                            ng-options="item.key as item.value for item in cashtypes"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3" ng-show="false">
+                <div class="form-group">
+                    <h5>Thanh toán</h5>
+                    <div class="radio paddingTop">
+                        <select class="form-control" ng-model="selectedPayment"
+                            ng-options="item.key as item.value for item in payments"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Phương thức</h5>
+                    <select class="form-control" ng-model="cash_in_source" ng-options="item.key as item.name for item in sources"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nhóm tài khoản tạo</h5>
+                    <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding" md-selected-item="group" md-search-text="searchText" md-items="item in SearchGroup(searchText)" md-item-text="item.name">
+                        <span md-highlight-text="searchText">{{item.name}}</span>
+                      </md-autocomplete>
+                    <!-- <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                        md-selected-item="selectedWard" md-items="item in SearchGroup(searchGroup)"
+                        md-search-text="searchGroup" md-item-text="item.name">
+                        <span style="height: 32px;">{{ item.name }}</span>
+                    </md-autocomplete> -->
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Chuyển/trả</h5>
+                    <div class="radio paddingTop">
+                    <select class="form-control" ng-model="selectedAccounting" ng-options="item.key as item.value for item in isAccountings"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+              <div class="form-group">
+                <h5>Hoá đơn hiển thị</h5>
+                <select class="form-control center-block" ng-model='limits' ng-change="Search(null,1)">
+                    <option ng-value=10>10</option>
+                  <option ng-value=25>25</option>
+                  <option ng-value=200>200</option>
+                  <option ng-value=250>250</option>
+                  <option ng-value=300>300</option>
+                </select>
+              </div>
+            </div>
+            <!-- <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Nhóm người dùng</h5>
+                    <input class="form-control" ng-model="group" placeholder="Nhập tên nhóm người dùng">
+                </div>
+            </div> -->
+            <div class="col-xs-12"> 
+                <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('confirm-widthdraw-cash') !== -1" ng-click="ConfirmAccountingCash()" ng-disabled="selectedAccountings && selectedAccountings.length !== 0 ? false : true">Xác nhận chuyển/trả tiền mặt</button>
+                <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('confirm-widthdraw-all') !== -1" ng-click="ConfirmAccounting()" ng-disabled="selectedAccountings && selectedAccountings.length !== 0 ? false : true">Xác nhận chuyển/trả</button>
+                <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('confirm-widthdraw-all') !== -1" ng-click="ResetAccounting()" >Huỷ xác nhận chuyển/trả</button> 
+                <button class="pull-right btn btn-primary m-l" ng-show="permission.indexOf('confirm-widthdraw-all') !== -1" ng-click="toggle(null, selectedAccountings, 'select_all')" >Chọn tất cả hoá đơn</button>
+                <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!--- Content --->
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-4 m-b" ng-include="'client/views/manage_report/return_money/part/total.html'">
+            </div>
+            <!-- <div class="pull-right inline m-r-xl">
+                <h5 class="float-left">Nạp tiền: {{ report.totalCashIn | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Trừ tiền: {{ report_recharge.debit | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Top up: {{ report_recharge.top_up | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Napas(ATM): {{ report_recharge.napas | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">ePay(ATM): {{ report_recharge.epay_bank | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Ngân Lượng(Visa/Master): {{ report_recharge.nganluong | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Thẻ OH: {{ report_recharge.oh_card | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Thẻ cào: {{ report_recharge.one_pay | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">OnePay Visa: {{ report_recharge.onepay_visa | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">OnePay ATM: {{ report_recharge.onepay_atm | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Tiền mặt: {{ report_recharge.cash | currency : '' : 0 }}&nbsp;</h5>
+                <h5 class="float-left">Chuyển khoản: {{ report_recharge.transfer | currency : '' : 0 }}&nbsp;</h5>
+            </div> -->
+        </div>
+        <div class="row">
+            <div class="col-xs-12" ng-include="'client/views/manage_report/return_money/part/list.html'">
+            </div>
+        </div>
+        <div class="col-lg-12" paging></div>
+    </div>
+
+</div>
+<style>
+    .width100 {
+        width: 100%
+    }
+
+    body {
+        height: 3000px !important;
+    }
+</style>

@@ -1,0 +1,137 @@
+<div class="modal-content" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel" ng-show="addUI">Thêm đợt khám</h4>
+        <h4 class="modal-title" id="myModalLabel" ng-show="!addUI">Tác vụ</h4>
+    </div>
+    <div class="modal-body">
+        <div class="clearfix"></div>
+        <div class="col-xs-12" ng-show="!addUI">
+            <div class="form-group">
+                <h5 class="inline">Số lượng: {{ order_count }}</h5>,
+                <h5 class="inline">Tổng tiền: {{ order_total | currency : '' : 0  }}</h5>
+            </div>
+            <div class="form-group">
+                <h5>Chọn đợt</h5>
+                <select class="form-control" ng-model="selectedSerial"
+                 ng-options="item._id as item.name for item in listSeries"
+                 ng-change="SelectSerialChange()">
+                 <option value="">Chọn đợt khám</option>
+                </select>
+            </div>
+            <div class="form-group" >
+                <h5>Trạng thái</h5>
+                <select class="form-control" ng-model="selectedStatus" ng-options="item.key as item.name for item in listStatus">
+                    <option value="">Chọn trạng thái</option>
+                </select>
+            </div>
+            <div class="checkbox">
+                <label class="i-checks">
+                    <input type="checkbox" ng-disabled="true" ng-model="serial_locked" ><i></i> Khóa đợt
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-12" ng-show="addUI">
+            <div class="form-group">
+                <h5>Tên đợt đăng kí</h5>
+                <input class="form-control" ng-model="inputNameSerial" placeholder="Nhập tên đợt">
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+    <div class="modal-footer">
+        <div class="clearfix"></div>
+        <div class="alert fade in alert-dismissible" ng-show="errorHandle" ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }" ng-bind-html="errorHandle.message">
+        </div>
+        <div class="col-xs-12" ng-show="!addUI">
+            <button class="btn btn-primary" ng-click="addUI=true">Thêm đợt</button>
+            <button class="btn btn-primary" ng-disabled="preventSave" ng-click="save()">Lưu</button>
+            <button class="btn btn-primary" ng-show="confrim">Khóa đợt</button>
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+        <div class="col-xs-12" ng-show="addUI">
+            <button class="btn btn-primary" ng-click="save()">Lưu</button>
+            <button type="button" class="btn btn-danger" ng-click="addUI=false">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+        </div>
+        <!-- <button type="submit" class="btn btn-primary" ng-click="SaveExam()">
+                <i class="icon icon-pencil"></i>
+                </i>Save</button>
+            <button type="button" class="btn btn-danger" ng-click="close()">
+                <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button> -->
+    </div>
+
+
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0px;
+            margin-left: 0px
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0px;
+            margin-right: 0px
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+    </style>
+</div>
+</div>

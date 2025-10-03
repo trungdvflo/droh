@@ -1,0 +1,213 @@
+<script src="assets/js/ui-jp.js"></script>
+<script src="assets/js/ui-load.js"></script>
+
+<div id="printLocation" class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main" ng-controller="ReportOverall" ng-init="init()">
+        <div class="app-content-body">
+            <div class="hbox hbox-auto-xs hbox-auto-sm"
+                ng-init="app.settings.asideFolded = false;app.settings.asideDock = false;">
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper" style="background-color: #f9f9f9">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <!-- <h1 class="m-l">Thống kê</h1> -->
+                                            <div class="tab-container">    
+                                                <!-- ------------------------------- Bộ lọc -------------------------------- -->
+                                                <div class="col-md-12" style="margin-left: 8px;">
+                                                    <div class="col-xs-12 col-md-3">
+                                                        <div class="form-group">
+                                                            <h5>Thời gian</h5>
+                                                            <div class="radio paddingTop">
+                                                                <select class="form-control" ng-model="selectedTime" ng-options="item.key as item.value for item in times"></select>
+                                                            </div>
+                                                        </div>
+                                                        <h2 class="title-date">Từ {{ dateFrom }} đến {{ dateTo }}</h2>
+                                                    </div>
+                                                    <div class="col-xs-12 col-md-3">
+                                                        <div class="form-group">
+                                                            <h5>&nbsp;</h5>
+                                                            <button class="btn btn-primary" ng-click="Submit($event)">Áp dụng</button>
+                                                            <!-- <button ng-click="printHtmlFile('printLocation')" class="btn btn-primary btn-labeled"><span class="btn-label"><i class="glyphicon glyphicon-print"></i></span>In</button> -->
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-12 col-md-3">
+                                                        <div class="form-group">
+                                                            <h5>&nbsp;</h5>
+                                                            <!-- <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày"> -->
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="col-xs-12 col-md-3">
+                                                        <div class="form-group">
+                                                            <h5>Đến Ngày</h5>
+                                                            <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                                                        </div>
+                                                    </div> -->
+                                                </div>
+                                                <!-- ------------------------------- Bộ lọc -------------------------------- -->
+                                                <!-- ------------------------------- Thống kê tổng -------------------------------- -->
+                                                <div>
+                                                    <div class="col-md-12">
+                                                        <div class="col-md-12" layout="row" layout-xs="column" layout-align="start start" layout-wrap=""> 
+                                                            
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Thống kê người dùng</span>
+                                                                        <span class="card-money" md-truncate><b class="card-money">{{ userInstalledApp | currency :'':0 }}</b> Người dùng</span>
+                                                                        <span class="card-money" md-truncate><b class="card-money">{{ dataUserCreatedByDeviceId | currency :'':0 }}</b> Thiết bị</span>
+                                                                        <span class="subtitle" md-truncate>Tỷ lệ <a style="color: blue; font-weight: bold"> {{ percentInstallUser }}%</a> (Thiết bị/Người dùng)</span>
+                                                                        <md-tooltip class="subtitle" md-truncate><span class="subtitle" md-truncate>Tỷ lệ <a style="color: blue; font-weight: bold"> {{ percentInstallUser }}%</a> (Thiết bị/Người dùng)</span></md-tooltip>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+                                                           
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Tổng số dư</span>
+                                                                        <span class="card-money-user" md-truncate>{{ userAccountBalance | currency :'':0 }}<b class="card-header-title"> VNĐ</b> </span>
+                                                                        <span>&nbsp;</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+                                                           
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Thu hộ, chi hộ</span>
+                                                                        <span class="card-money" md-truncate>Người dùng: {{ total_user_cod }} Người</span>
+                                                                        <span class="card-money" md-truncate>Thiết bị: {{ total_user_cod_device_id }} Người</span>
+                                                                        <md-tooltip class="subtitle" md-truncate>Thiết bị: {{ total_user_cod_device_id }} Người</md-tooltip>
+                                                                        <span class="card-money" md-truncate>Doanh thu: {{ total_credit_cod  | currency :'':0 }} VNĐ</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+    
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Đặt khám Hồng Đức</span>
+                                                                        <span class="card-money" md-truncate>Người dùng: {{ total_user_schedule_appointment }} Người</span>
+                                                                        <span class="card-money" md-truncate>Thiết bị: {{ total_user_hd_device_id }} Người</span>
+                                                                        <span class="card-money" md-truncate>Doanh thu: {{ total_credit_schedule_appointment | currency :'':0 }} VNĐ</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+    
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Lấy máu tại nhà</span>
+                                                                        <span class="card-money" md-truncate>Người dùng: {{ total_user_takeblood }} Người</span>
+                                                                        <span class="card-money" md-truncate>Thiết bị: {{ total_user_takeblood_device_id }} Người</span>
+                                                                        <span class="card-money" md-truncate>Doanh thu: {{ total_credit_takeblood | currency :'':0 }} <b></b> VNĐ</span>
+                                                                        <span>&nbsp;</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+    
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Gói khám cá nhân</span>
+                                                                        <span class="card-money" md-truncate>Người dùng: {{ total_user_individual_examination }} Người</span>
+                                                                        <span class="card-money" md-truncate>Thiết bị: {{ total_user_individual_examination_device_id }} Người</span>
+                                                                        <span class="card-money" md-truncate>Doanh thu: {{ total_credit_individual_examination | currency :'':0 }} VNĐ</span>
+                                                                        <span>&nbsp;</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+    
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Gói khám doanh nghiệp</span>
+                                                                        <span class="card-money" md-truncate>Người dùng: {{ total_user_business_examination }} Người</span>
+                                                                        <span class="card-money" md-truncate>Thiết bị: {{ total_user_business_examination_device_id }} Người</span>
+                                                                        <span class="card-money" md-truncate>Doanh thu: {{ total_credit_business_examination | currency :'':0 }} VNĐ</span>
+                                                                        <span>&nbsp;</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+        
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Đặt khám Ung Bướu</span>
+                                                                        <span class="card-money" md-truncate>Người dùng: {{ total_user_ung_buou }} Người</span>
+                                                                        <span class="card-money" md-truncate>Thiết bị: {{ total_user_ung_buou_device_id }} Người</span>
+                                                                        <span class="card-money" md-truncate>Doanh thu: {{ total_credit_ung_buou | currency :'':0 }} VNĐ</span>
+                                                                        <span>&nbsp;</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+        
+                                                            <md-card flex-gt-sm="20" class="card-style">
+                                                                <md-card-title>
+                                                                    <md-card-title-text class="m-l text-card">
+                                                                        <span class="card-header-title">Đặt khám Nhi Đồng</span>
+                                                                        <span class="card-money" md-truncate>Người dùng: {{ total_user_nhi_dong }} Người</span>
+                                                                        <span class="card-money" md-truncate>Thiết bị: {{ total_user_nhi_dong_device_id }} Người</span>
+                                                                        <span class="card-money" md-truncate>Doanh thu: {{ total_credit_nhi_dong | currency :'':0 }} VNĐ</span>
+                                                                        <span>&nbsp;</span>
+                                                                    </md-card-title-text>
+                                                                </md-card-title>
+                                                            </md-card>
+                                                        </div>
+                                                    </div>
+                                                    <!-- ------------------------------- Biểu đồ thống kê người dùng -------------------------------- -->
+                                                    <div class="row">
+                                                        <div class="col-md-12"><h3 class="text-center">Thống kê Người dùng</h3></div>
+                                                        <div class="col-md-6" style="padding-left: 22px;">
+                                                            <canvas height="200" id="line" class="chart chart-bar" chart-data="dataUser" chart-labels="labels" chart-options="optionsUserInstalledApp" chart-series="userSeries"></canvas>
+                                                        </div>
+                                                        <div class="col-md-6" style="padding-left: 22px;">
+                                                            <canvas height="200" id="line" class="chart chart-line" chart-data="dataAccount" chart-labels="labels" chart-options="optionsAccountApp" chart-series="accountSeries"></canvas>
+                                                        </div>
+                                                    </div>
+                                                    <!-- ------------------------------- Biểu đồ thống kê Telesales-------------------------------- -->
+                                                    <div class="row m-t-md">
+                                                        <div class="col-md-12"><h3 class="text-center">Thống kê nhóm Sale Telesale</h3></div>
+                                                        <div class="col-md-6" style="padding-left: 16px;">
+                                                            <canvas height="200" id="line" class="chart chart-line" chart-data="dataCreditTelesale" chart-labels="labels" chart-options="optionsRevenue" chart-series="telesaleSeries"></canvas>
+                                                        </div>
+                                                        <div class="col-md-6" style="padding-left: 16px;">
+                                                            <canvas height="200" id="line" class="chart chart-line" chart-data="dataUserTelesale" chart-labels="labels" chart-options="optionsCreatedUserBySale" chart-series="telesaleSeries"></canvas>
+                                                        </div>
+                                                    </div>
+                                                    <!-- ------------------------------- Biểu đồ thống kê Sale Doanh nghiệp -------------------------------- -->
+                                                    <div class="row">
+                                                        <div class="col-md-12"><h3 class="text-center">Thống kê nhóm Sale Doanh nghiệp</h3></div>  
+                                                        <div class="col-md-6" style="padding-left: 22px;">
+                                                            <canvas height="200" id="line" class="chart chart-line" chart-data="dataCreditSaleEnterprise" chart-labels="labels" chart-options="optionsRevenue" chart-series="enterispeSeries"></canvas>
+                                                        </div>
+                                                        <div class="col-md-6" style="padding-left: 22px;">
+                                                            <canvas height="200" id="line" class="chart chart-line" chart-data="dataUserSaleEnterprise" chart-labels="labels" chart-options="optionsCreatedUserBySale" chart-series="enterispeSeries"></canvas>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

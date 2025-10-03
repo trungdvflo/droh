@@ -1,0 +1,174 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Cài đặt ngày</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="form-group">
+                    <h5>ngày</h5>
+                    <md-datepicker ng-model="day.date" ng-disabled="true"></md-datepicker>
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <div class="form-group">
+                    <h5>Số lượng quà</h5>
+                    <input class="form-control" id="dateFrom" value="100" ng-model="day.total_gift" placeholder="">
+                </div>
+            </div>
+            <fieldset class="col-xs-12">
+                <legend>Cài đặt quà :</legend>
+                <div class="row">
+                    <div class="col-xs-6" ng-repeat="item in gifts">
+                        <div class="form-group">
+                            <h5>&nbsp;</h5>
+                            <h5 class="label-gift-width">{{ item.value }}</h5>
+                            <div class=" input-width">
+                                <h5>Tỉ lệ(%)</h5>
+                                <input class="form-control" ng-model="item.quantity" id="dateFrom" value="100"
+                                    placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="col-xs-12">
+                <legend>Cài đặt giờ - tỉ lệ trúng</legend>
+                <div class="row">
+                    <div class="col-xs-12" >
+                        <div class="form-group">
+                            <h5>&nbsp;</h5>
+                            <h5 class="label-gift-width">Tất cả các giờ</h5>
+                            <div class=" input-width">
+                                <h5>Số lượng</h5>
+                                <input class="form-control" ng-model="allQuality" ng-change="AllQuatity()" id="dateFrom" value="100"
+                                    placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6" ng-repeat="item in time_slots">
+                        <div class="form-group">
+                            <h5 class="label-hour-width">{{ item.value }}</h5>
+                            <div class=" input-width">
+                                <h5>Số lượng</h5>
+                                <input class="form-control" ng-model="item.rate" id="dateFrom" value="100"
+                                    placeholder="Tỉ lệ">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div col-xs-12>
+            <hr>
+        </div>
+        <div class="col-xs-12 alert fade in alert-dismissible"
+            ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+            ng-show="errorHandle" ng-bind-html="errorHandle.message">
+
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <button class="btn btn-primary pull-right margin-left5" ng-click="Save()">Xác nhận</button>
+                <button class="btn btn-default pull-right" ng-click="close()">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0;
+            margin-right: 0;
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+
+        .title {
+            font-weight: bold;
+        }
+
+        .label-gift-width {
+            padding-top: 33px;
+            width: 120px;
+            float: left;
+        }
+
+
+        .label-hour-width {
+            padding-top: 33px;
+            width: 80px;
+            float: left;
+        }
+
+        .input-width {
+            width: 100px;
+            float: left;
+        }
+    </style>
+</div>

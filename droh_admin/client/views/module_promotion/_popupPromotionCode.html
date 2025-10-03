@@ -1,0 +1,137 @@
+<div class="modal-content modal-lg" ng-init="init()">
+  <div class="modal-header">
+    <button type="button" class="close" ng-click="close()" aria-hidden="true">
+      &times;
+    </button>
+    <h4 class="modal-title" id="myModalLabel">Tạo mã khuyến mãi</h4>
+  </div>
+  <div class="modal-body">
+    <div class="form-horizontal">
+      <div class="form-group">
+        <div class="col-sm-6 col-md-6">
+          <div class="form-group">
+            <label class="col-sm-3 col-md-3 control-label">Loại</label>
+            <div class="col-sm-6 col-md-6">
+              <select
+                class="form-control"
+                ng-disabled="promotion.options !== 'only one'"
+                ng-model="promotion.type"
+                ng-change="changeType(promotion.type)"
+                ng-options="item.value as item.name for item in TypePromotionCode"
+              ></select>
+            </div>
+          </div>
+
+          <div class="form-group" ng-show="promotion.type == 'auto'">
+            <label class="col-sm-3 col-md-3 control-label">Kí tự bắt đầu</label>
+            <div class="col-sm-6 col-md-6">
+              <input type="text" ng-keyup="checkprefix(prefix)" class="form-control" ng-model="prefix" />
+            </div>
+            <br />
+            <span class="error-field" ng-show="isprefix">
+              <span>không được nhập chữ có dấu</span>
+            </span>
+          </div>
+
+          <div class="form-group" ng-show="promotion.type == 'auto'">
+            <label class="col-sm-3 col-md-3 control-label">Kí tự kết thúc</label>
+            <div class="col-sm-6 col-md-6">
+              <input type="text" ng-keyup="checksuffix(suffix)" class="form-control" ng-model="suffix" />
+            </div>
+            <br />
+            <span class="error-field" ng-show="issuffix">
+              <span>không được nhập chữ có dấu</span>
+            </span>
+          </div>
+
+          <div class="form-group" ng-show="promotion.type == 'auto'">
+            <label class="col-sm-3 col-md-3 control-label">Chiều Dài Mã</label>
+            <div class="col-sm-6">
+              <input type="number" ng-change="checkCodeLength(codeLength)" class="form-control" ng-model="codeLength" />
+            </div>
+            <br />
+            <span class="error-field" ng-show="iscodeLength">
+              <span>Mã không được nhập chữ và kí tự đặc biệt</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-6">
+          <div class="form-group" ng-show="promotion.type == 'normal'">
+            <label class="col-sm-3 col-md-3 control-label">Nhập mã</label>
+            <div class="col-sm-6 col-md-6" id=" ">
+              <input
+                type="text"
+                class="form-control"
+                ng-change="checkCode(code)"
+                ng-model="code"
+                placeholder="Nhập mã khuyến mãi"
+              />
+              <br />
+              <span class="error-field" ng-show="checkCodeError">
+                <span>Mã không được để khoảng trống và ký tự đặc biệt</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group" ng-show="promotion.type == 'auto'">
+            <label class="col-sm-8 control-label">
+              <b>Chọn 1 Trong 3 Loại Mã Dưới</b>
+            </label>
+          </div>
+          <div class="form-group" ng-show="promotion.type == 'auto'" ng-repeat="c in choices">
+            <div class="col-sm-offset-3 col-sm-8">
+              <label class="radio radio-inline">
+                <input type="radio" class="radiobox" name="codeType" value="true" ng-click="changeChoices($index)" />
+                <span>{{c.name}}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" ng-show="promotion.type == 'auto'">
+            <label class="col-sm-3 control-label">Số Lượng Mã</label>
+            <div class="col-sm-6">
+              <input type="number" ng-keyup="checkQuantity(quantity)" ng-model="quantity" class="form-control" />
+            </div>
+            <br />
+            <span class="error-field" ng-show="isQuantity">
+              <span>Không được nhập chữ và kí tự đặc biệt</span>
+            </span>
+          </div>
+
+          <div class="form-group" ng-show="promotion.type == 'normal' && promotion.options !== 'only one'">
+            <label class="control-label col-sm-3 col-md-3"> Số lượng</label>
+            <div class="col-sm-6 col-md-6">
+              <input
+                type="number"
+                min="0"
+                ng-keyup="checkQuantity(promotion.count)"
+                class="form-control text-right"
+                ng-model="promotion.count"
+              />
+            </div>
+            <br />
+            <span class="error-field" ng-show="isQuantity">
+              <span>Không được nhập chữ và kí tự đặc biệt</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button
+      type="submit"
+      class="btn btn-primary"
+      ng-disabled="checkCodeError || !promotion.type || !choice || (promotion.type == 'normal' && (!code || (promotion.options == 'one for all' && !promotion.count))) || (promotion.type == 'auto'  && ( !prefix  || !suffix || !codeLength ||  !quantity))"
+      ng-click="save()"
+    >
+      <i class="fa fa-lg fa-fw x fa fa-floppy-o"></i>Lưu
+    </button>
+    <button type="button" class="btn btn-danger" ng-click="close()">
+      <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy
+    </button>
+  </div>
+
+  <style></style>
+</div>

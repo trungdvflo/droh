@@ -1,0 +1,225 @@
+<style>
+    .btn span.glyphicon {
+        opacity: 0;
+    }
+
+    .btn.active span.glyphicon {
+        opacity: 1;
+    }
+</style>
+<div class="row" ng-controller="CodGeneralReportController" ng-init="init()">
+    <div class="panel col-12">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="row">
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Từ Ngày</h5>
+                        <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Đến Ngày</h5>
+                        <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Nhóm tài khoản tạo</h5>
+                        <md-input-container class="input-container-custom">
+                            <!-- <label>Vegetables</label> -->
+                            <md-select ng-model="selectedGroups" md-on-close="clearSearchTerm()"
+                                data-md-container-class="selectdemoSelectHeader" multiple>
+                                <md-select-header class="demo-select-header">
+                                    <input ng-model="searchTerm" type="search" class="demo-header-searchbox md-text">
+                                </md-select-header>
+                                <md-optgroup label="groups">
+                                    <md-option ng-value="group" ng-repeat="group in groups | filter:searchTerm">
+                                        {{ group.name }}</md-option>
+                                </md-optgroup>
+                            </md-select>
+                        </md-input-container>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Thu ngân</h5>
+                        <select class="form-control" ng-model="cashier">
+                            <option value="all">Tất cả thu ngân</option>
+                            <option ng-repeat="item in cashiers" value="{{item._id}}">{{ item.username }}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <h5>Bệnh viện</h5>
+                        <select class="form-control" ng-model="source">
+                            <option ng-repeat="item in sources" value="{{item.value}}">{{ item.name }}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xs-12">
+                <!-- ng-print print-element-id="printLocation" -->
+                <button ng-click="printHtmlFile('printLocation')" class="pull-right btn btn-primary btn-labeled"><span class="btn-label"><i class="glyphicon glyphicon-print"></i></span>In</button>
+                <button class="pull-right btn btn-primary m-r" ng-click="Submit($event)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="printLocation" class="col-xs-12">
+        <div class="row">
+            <div class="text-center">
+                <h4>Báo Cáo Tổng Hợp Thu Chi</h4>
+                <h5>Thời gian: {{ dateFrom }} - {{ dateTo }}</h5>
+                <h5>Nhóm: {{ searchText }} - Thu ngân: {{ cashierName }}</h5>
+                <h5>Tổng thực thu (<span>III.3</span>): 
+                    <span ng-if="total_cash_basic_overall > 0" style="color: blue">{{  total_cash_basic_overall | currency :'': 0 }}</span> 
+                    <span ng-if="total_cash_basic_overall <= 0" style="color: red">{{  total_cash_basic_overall | currency :'': 0 }}</span> 
+                VNĐ </h5>
+            </div>
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="col-xs-12"> <h5>I. THU TIỀN</h5></div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table b-t b-light table-bordered">
+                        <thead>
+                            <tr class="success" style="font-family: 'Quicksand', sans-serif;">
+                                <th width="20" class="text-center">#</th>
+                                <th width="20" class="text-center">Thu ngân</th>
+                                <th width="20" class="text-center">Nạp tiền (Tiền mặt)<br/>(I.1)</th>
+                                <th width="20" class="text-center">Yêu cầu rút tiền (Tiền mặt)<br/>(I.2)</th>
+                                <th width="20" class="text-center">Thực thu (Tiền mặt)<br/>(I.3 = I.1 - I.2)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="cashier in topup_widthdraw_cashes">
+                                <td class="text-center">{{ $index+1 }} </td>
+                                <td class="text-left">
+                                        {{ cashier.creator.first_name }} {{ cashier.creator.last_name }}<br>
+                                    <span class="text-left" style="color: black;opacity: 1">{{ cashier.creator.username }}</span>
+                                </td>
+                                <td class="text-right">{{ cashier.topup_cash | currency :'': 0 }} </td>
+                                <td class="text-right">{{ cashier.withdraw_cash | currency :'': 0 }} </td>
+                                <td class="text-right">{{ cashier.cash_basic | currency :'': 0 }} </td>
+                            </tr>
+                            <tr class="warning">
+                                <td class="text-center" style="font-size: 15px; font-weight: bold" colspan="2">Tổng cộng:</td>
+                                <td class="text-right" style="font-size: 15px; font-weight: bold">{{ total_topup_cash | currency :'': 0 }}</td>
+                                <td class="text-right" style="font-size: 15px; font-weight: bold">{{ total_withdraw_cash | currency :'': 0 }}</td>
+                                <td class="text-right" style="font-size: 15px; font-weight: bold">{{ cash_basic | currency :'': 0 }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12"> <h5>II. CHI</h5></div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table b-t b-light table-bordered">
+                            <thead>
+                                <tr class="success" style="font-family: 'Quicksand', sans-serif;">
+                                    <th class="text-center">#</th>
+                                    <th class="text-center">Loại dịch vụ</th>
+                                    <th class="text-center">Tổng thanh toán<br/>(II.1)</th>
+                                    <th class="text-center">Tổng âm phiếu<br/>(II.2)</th>
+                                    <th class="text-center">Tổng chi<br/>(II.3 = II.1 - II.2)<span style="color: purple"></span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in cods">
+                                    <td class="text-center">{{ $index+1 }} </td>
+                                    <td>{{item._id | INVOICE_TYPE_VI}}</td>
+                                    <td class="text-right" >{{ item.total_credit | currency :'': 0 }} </td>
+                                    <td class="text-right" >{{ item.total_refund | currency :'': 0 }} </td>
+                                    <td class="text-right" >{{ item.cod_cash_basic | currency :'': 0 }} </td>
+                                </tr>
+                                <tr class="warning">
+                                    <td class="text-center" style="font-size: 15px; font-weight: bold" colspan="2">Tổng cộng:</td>
+                                    <td class="text-right" style="font-size: 15px; font-weight: bold">{{ total_cod_payment | currency :'': 0 }}</td>
+                                    <td class="text-right" style="font-size: 15px; font-weight: bold">{{ total_cod_refund | currency :'': 0 }}</td>
+                                    <td class="text-right" style="font-size: 15px; font-weight: bold">{{ total_cod_cash_basic | currency :'': 0 }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-xs-12"> <h5>III. TỔNG HỢP</h5></div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table b-t b-light table-bordered">
+                                <thead>
+                                    <tr class="success" style="font-family: 'Quicksand', sans-serif;">
+                                        <th class="text-center">#</th>
+                                        <!-- <th class="text-center">Loại dịch vụ</th> -->
+                                        <th class="text-center">Tổng thu tiền<br/>(I.3)</th>
+                                        <th class="text-center">Tổng chi tiền<br/>(II.3)</th>
+                                        <th class="text-center">Tổng thực thu<br/>(III.3 = I.3 - II.3)<span style="color: purple"></span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- <tr ng-repeat="item in cods">
+                                        <td class="text-center">{{ $index+1 }} </td>
+                                        <td>{{item._id | INVOICE_TYPE_VI}}</td>
+                                        <td class="text-right" >{{ cash_basic | currency :'': 0 }} </td>
+                                        <td class="text-right" >{{ total_cod_cash_basic | currency :'': 0 }} </td>
+                                        <td class="text-right" >{{ item.cod_cash_basic | currency :'': 0 }} </td>
+                                    </tr> -->
+                                    <tr class="warning">
+                                        <td class="text-center" style="font-size: 15px; font-weight: bold" >Tổng cộng:</td>
+                                        <td class="text-right" style="font-size: 15px; font-weight: bold">{{ cash_basic | currency :'': 0 }}</td>
+                                        <td class="text-right" style="font-size: 15px; font-weight: bold">{{ total_cod_cash_basic | currency :'': 0 }}</td>
+                                        <td class="text-right" style="font-size: 15px; font-weight: bold">{{ (cash_basic - total_cod_cash_basic) | currency :'': 0 }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="row">
+                        <div class="text-center"><p style="font-size: 13px; font-weight: bold">Thu ngân (nộp tiền)</p><p style="font-size: 11px; font-weight: bold">(Ký & ghi rõ họ tên)</p></div>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="row">
+                        <div class="text-center"><p style="font-size: 13px; font-weight: bold">Kế toán (thu tiền)</p><p style="font-size: 9px; font-weight: bold">(Ký & ghi rõ họ tên)</p></div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+</div>
+<style>
+    .width100 {
+        width: 100%
+    }
+
+    body {
+        height: 3000px !important;
+    }
+</style>

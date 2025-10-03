@@ -1,0 +1,32 @@
+const varContant = {
+    DRAFT : 'draft',
+    PROCESSING : 'processing',
+    PENDING : 'pending',
+    ON_HOLD : 'on-hold',
+    COMPLETED : 'completed',
+    SHIPPED : 'shipped',
+    CANCELED : 'canceled',
+    REFUNDED : 'refunded',
+    FAILED : 'failed',
+    RETURN_TO_PHA : 'return-to-pha',
+    DELETED : 'deleted',
+    PHA_UPDATE_ORDER_URL : "/v101/orders/updateStatus/:code",
+    PHA_CANCEL_ORDER_URL : "/orders/cancel/:code",
+    PHA_USER : "dev",
+    PHA_PAS : "cntt2020",
+    MONEY_PER_POINT : 20000,
+    HIS_REG_PATIENT : "/api/patient_info/regist",
+    HIS_DEV: "http://192.168.1.115:8080",
+    HIS_LIVE: "http://192.168.1.115",
+    HIS_TOKEN : "55abbe84f48701bc8b3873c72c804bac7a70b3ed2_2942_droh",
+    HIS_AUTH : "ZGV2OmNudHQyMDIw",
+    SERVER_REPORT : "http://localhost:3300",
+    HIS_REGIS_APPOINT: "/api/patient_info/regist_appointment",
+    HIS_UPDATE_APPOINT : "/api/patient_info/update_appointment",
+    HIS_DOCTOR_FIND : "/api/doctor/find",
+    ENV : "dev",
+    CURRENCY : 0, // module format-currency,
+    DEFAULT_SERVICE_IMG : "/image"
+}
+
+module.exports =  varContant;

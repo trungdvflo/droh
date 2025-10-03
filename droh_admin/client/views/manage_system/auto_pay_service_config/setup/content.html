@@ -1,0 +1,293 @@
+<style>
+  .boxsizingBorder {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+</style>
+
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+  <!-- / aside -->
+
+  <!-- content -->
+  <div id="content" class="app-content" role="main">
+    <div class="app-content-body ">
+      <div
+        class="hbox hbox-auto-xs hbox-auto-sm"
+        ng-init="app.settings.asideFolded = false;app.settings.asideDock = false;"
+      >
+        <!-- main -->
+        <div class="row" ng-controller="AutoPayServiceConfigCtrl_SetupAccount" id="autoPayServiceConfig" ng-init="init()">
+          <div class="col-lg-12 page-content">
+            <div class="col-md-12">
+              <div class="panel wrapper">
+                <!-- ************************** Filter Panel ************************** -->
+                <div class="row">
+                  <div class="col-xs-12">
+                    <div class="panel panel-default">
+                      <div class="panel-heading"><h5>Cài đặt thanh toán dịch vụ tự động</h5></div>
+                      <div class="panel-body">
+                        <div class="row">
+                          <div class="col-md-12 text-left">
+                              <div class="clearfix"></div>
+                              <div class="row">
+                                <!-- username input -->
+                                <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+                                  <div class="form-group">
+                                    <label>Số điện thoại</label>
+                                    <input
+                                        name="username"
+                                        type="text"
+                                        ng-model="filter.username"
+                                        class="form-control rounded"
+                                        placeholder="Nhập số điện thoại"
+                                      />
+                                  </div>
+                                </div>
+                                <!-- patient code input -->
+                                <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+                                    <div class="form-group">
+                                      <label>Mã bệnh nhân(code)</label>
+                                      <input
+                                          name="patient_code"
+                                          type="text"
+                                          ng-model="filter.patient_code"
+                                          class="form-control rounded"
+                                          placeholder="Nhập mã bệnh nhân"
+                                        />
+                                    </div>
+                                  </div>
+                                <!-- hospital input -->
+                                <div class="col-xs-6 col-sm-4 col-md-2 col-lg-2">
+                                    <div class="form-group">
+                                      <label>Bệnh viện</label>
+                                      <select class="form-control rounded" ng-change="" ng-model="filter.hospital_source"  ng-options="hosSource.key as hosSource.name for hosSource in sourceList">
+                                        <option value="">Chọn bệnh viện</option>
+                                      </select>
+                                    </div>
+                                  </div>
+                                <!-- status input -->
+                                <div class="col-xs-6 col-sm-4 col-md-2 col-lg-2">
+                                    <div class="form-group">
+                                      <label>Trạng thái</label>
+                                      <select class="form-control rounded" ng-change="" ng-model="filter.active_status"  ng-options="sttItem.key as sttItem.name for sttItem in statusList">
+                                        <option value="">Chọn trạng thái</option>
+                                      </select>
+                                    </div>
+                                  </div>
+                          </div>
+                          <div class="row filter-btns-wrap">
+                            <!-- button submit -->
+                            <div class="col-xs-3 col-sm-4 col-md-3 col-lg-2">
+                                <div class="form-group">
+                                  <input class="btn btn-success rounded" type="button" value="Tìm kiếm" ng-click="searchWithFilter()">
+                                </div>
+                              </div>
+                            <!-- button clear filter -->
+                            <div class="col-xs-3 col-sm-4 col-md-3 col-lg-2">
+                                <div class="form-group">
+                                  <input class="btn btn-danger rounded" type="button" value="Xoá lọc" ng-click="resetFilterData()" ng-disabled="disableClearFilterBtn()">
+                                </div>
+                              </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- ************************** Data Panel ************************** -->
+                    <div class="col-xs-12">
+                        <div class="panel panel-default">
+                            <div class="panel-heading" style="display: flex; justify-content: space-between">
+                              <h5>Dữ liệu</h5>
+                              <button class="btn btn-primary rounded" ng-click="addNew()">Thêm mới</button>
+                            </div>
+                            <div class="panel-body">
+                                <!-- <div class="table-responsive"> -->
+                                    <table class="table table-responsive table-bordered">
+                                      <thead>
+                                        <tr>
+                                          <th>#</th>
+                                          <th>Số ĐT</th>
+                                          <th>Mã Bệnh Nhân</th>
+                                          <th>Họ Tên</th>
+                                          <th>Quan Hệ</th>
+                                          <th>Bệnh Viện</th>
+                                          <th>Trạng Thái</th>
+                                          <th>Thanh toán ngay lập tức</th>
+                                          <th></th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                          <tr ng-repeat="listItem in data.list">
+                                              <td>{{ $index+1 }} </td>
+                                              <td>{{listItem.user_id.username || listItem.user_id.username2 }}</td>
+                                              <td>{{listItem.patient_code || ''}}</td>
+                                              <td>{{listItem.profile_id.last_name}} {{listItem.profile_id.first_name}}</td>
+                                              <td>{{getClearRelationship(listItem.profile_id.relationship)}}</td>
+                                              <td>{{getClearHosSource(listItem.source)}}</td>
+                                              <td>
+                                                  <span 
+                                                  ng-class="{'badge bg-success' : !!listItem.is_active == true , 'badge bg-danger' : !!listItem.is_active == false }">
+                                                      {{getClearStatus(listItem.is_active)}}
+                                                  </span>
+                                              </td>
+                                              <td>{{getClearConfirmService(listItem.confirm_service)}}</td>
+                                              <td class="action-buttons-wrap">
+                                                <span class="btn btn-primary rounded" ng-click="editRecord(listItem)">
+                                                    <i class="fas fa-edit"></i>
+                                                </span>
+                                                <span class="btn btn-danger rounded" ng-click="deleteRecord(listItem)">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </span>
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                    </table>
+                                    <div class="col-lg-12" paging></div>
+                                  <!-- </div> -->
+                            </div>
+                    </div>
+                </div>
+                <!-- / Page View -->
+              </div>
+            </div>
+          </div>
+          <!-- / main -->
+        </div>
+      </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+  </div>
+</div>
+
+<style>
+  .rounded {
+    border-radius: 5px !important;
+}
+
+  .panel .panel-body {
+    padding: 1rem !important;
+}
+
+table{
+  text-align: center !important;
+}
+
+ thead tr th{
+   text-align: center !important; 
+ }
+
+  #prescriptionList .expand-button {
+    width: 22px;
+    height: 22px;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: white;
+    display: flex !important;
+    justify-content: center;
+    font-weight: 600;
+  }
+
+  #prescriptionList .accordion-toggle.collapsed .expand-button {
+    font-size: 20px !important;
+  }
+
+  #prescriptionList .accordion-toggle .expand-button {
+    font-size: 30px !important;
+  }
+
+  #prescriptionList .expand-button:after {
+    align-self: center;
+  }
+
+  #prescriptionList .accordion-toggle .expand-button:after {
+    /* position: absolute !important;
+  left: 0.75rem !important;
+  top: 50% !important;
+  transform: translate(0, -50%) !important; */
+    content: '-' !important;
+  }
+  #prescriptionList .accordion-toggle.collapsed .expand-button:after {
+    content: '+' !important;
+  }
+
+  #prescriptionList .accordion-toggle {
+    display: table-row !important;
+  }
+
+  #prescriptionList .table > tbody > tr > td,
+  #prescriptionList .table > tfoot > tr > td {
+    padding: 8px 15px !important;
+    border-top: 1px solid #e1e1e1 !important;
+  }
+
+  #prescriptionList .innerTableHeader div {
+    font-weight: bold;
+  }
+
+  .innerTableBody .row:hover {
+    background-color: #dff0d8;
+  }
+
+  .innerTableBody .row {
+    font-size: 14px;
+  }
+
+  #prescriptionList .pagination > li > a,
+  #prescriptionList .pagination > li > span {
+    border: 2px solid #dff0d8 !important;
+    color: black !important;
+  }
+
+  #prescriptionList .pagination > .active > a,
+  #prescriptionList .pagination > .active > span,
+  #prescriptionList .pagination > .active > a:hover,
+  #prescriptionList .pagination > .active > span:hover,
+  #prescriptionList .pagination > .active > a:focus,
+  #prescriptionList .pagination > .active > span:focus {
+    background-color: #dff0d8 !important;
+  }
+
+  .innerTableFooter > nav {
+    text-align: center;
+  }
+
+  .panel-default > .panel-heading,
+  .panel-default > .panel-footer {
+    border-color: #dff0d8 !important;
+  }
+
+  .panel-default .panel-heading {
+    background-color: #dff0d8 !important;
+  }
+
+  .action-buttons-wrap span{
+    width: 42px;
+    margin: 0.2rem;
+  }
+  .filter-btns-wrap input{
+    width: 100% !important;
+  }
+</style>
+
+<script type="text/javascript">
+  $(function() {
+    /*var ratio = 1000; //1000VND ~ 1 credit
+      $('[data-rel="select2"]').select2();
+      $('#money').change(function(){
+          $('#money').val(unformat_currency($('#money').val()));
+          $('#credit').val($('#money').val()/ratio);
+          $('#money').val(format_currency($('#money').val()));
+      })*/
+  });
+</script>

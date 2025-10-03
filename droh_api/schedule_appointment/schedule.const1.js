@@ -1,0 +1,236 @@
+module.exports = {
+  RegisterMsg : "Đặt khám ở bệnh viện sẽ thanh toán trả trước trên ứng dụng.",
+  Sources: [
+    {
+      name: "Ung bướu",
+      address: "1 Quang Trung",
+      key: "ung_buou",
+      active : false,
+      image: "https://dev-mobile.onehealth.vn/images/hospital/bg_ungbuou.jpg",
+      speciality: false, // Show speciality
+      enable_time : true, // Show select time
+      doctor: false, // Show doctor
+      pay_hospital_fee : false, // Pay money for hospital 
+      block_time: false, // Show block time
+      exam_type : true, // Show exam type
+      view_exam_area : 'private', // private  or public
+      clinic: false, // Show clinic room
+      price: 3000, // price to book appointment
+      allow_cancel : true, // allow cancel true view cancel for client,
+      show_pay_in_hos : false, // Show select payment 
+      msg_cancel : "Hủy lịch khám trong khoản 30 phút sẽ đươc hoàn 100% (tối đa 3 lần).Sau 30 phút sẽ đươc hoàn 70% tổng giá trị thanh toán.Sau 24 giờ không thể hủy lịch khám.",
+      guide : "https://dev-mobile.onehealth.vn:3000/hos_resource/ung_buou/guide_appointment_hospital.html"
+    },
+    {
+      name: "Nhi đồng 2",
+      address: "2 Quang Trung",
+      key: "nhi_dong",
+      active: true,
+      image: "https://dev-mobile.onehealth.vn/images/hospital/bg_nhidong.jpg",
+      speciality: false,
+      enable_time : false,
+      view_exam_area : 'public', // private  or public
+      doctor: false,
+      block_time: false,
+      clinic: false,
+      price: 3000,
+      allow_cancel : true, // allow cancel true view cancel for client
+      msg_cancel : "Hủy lịch khám trong khoản 30 phút sẽ đươc hoàn 100% (tối đa 3 lần).Sau 30 phút sẽ đươc hoàn 70% tổng giá trị thanh toán.Sau 24 giờ không thể hủy lịch khám.",
+      guide : "https://dev-mobile.onehealth.vn:3000/hos_resource/nhi_dong/guide_appointment_hospital.html"
+    },
+    {
+      name: "Hồng đức",
+      address: "3 Quang Trung",
+      key: "hong_duc",
+      active : true,
+      image: "https://dev-mobile.onehealth.vn/images/hospital/bg_hongduc.png",
+      speciality: false,
+      doctor: true,
+      block_time: false,
+      view_exam_area : 'private', // private  or public
+      clinic: false,
+      pay_hospital_fee : true, // Pay money for hospital
+      exam_type : true, // Show exam type
+      enable_time : true,
+      allow_cancel : true, // allow cancel true view cancel for client
+      show_pay_in_hos : true,
+      price: 3000,
+      msg_cancel : "Hủy lịch khám trong khoản 30 phút sẽ đươc hoàn 100% (tối đa 3 lần).Sau 30 phút sẽ đươc hoàn 70% tổng giá trị thanh toán.Sau 24 giờ không thể hủy lịch khám.", // Msg to show for client confirm
+      guide : "https://dev-mobile.onehealth.vn:3000/hos_resource/hong_duc/guide_appointment_hospital.html",
+      Ma_DK_BHYT : "79463" // Ma DK Ban dau BHYT
+    }
+  ],
+  Secret: {
+    hong_duc: "hongduc123",
+    nhi_dong: "nhidong123",
+    ung_buou: "950ab59bcfeccbb8a8aa5cdde68e2a3c"
+  },
+  Users: [
+    {
+      user: "ungbuou",
+      password: "13456",
+      key: "ung_buou"
+    }
+  ],
+  SourceKeys: {
+    ung_buou: { key: "ung_buou" },
+    hong_duc: { key: "hong_duc" }
+  },
+  Token_EXP: 360, // 360s,
+  SMS : {
+    Schedule : {
+      REGISTED : "Chuc mung ban da dang ki thanh cong lich kham. @Detail@.",
+      DONE : "Ban da hoan thanh lich kham.",
+      REMIND : "@Date@,ban co lich hen kham @Detail@"
+    },
+    Paraclinical : {
+      DONE : "Ban da co ket qua can lam san: @Detail@. Vui long toi benh vien de nhan ket qua. Vui long gap nhan benh de duong huong dan lay ket qua."
+    },
+  },
+  Notification : {
+    Schedule : {
+      REGISTED : {
+        title : "Chúc mừng bạn đã đăng kí thành công lịch khám tại bệnh viện @hospitalName@",
+        body : "Lich khám của bạn. @Detail@",
+        extra : {
+            schedule : ""
+        }
+      },
+      REMIND :{
+        title: "@Date@,Bạn có lịch hẹn khám tại @hospitalName@.",
+        body : "@Date@,Bạn có lịch hẹn khám tại @hospitalName@. @Detail@",
+        extra : {
+            schedule : ""
+        }
+      }
+       
+    }
+  },
+  time : [
+    {
+      key : "7:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "7:30",
+      source : [ 'hong_duc' ]
+    },
+    {
+      key : "8:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "8:30",
+      source : [ 'hong_duc' ]
+    },
+    {
+      key : "9:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "9:30",
+      source : [ 'hong_duc' ,]
+    },
+    {
+      key : "10:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "10:30",
+      source : [ 'hong_duc' ]
+    },
+    {
+      key : "11:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "13:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "13:30",
+      source : [ 'hong_duc','ung_buou' ]
+    },
+    {
+      key : "14:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "14:30",
+      source : [ 'hong_duc' ]
+    },
+    {
+      key : "15:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "15:30",
+      source : [ 'hong_duc' ]
+    },
+    {
+      key : "16:00",
+      source : [ 'hong_duc' , 'ung_buou']
+    },
+    {
+      key : "16:30",
+      source : [ 'hong_duc' ]
+    }
+  ],
+  //Example doctor list,
+  Doctors : [
+    {
+      _id : "1",
+      name : "Bs. Phan Pull",
+    },
+    {
+      _id : "2",
+      name : "Bs. Quang Vinh"
+    },
+    {
+      _id : "3",
+      name : "Bs. Tran Khang"
+    }
+  ],
+  Exam_Types : [
+    {
+      name : 'Dịch vụ',
+      type : '27',
+      view_for : ['ung_buou']
+    },
+    {
+      name : 'Dịch vụ',
+      type : 'dichvu',
+      view_for : ['hong_duc']
+    },
+    {
+      name : 'Bảo hiểm y tế',
+      type : 'bhyt',
+      view_for : ['hong_duc']
+    }
+  ],
+  Payment : [
+    {
+      name : 'Đặt lịch + thanh toán khám',
+      value : 'pay_all'
+    },
+    {
+      name : 'Chỉ đặt lịch',
+      value : 'not_pay_exam'
+    }
+  ],
+  Create_Appoint_UB : "http://api.bvungbuou.vn/api/OH/post",
+  CHeck_UB : "http://api.bvungbuou.vn/api/check/post",
+  Delete_UB : "http://api.bvungbuou.vn/api/OH/delete",
+  UB_USER : "TESTOH", // user connect to system UB
+  UB_PAS : "mYLDG9PdBn9ejgHe", // pass user connect systemUB,
+  CANCEL_LIMIT : 3, // limit time to cancel free
+  TIME_CANCEL_FREE : 30, // limit minute to cancel free
+  RATE_CANCEL_REFUND : 0.7, // Rate to refund  
+  NOT_ALLOW_CANCEL_AFTER : 8, // limit hours to patient cancel,
+  NOT_ALLOW_CANCEL_BEFORE_EXAM : 8, // limit hours prevent patient cancel to hospital
+  RESET_CANCEL_AFTER : 1, // unit month reset count cancel
+  DISABLE_DATE_DAY_OF_WEEK : {// disable day of weeb (0 -6) 0 : monday , 6 : sunday
+    ung_buou : [ 6,7 ],
+    hong_duc : [6,7] 
+  }
+};

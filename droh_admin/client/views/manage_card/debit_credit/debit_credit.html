@@ -1,0 +1,52 @@
+<div class="container" ng-controller="DebitCreditController" ng-init="init()">
+    <div class="row">
+        <div class="col-xs-8">
+            <div class="form-group">
+                <h5>Trừ tiền cho hình thức</h5>
+                <select class="form-control" ng-model="selectedTypeRef"
+                    ng-options="item.value as item.name for item in listTypesRef">
+                </select>
+            </div>
+            <div class="form-group">
+                <h5>Nhập mã hóa đơn nạp tiền</h5>
+                <input class="form-control" ng-model="inv_code" ng-blur="LeaveInvChange(inv_code)" placeholder="Nhập mã hóa đơn nạp tiền">
+            </div>
+            <div class="form-group">
+                <h5>Số điện thoại</h5>
+                <input class="form-control" ng-blur="LeaveChange('phone')" ng-model="phone"
+                    placeholder="Nhập số điện thoại">
+                <h5 class="pull-right" style="color: red;padding-top: 3px;">{{ acctMes }}</h5>
+            </div>
+            <div class="form-group">
+                <h5>Số tiền trừ</h5>
+                <input class="form-control" ng-model="amount" placeholder="Nhập số tiền trừ">
+            </div>
+            <div class="form-group">
+                <h5>Hình thức</h5>
+                <select class="form-control" ng-model="selectedPayment" 
+                ng-options="item.value as item.name for item in listPayment" ></select>
+            </div>
+            <div class="form-group" ng-show="selectedTypeRef == 'oh_card'">
+                <h5>Nhập số serial(OH card)</h5>
+                <input class="form-control" ng-model="serial" ng-blur="LeaveChange('oh_card')"
+                    placeholder="Nhập số serial">
+                <h5 class="pull-right" style="color: red;padding-top: 3px;">{{ cardMes  }}</h5>
+            </div>
+            <div class="form-group">
+                <h5>Lý do</h5>
+                <textarea rows="4" ng-model="reason" class="form-control"></textarea>
+            </div>
+        </div>
+
+        <div class="col-xs-8" ng-show="errorHandle">
+            <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+                ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+                ng-bind-html="errorHandle.message">
+            </div>
+        </div>
+
+        <div class="col-xs-12">
+            <button class="btn btn-primary" ng-click="Submit()">Tạo</button>
+        </div>
+    </div>
+</div>

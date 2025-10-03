@@ -1,0 +1,86 @@
+<div class="app app-header-fixed">
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <div id="content" class="app-content" role="main" ng-controller="AclController">
+        <div class="app-content-body">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded = false; app.settings.asideDock = false;">
+                <div class="row">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="nav nav-tabs" role="tablist">
+                                            <li class="pull-left">
+                                                <h1 class="text-success">Phân quyền</h1>
+                                                <br />
+                                            </li>
+                                        </ul>
+                                        <div class="row">
+                                            <div class="col-lg-4 col-md-4 col-xs-12 pull-right">
+                                                <h5>Tìm kiếm nhóm quyền</h5>
+                                                <div class="form-group">
+                                                    <input class="form-control" ng-model="searchRole" placeholder="Nhập nhóm tên nhóm quyền">
+                                                </div>
+                                            </div>
+                                        </div>
+                                      
+                                        {{ searchRole }}
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="table-responsive">
+                                                    <table class="table table-striped b-t b-light table-list">
+                                                        <thead>
+                                                            <tr>
+                                                                <th></th>
+                                                                <th width="150"></th>
+                                                                <th ng-repeat="role in roles" ng-show="!searchRole || searchRole.trim() == '' || role.name.indexOf(searchRole) > -1">
+                                                                    {{ role.name }} </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td></td>
+                                                                <td> All</td>
+                                                                <td ng-repeat="role in roles track by $index" ng-show="!searchRole || searchRole.trim() == '' || role.name.indexOf(searchRole) > -1">
+                                                                    <input class="checkbox" id="chk{{role._id}}"
+                                                                        ng-checked="selecteds[role._id]['all']" type="checkbox"
+                                                                        ng-click="toggleSelectAll($event, role._id)"
+                                                                        value="1" />
+                                                                    <label ng-click="toggleActive($event)" ng-class="selecteds[role._id]['all'] ? 'label-checkbox active' : 'label-checkbox' "
+                                                                        for="chk{{role._id}}"></label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr ng-repeat="permission in permissions | orderBy: 'alias'"
+                                                                ng-if="permission.name && permission.show">
+                                                                <td>
+                                                                    {{ $index + 1 }}
+                                                                </td>
+                                                                <td> {{ permission.alias }}</br>{{ permission.name }}</br>{{
+                                                                    permission.method }} - {{ permission.route
+                                                                    }}
+                                                                </td>
+                                                                <td ng-repeat="role in roles track by $index" ng-show="!searchRole || searchRole.trim() == '' || role.name.indexOf(searchRole) > -1">
+                                                                    <input class="checkbox" id="{{permission._id + role._id}}"
+                                                                        ng-checked="selecteds[role._id][permission._id]"
+                                                                        type="checkbox" ng-click="toggleSelect($event, role._id, permission._id)"
+                                                                        value="1" />
+                                                                    <label ng-click="toggleActive($event)" ng-class="selecteds[role._id][permission._id] ? 'label-checkbox active' : 'label-checkbox' "
+                                                                        for="{{permission._id + role._id}}"></label>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

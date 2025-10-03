@@ -1,0 +1,250 @@
+<div class="col-xs-12" ng-controller="BatchListController" ng-init="init()">
+    <div class="panel panel-default col-8">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Trạng thái tập đơn hàng (Batch)</h5>
+                    <select class="form-control"  ng-model="status"
+                        ng-options="item.key as item.value for item in listStatus"></select>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Trạng thái lập Plan</h5>
+                    <select class="form-control"  ng-model="status_plan"
+                        ng-options="item.key as item.value for item in listPlanStatus"></select>
+                </div>
+            </div>
+
+             <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã tập</h5>
+                    <input class="form-control" ng-model="code" placeholder="Nhập mã tập đơn hàng">
+                </div>
+            </div>
+
+            <div class="col-xs-12">
+                <button class="pull-right btn btn-primary" ng-click="Search($event,1, true)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12 table-responsive">
+        <div class="pull-left" ng-show="from && to">
+            <h5>Báo cáo &nbsp;
+                Từ ngày {{ dateFrom }} - Đến ngày {{ dateTo }}</h5>
+
+        </div>
+        <div class="pull-right inline">
+            <h5 style="float: left"> Có tất cả {{ report.count}} kết quả</h5>
+        </div>
+        <table class="table b-t b-light">
+            <thead>
+                <th>#</th>
+                <th>Ngày lấy máu (Mã)</th>
+                <th>Trạng thái tập ĐH (Batch)</th>
+                <th>Trạng thái lập plan</th>
+                <th>Đã plan/Tổng đơn</th>
+                <th>Ngày tạo</th>
+                <th>Lập plan/chi tiết</th>
+                <td>Hành động</td>
+                <td></td>
+            </thead>
+            <tbody ng-show="list && list.length > 0" ng-repeat="item in list">
+                <tr  style= "max-height: 50px" ng-class="{'bgc-tr-hl-success' : item.status == 'NEW'}">
+                    <td>{{ $index + 1 }}</td>
+                    <td>
+                        {{item.batch_date | date : 'dd/MM/yyyy'}}<br>
+                        <span style="color: gray;opacity: 0.7">{{item.code}}</span>
+                    </td>
+                    <td>
+                        <span class="label label-warning"
+                                  ng-show="item.status == 'NEW'">Mới</span>
+                        <span class="label label-success"
+                              ng-show="item.status == 'SENT' ">Đã
+                                gửi locus</span>
+                        <span class="label label-danger"
+                              ng-show="item.status == 'PLANED' ">Đã lên plan</span>
+                        <span class="label label-danger"
+                              ng-show="item.status == 'CANCEL' ">Hủy
+                                từ web</span>
+                    </td>
+                    <td>
+                        <span ng-click="GetPlanCallback(item.plan._id, item.code)">
+                            <span class="label label-warning"
+                                      ng-show="!item.plan.status">Chưa được tạo</span>
+                            <span class="label label-warning"
+                                      ng-show="item.plan.status == 'NEW'">Mới/Chưa plan</span>
+                            <span class="label label-success"
+                                  ng-show="item.plan.status == 'RECEIVED' ">Locus đã nhận/chờ planning</span>
+                            <span class="label label-success"
+                                  ng-show="item.plan.status == 'PLANNING' ">Đang planning</span>
+                            <span class="label label-success"
+                                  ng-show="item.plan.status == 'PLANNED' ">Planned</span>
+                            <span class="label label-danger"
+                                  ng-show="item.plan.status == 'FROZEN' ">Bị khoá</span>
+                            <span class="label label-info"
+                                  ng-show="item.plan.status == 'ASSIGNING' ">Đã assigned cho nhân viên</span>
+                            <br> 
+                            <span ng-show="item.plan.locus_meta.unassignedTasks.length > 0" >
+                                UNLLOCATED: 
+                                <span class="label label-danger" ng-repeat="unassignTask in item.plan.locus_meta.unassignedTasks">{{unassignTask}}</span>
+                            </span>
+                        </span>
+
+                    </td>
+                    <td>
+                        <span class="label label-success">{{item.plan.tasks.length ? item.plan.tasks.length : 0}}/{{item.tasks.length}}</span><br>
+                        <span style="color: gray;opacity: 0.7">{{item.remove_tasks.length > 0 ? item.remove_tasks.length : 0}} đơn chuyển đi</span>
+                    </td>
+                    <td>{{item.created_time | date : 'dd/MM/yyyy hh:mm:ss'}}</td>
+                    <td>
+                        <a href="" class="active" ng-show="item.plan.status"
+                           ui-toggle-class=""
+                           ng-click="ShowFullDetailBatch(item)">
+                            <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                                <i
+                                        class="fa fa-info"></i>
+                            </button>
+
+                        </a>
+                        <a href="" class="active" ng-show="!item.plan.status || item.plan.status == 'NEW'"
+                           ui-toggle-class=""
+                           ng-click="ShowConfirmPopup(item)">
+                            <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default">
+                                <i class="fa fa-share" aria-hidden="true"></i>
+                            </button>
+
+                        </a>
+                        
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" ng-click="Detail($index)">Chi tiết</button>
+                    </td>
+                </tr>
+                <tr ng-show="selectedIndex == $index">
+                    <td colspan="6" align="left">
+                        <h5 class="float-left">Chi tiết</h5>
+                        <table class="table" style="background-color: #eef5ee">
+                            <thead>
+                                <tr>
+                                    <th>Mã đăng ký</th>
+                                    <th>Khách hàng</th>
+                                    <th>Trạng thái Dr.OH</th>
+                                    <th>Trạng thái Locus</th>
+                                    <th>Thời gian lấy máu</th>
+                                    <th align="right">
+                                        <span class="float-right">
+                                            Tổng tiền
+                                        </span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="task in item.tasks">
+                                    <td align="left">
+                                        {{task.code}}
+                                    </td>
+                                    <td align="left">
+                                        {{task.first_name}} {{ task.last_name}} ({{ task.phone  }})<br>
+                                        <span style="color: gray;opacity: 0.7">{{ task.takeblood_info.address  }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="label label-warning"
+                                                ng-show="task.order_status == 'draft'">Chưa xác nhận</span>
+                                        <span class="label label-warning"
+                                              ng-show="task.order_status == 'call_regis' ">Đã gọi điện XN, chờ XN Dr.OH</span>
+                                        <span class="label label-success"
+                                              ng-show="task.order_status == 'registed' ">Đã
+                                                xác nhận Dr.OH</span>
+                                        <span class="label label-primary"
+                                              ng-show="task.order_status == 'reg_locus' ">Đã đăng ký Locus</span>
+                                        <span class="label label-info"
+                                              ng-show="task.order_status == 'done' ">Hoàn
+                                                thành
+                                            </span>
+                                        <span class="label label-danger"
+                                              ng-show="task.order_status == 'cancel' ">Đã Huỷ
+                                            </span>
+                                        <span class="label label-danger"
+                                              ng-show="task.order_status == 'expired' ">Đã hết hạn
+                                            </span>
+                                    </td>
+                                    <td>
+                                        <!------- Locus Status ----->
+                                         <span class="label label-warning" ng-show="task.takeblood_info.locus_status == 'WAIT_REGIS'">Chờ
+                                                đăng ký</span>
+                                        <span class="label label-success" ng-show="task.takeblood_info.locus_status == 'RECEIVED'">Đã nhận</span>
+                                        <span class="label label-primary" ng-show="task.takeblood_info.locus_status == 'WAITING'">Chờ Planing</span>
+                                        <span class="label label-primary" ng-show="task.takeblood_info.locus_status == 'ACCEPTED'">Nhân viên đã nhận</span>
+                                        <span class="label label-primary" ng-show="task.takeblood_info.locus_status == 'STARTED'">Bắt đầu đi/đang đi</span>
+                                        <span class="label label-info" ng-show="task.takeblood_info.locus_status == 'COMPLETED'">Đã hoàn thành</span>
+                                        <span class="label label-danger" ng-show="task.takeblood_info.locus_status == 'CANCELLED'">Đã huỷ</span>
+                                        <span class="label label-danger" ng-show="task.takeblood_info.locus_status == 'ERROR'">Đã bị lỗi</span>
+                                        <!------- End Locus Status ----->
+                                    </td>
+
+                                    <td align="left">
+                                        {{ task.takeblood_info.date_appointment |date : 'dd/MM/yyyy' }} - {{task.takeblood_info.time_appointment}}
+                                    </td>
+                                    <td align="right">
+                                        <span ng-show="task.total_credit">{{ task.total_credit ? task.total_credit : 0 }}</span>
+                                        <span ng-show="!task.total_credit">0</span>
+                                    </td>
+                                    <td>
+                                        <button 
+                                        class="btn btn-primary" 
+                                        ng-show="
+                                            (task.takeblood_info.locus_status == 'WAIT_REGIS' || task.takeblood_info.locus_status == 'CANCELLED')
+                                            && task.order_status != 'cancel'
+                                        " 
+                                        ng-click="ShowPopupChangeOrderBatch(task.code)">Chuyển</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+            <tbody ng-hide="list && list.length > 0">
+                <tr>
+                    <td colspan="15" align="center">
+                        <h5 style="margin:auto;max-width: 100px;">Không có dữ liệu</h5>
+                    </td>
+                </tr>
+            </tbody>
+                            
+        </table>
+    </div>
+    <div class="col-lg-12" paging></div>
+</div>
+<style>
+    .titleDV {
+        position: relative;
+        width: 80px!important;
+        word-wrap: break-word!important;
+        max-height: 50px!important;
+        height: 40px!important;
+        overflow-y: hidden!important;
+    }
+     .bgc-tr-hl-success{
+        background-color: #00ff4221;
+    }
+</style>

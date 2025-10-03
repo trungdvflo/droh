@@ -1,0 +1,101 @@
+<div class="modal-content modal-lg" style="width: 550px" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Chi tiết Nạp tiền</h4>
+    </div>
+
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-6 col-xs-8">
+                <h4 class="modal-title">Số dư tài khoản : {{accountBalance | currency : "" : 0}}</h4>
+            </div>
+        </div>
+        
+        <br />
+        <div class="row">
+            <div class="col-md-6 col-xs-8">
+                <h4 class="modal-title">Thông tin người nạp</h4>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-md-6 col-xs-12">
+                <div class="form-group">
+                    <label style="font-family:'Roboto', sans-serif; font-size: 13px">Username :
+                        <strong>{{ targetUser.username }}</strong></label>
+                </div>
+                <div class="form-group">
+                    <label>Email : <strong>{{ targetUser.email }}</strong></label>
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ : <strong>{{ targetUser.address }}</strong></label>
+                </div>
+            </div>
+            <div class="col-md-6 col-xs-12">
+                <div class="form-group">
+                    <label>Họ và tên:
+                        <strong>{{ targetUser.last_name + ' ' + targetUser.first_name }}</strong></label>
+                </div>
+                <div class="form-group">
+                    <label>Giới tính: <strong>{{ targetUser.sex === 1 ? 'Nam' : 'Nữ' }}</strong></label>
+                </div>
+                <div class="form-group">
+                    <label>Ngày sinh: <strong>{{ targetUser.birthday  | date:'dd/MM/yyyy' }}</strong></label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-xs-8">
+                <h4 class="modal-title">Thông tin nạp tài khoản</h4>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-md-6 col-xs-12">
+                <div class="form-group">
+                    <label class="modal-title">Số tiền nạp :
+                        <strong>{{ currentMoney | currency : "" : 0  }}</strong></label>
+                </div>
+            </div>
+            <div class="col-md-6 col-xs-12">
+                <div class="form-group">
+                    <label class="modal-title">Credit nhận được :
+                        <strong>{{ credit | currency : "" : 0  }}</strong></label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-xs-12">
+                <div class="form-group">
+                    <label class="modal-title">Hình thức thu:
+                        <strong ng-show="cash_in_source === 'in_cash'">
+                            Tiền mặt
+                        </strong>
+                        <strong ng-show="cash_in_source === 'transfer'">
+                            Chuyển khoản
+                        </strong>
+                        <strong ng-show="cash_in_source === 'cash'">
+                            Tiền mặt (New)
+                        </strong>
+                        <strong ng-show="cash_in_source === 'visa/master'">
+                            Visa/Master
+                        </strong>
+                        <strong ng-show="cash_in_source === 'atm'">
+                            ATM
+                        </strong>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="modal-footer">
+
+        <button type="button" class="btn btn-primary" ng-click="confirm()"></i>Xác nhận</button>
+        <button type="button" class="btn btn-danger" ng-click="close()"><i
+                class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+</div>

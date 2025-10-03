@@ -1,0 +1,39 @@
+﻿1 : gửi thông báo
+2 : gửi request video call
+3 : gữi request hủy cuộc gọi
+4 : chat
+5 : thông báo có toa thuốc chờ xác nhận đển bệnh nhân
+6 : thông báo nạp napas thành công
+7 : thông báo nạp promotion code thành công
+8 : thông báo yêu cầu CLS cho bệnh nhân
+9 : Thông báo Active Doctor.
+10 : Nhận câu hỏi
+11 : Nhận câu trả lời
+12 : Cộng tiền cho bác sĩ thành công
+13 : thanh toan thành công toa thuốc
+14 : Thanh toan cận lam sàn bằng credit
+15 : Đăng xuất tài khoản 
+16 : Kết quả CLS
+17 : Nạp Card
+18 : Thông báo rating cho bac sĩ
+19 : Thông báo update
+20 : Thông báo gọi lại
+21 : Nap thẻ OH
+22 : Top up web
+23 : Thông báo đăng kí lich khám
+24 : Bác sĩ xác nhận lịch khám.
+25 : Hủy lịch hẹn.
+26 : Thông báo cộng tiền từ việc khám tại nhà.
+27 : Trả tiền lại do hủy cuộc khám.
+28 : Refund
+29 : Bác sĩ đóng phiên chat
+30 : Thanh toán thành công trả trước gói dich vụ.
+31 : Xác nhận gói dich vụ từ admin.
+32 : Hủy từ admin
+33 : Hoàn thành gói khám dịch vụ
+34 : nhắc nhở patient bác sĩ online
+35 : Nhắc nhở bác sĩ có cuộc gọi nhỡ
+36 : Refer chuyên khoa
+37 : Hủy toa thuốc từ hệ thống.
+
+

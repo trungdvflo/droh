@@ -1,0 +1,575 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="EditHealthServiceController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thông tin dịch vụ</h1>
+                                                    </li>
+                                                    <br>
+                                                    <br>
+                                                </ul>
+                                                <form name="mainForm" ng-model="mainForm">
+                                                    <div class="tab-content tab-content-1">
+                                                        <div class="tab-pane active">
+                                                            <div class="col-md-10 col-md-offset-1">
+                                                                <div style="color: red;font-weight: bold"
+                                                                    ng-show="healthService.warning">Dịch vụ đang cảnh
+                                                                    báo</div>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Tên dịch vụ</label>
+                                                                            <input type="text" name="service_name"
+                                                                                required ng-model="healthService.title"
+                                                                                class="form-control  text-left"
+                                                                                placeholder="Nhập tên dịch vụ">
+                                                                            <span class="error-field"
+                                                                                ng-show="(mainForm.service_name.$dirty && mainForm.service_name.$invalid) || ( clickSubmit && mainForm.service_name.$invalid )">
+                                                                                <span
+                                                                                    ng-show="mainForm.service_name.$error">Tên
+                                                                                    dịch vụ không được bỏ trống</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>&nbsp;</label>
+                                                                            <br>
+                                                                            <div
+                                                                                class="col-xs-5 col-sm-4 col-lg-5 text-right mr-t-5">
+                                                                            </div>
+                                                                            <div
+                                                                                class="col-xs-2 col-sm-4 col-lg-2 no-pd">
+                                                                                <label
+                                                                                    class="i-switch m-t-xs text-left">
+                                                                                    <input type="checkbox" name="status"
+                                                                                        ng-model="statusSelected"
+                                                                                        ng-checked="statusSelected == 1"
+                                                                                        ng-change="ChangeStatus()"
+                                                                                        ng-true-value="1"
+                                                                                        ng-false-value="-1">
+                                                                                    <i></i>
+                                                                                </label>
+                                                                            </div>
+                                                                            <div
+                                                                                class="col-xs-5 col-sm-4 col-lg-5 text-left mr-t-5">
+                                                                                Đang hoạt động</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Loại dịch vụ</label>
+                                                                            <select ng-model="categoryTypeSelected"
+                                                                                class="form-control "
+                                                                                data-placeholder="Select category type"
+                                                                                ng-change="CategoryChange()">
+                                                                                <option
+                                                                                    ng-repeat="categoryType in listCategoryType"
+                                                                                    value="{{ categoryType.key }}"
+                                                                                    ng-selected="categoryType.key == categoryTypeSelected">
+                                                                                    {{ categoryType.value }}</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Hình thức thanh toán</label>
+                                                                            <select ng-model="paymentAllowSelect"
+                                                                                class="form-control "
+                                                                                ng-options="paymentAllow.key as paymentAllow.value for paymentAllow in listPaymentAllow"
+                                                                                data-placeholder="Select status">
+                                                                                <option value="">Chọn nhóm dịch vụ
+                                                                                </option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>DV Gói khám HIS</label>
+                                                                            <md-switch ng-model="isHisServicePack"
+                                                                                class="md-primary"
+                                                                                aria-label="Finished?"></md-switch>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Nơi đăng kí liên kết</label>
+                                                                            <md-radio-group ng-model="selectedSource"
+                                                                                class="sourcePaddingTop" layout="row">
+                                                                                <md-radio-button
+                                                                                    ng-repeat="item in sources"
+                                                                                    ng-value="item.value"
+                                                                                    aria-label="{{item.label}}">
+                                                                                    {{ item.label }}
+                                                                                </md-radio-button>
+                                                                            </md-radio-group>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Mã dịch vụ gói</label>
+                                                                            <input class="form-control"
+                                                                                ng-model="hisServicePackCode"
+                                                                                placeholder="Nhập mã gói khám HIS">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-12"
+                                                                        ng-if="examinationServices && examinationServices.length > 0">
+                                                                        Cận lâm sàn đã chọn
+                                                                        <div class="table-responsive">
+                                                                            <table
+                                                                                class="table table-striped b-t b-light">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th width="5%">No.</th>
+                                                                                        <th>ID</th>
+                                                                                        <th>Code</th>
+                                                                                        <th>CLS</th>
+                                                                                        <th>Dịch vụ chính</th>
+                                                                                        <th>Trạng thái</th>
+                                                                                        <th>Giá HIS</th>
+                                                                                        <th>Giá tiền OH</th>
+                                                                                        <th></th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <!-- ngRepeat: item in promotion.targets -->
+                                                                                    <tr class="ng-scope"
+                                                                                        ng-repeat="item in examinationServices">
+                                                                                        <td width="5%"
+                                                                                            class="ng-binding">
+                                                                                            {{ $index + 1 }}</td>
+                                                                                        <td> {{ item.service_id }} </td>
+                                                                                        <td> {{ item.code }} </td>
+                                                                                        <td class="ng-binding">
+                                                                                            {{ item.vi_name }}</td>
+                                                                                        <td class="ng-binding">
+                                                                                            <input type="checkbox"
+                                                                                                style="margin: auto"
+                                                                                                ng-disabled="true"
+                                                                                                ng-checked="item.type == 'primary'"
+                                                                                                ng-model="checkPrimary[item.service_id]"
+                                                                                                ng-true-value="'primary'"
+                                                                                                ng-false-value="'option'">
+                                                                                        </td>
+                                                                                        <th>
+                                                                                            <span
+                                                                                                class="label label-danger"
+                                                                                                ng-show="item.disabled == 1">Bị
+                                                                                                khóa</span>
+                                                                                            <span
+                                                                                                class="label label-success"
+                                                                                                ng-show="item.disabled != 1">Hoạt
+                                                                                                động</span>
+                                                                                        </th>
+                                                                                        <td class="ng-binding">
+                                                                                            {{ item.his_price }}</td>
+                                                                                        <td class="ng-binding">
+                                                                                            {{ item.normal_price }}</td>
+                                                                                        <td>
+                                                                                            <button
+                                                                                                ng-if="!edit[item.service_id]"
+                                                                                                type="button"
+                                                                                                class="btn btn-sm btn-success"
+                                                                                                ng-click="openAddService()">
+                                                                                                <i
+                                                                                                    class="fas fa-edit"></i>
+                                                                                            </button>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <!-- end ngRepeat: item in promotion.targets -->
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Nhóm dịch vụ</label>
+                                                                            <select ng-model="groupServiceSelected"
+                                                                                class="form-control "
+                                                                                data-placeholder="Select status">
+                                                                                <option value="">Chọn nhóm dịch vụ
+                                                                                </option>
+                                                                                <option
+                                                                                    ng-repeat="getGroupHealthService in listGroupService"
+                                                                                    value="{{getGroupHealthService._id}}"
+                                                                                    ng-selected="getGroupHealthService._id == healthService.group._id">
+                                                                                    {{getGroupHealthService.name}}
+                                                                                </option>
+                                                                            </select>
+                                                                            <span class="error-field"
+                                                                                ng-show="clickSubmit && (!groupServiceSelected || groupServiceSelected == '')">
+                                                                                <span>Bạn phải chọn một nhóm dịch
+                                                                                    vũ</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Áp dụng</label>
+                                                                            <select ng-model="groupApplyOnly"
+                                                                                class="form-control "
+                                                                                ng-options="item.key as item.value for item in listApply"
+                                                                                data-placeholder="Chọn đối tượng">
+                                                                                <option value="">Chọn đối dịch vụ
+                                                                                </option>
+                                                                            </select>
+                                                                            <span class="error-field"
+                                                                                ng-show="clickSubmit && (!groupApplyOnly || groupApplyOnly == '')">
+                                                                                <span>Bạn phải chọn đối tượng dịch
+                                                                                    vũ</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Đối tượng hiển thị</label>
+                                                                            <select class="form-control"
+                                                                                ng-model="selectShowType"
+                                                                                ng-options=" item.value as item.key for item in showTypes"
+                                                                                ng-init="selectShowType = 'all'"></select>
+                                                                        </div>
+                                                                        <div class="form-group"
+                                                                            ng-show="selectShowType == 'phone_list'">
+                                                                            <label>Danh sách số điện thoại</label>
+                                                                            <div class="col-md-8 col-xs-12 no_padding">
+                                                                                <input class="form-control"
+                                                                                    placeholder="Nhập số điện thoại"
+                                                                                    ng-model="inputPhone">
+                                                                            </div>
+                                                                            <div class="col-md-2 col-xs-6">
+                                                                                <button class="btn btn-primary"
+                                                                                    type="button" ng-click="addPhone()">
+                                                                                    <i class="fas fa-plus"></i>
+                                                                                </button>
+                                                                            </div>
+                                                                            <div class="col-md-2 col-xs-6 no_padding">
+                                                                                <button
+                                                                                    class="btn btn-large btn-block btn-success"
+                                                                                    type="button"
+                                                                                    ng-click="chooseFile() ">
+                                                                                    <i
+                                                                                        class="fa fa-lg fa-fw x fa fa-file"></i>
+                                                                                </button>
+                                                                                <input type="file"
+                                                                                    accept=".xls,.xlsx,.ods,.csv"
+                                                                                    fileread="" opts="importFile"
+                                                                                    multiple="false"
+                                                                                    style="visibility: hidden; position: absolute;" />
+                                                                            </div>
+                                                                            <div class="clearfix"></div>
+                                                                            <div>
+                                                                                <br>
+                                                                                <table
+                                                                                    class="table table-striped table-width">
+                                                                                    <thead>
+                                                                                        <tr>
+                                                                                            <!-- <th>#</th> -->
+                                                                                            <th class="width-col">
+                                                                                                Số điên thoại - Đã đăng
+                                                                                                kí {{ phones.length }}
+                                                                                            </th>
+                                                                                            <th
+                                                                                                class="width-access-col">
+                                                                                            </th>
+                                                                                        </tr>
+                                                                                    </thead>
+                                                                                    <tbody
+                                                                                        class="scroll-vertical-table">
+                                                                                        <tr>
+                                                                                            <td class="width-col">
+                                                                                                <input
+                                                                                                    class="form-control"
+                                                                                                    placeholder="Số điên thoại"
+                                                                                                    ng-model="phoneSearch">
+                                                                                            </td>
+                                                                                            <td
+                                                                                                class="width-access-col">
+                                                                                                <button
+                                                                                                    class="btn btn-danger"
+                                                                                                    type="button"
+                                                                                                    ng-click="phones =[]">
+                                                                                                    <i
+                                                                                                        class="fas fa-trash-alt"></i>
+                                                                                                </button>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr ng-repeat="phone in phones"
+                                                                                            ng-show=" !phoneSearch || phoneSearch == '' || phone.toString().indexOf(phoneSearch) > -1">
+                                                                                            <!-- <td>{{ $index + 1 }}</td> -->
+                                                                                            <td class="width-col">
+                                                                                                {{ phone }}</td>
+                                                                                            <td
+                                                                                                class="width-access-col">
+                                                                                                <button
+                                                                                                    class="btn btn-danger"
+                                                                                                    type="button"
+                                                                                                    ng-click="phones.splice($index,1)">
+                                                                                                    <i
+                                                                                                        class="fas fa-trash-alt"></i>
+                                                                                                </button>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    </tbody>
+                                                                                </table>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6"
+                                                                        ng-show="selectShowType == 'group_user'">
+                                                                        <label>Nhóm người dùng</label>
+                                                                        <select class="form-control"
+                                                                            ng-model="selectedGroup"
+                                                                            ng-options="item._id as item.name for item in groups"></select>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Chẩn đoán(mặc định)</label>
+                                                                            <input class="form-control"
+                                                                                ng-model="inputDiagnose"
+                                                                                placeholder="Nhập chẩn đoán măc định">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Giá gốc</label>
+                                                                            <input name="service_price_origin"
+                                                                                type="number" min="0"
+                                                                                ng-model="servicePriceOrigin"
+                                                                                class="form-control  text-left"
+                                                                                placeholder="Nhập giá gốc">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Giá thanh toán</label>
+                                                                            <input name="service_price" required
+                                                                                type="number" min="0"
+                                                                                ng-model="selectedPrice"
+                                                                                class="form-control  text-left"
+                                                                                placeholder="Nhập giá dịch vụ"
+                                                                                ng-readonly="categoryTypeSelected == 'examination' ">
+                                                                            <span class="error-field"
+                                                                                ng-show="(mainForm.service_price.$dirty && mainForm.service_price.$invalid) || ( clickSubmit && mainForm.service_price.$invalid )">
+                                                                                <span
+                                                                                    ng-show="mainForm.service_price.$error">Giá
+                                                                                    dịch vụ không được bỏ trống</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Tên cung cấp</label>
+                                                                            <input type="text" name="provider_name"
+                                                                                required
+                                                                                ng-model="healthService.provider.name"
+                                                                                class="form-control  text-left"
+                                                                                placeholder="Tên cung cấp">
+                                                                            <span class="error-field"
+                                                                                ng-show="(mainForm.provider_name.$dirty && mainForm.provider_name.$invalid) || ( clickSubmit && mainForm.provider_name.$invalid )">
+                                                                                <span
+                                                                                    ng-show="mainForm.provider_name.$error">Tên
+                                                                                    nhà cung cấp không đươc bỏ
+                                                                                    trống</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Địa chỉ</label>
+                                                                            <input type="text" name="provider_address"
+                                                                                required
+                                                                                ng-model="healthService.provider.address"
+                                                                                class="form-control  text-left"
+                                                                                placeholder="Địa chỉ nơi cung cấp">
+                                                                            <span class="error-field"
+                                                                                ng-show="(mainForm.provider_address.$dirty && mainForm.provider_address.$invalid) || ( clickSubmit && mainForm.provider_address.$invalid )">
+                                                                                <span
+                                                                                    ng-show="mainForm.provider_address.$error">Nơi
+                                                                                    cung cấp không đươc để trống</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Khu vực</label>
+                                                                            <input type="text" name="area" required
+                                                                                ng-model="healthService.area"
+                                                                                class="form-control  text-left"
+                                                                                placeholder="Nhập khu vực cung cấp.">
+                                                                            <span class="error-field"
+                                                                                ng-show="(mainForm.area.$dirty && mainForm.area.$invalid) || ( clickSubmit && mainForm.area.$invalid )">
+                                                                                <span ng-show="mainForm.area.$error">Khu
+                                                                                    vực không được để trống</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <div class="row">
+                                                                                <div class="radio col-xs-4"
+                                                                                    style="margin-top: 10px">
+                                                                                    <label class="i-checks">
+                                                                                        <input type="radio"
+                                                                                            name="serviceType"
+                                                                                            ng-checked="serviceType == 1"
+                                                                                            ng-model="serviceType"
+                                                                                            value="1">
+                                                                                        <i></i>
+                                                                                        Tại nhà
+                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="radio col-xs-4"
+                                                                                    style="margin-top: 10px">
+                                                                                    <label class="i-checks">
+                                                                                        <input type="radio"
+                                                                                            name="serviceType"
+                                                                                            ng-model="serviceType"
+                                                                                            ng-checked="serviceType == 2"
+                                                                                            value="2">
+                                                                                        <i></i>
+                                                                                        Tại phòng khám
+                                                                                    </label>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Banner</label>
+                                                                            <div class="form-group">
+                                                                                <button type="button"
+                                                                                    class="btn btn-success btn-  m-r-sm"
+                                                                                    ng-click="AddImageBanner($event)">
+                                                                                    Thêm hình ảnh banner.
+                                                                                </button>
+                                                                                <input type="file" style="display: none"
+                                                                                    id="imgBanner">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <ng-image-gallery images="banner_img"
+                                                                                    methods="methodBanner" conf="conf"
+                                                                                    on-open="opened();"
+                                                                                    on-delete="delete(img,cb);"
+                                                                                    on-close="closed();">
+                                                                                </ng-image-gallery>
+                                                                            </div>
+                                                                            <span class="error-field"
+                                                                                ng-show="clickSubmit && banner_img == 0">
+                                                                                <span>Bạn phải chọn hình ảnh
+                                                                                    banner</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label>Ảnh dịch vụ</label>
+                                                                            <div class="form-group">
+                                                                                <button type="button"
+                                                                                    class="btn btn-success btn-  m-r-sm"
+                                                                                    ng-click="AddImageService($event)">
+                                                                                    Thêm hình ảnh dịch vụ
+                                                                                </button>
+                                                                                <input type="file" style="display: none"
+                                                                                    id="imgService">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <ng-image-gallery images="service_img"
+                                                                                    methods="methods" conf="conf"
+                                                                                    on-open="opened();"
+                                                                                    on-delete="delete(img,cb);"
+                                                                                    on-close="closed();">
+                                                                                </ng-image-gallery>
+                                                                            </div>
+                                                                            <span class="error-field"
+                                                                                ng-show="clickSubmit && service_img == 0">
+                                                                                <span>Bạn phải chọn hình ảnh
+                                                                                    banner</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-md-12">
+                                                                        <div class="form-group">
+                                                                            <label>Mô tả dịch vụ</label>
+                                                                            <webeditor myeditorname="editorcontent"
+                                                                                myeditorcontent="{{content}}" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-12">
+                                                                        <a style="display: none" id="anchorID"
+                                                                            href="/previewHtml" target="_blank"></a>
+                                                                        <button type="button"
+                                                                            class="btn btn-success btn- m-r-sm"
+                                                                            name="submit_form" value="submit_form"
+                                                                            ng-click="Preview()">Preview</button>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <br>
+                                                                    <br>
+                                                                    <hr class="b-success">
+                                                                    <div class="pull-right">
+                                                                        <button
+                                                                            class="btn btn-default btn-rounded m-r-sm "
+                                                                            onclick="window.history.go(-1); return false;">Back</button>
+                                                                        <button
+                                                                            class="btn btn-success btn-rounded m-r-sm"
+                                                                            ng-show="healthService.warning"
+                                                                            name="submit_form" value="submit_form"
+                                                                            ng-click="DisableWarning()">Disable
+                                                                            Warning</button>
+                                                                        <button type="submit"
+                                                                            class="btn btn-success btn-rounded m-r-sm"
+                                                                            name="submit_form" value="submit_form"
+                                                                            ng-click="Save($event)">Save</button>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <br>
+                                                                    <br>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                    <webeditorplugin />
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+</div>

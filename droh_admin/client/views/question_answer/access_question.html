@@ -1,0 +1,399 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="AccessQuestionController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Hỏi đáp</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-left">
+                                                                <form action="" enctype="multipart/form-data" method="post"
+                                                                    accept-charset="utf-8">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Câu hỏi</h2>
+                                                                            <b>Trạng thái</b> : <span class="label label-info"
+                                                                                ng-show="questionDetail.status == 1">Chờ
+                                                                                xử lý</span>
+                                                                            <span class="label label-warning" ng-show="questionDetail.status == 2">Đã
+                                                                                chuyển tiếp</span>
+                                                                            <span class="label label-success" ng-show="questionDetail.status == 3">Đã
+                                                                                trả lời</span>
+                                                                            <span class="label label-danger" ng-show="questionDetail.status == 4 ">Không
+                                                                                trả lời</span>
+                                                                            <br>
+
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <p>{{ questionDetail.question }}</p>
+                                                                            <b ng-show="images.length > 0">Hình ảnh </b>
+                                                                            <ng-image-gallery images="images" methods="methods"
+                                                                                conf="conf" on-open="opened();"
+                                                                                on-close="closed();">
+                                                                            </ng-image-gallery>
+                                                                            <br>
+                                                                            <div>
+                                                                                <img class="thumb-sm img-circle pull-left m-r-sm"
+                                                                                    ng-hide="questionDetail.sender.avatar.url"
+                                                                                    src="../../assets/img/userdefault.png">
+                                                                                <img class="thumb-sm img-circle pull-left m-r-sm"
+                                                                                    ng-show="questionDetail.sender.avatar.url"
+                                                                                    ng-src="{{ questionDetail.sender.avatar.url }}">
+                                                                                <div class="text-inline">
+                                                                                    <strong>{{
+                                                                                        questionDetail.sender.first_name
+                                                                                        }} {{
+                                                                                        questionDetail.sender.last_name
+                                                                                        }}
+                                                                                    </strong><br>
+                                                                                    <span ng-show="questionDetail.birthday"
+                                                                                        class="text-muted text-italic">Sinh
+                                                                                        năm: {{ questionDetail.birthday
+                                                                                        |
+                                                                                        date : 'yyyy' }}</span><br>
+                                                                                    <span ng-show="questionDetail.question_time"
+                                                                                        class="text-muted text-italic">Hỏi
+                                                                                        lúc : {{
+                                                                                        questionDetail.question_time
+                                                                                        | date : 'MM/dd/yyyy hh:mm'}}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12">
+
+                                                                        </div>
+                                                                        <br>
+                                                                        <hr><br>
+                                                                        <div class="col-md-12">
+                                                                            <h2>Trả lời</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-xs-12" ng-show="questionDetail.suggest_speicalities">
+                                                                            <h5 class="title">Gợi ý chuyên khoa:&nbsp;</h5>
+                                                                            <span class="col-xs-12" style="float: left;" ng-repeat="item in questionDetail.suggest_speicalities">
+                                                                                {{item.name}}({{item.rate}}%)
+                                                                            </span>
+                                                                        </div>
+                                                                        <div class="col-md-12" ng-show="questionDetail.status != 3">
+                                                                            <h5> Chưa có câu trả lời </h5>
+                                                                        </div>
+                                                                        <div class="col-md-12" ng-show="questionDetail.status == 3">
+                                                                            <p> {{ questionDetail.answer }} </p>
+                                                                            <br>
+                                                                            <div>
+                                                                                <img class="thumb-sm img-circle pull-left m-r-sm"
+                                                                                    ng-hide="questionDetail.replier.avatar.url"
+                                                                                    src="../../assets/img/userdefault.png">
+                                                                                <img class="thumb-sm img-circle pull-left m-r-sm"
+                                                                                    ng-show="questionDetail.replier.avatar.url"
+                                                                                    ng-src="{{ questionDetail.replier.avatar.url }}">
+                                                                                <div class="text-inline">
+                                                                                    <strong ng-show="">Dr {{
+                                                                                        questionDetail.replier.first_name
+                                                                                        }} {{
+                                                                                        questionDetail.replier.last_name
+                                                                                        }}
+                                                                                    </strong><br>
+                                                                                    <span class="rating">
+                                                                                        <i class="fa fa-star text-success"></i>
+                                                                                        <i class="fa fa-star text-success"></i>
+                                                                                        <i class="fa fa-star text-success"></i>
+                                                                                        <i class="fa fa-star text-success"></i>
+                                                                                        <i class="fa fa-star-half-empty text-success"></i>
+                                                                                    </span><br>
+                                                                                    <span class="text-muted text-italic">Trả
+                                                                                        lời lúc : {{
+                                                                                        questionDetail.answer_time
+                                                                                        | date : 'MM/dd/yyyy hh:mm' }}
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <br>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label class="title">Riêng tư: &nbsp;</label>
+                                                                                <label class="inline i-switch m-t-xs text-left">
+                                                                                    <input type="checkbox" name="status"
+                                                                                        ng-model="questionDetail.private"
+                                                                                        ng-change="ChangePrivate()"
+                                                                                        ng-true-value="true"
+                                                                                        ng-false-value="false" class="ng-pristine ng-untouched ng-valid ng-not-empty"
+                                                                                        aria-invalid="false" checked="checked"
+                                                                                        style="">
+                                                                                    <i></i>
+                                                                                </label>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <select class="form-control" ng-model="status"
+                                                                                    ng-options="item.value as item.key for item in statusList"></select>
+                                                                            </div>
+                                                                            <div class="radio" ng-hide="true">
+                                                                                <label class="i-checks radio-padding-right">
+                                                                                    <input type="radio" ng-model="status"
+                                                                                        ng-show="questionDetail.status != 1"
+                                                                                        ng-checked="status ==1" name="question_status"
+                                                                                        value="1">
+                                                                                    <i></i>
+                                                                                    Chờ xử lý
+                                                                                </label>
+                                                                                <label class="i-checks radio-padding-right">
+                                                                                    <input type="radio" ng-model="status"
+                                                                                        ng-checked="status ==2" name="question_status"
+                                                                                        value="2">
+                                                                                    <i></i>
+                                                                                    Phân vào chuyên khoa
+                                                                                </label>
+                                                                                <label class="i-checks radio-padding-right">
+                                                                                    <input type="radio" ng-model="status"
+                                                                                        ng-checked="status ==3" name="question_status"
+                                                                                        value="3">
+                                                                                    <i></i>
+                                                                                    Trả lời trực tiếp
+                                                                                </label>
+                                                                                <label class="i-checks radio-padding-right">
+                                                                                    <input type="radio" ng-model="status"
+                                                                                        ng-checked="status ==4" name="question_status"
+                                                                                        value="4">
+                                                                                    <i></i>
+                                                                                    Không trả lời
+                                                                                </label>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12" ng-show="status == 3">
+                                                                            <div class="form-group">
+                                                                                <label>Chuyên khoa</label>
+                                                                                <select style="width: 100%" ui-select2
+                                                                                    class="form-control rounded"
+                                                                                    ng-model="speciality_select"
+                                                                                    ng-options="speciality as speciality.name for speciality in specialities track by speciality._id"
+                                                                                    data-placeholder="Chuyên khoa">
+                                                                                    <option value="">Chọn chuyên khoa</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12" ng-show="status == 3">
+                                                                            <div class="form-group">
+                                                                                <label>Trả lời</label>
+                                                                                <textarea class="form-control rounded text-left"
+                                                                                    ng-model="questionDetail.answer"
+                                                                                    rows="5"></textarea>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-md-12" ng-hide="true">
+                                                                            <label>Thêm hình ảnh</label>
+                                                                            <div class="form-group">
+                                                                                <button type="button" ng-click="AddImage($event)">
+                                                                                    <input type="file" style="display: none"
+                                                                                        id="imgQuestion"> Add
+                                                                                    image
+                                                                                </button>
+                                                                                <!--    <ng-image-gallery images="images" methods="methods" conf="conf" on-open="opened();" on-delete="delete(img,cb);" on-close="closed();"></ng-image-gallery> -->
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12" ng-show="status == 2">
+                                                                            <div class="form-group">
+                                                                                <label>Chuyên khoa</label>
+                                                                                <select style="width: 100%" ui-select2
+                                                                                    ng-change="ChangeSpeciality()"
+                                                                                    class="form-control rounded speciality_select"
+                                                                                    ng-model="speciality_select"
+                                                                                    ng-options="speciality as speciality.name for speciality in specialities track by speciality._id"
+                                                                                    data-placeholder="Chuyên khoa">
+                                                                                    <option value="">Chọn chuyên khoa</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12" ng-show="speciality_select != -1 && status == 2 ">
+                                                                            <div class="form-group">
+                                                                                <label>Bác sĩ(Tùy chọn)</label>
+                                                                                <select ui-select2 style="width: 100%"
+                                                                                    ng-model="doctor" class="form-control rounded speciality_select"
+                                                                                    ng-options="doctor as doctor.first_name  +' '+ doctor.last_name +' - '+ doctor.username for doctor in doctors track by doctor._id"
+                                                                                    data-placeholder="Bác sĩ">
+                                                                                    <option value="">Chọn Bác sĩ</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="clearfix"></div>
+                                                                        <div class="col-md-12" ng-show="status == 4">
+                                                                            <div class="form-group">
+                                                                                <label>Lý do:</label>
+                                                                                <textarea class="form-control rounded text-left"
+                                                                                    ng-model="questionDetail.reason"
+                                                                                    rows="5"></textarea>
+                                                                            </div>
+                                                                        </div>
+                                                                        <hr class="b-success">
+                                                                        <div class="pull-right">
+                                                                            <input type="hidden" value="1" name="user_id">
+                                                                            <button class="btn btn-default btn-rounded m-r-sm"
+                                                                                type="button" ng-click="showHistory(true)">Hiển
+                                                                                thị Lịch sử</button>
+                                                                            <button class="btn btn-default btn-rounded m-r-sm"
+                                                                                onclick="window.history.go(-1); return false;">Back</button>
+                                                                            <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                            <button type="button" class="btn btn-success btn-rounded m-r-sm"
+                                                                                name="submit_form" ng-click="AccessQuestion()"
+                                                                                value="submit_form">Save</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <!-- Histoty -->
+                                                            <div class="col-md-12 col-xs-12" ng-show="showHis">
+                                                                <h5>Lịch sử câu hỏi</h5>
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>#</th>
+                                                                                <th>Người hỏi</th>
+                                                                                <th>Câu hỏi</th>
+                                                                                <th>Chuyên khoa</th>
+                                                                                <th style="width:100px;">Trạng thái</th>
+                                                                                <th>Trả lời</th>
+                                                                                <th>Trả lời bởi</th>
+                                                                                <th style="width:150px;"></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr ng-repeat="question in questions">
+                                                                                <td>{{ $index +1 }}</td>
+                                                                                <td>
+                                                                                    <span> {{ question.sender.last_name
+                                                                                        }}
+                                                                                        {{ question.sender.first_name
+                                                                                        }}
+                                                                                    </span>
+                                                                                    <br>
+                                                                                    <span>
+                                                                                        ({{ question.sender.username
+                                                                                        }})
+                                                                                    </span>
+                                                                                </td>
+                                                                                <td style="max-width: 140px">{{question.question
+                                                                                    | longTextFilter }}
+                                                                                    <br>
+                                                                                    <span class="text-muted text-italic">{{question.question_time
+                                                                                        | date:"MM/dd/yyyy 'at'
+                                                                                        h:mma"}}</span>
+                                                                                </td>
+                                                                                <td>{{question.speciality.name }}</td>
+                                                                                <td>
+                                                                                    <span class="label label-info"
+                                                                                        ng-show="question.status == 1">Đang
+                                                                                        xử lý</span>
+                                                                                    <span class="label label-warning"
+                                                                                        ng-show="question.status == 2">Đã
+                                                                                        chuyển tiếp</span>
+                                                                                    <span class="label label-success"
+                                                                                        ng-show="question.status == 3">Đã
+                                                                                        trả lời</span>
+                                                                                    <span class="label label-danger"
+                                                                                        ng-show="question.status == 4 ">Không
+                                                                                        trả lời</span>
+                                                                                </td>
+                                                                                <td style="max-width: 140px">{{question.answer
+                                                                                    | longTextFilter}}</td>
+                                                                                <td>
+                                                                                    <a href="" class="active"
+                                                                                        ui-toggle-class="">
+                                                                                        <img class="thumb-sm img-circle"
+                                                                                            ng-hide="question.replier.avatar.url"
+                                                                                            src="../../assets/img/userdefault.png">
+                                                                                        <img class="thumb-sm img-circle"
+                                                                                            ng-show="question.replier.avatar.url"
+                                                                                            src="{{question.replier.avatar.url}}">
+                                                                                        {{question.replier.first_name
+                                                                                        }} {{
+                                                                                        question.replier.last_name}}
+                                                                                    </a>
+                                                                                    <br>
+                                                                                    <span>
+                                                                                        ({{ question.replier.username
+                                                                                        }})
+                                                                                    </span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <a href="" class="active"
+                                                                                        ui-toggle-class="" ng-click="DetailQuestion(question)">
+                                                                                        <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default">
+                                                                                            <i class="icon icon-pencil"></i>
+                                                                                        </button>
+                                                                                    </a>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+<style>
+</style>
+<script type="text/javascript">
+    $(function () {
+        $(".line-summary .dropdown-menu li a").click(function (e) {
+            e.preventDefault();
+            $(this).parents(".dropdown").find('.btn').html($(this).text() + '&nbsp;&nbsp;<span class="caret"></span>');
+            $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+        });
+    })
+</script>

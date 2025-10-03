@@ -1,0 +1,115 @@
+<div ng-controller="UrboxReportController" ng-init="init()">
+  <div class="panel panel-default col-8">
+    <div class="panel-heading">
+      <h5>Bộ lọc</h5>
+    </div>
+    <div class="panel-body">
+      <br>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Từ Ngày</h5>
+          <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Đến Ngày</h5>
+          <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Mã Voucher</h5>
+          <input class="form-control" ng-model="voucher_code" placeholder="Nhập mã Voucher">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Mã quà tặng</h5>
+          <input class="form-control" ng-model="gift_code" placeholder="Nhập mã quà tặng">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Người sử dụng</h5>
+          <input class="form-control" ng-model="inputPhone" placeholder="Nhập số điện thoại">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Loại</h5>
+          <select class="form-control" ng-model="voucherType" ng-options="item._id as item.name for item in voucherTypes">
+            <option value="">Tất cả</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Trạng thái</h5>
+          <select class="form-control" ng-model="status" ng-options="item.key as item.value for item in statuses"></select>
+        </div>
+      </div>
+      <div class="col-xs-12 m-b">
+        <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xs-12 table-responsive">
+    <div class="row">
+      <div class="pull-left">
+        <h5>Chi tiết báo cáo</h5>
+      </div>
+      <div ng-if="report" class="pull-right inline m-b">
+        <h5 class="pull-right" >Tổng Voucher : {{ report.total_voucher || 0 }}&nbsp;</h5>
+        <h5 class="pull-right" >Tổng tiền trả Urbox : {{ (report.total_money | currency :'':0) || 0 }} ,&nbsp;</h5>
+        <h5 class="pull-right" >Tổng điểm user đổi : {{ (report.total_rewards | currency :'':0) || 0 }} ,&nbsp;</h5>
+      </div>
+    </div>
+
+    <table class="table table-striped b-t b-light">
+      <thead>
+        <tr>
+          <th class="text-center">#</th>
+          <th class="text-center" style="width: 10%;">Mã</th>
+          <th class="text-center" style="width: 10%;">Tên</th>
+          <th class="text-center">Loại</th>
+          <th class="text-center">Trạng thái</th>
+          <th class="text-center">Người sử dụng</th>
+          <th class="text-center">Thời hạn sử dụng</th>
+          <th class="text-center">Ngày sử dụng</th>
+          <th class="text-center" style="width: 6%;">Mã quà tặng</th>
+          <th class="text-center">Điểm user đổi</th>
+          <th class="text-center">Số tiền trả Urbox</th>
+          <th class="text-center">
+            <button class="btn btn-success m-r" ng-click="Search(null, 1, 'excel')"><i class="fas fa-file-excel"></i>
+            <!-- <button class="btn btn-success" ng-click="Search(null, 1, 'pdf')"><i class="far fa-file-pdf"></i></button> -->
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="exchangeVoucher in list">
+          <td class="text-center">{{ $index+1+(current_page * limit) - limit }} </td>
+          <td class="text-center">{{ exchangeVoucher.urBoxVoucher && exchangeVoucher.urBoxVoucher.cart && exchangeVoucher.urBoxVoucher.cart.code_link_gift && exchangeVoucher.urBoxVoucher.cart.code_link_gift.length !== 0 ? exchangeVoucher.urBoxVoucher.cart.code_link_gift[0].code : "" }}</td>
+          <td>{{ exchangeVoucher.urBoxVoucher && exchangeVoucher.urBoxVoucher.title ? exchangeVoucher.urBoxVoucher.title : '' }}</td>
+          <td class="text-center">{{ exchangeVoucher.voucheTypes && exchangeVoucher.voucheTypes.name ? exchangeVoucher.voucheTypes.name : '' }}</td>
+          <td class="text-center">{{ exchangeVoucher.status }}</td>
+          <td class="text-center">{{ exchangeVoucher.buyer.username }}
+            <br> {{ exchangeVoucher.buyer.last_name }} {{ exchangeVoucher.buyer.first_name }}
+          </td>
+          <td class="text-center">{{ exchangeVoucher.created_time | date : 'dd/MM/yyyy hh:mm' }}</td>
+          <td class="text-center">{{ exchangeVoucher.expire | date : 'dd/MM/yyyy hh:mm' }}</td>
+          <td class="text-center">{{ exchangeVoucher.urBoxVoucher && exchangeVoucher.urBoxVoucher.urboxInfo && exchangeVoucher.urBoxVoucher.urboxInfo.gift_id  ? exchangeVoucher.urBoxVoucher.urboxInfo.gift_id : '' }}</td>
+          <td class="text-right">{{ exchangeVoucher.urBoxVoucher && exchangeVoucher.urBoxVoucher.rewards  ? (exchangeVoucher.urBoxVoucher.rewards | currency : '' : 0) : 0 }}</td>
+          <td class="text-right">{{ exchangeVoucher.urBoxVoucher && exchangeVoucher.urBoxVoucher.cart && exchangeVoucher.urBoxVoucher.cart.money_total  ? (exchangeVoucher.urBoxVoucher.cart.money_total | currency : '' : 0) : 0 }}</td>
+          <td></td>
+          <td></td>
+          <!-- <td>
+            <button class="btn btn-primary" ng-click="Detail(invoice._id)">Chi tiết</button>
+          </td> -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col-lg-12" paging></div>
+</div>

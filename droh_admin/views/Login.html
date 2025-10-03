@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Less css -->
+    <link type="text/css" rel="stylesheet" href="../helper/css/style.css">
+    <!-- Less scrip -->
+    <script src="../helper/js/less.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div style="clear: both;width: 100%">&nbsp;</div>
+        <div class="panel panel-primary loginForm">
+            <div class="panel-heading title">Đăng Nhập</div>
+            <div class="panel-body">
+                <form class="form-group" id="LoginForm" >
+                    <h4>Số điện thoại<span class="redRequire">*</span></h4>
+                    <input class="form-control" type="text" id="txtUsername" required="true" placeholder="Nhập số điện thoại" >
+                    <h4>Mật khẩu<span class="redRequire">*</span></h4>
+                    <input class="form-control" type="password" id="txtPassword" required="true" placeholder="Nhập mật khẩu">
+                    <div style="width:100%;margin-top: 10px" align="center">
+                        <input class="btn btn-primary minWidth" id="btnLogin" type="submit" value="Đăng Nhập" >
+                        <a href="SignUpCheckPin">
+                            <input class="btn btn-primary minWidth" type="button" value="Đăng Ký" >
+                        </a>
+                    </div>
+                    <div style="width:100%;margin-top: 10px" align="center">
+                        <a href="ForgetPasword.html">Quên mật khẩu</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(function () {
+            var $txtUsername = $("#txtUsername");
+            var $txtPassword = $("#txtPassword");
+            var $btnLogin = $("#btnLogin");
+
+            $btnLogin.click(function (e) {
+                try {
+                    console.log("Login click");
+                    var body = {
+                        one_health_msg :{
+                            username : $txtUsername.val(),
+                            password : $txtPassword.val()
+                        }
+                    }
+
+                    $.ajax({
+                        type: "POST",
+                        url: "http://localhost:3000/users/login",
+                        data: body
+                    }).done(function (res) {
+                        if (!res) {
+                            alert("login fail!!!")
+                            console.log("Please check server again");
+                            return;
+                        }
+
+                        console.log(res);
+                        if (res.result == "true") {
+                            if (res.one_health_msg._id == "") {
+                                alert("Please check username and password!!!");
+                                return;
+                            }
+
+                            alert("Login Success")
+                            location.href = "MenuMain"
+                        }else
+                        {
+                            alert("Please check username and password!!!");
+                        }
+
+                    })
+                }catch (ex){
+                    console.log("Login error:")
+                    console.error(ex);
+                    alert(ex);
+                }
+                e.preventDefault();
+            })
+          /*  $btnLogin.click(function (e) {
+                try {
+
+                    alert("click")
+                    console.log("Login click");
+                    var body = {
+                        username : $txtUsername.val(),
+                        password : $txtPassword.val()
+                    }
+
+                    $.ajax({
+                        type: "POST",
+                        url: "http://localhost:3000/login",
+                        data: body
+                    }).done(function (res) {
+                        if (!res) {
+                            alert("login fail!!!")
+                            console.log("Please check server again");
+                            return;
+                        }
+
+                        if (req.result) {
+                            if (res.dataRes._id == "") {
+                                alert("Please check username and password!!!");
+                                return;
+                            }
+
+                            alert("Login Success")
+                            location.href = "MenuMain"
+                        }
+
+                    })
+                }catch (ex){
+                    console.log("Login error:")
+                    console.error(ex);
+                    alert(ex);
+                }
+                e.preventDefault();
+            })*/
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+</head>
+<body>
+    <button onclick="Test()" > Click  </button>
+    <script> 
+        function Test() {
+            var body = {
+                one_health_msg :{
+                    code :"RKVI2",
+                }
+            }
+
+           /* $.ajax({
+                type: "POST",
+                url: "http://localhost:3000/paraclinical/find-code",
+                async : false,
+                data: body,
+                success : function (data) {
+                    console.log(data);
+                }
+            }).done(function (res) {
+                if (!res) {
+                    console.log("Please check server again");
+                    return;
+                }
+
+                console.log(res);
+                if (res.result == "true") {
+
+                }
+            })*/
+
+
+            $.ajax({
+                url: "https://mobile.onehealth.vn:3000/paraclinical/find-code?code=RKVI2",
+                type: "GET",
+                processData: true,
+                data: body,
+                //processData: false,
+                beforeSend: function(){
+                    //$("#ajaxLoader").show();
+                },
+                success: function(data){
+                    console.log(data);
+                },
+                complete: function(){
+
+                },
+                error : function (err) {
+                    console.log(err);
+                }
+            }).done(function (data) {
+                console.log(data);
+            });
+        }
+    </script>
+</body>
+</html>

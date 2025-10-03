@@ -1,0 +1,16 @@
+<div class="row" ng-show="orderBar">
+    <div class="col-md-12">
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped bg-success" role="progressbar" ng-style="{width: orderBar.width + '%'}" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" >
+                <b>{{orderBar.current}}/{{orderBar.total}}</b>
+            </div> 
+        </div>   
+    </div>
+    <div class="col-md-12">
+        <div class="alert alert-success">
+            <strong>
+                Quá trình đăng ký dịch vụ. Có <b style="color:red">{{orderFails.length}} lỗi</b> và <b>{{orderSuccess.length}} thành công</b>
+            </strong>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,204 @@
+<div class="modal-content" ng-init="init()" ng-class="{'modal-lg' : !isAdd }">
+    <div class="modal-header">
+        <h5 class="modal-title">Đợt khám</h5>
+        <button type="button" class="close" aria-label="Close" ng-click="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <br>
+        <div ng-class="{'col-lg-6 col-md-6 col-xs-12 ' : !isAdd , 'col-lg-12 col-md-12 col-xs-12' : isAdd }">
+            <div class="form-group">
+                <h5>Nhập tên đợt khám</h5>
+                <input class="form-control" placeholder="Nhập tên đợt khám" ng-model="nameSerial">
+            </div>
+            <div class="form-group">
+                <h5>Chọn nơi đăng kí</h5>
+                <select class="form-control" ng-model="regisFor"
+                    ng-options="item.value as item.key disable when item.disabled for item in listRegisFor"></select>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-xs-6" ng-hide="isAdd">
+            <div class="form-group">
+                <h5>Mã đợt khám</h5>
+                <input class="form-control" ng-disabled="true" ng-model="serial_exam.code">
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-3 col-xs-6" ng-hide="isAdd">
+            <div class="form-group">
+                <h5>Trạng thái</h5>
+                <select class="form-control" ng-model="serial_exam.status"
+                    ng-options="item.value as item.key disable when item.disabled for item in listStatus"></select>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-xs-12" ng-hide="isAdd">
+            <b>Tổng phiếu: {{ report.reg_order_count }}</b>
+            <b>Chờ đăng kí: {{ report.count_wait_regis}}</b>
+            <b>Đã hủy: {{ report.count_cancel }}</b>
+            <b>Tổng tiền : {{ report.amount | currency : '' : 0 }}</b>
+
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-lg-4 col-md-4 col-xs-12 pull-right" ng-hide="true">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <div>
+                        <label>Bộ lọc</label>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <br>
+                    <div class="col-lg-12 col-md-12 col-xs-12">
+                        <div class="form-group">
+                            <h5>Từ ngày</h5>
+                            <input class="form-control" ng-disabled="disableService" datepicker id="dateFrom"
+                                ng-model="dateFrom">
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-xs-12">
+                        <div class="form-group">
+                            <h5>Đến ngày</h5>
+                            <input class="form-control" ng-disabled="disableService" datepicker id="dateTo"
+                                ng-model="dateTo">
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <fieldset>
+                        <legend>Dịch vụ:</legend>
+                        <div ng-repeat="item in services" ng-show="(viewAll && $index > 2) || $index <= 2">
+                            <div class="checkbox">
+                                <label class="i-checks">
+                                    <input type="checkbox" ng-disabled="disableService"
+                                        ng-click="CheckService($index,$event.target.checked)" value="{{item.code}}"
+                                        ng-checked="bookedCode.indexOf(item.code) > -1">
+                                    <i></i>
+                                    {{ item.title }}
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div class="col-lg-12 col-md-12 col-xs-12">
+                        <button class="btn btn-primary pull-right" ng-disabled="disableService"
+                            ng-click="Filter()">Search</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12 col-md-12 col-xs-12" ng-hide="isAdd">
+            <div class="table-respoible">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th style="width:100px" ng-hide="true">
+                                <div class="checkbox">
+                                    <label class="i-checks">
+                                        <input type="checkbox" ng-disabled="disableService"
+                                            ng-click="checkAll($event.target.checked)" value="{{item.code}}"
+                                            ng-checked="item.selected">
+                                        <i></i>
+                                        Tất cả
+                                    </label>
+                                </div>
+                            </th>
+                            <th>Mã DV</th>
+                            <th>Tài Khoản</th>
+                            <th>Dịch vụ</th>
+                            <th>Trạng thái</th>
+                            <th>Số tiền</th>
+                        </tr>
+                        <tr>
+                            <td ng-hide="true"></td>
+                            <td>
+                                <input class="form-control" placeholder="Tìm kiếm mã" ng-model="codeSearch">
+                            </td>
+                            <td>
+                                <input class="form-control" placeholder="Tìm kiếm tài khoản" ng-model="usernameSearch">
+                            </td>
+                            <td>
+                                <input class="form-control" placeholder="Tên dich vụ" ng-model="serviceSearch">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody ng-repeat="item in selectedServices" ng-show="showItem(item)">
+                        <tr>
+                            <td ng-hide="true">
+                                <div class="checkbox">
+                                    <label class="i-checks">
+                                        <input type="checkbox" ng-disabled="disableService"
+                                            ng-click="itemClick($index,$event.target.checked)" value="{{item.code}}"
+                                            ng-checked="item.selected">
+                                        <i></i>
+
+                                    </label>
+                                </div>
+                            </td>
+                            <td>
+                                {{ item.code }}
+                            </td>
+                            <td>
+                                <span>{{ item.profile.name }}<span>
+                                        <br>
+                                        {{ item.user.username }}
+                                        <span ng-show="item.profile.his_profile.patient_code">-{{
+                                    item.profile.his_profile.patient_code }}(HĐ)</span>
+                                        <span ng-show="item.profile.drkhoa.patient_code">-{{
+                                        item.profile.drkhoa.patient_code }}(Dr.Khoa)</span>
+                                        <span ng-hide="item.profile.his_profile.patient_code">Không</span>
+                            </td>
+                            <td>{{ item.service }}</td>
+                            <td>
+                                <span ng-show="item.order_status == 'draft'">Chờ xác nhận</span>
+                                <span ng-show="item.order_status == 'wait_regis'">Chờ ĐK</span>
+                                <span ng-show="item.order_status == 'registed'">Đã ĐK</span>
+                                <span ng-show="item.order_status == 'cancel'">Hủy</span>
+                            </td>
+                            <td>{{ item.amount | currency : '' : '' }}</td>
+                            <td>
+                                <button class="btn btn-primary" ng-click="Detail($index)">Chi tiết</button>
+                            </td>
+                        </tr>
+                        <tr ng-show="showDetail == $index">
+                            <td colspan="5">
+                                <h5 class="float-left">Chi tiết</h5>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td align="left">Dich vụ</td>
+                                            <td align="right">Thanh toán</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="paraclinical in item.paraclinicals">
+                                            <td align="left"> {{ paraclinical.services[0].code }}</td>
+                                            <td align="right">
+                                                {{ paraclinical.inv_item.amount_total }}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+        <div class="alert fade in alert-dismissible" ng-show="errorHandle"
+            ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+            {{ errorHandle.message }}
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-info" ng-click="export(serial_exam)">Xuất excel</button>
+        <button type="button" class="btn btn-success" ng-disabled="preventSave" ng-click="save()">Save</button>
+        <button type="button" class="btn btn-default" ng-click="close()">Close</button>
+    </div>
+</div>

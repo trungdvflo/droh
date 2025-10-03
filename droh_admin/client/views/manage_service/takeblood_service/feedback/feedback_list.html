@@ -1,0 +1,92 @@
+<div ng-controller="FeedbackController" ng-init="init()" class="row">
+  <div class="panel panel-default col-12">
+    <div class="panel-heading">
+      <h5>Bộ lọc</h5>
+    </div>
+    <div class="panel-body">
+      <br>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Từ Ngày</h5>
+          <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+        <div class="form-group">
+          <h5>Đến Ngày</h5>
+          <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Mã đơn hàng</h5>
+              <input class="form-control" ng-model="code" placeholder="Nhập mã đơn hàng">
+          </div>
+      </div>
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Tài khoản khách hàng</h5>
+              <input class="form-control" ng-model="user" placeholder="Nhập tài khoản khách hàng">
+          </div>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+          <div class="form-group">
+              <h5>Nhân viên lấy máu</h5>
+               <input class="form-control" id="shipper" ng-model="shipper" placeholder="Nhân viên lấy máu">
+          </div>
+      </div>
+      <div class="col-xs-12 m-b">
+        <button class="pull-right btn btn-primary" ng-click="Submit($event)">Báo cáo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xs-12">
+    <div class="row">
+      <div class="pull-left m-l">
+        <h5>Chi tiết báo cáo</h5>
+      </div>
+      <div class="pull-right inline m-r-lg m-b">
+        <h5 class="pull-right">Tổng số: <span style="color: gray;opacity: 0.7">{{ count || 0 }}</span>&nbsp;</h5>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped b-t b-light">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="text-center">Khách hàng</th>
+            <th class="text-center">Nhân viên lấy máu</th>
+            <th class="text-center">Ngày tạo/Ngày lấy máu</th>
+            <th class="text-center">Đánh giá</th>
+            <th class="text-left">Nội dung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="feedback in list">
+            <td class="text-center">{{ $index+1 }} </td>
+            <td class="text-center">
+              {{ feedback.user.last_name }} {{ feedback.user.first_name }}<br>
+              <span style="color: gray;opacity: 0.7">{{ feedback.user.username }}</span>
+            </td>
+            <td class="text-center">
+              {{ feedback.shipper.last_name }} {{ feedback.shipper.first_name }}<br>
+              <span style="color: gray;opacity: 0.7">{{ feedback.shipper.username }}</span>
+            </td>
+            <td class="text-center">{{ feedback.takeblood_info.feedback.created_time | date : 'dd/MM/yyyy hh:mm' }}<br>
+              <span style="color: gray;opacity: 0.7">{{ feedback.takeblood_info.date_appointment | date : 'dd/MM/yyyy' }}</span>
+            </td>
+            <td class="text-center">{{feedback.takeblood_info.feedback.rating}}</td>
+            <td class="text-left">{{feedback.takeblood_info.feedback.content}}</td>
+            <td>
+              <button class="btn btn-primary" ng-click="ShowOrderDetaiPopup(feedback.code)">Chi tiết</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-lg-12" paging></div>
+  </div>
+</div>

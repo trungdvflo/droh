@@ -1,0 +1,126 @@
+
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content"  role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="HomebaseAddController" ng-init="init()">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thêm mới Homebase</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <!------ MAIN ------>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-md-8 col-md-offset-2 text-left">
+                                                                <form action="" name="userForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <h2>Thông tin</h2>
+                                                                            <br>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Tên<span class="text-danger">*</span></label>
+                                                                                <input type="text"  name="name"  class="form-control rounded text-left" placeholder="name" ng-model="homebase.name" required />
+                                                                                <span class="error-field" ng-show="userForm.name.$invalid">
+                                                                                    <span ng-show="userForm.name.$error.required">Tên không được bỏ trống.</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Địa chỉ<span class="text-danger">*</span></label>
+                                                                                 <div id="locationMap" style="width: 500px; height: 400px"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Trạng thái<span class="text-danger">*</span></label>
+                                                                                 <select class="form-control"  ng-model="homebase.status"
+                                                                                        ng-options="item.key as item.value for item in listStatus"></select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Chọn team<span class="text-danger">*</span></label>
+                                                                                 <select class="form-control"  ng-model="homebase.team"
+                                                                                    ng-options="item._id as item.name for item in list_team"></select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <!--- buton --->
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <input type="hidden" id="avatar_file_name" name="avatar_file_name" value="20170203140008.jpg">
+                                                                            <hr class="b-success">
+                                                                            <span class="text-danger">*</span> <span class="text-sm text-italic">Trường bắt buộc nhập</span>
+                                                                            <div class="pull-right">
+                                                                                <input type="hidden" value="1" name="user_id">
+                                                                                <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                                <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                                <button type="submit"  ng-disabled="userForm.$invalid" class="btn btn-success btn-rounded m-r-sm" ng-click="Add($event);">ADD</button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!------- END MAIN ---->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / Page View -->
+                        </div>
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+

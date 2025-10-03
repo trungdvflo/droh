@@ -1,0 +1,18 @@
+﻿1 : gửi thông báo
+2 : gửi request video call
+3 : gữi request hủy cuộc gọi
+4 : chat
+5 : thông báo có toa thuốc chờ xác nhận đển bệnh nhân
+6 : thông báo nạp napas thành công
+7 : thông báo nạp promotion code thành công
+8 : thông báo yêu cầu CLS cho bệnh nhân
+9 : Thông báo Active Doctor.
+10 : Nhận câu hỏi
+11 : Nhận câu trả lời
+12 : Cộng tiền cho bác sĩ thành công
+13 : thanh toan thành công toa thuốc
+14 : Thanh toan cận lam sàn bằng credit
+15 : Đăng xuất tài khoản 
+16 : Kết quả CLS
+17 : Nạp Card
+

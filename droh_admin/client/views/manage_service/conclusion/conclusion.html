@@ -1,0 +1,989 @@
+<div class="" ng-controller="AccessConclusionController" ng-init="init();">
+    <!-- Search, Filter  -->
+    <div class="row">
+        <div class="col-md-6 col-xs-12">
+            <div class="form-group">
+                <h5>Tìm kiếm bệnh nhân</h5>
+                <select class="form-control rounded" style="max-width:120px;float: left;margin-right: 5px" ng-options="item.key as item.value for item in searchOtps"
+                    ng-model="selectedFilter"></select>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" ng-disabled="isApplyPro"
+                        placeholder="Nhập số điện thoại hoặc mã bệnh nhân" ng-model="textSearch" aria-invalid="false"
+                        style="">
+                    <span class="input-group-btn">
+                        <button class="btn btn-primary" ng-click="Search()">Tìm</button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12" ng-show="list_profiles.length > 1">
+            <div class="form-group">
+                <h5>Hồ Sơ</h5>
+                <select class="form-control" ng-change="ProfileChange()" ng-model="selectedProfile" ng-options="item.patient_code as item.name for item in list_profiles"></select>
+            </div>
+        </div>
+    </div>
+    <!-- End Search, Filter  -->
+    <!-- View Info patient -->
+    <div class="panel panel-default row" ng-show="patient && patient.patient_code">
+        <div class="panel-heading">
+            <h5>Thông tin bệnh nhân</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-4">
+                <span>Mã Bệnh nhân: &nbsp;<b>{{ patient.patient_code }}</b> </span>
+            </div>
+            <div class="col-xs-12 col-md-8">
+                <span>Bệnh nhân: &nbsp;<b>{{ patient.name }}</b> </span>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <span>Giới tính: &nbsp;<b>{{ patient.sex }}</b> </span>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <span>Ngày sinh: &nbsp;<b>{{ patient.birthday }}</b> </span>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <span>Điện thoại: &nbsp;<b>{{ patient.phone }}</b> </span>
+            </div>
+            <div class="col-xs-12 col-md-8">
+                <span>Địa chỉ: &nbsp;<b>{{ patient.address }}</b> </span>
+            </div>
+        </div>
+    </div>
+    <!-- End view info patient -->
+
+    <div class="panel panel-default row" ng-show="patient">
+        <div class="panel-heading">
+            <h5 class="pull-left">Kết luận</h5>
+            <div class="pull-right">
+                <input type="checkbox" style="float:left;margin-top:10px;margin-right:3px" ng-model="chkisClosed" ng-change="ProfileChange()">
+                <h5 style="float:left">Đã đóng</h5>
+            </div>  
+            <div class="clearfix"></div>
+        </div>
+        <div class="panel-body">
+            <div class="col-xs-12 col-md-4">
+                <div class="form-group">
+                    <h5>Chọn gói khám</h5>
+                    <select class="form-control" ng-model="selectedExam" ng-change="ExamChange()" ng-options="item._id as item.name for item in exams"></select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <div class="form-group">
+                    <h5></h5>
+
+                </div>
+            </div>
+            <!-- Tabs feature -->
+            <div class="col-xs-12" ng-show="selectedExam && selectedExam != ''">
+                <!-- <div class="col-xs-12" "> -->
+                <md-tabs md-stretch-tabs="always" md-dynamic-height="true">
+                    <md-tab label="TIỂU SỬ BỆNH TẬT" md-on-select="selectTab('service')">
+                        <md-tab-label>TIỂU SỬ BỆNH TẬT</md-tab-label>
+                        <br>
+                        <md-tab-body>
+                            <br>
+                            <form class="form-horizontal">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Bác sĩ</label>
+                                    <div class="col-md-4 col-xs-8">
+                                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                            md-selected-item-change="DoctorChange('tieu_su',selectedDoctorTieuSu)"
+                                            md-selected-item="selectedDoctorTieuSu" md-items="item in SearchDoctor(findDoctorTieuSu,chkDoctorTieuSu)"
+                                            md-search-text="findDoctorTieuSu" md-item-text="item.name" placeholder="Tên bác sĩ">
+                                            <span style="height: 32px;">{{ item.name }}</span>
+                                        </md-autocomplete>
+                                    </div>
+                                    <div class="col-md-4 col-xs-4">
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorTieuSu" ng-disable="!isSearchDoctor"
+                                                    value="hong_duc" ng-model="chkDoctorTieuSu">
+                                                <i></i>
+                                                Hồng Đức
+                                            </label>
+                                        </div>
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorTieuSu" ng-disable="!isSearchDoctor"
+                                                    ng-model="chkDoctorTieuSu" value="droh">
+                                                <i></i>
+                                                DrOH
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Tiểu sử bệnh tật</label>
+                                    <div class="col-md-6">
+                                        <textarea class="form-control" ng-model="his_conclusion.tieu_su.tieu_su" cols="30"
+                                            rows="10" placeholder="Tiểu sử bệnh nhân"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-offset-2 col-md-6 text-center">
+                                        <input type="button" value="Lưu" ng-disabled="!conclusion_permission.edit_tieu_su || close" ng-click="SaveConlusion('tieu_su')" class="btn btn-success">
+                                    </div>
+                                </div>
+                            </form>
+                        </md-tab-body>
+                    </md-tab>
+                    <md-tab label="KHÁM THỂ LỰC" md-on-select="selectTab('service')">
+                        <md-tab-label>KHÁM THỂ LỰC</md-tab-label>
+                        <br>
+                        <md-tab-body>
+                            <br>
+                            <form class="form-horizontal">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Bác sĩ</label>
+                                    <div class="col-md-4">
+                                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                            md-selected-item-change="DoctorChange('kham_the_luc',selectedDoctorKhamTL)"
+                                            md-selected-item="selectedDoctorKhamTL" md-items="item in SearchDoctor(findDoctorTL,chkDoctorKhamTL)"
+                                            md-search-text="findDoctorTL" md-item-text="item.name" placeholder="Tên bác sĩ">
+                                            <span style="height: 32px;">{{ item.name }}</span>
+                                        </md-autocomplete>
+                                    </div>
+                                    <div class="col-md-4 col-xs-4">
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorKhamTL" ng-disable="!isSearchDoctor"
+                                                    value="hong_duc" ng-model="chkDoctorKhamTL">
+                                                <i></i>
+                                                Hồng Đức
+                                            </label>
+                                        </div>
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorKhamTL" ng-disable="!isSearchDoctor"
+                                                    ng-model="chkDoctorKhamTL" value="droh">
+                                                <i></i>
+                                                DrOH
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <!-- Chiều cao -->
+                                    <label class="col-md-2 control-label">Chiều cao</label>
+                                    <div class="col-md-1">
+                                        <input class="form-control" ng-change="CalculateBMI()" ng-model="his_conclusion.kham_tl.chieu_cao"
+                                            type="text" placeholder="cm">
+                                    </div>
+                                    <!-- Cân nặng -->
+                                    <label class="col-md-2 control-label">Cân nặng</label>
+                                    <div class="col-md-1">
+                                        <input class="form-control" type="text" ng-change="CalculateBMI()" ng-model="his_conclusion.kham_tl.can_nang"
+                                            placeholder="kg">
+                                    </div>
+                                    <!-- BMI -->
+                                    <label class="col-md-2 control-label">Chỉ số BMI</label>
+                                    <div class="col-md-3">
+                                        <input class="form-control" ng-model="his_conclusion.kham_tl.bmi" type="text"
+                                            placeholder="= Cân nặng / cao * cao">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <!-- Mạch-->
+                                    <label class="col-md-2 control-label">Mạch</label>
+                                    <div class="col-md-1">
+                                        <input class="form-control" ng-model="his_conclusion.kham_tl.mach" type="text"
+                                            placeholder="lần/phút">
+                                    </div>
+                                    <!-- Huyết áp -->
+                                    <label class="col-md-2 control-label">Huyết áp</label>
+                                    <div class="col-md-1">
+                                        <input class="form-control" ng-model="his_conclusion.kham_tl.huyet_ap" type="text"
+                                            placeholder="mmHg">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Phân loại</label>
+                                    <div class="col-md-4">
+                                        <select name="phanloai" ng-model="his_conclusion.kham_tl.phan_loai" ng-options="item.value as item.key for item in phan_loai"
+                                            class="form-control">
+                                            <option value="">Chưa phân loại</option>
+                                            <option value="1">Loại 1</option>
+                                            <option value="2">Loại 2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="text-center">
+                                        <input type="button" value="Lưu" ng-disabled="!conclusion_permission.edit_kham_tl || close" ng-click="SaveConlusion('kham_the_luc')" class="btn btn-success">
+                                    </div>
+                                </div>
+                            </form>
+                        </md-tab-body>
+                    </md-tab>
+                    <md-tab label="KHÁM LÂM SÀNG" md-on-select="selectTab('service')">
+                        <md-tab-label>KHÁM LÂM SÀNG</md-tab-label>
+                        <br>
+                        <md-tab-body>
+                            <br>
+                            <form class="form-horizontal">
+                                <!-- nội khoa -->
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">1. NỘI KHOA</div>
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Bác sĩ</label>
+                                            <div class="col-md-4">
+                                                <md-autocomplete md-no-cache="true" flex=""  class="form-control no_padding"
+                                                    md-selected-item-change="DoctorChange('kham_noi',selectedDoctorKhamNoi)"
+                                                    md-selected-item="selectedDoctorKhamNoi" md-items="item in SearchDoctor(findDoctorKhamNoi,chkDoctorKhamNoi)"
+                                                    md-search-text="findDoctorKhamNoi" md-item-text="item.name"
+                                                    placeholder="Tên bác sĩ">
+                                                    <span style="height: 32px;">{{ item.name }}</span>
+                                                </md-autocomplete>
+                                            </div>
+                                            <div class="col-md-4 col-xs-4">
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamNoi" ng-disable="!isSearchDoctor"
+                                                            value="hong_duc" ng-model="chkDoctorKhamNoi">
+                                                        <i></i>
+                                                        Hồng Đức
+                                                    </label>
+                                                </div>
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamNoi" ng-disable="!isSearchDoctor"
+                                                            ng-model="chkDoctorKhamNoi" value="droh">
+                                                        <i></i>
+                                                        DrOH
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Tuần hoàn -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">a) Tuần hoàn</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_noi.tuan_hoan"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_noi.phan_loai_tuan_hoan" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- Hô hấp -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">b) Hô hấp</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_noi.ho_hap"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_noi.phan_loai_ho_hap" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- Tiêu hoá -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">c) Tiêu hoá</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_noi.tieu_hoa"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_noi.phan_loai_tieu_hoa" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- Thận - tiết niệu -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">d) Thận - Tiết niệu</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_noi.than_tiet_nieu"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_noi.phan_loai_than_tiet_nieu" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Cơ - xương - khớp -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">e) Cơ - Xương - Khớp</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_noi.co_xuong_khop"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_noi.phan_loai_co_xuong_khop" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- Thần kinh -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">f) Thần kinh</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_noi.than_kinh"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_noi.phan_loai_than_kinh" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- Tâm thần -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">g) Tâm thần</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_noi.tam_than"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_noi.phan_loai_tam_than" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                                <div class="col-md-6 col-md-offset-2 text-center">
+                                                    <input type="button" value="Lưu" ng-disabled="!conclusion_permission.edit_kham_noi || close" ng-click="SaveConlusion('kham_noi')"
+                                                        class="btn btn-success">
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                <!-- ngoại khoa -->
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">2. NGOẠI KHOA</div>
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Bác sĩ</label>
+                                            <div class="col-md-4">
+                                                <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                                    md-selected-item-change="DoctorChange('kham_ngoai',selectedDoctorKhamNgoai)"
+                                                    md-selected-item="selectedDoctorKhamNgoai" md-items="item in SearchDoctor(findDoctorKhamNgoai,chkDoctorKhamNgoai)"
+                                                    md-search-text="findDoctorKhamNgoai" md-item-text="item.name"
+                                                    placeholder="Tên bác sĩ">
+                                                    <span style="height: 32px;">{{ item.name }}</span>
+                                                </md-autocomplete>
+                                            </div>
+                                            <div class="col-md-4 col-xs-4">
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamNgoai" ng-disable="!isSearchDoctor"
+                                                            value="hong_duc" ng-model="chkDoctorKhamNgoai" checked="">
+                                                        <i></i>
+                                                        Hồng Đức
+                                                    </label>
+                                                </div>
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamNgoai" ng-disable="!isSearchDoctor"
+                                                            ng-model="chkDoctorKhamNgoai" value="droh">
+                                                        <i></i>
+                                                        DrOH
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Chẩn đoán -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Chẩn đoán</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_ngoai.chan_doan"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_ngoai.phan_loai" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                                <div class="col-md-6 col-md-offset-2 text-center">
+                                                    <input type="button" value="Lưu"  ng-disabled="!conclusion_permission.edit_kham_ngoai || close"  ng-click="SaveConlusion('kham_ngoai')"
+                                                        class="btn btn-success">
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                <!-- sản phụ khoa -->
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">3. SẢN PHỤ KHOA</div>
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Bác sĩ</label>
+                                            <div class="col-md-4">
+                                                <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                                    md-selected-item-change="DoctorChange('kham_san',selectedDoctorKhamSan)"
+                                                    md-selected-item="selectedDoctorKhamSan" md-items="item in SearchDoctor(findDoctorKhamSan,chkDoctorKhamSan)"
+                                                    md-search-text="findDoctorKhamSan" md-item-text="item.name"
+                                                    placeholder="Tên bác sĩ">
+                                                    <span style="height: 32px;">{{ item.name }}</span>
+                                                </md-autocomplete>
+                                            </div>
+                                            <div class="col-md-4 col-xs-4">
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamSan" ng-disable="!isSearchDoctor"
+                                                            value="hong_duc" ng-model="chkDoctorKhamSan" checked="">
+                                                        <i></i>
+                                                        Hồng Đức
+                                                    </label>
+                                                </div>
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamSan" ng-disable="!isSearchDoctor"
+                                                            ng-model="chkDoctorKhamSan" value="droh">
+                                                        <i></i>
+                                                        DrOH
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Chẩn đoán -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Chẩn đoán</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_san.chan_doan"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="lamsanSelect1" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_san.phan_loai" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                                <div class="col-md-6 col-md-offset-2 text-center">
+                                                    <input type="button" value="Lưu"  ng-disabled="!conclusion_permission.edit_kham_san || close"  ng-click="SaveConlusion('kham_san')"
+                                                        class="btn btn-success">
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                <!-- mắt -->
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">4. MẮT</div>
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Bác sĩ</label>
+                                            <div class="col-md-4">
+                                                <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                                    md-selected-item-change="DoctorChange('kham_mat',selectedDoctorKhamMat)"
+                                                    md-selected-item="selectedDoctorKhamMat" md-items="item in SearchDoctor(findDoctorKhamMat,chkDoctorKhamMat)"
+                                                    md-search-text="findDoctorKhamMat" md-item-text="item.name"
+                                                    placeholder="Tên bác sĩ">
+                                                    <span style="height: 32px;">{{ item.name }}</span>
+                                                </md-autocomplete>
+                                            </div>
+                                            <div class="col-md-4 col-xs-4">
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamMat" ng-disable="!isSearchDoctor"
+                                                            value="hong_duc" ng-model="chkDoctorKhamMat" checked="">
+                                                        <i></i>
+                                                        Hồng Đức
+                                                    </label>
+                                                </div>
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamMat" ng-disable="!isSearchDoctor"
+                                                            ng-model="chkDoctorKhamMat" value="droh">
+                                                        <i></i>
+                                                        DrOH
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Kết quả khám thị lực -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Kết quả khám thị lực</label>
+                                            <div class="col-md-10">
+                                                <div class="form-group">
+                                                    <label class="col-md-2 control-label">Không kính:</label>
+                                                    <label class="col-md-2 control-label">Mắt phải</label>
+                                                    <div class="col-md-3">
+                                                        <input class="form-control" ng-model="his_conclusion.kham_mat.mp_khong_kinh"
+                                                            type="text">
+                                                    </div>
+                                                    <label class="col-md-2 control-label">Mắt trái</label>
+                                                    <div class="col-md-3">
+                                                        <input class="form-control" ng-model="his_conclusion.kham_mat.mt_khong_kinh"
+                                                            type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-md-2 control-label">Có kính:</label>
+                                                    <label class="col-md-2 control-label">Mắt phải</label>
+                                                    <div class="col-md-3">
+                                                        <input class="form-control" ng-model="his_conclusion.kham_mat.mp_co_kinh"
+                                                            type="text">
+                                                    </div>
+                                                    <label class="col-md-2 control-label">Mắt trái</label>
+                                                    <div class="col-md-3">
+                                                        <input class="form-control" ng-model="his_conclusion.kham_mat.mt_co_kinh"
+                                                            type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Các bệnh về mắt nếu có -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Các bệnh về mắt <br>
+                                                (nếu có)</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_mat.benh_ve_mat"
+                                                    type="text">
+                                            </div>
+                                        </div>
+                                        <!-- Phân loại -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-4">
+                                                <select name="phanloai" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_mat.phan_loai" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                                <div class="col-md-6 col-md-offset-2 text-center">
+                                                    <input type="button" value="Lưu"  ng-disabled="!conclusion_permission.edit_kham_mat || close"  ng-click="SaveConlusion('kham_mat')"
+                                                        class="btn btn-success">
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                <!-- tai - mũi - họng -->
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">5. TAI - MŨI - HỌNG</div>
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Bác sĩ</label>
+                                            <div class="col-md-4">
+                                                <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                                    md-selected-item-change="DoctorChange('kham_tmh',selectedDoctorKhamTMH)"
+                                                    md-selected-item="selectedDoctorKhamTMH" md-items="item in SearchDoctor(findDoctorTMH,chkDoctorKhamTMH)"
+                                                    md-search-text="findDoctorTMH" md-item-text="item.name" placeholder="Tên bác sĩ">
+                                                    <span style="height: 32px;">{{ item.name }}</span>
+                                                </md-autocomplete>
+                                            </div>
+                                            <div class="col-md-4 col-xs-4">
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamTMH" ng-disable="!isSearchDoctor"
+                                                            value="hong_duc" ng-model="chkDoctorKhamTMH" checked="">
+                                                        <i></i>
+                                                        Hồng Đức
+                                                    </label>
+                                                </div>
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamTMH" ng-disable="!isSearchDoctor"
+                                                            ng-model="chkDoctorKhamTMH"  value="droh">
+                                                        <i></i>
+                                                        DrOH
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Kết quả khám thính lực -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Kết quả khám thính lực</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_tmh.ket_qua_thinh_luc"
+                                                    type="text">
+                                            </div>
+                                        </div>
+                                        <!-- Tai trái -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Tai trái</label>
+                                            <label class="col-md-2 control-label">Nói thường</label>
+                                            <div class="col-md-2">
+                                                <input class="form-control" ng-model="his_conclusion.kham_tmh.trai_noi_thuong"
+                                                    type="text" placeholder="m">
+                                            </div>
+                                            <label class="col-md-2 control-label">Nói thầm</label>
+                                            <div class="col-md-2">
+                                                <input class="form-control" ng-model="his_conclusion.kham_tmh.trai_noi_tham"
+                                                    type="text" placeholder="m">
+                                            </div>
+                                        </div>
+                                        <!-- Tai phải -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Tai phải</label>
+                                            <label class="col-md-2 control-label">Nói thường</label>
+                                            <div class="col-md-2">
+                                                <input class="form-control" ng-model="his_conclusion.kham_tmh.phai_noi_thuong"
+                                                    type="text" placeholder="m">
+                                            </div>
+                                            <label class="col-md-2 control-label">Nói thầm</label>
+                                            <div class="col-md-2">
+                                                <input class="form-control" ng-model="his_conclusion.kham_tmh.phai_noi_tham"
+                                                    type="text" placeholder="m">
+                                            </div>
+                                        </div>
+                                        <!-- Các bệnh TMH nếu có -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Các bệnh về TMH <br>
+                                                (nếu có)</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_tmh.benh_ve_tmh"
+                                                    type="text">
+                                            </div>
+                                        </div>
+                                        <!-- Phân loại -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-4">
+                                                <select name="phanloaiTMH" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_tmh.phan_loai" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                                <div class="col-md-6 col-md-offset-2 text-center">
+                                                    <input type="button" value="Lưu"  ng-disabled="!conclusion_permission.edit_kham_tmh || close"  ng-click="SaveConlusion('kham_tmh')"
+                                                        class="btn btn-success">
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                <!-- răng - hàm - mặt -->
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">6. RĂNG - HÀM - MẶT</div>
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Bác sĩ</label>
+                                            <div class="col-md-4 col-xs-8">
+                                                <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                                    md-selected-item-change="DoctorChange('kham_rhm',selectedDoctorKhamRHM)"
+                                                    md-selected-item="selectedDoctorKhamRHM" md-items="item in SearchDoctor(findDoctorKhamRHM,chkDoctorKhamRHM)"
+                                                    md-search-text="findDoctorKhamRHM" md-item-text="item.name"
+                                                    placeholder="Tên bác sĩ">
+                                                    <span style="height: 32px;">{{ item.name }}</span>
+                                                </md-autocomplete>
+                                            </div>
+                                            <div class="col-md-4 col-xs-4">
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamRHM" ng-disable="!isSearchDoctor"
+                                                            value="hong_duc" ng-model="chkDoctorKhamRHM">
+                                                        <i></i>
+                                                        Hồng Đức
+                                                    </label>
+                                                </div>
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamRHM" ng-disable="!isSearchDoctor"
+                                                            ng-model="chkDoctorKhamRHM" value="droh">
+                                                        <i></i>
+                                                        DrOH
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Kết quả khám -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Kết quả khám</label>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-4 control-label">Hàm trên</label>
+                                                    <div class="col-md-8">
+                                                        <input class="form-control" ng-model="his_conclusion.kham_rhm.ham_tren"
+                                                            type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="col-md-4 control-label">Hàm dưới</label>
+                                                    <div class="col-md-8">
+                                                        <input class="form-control" ng-model="his_conclusion.kham_rhm.ham_duoi"
+                                                            type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Các bệnh về RHM  -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Các bệnh về RHM <br>
+                                                (nếu có)</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_rhm.benh_ve_rhm"
+                                                    type="text">
+                                            </div>
+                                        </div>
+                                        <!-- Phân loại -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-4">
+                                                <select name="phanloaiRHM" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_rhm.phan_loai" class="form-control">
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                                <div class="col-md-6 col-md-offset-2 text-center">
+                                                    <input type="button" value="Lưu"  ng-disabled="!conclusion_permission.edit_kham_rhm || close"  ng-click="SaveConlusion('kham_rhm')"
+                                                        class="btn btn-success">
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                <!-- da liễu -->
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">7. DA LIỄU</div>
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Bác sĩ</label>
+                                            <div class="col-md-4">
+                                                <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                                    md-selected-item-change="DoctorChange('kham_da_lieu',selectedDoctorKhamDaLieu)"
+                                                    md-selected-item="selectedDoctorKhamDaLieu" md-items="item in SearchDoctor(findDoctorKhamDaLieu,chkDoctorKhamDaLieu)"
+                                                    md-search-text="findDoctorKhamDaLieu" md-item-text="item.name"
+                                                    placeholder="Tên bác sĩ">
+                                                    <span style="height: 32px;">{{ item.name }}</span>
+                                                </md-autocomplete>
+                                            </div>
+                                            <div class="col-md-4 col-xs-4">
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamDaLieu" ng-disable="!isSearchDoctor"
+                                                            value="hong_duc" ng-model="chkDoctorKhamDaLieu" checked="">
+                                                        <i></i>
+                                                        Hồng Đức
+                                                    </label>
+                                                </div>
+                                                <div class="radio inline margin-top">
+                                                    <label class="i-checks">
+                                                        <input type="radio" name="doctorKhamDaLieu" ng-disable="!isSearchDoctor"
+                                                            ng-model="chkDoctorKhamDaLieu" value="droh">
+                                                        <i></i>
+                                                        DrOH
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Tuần hoàn -->
+                                        <div class="form-group">
+                                            <label class="col-md-2 control-label">Chẩn đoán</label>
+                                            <div class="col-md-4">
+                                                <input class="form-control" ng-model="his_conclusion.kham_da_lieu.chan_doan"
+                                                    type="text">
+                                            </div>
+                                            <label class="col-md-2 control-label">Phân loại</label>
+                                            <div class="col-md-2">
+                                                <select name="phanloaidalieu" ng-options="item.value as item.key for item in phan_loai"
+                                                    ng-model="his_conclusion.kham_da_lieu.phan_loai" class="form-control">
+                                                    <option value="">Chưa phân loại</option>
+                                                    <option value="1">Loại 1</option>
+                                                    <option value="2">Loại 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group text-center">
+                                    <input type="button" value="Lưu"  ng-disabled="!conclusion_permission.edit_kham_da_lieu || close"  ng-click="SaveConlusion('kham_da_lieu')" class="btn btn-success">
+                                </div>
+                            </form>
+                        </md-tab-body>
+                    </md-tab>
+                    <md-tab label="KHÁM CẬN LÂM SÀNG" md-on-select="selectTab('service')">
+                        <md-tab-label>KHÁM CẬN LÂM SÀNG</md-tab-label>
+                        <br>
+                        <md-tab-body>
+                            <br>
+                            <form class="form-horizontal">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Bác sĩ</label>
+                                    <div class="col-md-4">
+                                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                            md-selected-item-change="DoctorChange('can_lam_san',selectedDoctorCanLamSan)"
+                                            md-selected-item="selectedDoctorCanLamSan" md-items="item in SearchDoctor(findDoctorCanLamSan,chkDoctorCanLamSan)"
+                                            md-search-text="findDoctorCanLamSan" md-item-text="item.name" placeholder="Tên bác sĩ">
+                                            <span style="height: 32px;">{{ item.name }}</span>
+                                        </md-autocomplete>
+                                    </div>
+                                    <div class="col-md-4 col-xs-4">
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorCanLamSan" ng-disable="!isSearchDoctor"
+                                                    value="hong_duc" ng-model="chkDoctorCanLamSan">
+                                                <i></i>
+                                                Hồng Đức
+                                            </label>
+                                        </div>
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorCanLamSan" ng-disable="!isSearchDoctor"
+                                                    ng-model="chkDoctorCanLamSan" value="droh">
+                                                <i></i>
+                                                DrOH
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">a) Kết quả</label>
+                                    <div class="col-md-6">
+                                        <textarea class="form-control" ng-model="his_conclusion.can_lam_san.ket_qua"
+                                            cols="30" rows="10"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">b) Đánh giá</label>
+                                    <div class="col-md-6">
+                                        <textarea class="form-control" cols="30" rows="10" ng-model="his_conclusion.can_lam_san.danh_gia"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-6 col-md-offset-2 text-center">
+                                        <input type="button" value="Lưu"  ng-disabled="!conclusion_permission.edit_can_lam_san || close"  ng-click="SaveConlusion('kham_can_lam_san')"
+                                            class="btn btn-success">
+                                    </div>
+                                </div>
+                            </form>
+                        </md-tab-body>
+                    </md-tab>
+                    <md-tab label="KẾT LUẬN" md-on-select="selectTab('service')">
+                        <md-tab-label>KẾT LUẬN</md-tab-label>
+                        <br>
+                        <md-tab-body>
+                            <br>
+                            <form class="form-horizontal">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Bác sĩ</label>
+                                    <div class="col-md-4 col-xs-8">
+                                        <md-autocomplete md-no-cache="true" flex="" class="form-control no_padding"
+                                            md-selected-item-change="DoctorChange('ket_luan',selectedDoctorKetLuan)"
+                                            md-selected-item="selectedDoctorKetLuan" md-items="item in SearchDoctor(findDoctorKetLuan,chkDoctorKetLuan)"
+                                            md-search-text="findDoctorKetLuan" md-item-text="item.name" placeholder="Tên bác sĩ">
+                                            <span style="height: 32px;">{{ item.name }}</span>
+                                        </md-autocomplete>
+                                    </div>
+                                    <div class="col-md-4 col-xs-4">
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorKetLuan" ng-disable="!isSearchDoctor"
+                                                    value="hong_duc" ng-model="chkDoctorKetLuan" checked="">
+                                                <i></i>
+                                                Hồng Đức
+                                            </label>
+                                        </div>
+                                        <div class="radio inline margin-top">
+                                            <label class="i-checks">
+                                                <input type="radio" name="doctorKetLuan" ng-disable="!isSearchDoctor"
+                                                    ng-model="chkDoctorKetLuan" value="droh">
+                                                <i></i>
+                                                DrOH
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-xs-4">
+
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">a) Phân loại sức khoẻ
+                                    </label>
+                                    <div class="col-md-4">
+                                        <select name="phanloai" ng-options="item.value as item.key for item in phan_loai"
+                                            ng-model="his_conclusion.ket_luan.phan_loai" class="form-control">
+                                            <option value="">Chưa phân loại</option>
+                                            <option value="1">Loại 1</option>
+                                            <option value="2">Loại 2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">b) Các bệnh, tật <br>
+                                        (nếu có)</label>
+                                    <div class="col-md-6">
+                                        <textarea class="form-control" ng-model="his_conclusion.ket_luan.benh_tat"" cols="
+                                            30" rows="10"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Đóng gói khám <br></label>
+                                    <div class="col-md-6">
+                                        <input type="checkbox" ng-model="closeExam">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-offset-2 col-md-6 text-center">
+                                        <input type="button"  ng-disabled="!conclusion_permission.edit_ket_luan || close"  ng-click="SaveConlusion('ket_luan',true)" value="Lưu"
+                                            class="btn btn-success">
+                                    </div>
+                                </div>
+                            </form>
+                        </md-tab-body>
+                    </md-tab>
+                </md-tabs>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-show="errorHandle">
+        <!-- Error handle  -->
+        <div class="col-xs-12">
+            <div class="alert fade in alert-dismissible" ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }">
+                {{ errorHandle.message }}
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .margin-top {
+        margin-top: 20px;
+    }
+
+    body {
+        height: 3000px !important;
+    }
+</style>

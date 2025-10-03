@@ -1,0 +1,244 @@
+<div class="row" ng-controller="SearchPatientUngBuouController" ng-init="init()">
+    <div class="col-lg-6 col-md-6 col-xs-8">
+        <h5 class="noPadding col-lg-12 col-md-12 col-xs-12">Tra cứu mã bệnh nhân</h5>
+        <div class="clearfix"></div>
+        <div class="noPadding col-lg-8 col-md-8 col-xs-8">
+            <div class="form-group">
+                <input class="form-control" placeholder="Nhập mã bệnh nhân ung bướu" ng-model='patient_code'>
+            </div>
+        </div>
+        <div class="col-lg-4 col-mg-4 col-xs-4">
+            <button class="btn btn-primary" ng-click="Search()">Tìm kiếm</button>
+        </div>
+    </div>
+    <div class="col-lg-6 col-md-6 col-xs-8">
+    </div>
+     <!-- Panel Thong tin Ung Bướu -->
+    <div class="col-lg-12 col-md-12 col-xs-12" ng-hide="!ungbuou_info">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin Ung bướu
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <div class="clearfix"></div>
+                <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-8 col-xs-8 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Tên<span style="color:red">*</span></h5>
+                                <input class="form-control" ng-disabled="true"
+                                    placeholder="Tên bệnh nhân" ng-model="ungbuou_info.name">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Mã y tế</h5>
+                                <input class="form-control" placeholder="Mã y tế" ng-disabled="true"
+                                    ng-model="ungbuou_info.patient_code">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Giới tính<span style="color:red">*</span></h5>
+                                <div class="radio paddingTop5">
+                                    <label class="i-checks margin-left5">
+                                        <input type="radio" name="rdSex" ng-disabled="true" value="male"
+                                            ng-model="ungbuou_info.sex">
+                                        <i></i>
+                                        Nam
+                                    </label>
+                                    <label class="i-checks margin-left5">
+                                        <input type="radio" name="rdSex" ng-disabled="true" value="female"
+                                            ng-model="ungbuou_info.sex">
+                                        <i></i>
+                                        Nữ
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Ngày sinh <span style="color:red">*</span></h5>
+                                <div class='input-group date' id='dateBirthday'>
+                                    <input type="text" id="profileBirthday" ng-disabled="true"
+                                        class="form-control" placeholder="YYYY" ng-model="ungbuou_info.year_birthday">
+                                    <span class="input-group-addon btn btn-primary">
+                                        <span class=" glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Số Hồ Sơ</h5>
+                                <input class="form-control" placeholder="Số Hồ Sơ" ng-disabled="true"
+                                    ng-model="ungbuou_info.ub_profile_code">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Địa chỉ<span style="color:red">*</span></h5>
+                            <input class="form-control" ng-disabled="true" required
+                                placeholder="Địa chỉ" ng-model="ungbuou_info.full_address">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+     <!-- End Thong tin Ung Bướu -->
+    <!-- Panel Thong tin bệnh nhân -->
+    <div class="col-lg-12 col-md-12 col-xs-12" ng-hide="!profile">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5>
+                    Thông tin OH
+                </h5>
+            </div>
+            <div class="panel-body">
+                <br>
+                <form name="profileForm" ng-model="profileForm">
+                    <div class="clearfix"></div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-8 col-xs-8 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Tên<span style="color:red">*</span></h5>
+                                <input class="form-control" ng-disabled="true" ng-required="true"
+                                     value="{{ profile.last_name }} {{profile.first_name}}">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Mã bệnh nhân</h5>
+                                <input class="form-control"  ng-disabled="!newProfile "
+                                    ng-model="profile.his_profile.patient_code">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Giới tính<span style="color:red">*</span></h5>
+                                <div class="radio paddingTop5">
+                                    <label class="i-checks margin-left5">
+                                        <input type="radio" name="rdSex" ng-disabled="true" value="male"
+                                            ng-model="profile.sex">
+                                        <i></i>
+                                        Nam
+                                    </label>
+                                    <label class="i-checks margin-left5">
+                                        <input type="radio" name="rdSex" ng-disabled="true" value="female"
+                                            ng-model="profile.sex">
+                                        <i></i>
+                                        Nữ
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Ngày sinh <span style="color:red">*</span></h5>
+                                <div class='input-group date' id='dateBirthday'>
+                                    <input type="text" id="profileBirthday" ng-disabled="true"
+                                        class="form-control" value="{{profile.birthday | date:'dd/MM/yyyy'}}">
+                                    <span class="input-group-addon btn btn-primary">
+                                        <span class=" glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Mối quan hệ</h5>
+                                <select class="form-control" ng-disabled="true"
+                                    ng-model="profile.relationship"
+                                    ng-options="item.value as item.key for item in relation"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-4 col-xs-6 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Số điện thoại<span style="color:red">*</span></h5>
+                                <input class="form-control" ng-disabled="true" ng-required="true"
+                                    ng-disabled="true" placeholder="Số điện thoại"
+                                    ng-model="profile.phone">
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-xs-6 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Thành phố/Tỉnh<span style="color:red">*</span></h5>
+                                <input class="form-control" ng-disabled="true" ng-required="true"
+                                    ng-disabled="true" placeholder="Tỉnh/Thành"
+                                    ng-model="profile.location.province.vi_name">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="col-md-6 col-xs-6 noPadAndMarLeft">
+                            <div class="form-group">
+                                <h5>Quận/Huyện<span style="color:red">*</span></h5>
+                                <input class="form-control" ng-disabled="true" ng-required="true"
+                                    ng-disabled="true" 
+                                    ng-model="profile.location.district.vi_name">
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xs-6 noPadAndMarLeft noPadAndMarRight">
+                            <div class="form-group">
+                                <h5>Phường/Xã</h5>
+                                <input class="form-control" ng-disabled="true" ng-required="true"
+                                    ng-disabled="true" 
+                                    ng-model="profile.location.ward.vi_name">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="form-group">
+                            <h5>Địa chỉ<span style="color:red">*</span></h5>
+                            <input class="form-control" ng-disabled="true" required
+                                 ng-model="profile.location.address">
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="alert fade in alert-dismissible" ng-show="errorHandleFrmProfile"
+                        ng-class="{'alert-danger' : errorHandleFrmProfile.type == 'error' , 'alert-success' : errorHandleFrmProfile.type == 'success' }">
+                        {{ errorHandleFrmProfile.message }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- End Thong tin benh nhan -->
+    <br>
+    <style>
+        .width100 {
+            width: 100%
+        }
+
+        body {
+            height: 3000px !important;
+        }
+    </style>
+</div>
+<script type="text/javascript">
+    $(function () {
+
+        $('#dateBirthday').datetimepicker({
+            format: 'DD/MM/YYYY'
+        })
+
+    })
+</script>

@@ -1,0 +1,169 @@
+<div class="modal-content modal-lg" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <h4 class="modal-title" id="myModalLabel">Xác nhận tạo tập đơn hàng mới đơn hàng Unllocated</h4>
+    </div>
+    <div class="modal-body">
+        <div class="col-xs-4">
+            <div class="form-group">
+                <label class="title">Ngày lấy máu:&nbsp;</label>
+                <input class="form-control" id="dateFrom" ng-model="date" datepicker placeholder="Ngày lấy máu">
+            </div>
+        </div>
+         <div class="clearfix"></div>
+        <div class="col-xs-12">
+            <div class="form-group">
+                <label class="title">Danh sách đơn lỗi:&nbsp;</label>
+                <span ng-repeat="task in unassignedTasks">
+                    <a  class="label label-warning"   style="margin:1px;">
+                        <span > {{task}} </span>
+                    </a>
+                </span>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <!---------- Choose Shipper -------->
+<!--         <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="width100">
+                    <div>
+                        <label>Chọn nhân viên đi lấy máu</label>
+                        <div class="pull-right marginChk">
+                            <div class="checkbox">
+                                <label class="i-checks">
+                                    <input type="checkbox" ng-disabled="disabledEditService"
+                                        ng-model="chkAllService" ng-click="checkAllShipper($event)">
+                                    <i></i>
+                                    Tất cả
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="panel-body">
+                <div ng-repeat="item in list_shipper" class="col-md-4 col-xs-4"
+                    ng-show="(viewAll && $index > 2) || $index <= 2">
+                    <div class="checkbox">
+                        <label class="i-checks">
+                            <input type="checkbox" id="chk_{{ item._id }}"
+                                ng-click="checkOneShipper($event, $index)"
+                                value="{{item.checked}}"
+                                ng-checked="list_shipper_checked.indexOf(item._id) > -1">
+                            <i></i>
+                            {{item.first_name}} {{item.last_name}}
+                            <br><span style="color:gray; opacity: 0.7;margin-left:7px">{{item.username}}</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="pull-right" ng-show="list_shipper.length > 3">
+                    <button ng-click="viewAll = !viewAll" class="btn btn-primary">
+                        <span ng-show="viewAll">
+                            Thu gọn
+                        </span>
+                        <span ng-show="!viewAll">
+                            Hiển thị tất cả
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+        </div> -->
+        <!---------- End Choose Shipper ------>
+    </div>
+    <div class="modal-footer">
+        <div class="clearfix"></div>
+        <div class="clearfix"></div>
+        <div class="alert alert-danger fade in alert-dismissible" style="text-align:left" ng-show="errMessage && errMessage != ''">
+            <!-- <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a> -->
+            {{ errMessage }}
+        </div>
+<!--         <button type="submit" class="btn btn-primary" ng-disabled="batch.status !='NEW'" ng-show="false" ng-click="SentBatchToLocus(batch._id)">
+            <i class="icon icon-pencil"></i>
+            </i>Đăng ký với Locus</button>
+        <button type="submit" class="btn btn-primary" ng-disabled="batch.status !='SENT'" ng-show="false" ng-click="CreatePlan(batch._id)">
+            <i class="icon icon-pencil"></i>
+            </i>Tạo Plan</button> -->
+
+        <button type="submit" class="btn btn-primary" ng-click="ChangeNewBatchForUnAssigned()">
+            <i class="icon icon-pencil"></i>
+            </i>Chuyển</button>
+
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+
+
+    <style>
+        .marginChk {
+            margin-top: -8px
+        }
+
+        .margin-top7px {
+            margin-top: 7px
+        }
+
+        .max-width {
+            max-width: 200px;
+        }
+
+        .max-width160 {
+            max-width: 120px;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .margin-left5 {
+            margin-left: 5px
+        }
+
+        .width80 {
+            width: 80px
+        }
+
+        .max-width80 {
+            width: 80px
+        }
+
+        .width120 {
+            width: 160px
+        }
+
+        .noPadAndMarLeft {
+            padding-left: 0px;
+            margin-left: 0px
+        }
+
+        .noPadAndMarRight {
+            padding-right: 0px;
+            margin-right: 0px
+        }
+
+        .width100 {
+            width: 100%
+        }
+
+        .paddingTop5 {
+            padding-top: 5px
+        }
+
+        .margin-Top10 {
+            margin-top: 10px
+        }
+
+        .status-padding {
+            padding-top: 7px;
+            padding-left: 7px;
+        }
+    </style>
+</div>

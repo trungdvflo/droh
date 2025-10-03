@@ -1,0 +1,150 @@
+<div class="form-horizontal searchPromotionWrapper" ng-controller="SearchVoucherCtrl">
+  <form ng-submit="searchPromotion($event)" class="searchForm row">
+    <div class="form-group col-sx-12 col-sm-4 col-md-3">
+      <input
+        type="text"
+        class="form-control rounded"
+        ng-model="txtPromotionCode"
+        placeholder="Nhập mã khuyến mãi"
+        required
+        ng-trim="true"
+      />
+    </div>
+    <div class="form-group col-sx-12 col-sm-4 col-md-3">
+      <input type="submit" value="Tìm" class="btn btn-success rounded" />
+    </div>
+    <div class="form-group col-sx-12 col-sm-4 col-md-6" style="text-align: right">
+      <input
+        ng-disabled="!promoInfo || !promoInfo.exchange_info || !promoInfo.exchange_info._id || promoInfo.exchange_info.status !== 'new'"
+        ng-click="applyVoucher()"
+        type="button"
+        value="Áp dụng"
+        class="btn btn-success rounded"
+      />
+    </div>
+  </form>
+  <div class="row" ng-show="promoInfo">
+    <div class="col-xs-12">
+      <h4>Trạng thái khuyến mãi</h4>
+    </div>
+    <div style="padding: 0.5rem 1rem" ng-show="promoInfo.exchange_info">
+      <div class="col-xs-12 col-md-4">
+        <span><strong>Trạng thái:</strong></span>
+        <span
+          ng-class="{'new':'label label-success', 'used':'label label-danger', 'expire':'label label-warning'}[promoInfo.exchange_info.status]"
+          >{{getClearGiftStt(promoInfo.exchange_info.status)}}</span
+        >
+      </div>
+      <div class="col-xs-12 col-md-6">
+        <span><strong>Thời gian nhận quà:</strong></span>
+        <span><strong>{{getClearDate(promoInfo.exchange_info.time)}}</strong></span>
+      </div>
+    </div>
+    <div style="padding: 0.5rem 1rem" ng-show="!promoInfo.exchange_info">
+      <h5 style="text-align: center; opacity: 0.7">Không tìm thấy thông tin đổi quà !</h5>
+    </div>
+    <div class="col-xs-12">
+      <h4>
+        Thông tin người dùng{{promoInfo.promotion.useMore ? ' gần đây nhất' : ''}}
+        <span>
+          <a
+            ng-show="promoInfo.promotion.useMore"
+            ng-href="{{'/#!/use-promotion/' + promoInfo._id}}"
+            class="btn btn-link"
+            >Xem danh sách người dùng</a
+          >
+        </span>
+      </h4>
+    </div>
+    <div style="padding: 0.5rem 1rem" ng-show="promoInfo.user">
+      <div class="col-xs-12 col-md-4">
+        <span><strong>Số ĐT:</strong></span>
+        <span><strong>{{promoInfo.user.username || promoInfo.user.username2}}</strong></span>
+      </div>
+      <div class="col-xs-12 col-md-4">
+        <span><strong>Họ Tên:</strong></span>
+        <span><strong>{{getFullName(promoInfo.user.first_name,promoInfo.user.last_name)}}</strong></span>
+      </div>
+    </div>
+    <div style="padding: 0.5rem 1rem" ng-show="!promoInfo.user">
+      <h5 style="text-align: center; opacity: 0.7">Không tìm thấy thông tin người dùng !</h5>
+    </div>
+    <div class="col-xs-12">
+      <h4>Thông tin khuyến mãi</h4>
+    </div>
+    <div style="padding: 0.5rem 1rem" ng-show="promoInfo.promotion">
+      <div class="col-xs-12 col-md-6 form-group">
+        <span><strong>Tiêu đề:</strong></span>
+        <span><strong>{{promoInfo.promotion.title}}</strong></span>
+      </div>
+      <div class="col-xs-12 col-md-6 form-group">
+        <span><strong>Nội dung:</strong></span>
+        <span><strong>{{promoInfo.promotion.content}}</strong></span>
+      </div>
+      <div class="col-xs-12 col-md-4 form-group">
+        <span><strong>Ngày bắt đầu:</strong></span>
+        <span><strong>{{getClearDate(promoInfo.promotion.start, false)}}</strong></span>
+      </div>
+      <div class="col-xs-12 col-md-4 form-group">
+        <span><strong>Số lần sử dụng:</strong></span>
+        <span><strong>{{promoInfo.promotion.count || ''}}</strong></span>
+      </div>
+      <div class="col-xs-12 col-md-4 form-group">
+        <span><strong>Trạng thái:</strong></span>
+        <span ng-class="{true:'label label-success', false:'label label-danger'}[promoInfo.promotion.active]"
+          >{{getPromotionStt(promoInfo.promotion.active)}}</span
+        >
+      </div>
+      <div class="col-xs-12 col-md-4 form-group">
+        <span><strong>Ngày kết thúc:</strong></span>
+        <span><strong>{{getClearDate(promoInfo.promotion.end, false)}}</strong></span>
+      </div>
+      <div class="col-xs-12 col-md-4 form-group">
+        <span><strong>Đã sử dụng:</strong></span>
+        <span><strong>{{promoInfo.promotion.used || ''}}</strong></span>
+      </div>
+      <div class="col-xs-12 col-md-4 form-group">
+        <span><strong>Loại KM:</strong></span>
+        <span class="label label-warning">{{getClearPromoType(promoInfo.promotion.type)}}</span>
+      </div>
+    </div>
+    <div style="padding: 0.5rem 1rem" ng-show="!promoInfo.promotion">
+      <h5 style="text-align: center; opacity: 0.7">Không tìm thấy thông tin khuyến mãi !</h5>
+    </div>
+  </div>
+  <div class="row" ng-show="!promoInfo">
+    <div class="notFoundWrapper"></div>
+    <h5 style="text-align: center; opacity: 0.7">Không tìm thấy thông tin quà tặng !</h5>
+  </div>
+</div>
+
+<style>
+  .form-horizontal .form-group {
+    margin-right: unset !important;
+    margin-left: unset !important;
+  }
+  .searchPromotionWrapper span {
+    font-size: 14px !important;
+    font-weight: bolder !important;
+  }
+  .notFoundWrapper {
+    width: 256px;
+    height: 256px;
+    margin: 0 auto;
+    background-image: url('/assets/img/tet2020/giftbox.png');
+    opacity: 0.2;
+  }
+  .searchPromotionWrapper .label {
+    padding: 0.15rem 0.5rem !important;
+    font-size: 13px !important;
+  }
+  .searchPromotionWrapper h4 {
+    margin-top: 3rem !important;
+  }
+  .btn-link {
+    font-size: 15px !important;
+    line-height: 21px !important;
+    padding: 0 0.5rem !important;
+    color: #23527c !important;
+  }
+</style>

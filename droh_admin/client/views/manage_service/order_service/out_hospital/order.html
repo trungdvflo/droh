@@ -1,0 +1,393 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="OutOrderListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Thống kê dịch vụ ngoại viện</h1>
+                                                    </li>
+                                                    <li class="active">
+                                                        <span href="#tab_2" class="tab-icon ti-info" data-toggle="tab">
+                                                            Ngoại viện
+                                                        </span>
+                                                    </li>
+                                                    <li>
+                                                         <a href="#!/order" class="tab-icon ti-info"> Mặc định</a>
+                                                    </li>
+                                                    
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-xs-12">
+                                                                <form name="searchForm">
+                                                                    <div class="inline width100">
+                                                                        <div class="float-left">
+                                                                            <button class="btn btn-success btn-rounded inline"
+                                                                                    ng-show="btnAdd"
+                                                                                    ng-click="btnAdd.click()">{{
+                                                                                btnAdd.text }}
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="max-width35 float-left padding-left"
+                                                                             ng-show="listSearchType">
+                                                                            <select class="form-control rounded"
+                                                                                    ng-model="typeSearchText"
+                                                                                    ng-options="item.value as item.key for item in listSearchType">
+                                                                                <option>Từ Khóa</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="float-left padding-left"
+                                                                             ng-class="{'width100' : !listSearchType }">
+                                                                            <input type="text" name="search_name"
+                                                                                   ng-model="search_value" required
+                                                                                   ng-change="ChangeSearch()"
+                                                                                   maxlength="60" placeholder="Từ khóa"
+                                                                                   class="form-control rounded">
+                                                                        </div>
+                                                                        <!-- <div class="input-group">
+                                                                            <input type="text" name="search_name" ng-model="search_value" required ng-change="ChangeSearch()" maxlength="60" placeholder="Mã  đăng kí, Tên, phone"
+                                                                                class="form-control rounded-left">
+                                                                            <span class="input-group-btn">
+                                                                                <button class="btn btn-default btn-sm rounded-right btn-success" type="submit" ng-click="Search()">Tìm kiếm
+                                                                                </button>
+                                                                            </span>
+                                                                        </div> -->
+                                                                        <input type="text" id="date_start"
+                                                                               use-current="true" date-to="date_end"
+                                                                               ng-model="date_start"
+                                                                               format="{{format_date}}"
+                                                                               datepickerstartend name="from_date"
+                                                                               value=""
+                                                                               class="form-control rounded w-xs inline"
+                                                                               placeholder="Từ ngày" />
+                                                                        <input type="text" id="date_end"
+                                                                               use-current="true" date-from="date_start"
+                                                                               datepickerstartend
+                                                                               format="{{format_date}}"
+                                                                               ng-model="date_end" name="to_date"
+                                                                               value=""
+                                                                               class="form-control rounded w-xs inline"
+                                                                               placeholder="Đến ngày" />
+                                                                        <button type="button"
+                                                                                class="btn btn-success btn-filter btn-rounded inline"
+                                                                                ng-click="Search()"
+                                                                                style="margin-top:0">Submit
+                                                                        </button>
+                                                                        <a class="btn btn-default btn-rounded inline pull-right"
+                                                                           style="margin-top:0"
+                                                                           title="Xuất ra Excel file"><i
+                                                                                class="icon icon-action-redo"></i></a>
+                                                                        <a class="btn btn-default btn-rounded inline pull-right m-r-xs"
+                                                                           style="margin-top:0" ng-hide="true"
+                                                                           title="In"><i
+                                                                                class="icon icon-printer"></i></a>
+                                                                        <div class="form-group pull-right m-r-xs">
+                                                                            <div class="">
+                                                                                <select data-rel="select2"
+                                                                                        class="w-sm form-control rounded"
+                                                                                        ng-change="StatusChange()"
+                                                                                        ng-model="statusSelected"
+                                                                                        ng-options="status.value as status.key for status in listStatus"
+                                                                                        name="" id="">
+                                                                                    <option value="">Trạng thái</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="md-col-12 col-xs-12">
+                                                                <div class="pull-left" style="padding-right: 10px">
+                                                                    <!-- <button class="btn btn-primary" ng-click="ShowExamPopup()">Đợt khám</button> -->
+                                                                    <select class="form-control"
+                                                                            ng-model="selectedAction"
+                                                                            ng-show="ShowAction()"
+                                                                            ng-change="SelectedChange()">
+                                                                        <option value="" selected>Hành động</option>
+                                                                        <option value="addExam">Thêm vào đợt khám
+                                                                        </option>
+                                                                        <option value="deleteExam">Xóa khỏi đợt khám
+                                                                        </option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="pull-left">
+                                                                    <h5>Số lượng chọn: &nbsp; {{ listSelected.length
+                                                                        }}</h5>
+                                                                </div>
+                                                                <div class="pull-right">
+                                                                    <h5>
+                                                                        Cận lâm sàn {{ stat_info.service_count }},
+                                                                        Tổng tiền {{ stat_info.total | currency : '' : 0
+                                                                        }},
+                                                                        Chờ xác nhận {{ stat_info.draft }},
+                                                                        Đã xác nhận: {{ stat_info.registed}}
+                                                                    </h5>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12 col-xs-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>
+                                                                                <div class="checkbox" ng-show="true">
+                                                                                    <label class="i-checks">
+                                                                                        <input type="checkbox"
+                                                                                               ng-checked="checkAll"
+                                                                                               ng-disabled="disabledEditService"
+                                                                                               ng-click="CheckAll($event.target.checked)">
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                            </th>
+                                                                            <th>#</th>
+                                                                            <th>Mã đăng kí</th>
+                                                                            <th>Đơt khám</th>
+                                                                            <th>Tên người đặt</th>
+                                                                            <th class="width-200px">Tài khoản - Mã BN
+                                                                            </th>
+                                                                            <th class="width-200px">Tên dịch vụ</th>
+                                                                            <th>Giá tiền</th>
+                                                                            <th>Ngày tạo</th>
+                                                                            <th>Trạng thái</th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr ng-repeat="order in listOrder">
+                                                                            <th>
+                                                                                <div class="checkbox">
+                                                                                    <label class="i-checks"
+                                                                                           ng-show="true">
+                                                                                        <input type="checkbox"
+                                                                                               id="{{ order._id }}"
+                                                                                               ng-disabled="disableChk(order)"
+                                                                                               ng-checked="checkAll && !disableChk(order)"
+                                                                                               ng-click="CheckedChange($event.target.checked,order)">
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                            </th>
+                                                                            <td>{{$index+1+(current_page * limit) -
+                                                                                limit}}
+                                                                            </td>
+                                                                            <td>{{ order.code }}</td>
+                                                                            <td>
+                                                                                    <span ng-show="order.serial_exam">
+                                                                                        {{ order.serial_exam.code }}
+                                                                                        <br>
+                                                                                        {{ order.serial_exam.name }}
+                                                                                    </span>
+
+                                                                                <span ng-hide="order.serial_exam">Không</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                    <span ng-show="order.profile.name">{{
+                                                                                        order.profile.name }}</span>
+                                                                                <span ng-hide="order.profile.name">{{
+                                                                                        order.last_name }} {{ order.first_name
+                                                                                        }}
+                                                                                    </span>
+                                                                            </td>
+                                                                            <td class="width-200px">
+                                                                                    <span ng-show=" order.profile.his_profile.patient_code">
+                                                                                        <span ng-show="order.user.username">{{
+                                                                                            order.user.username }} </span>
+                                                                                        - {{ order.profile.his_profile.patient_code }}
+                                                                                    </span>
+                                                                                <span ng-show="!order.profile.his_profile.patient_code">
+                                                                                        <span ng-show="order.user.username">{{
+                                                                                            order.user.username }} </span>
+                                                                                        - Chưa có mã BN
+                                                                                    </span>
+                                                                            </td>
+                                                                            <td class="width-200px">
+                                                                                    <span ng-if="order.categoryType != 'request_paraclinical' ">{{
+                                                                                        order.service.title }} - {{ order.service.provider.name }}</span>
+                                                                                <span ng-if="order.categoryType == 'request_paraclinical' ">Chỉ
+                                                                                        định từ bác sĩ</span>
+
+                                                                            </td>
+                                                                            <td>{{ order.invoice.totalCredit | currency
+                                                                                : "" : 0 }}
+                                                                            </td>
+                                                                            <td>{{ order.created_time | date :
+                                                                                'dd/MM/yyyy
+                                                                                hh:mm a' }}
+                                                                            </td>
+                                                                            <td>
+                                                                                    <span class="label label-warning"
+                                                                                          ng-show="order.status == 1">Chờ
+                                                                                        xác nhận</span>
+                                                                                <span class="label label-success"
+                                                                                      ng-show="order.status == 2 ">Đã
+                                                                                        xác nhận</span>
+                                                                                <span class="label label-danger"
+                                                                                      ng-show="order.status == 3 ">Bệnh
+                                                                                        nhân hủy</span>
+                                                                                <span class="label label-danger"
+                                                                                      ng-show="order.status == 4 ">Hủy
+                                                                                        từ web</span>
+                                                                                <span class="label label-info"
+                                                                                      ng-show="order.status == 5 ">Hoàn
+                                                                                        thành
+                                                                                    </span>
+                                                                                <span class="label label-info"
+                                                                                      ng-show="order.status == 6 ">Hủy
+                                                                                        từ HIS
+                                                                                    </span>
+                                                                                <div class="clearfix"></div>
+                                                                                <span ng-show="order.order_status == 'staff_called'">Đã liên hệ</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <!-- <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(order)">
+                                                                                <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                            </a> -->
+                                                                                <a href="" class="active"
+                                                                                   ui-toggle-class=""
+                                                                                   ng-click="ShowDetaiPopup(order)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default">
+                                                                                        <i
+                                                                                                class="fa fa-search-plus"></i>
+                                                                                    </button>
+                                                                                </a>
+                                                                                <!--<a href="" class="active" ui-toggle-class="" ng-click="Edit(prescription)">
+                                                                                <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                            </a>-->
+                                                                                <a href="" class="active"
+                                                                                   ui-toggle-class="" ng-hide="true"
+                                                                                   ng-click="Edit(order)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default">
+                                                                                        <i
+                                                                                                class="icon icon-pencil"></i>
+                                                                                    </button>
+                                                                                </a>
+                                                                                <a href=""
+                                                                                   class="active" ui-toggle-class=""
+                                                                                   ng-if="debug"
+                                                                                   ng-click="Delete(order)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default">
+                                                                                        <i
+                                                                                                class="glyphicon glyphicon-trash"></i>
+                                                                                    </button>
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" page ng-show="pages.length > 1">
+
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br /><br /><br />
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+<style>
+    .width-200px {
+        width: 200px
+    }
+
+    .padding-left {
+        padding-left: 5px;
+    }
+
+    .max-width64 {
+        max-width: 70%;
+    }
+
+    .max-width29 {
+        max-width: 29%;
+    }
+
+    .float-left {
+        float: left;
+    }
+
+    .width100 {
+        width: 100% !important
+    }
+    .tab-setting .nav-tabs>li>a.ti-info {
+        background-image: url(/assets/img/ms-2.png);
+        background-position: center top;
+        background-repeat: no-repeat;
+    }
+    .tab-setting .nav-tabs>li.active>a.ti-info {
+        background-color: unset;
+        border-bottom: 4px solid #39b45a !important;
+    }
+   
+    .tab-setting .nav-tabs>li>a.tab-icon {
+        display: block;
+        width: 125px;
+        margin-top: 4px;
+        padding: 38px 0 0 0;
+        text-align: center;
+        color: #45d46b;
+        border: none;
+        height: 70px;
+        margin-right: 0;
+        margin-left: 1px;
+        cursor: pointer;
+    }
+</style>
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-rel="select2"]').select2();
+    })
+</script>

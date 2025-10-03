@@ -1,0 +1,289 @@
+<div class="row" ng-controller="DiceSettingController" ng-init="init()">
+    <div class="panel panel-default col-12">
+        <div class="panel-heading">
+            <h5>Cài đặt quà</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12">
+                <div class="col-md-3 col-xs-12">
+                    <div class="form-group">
+                        <h5>Từ ngày</h5>
+                        <md-datepicker ng-model="data.time_start"></md-datepicker>
+                    </div>
+                </div>
+                <div class="col-md-3 col-xs-12">
+                    <div class=" form-group">
+                        <h5>Đến ngày</h5>
+                        <md-datepicker ng-model="data.time_end"></md-datepicker>
+                    </div>
+                </div>
+                <div class="col-md-3 col-xs-12">
+                    <div class="form-group">
+                        <md-input-container>
+                            <h5>Số lượng quà</h5>
+                            <input type="text" ng-model="data.total_gift" ng-keypress="inputNumber($event)"  required=""  md-maxlength="10">
+                        </md-input-container>
+                    </div>
+                </div>
+                <div class="col-md-3 col-xs-12">
+                    <div class="form-group">
+                        <md-input-container>
+                            <h5>Tỉ lệ trúng(%)</h5>
+                            <input type="text" ng-model="data.rate_per_gamer" required="" md-maxlength="10">
+                        </md-input-container>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <fieldset class="row">
+                    <legend>Cài đặt xí ngầu :</legend>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="row">
+                            <h5>Mặt 1 </h5>
+                            <div class="form-group">
+                                <md-input-container>
+                                    <h5>Câu chúc</h5>
+                                    <input type="text" ng-model="face_one_wish" required="" md-maxlength="200">
+                                </md-input-container>
+                            </div>
+                            <div class="form-group">
+                                <input type="file" id="face_one">
+                            </div>
+                            <div class="form-group">
+                                <ng-image-gallery images="images.face_one" methods="methodMatOne" conf="conf"
+                                    on-open="opened();" on-delete="delete(img,cb);" on-close="closed();">
+                                </ng-image-gallery>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <md-checkbox ng-model="face_one" aria-label="Mặt chuột">
+                                <h5> Mặt chuột:</h5>
+                            </md-checkbox>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="row">
+                            <h5>Mặt 2 </h5>
+                            <div class="form-group">
+                                <md-input-container>
+                                    <h5>Câu chúc</h5>
+                                    <input type="text" ng-model="face_two_wish" required="" md-maxlength="200">
+                                </md-input-container>
+                            </div>
+                            <div class="form-group">
+                                <input type="file" id="face_two">
+                            </div>
+                            <div class="form-group">
+                                <ng-image-gallery images="images.face_two" methods="methodMatOne" conf="conf"
+                                    on-open="opened();" on-delete="delete(img,cb);" on-close="closed();">
+                                </ng-image-gallery>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <md-checkbox ng-model="face_two" aria-label="Mặt chuột">
+                                <h5> Mặt chuột:</h5>
+                            </md-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xs-12">
+                        <div class="row">
+                            <h5>Mặt 3 </h5>
+                            <div class="form-group">
+                                <md-input-container>
+                                    <h5>Câu chúc</h5>
+                                    <input type="text" ng-model="face_three_wish" required="" md-maxlength="200">
+                                </md-input-container>
+                            </div>
+                            <div class="form-group">
+                                <input type="file" id="face_three">
+                            </div>
+                            <div class="form-group">
+                                <ng-image-gallery images="images.face_three" methods="methodMatOne" conf="conf"
+                                    on-open="opened();" on-delete="delete(img,cb);" on-close="closed();">
+                                </ng-image-gallery>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <md-checkbox ng-model="face_three" aria-label="Mặt chuột">
+                                <h5> Mặt chuột:</h5>
+                            </md-checkbox>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="row">
+                            <h5>Mặt 4 </h5>
+                            <div class="form-group">
+                                <md-input-container>
+                                    <h5>Câu chúc</h5>
+                                    <input type="text" ng-model="face_four_wish" required="" md-maxlength="200">
+                                </md-input-container>
+                            </div>
+                            <div class="form-group">
+                                <input type="file" id="face_four">
+                            </div>
+                            <div class="form-group">
+                                <ng-image-gallery images="images.face_four" methods="methodMatOne" conf="conf"
+                                    on-open="opened();" on-delete="delete(img,cb);" on-close="closed();">
+                                </ng-image-gallery>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <md-checkbox ng-model="face_four" aria-label="Mặt chuột">
+                                <h5> Mặt chuột:</h5>
+                            </md-checkbox>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xs-12">
+                        <div class="row">
+                            <h5>Mặt 5 </h5>
+                            <div class="form-group">
+                                <md-input-container>
+                                    <h5>Câu chúc</h5>
+                                    <input type="text" ng-model="face_five_wish" required="" md-maxlength="200">
+                                </md-input-container>
+                            </div>
+                            <div class="form-group">
+                                <input type="file" id="face_five">
+                            </div>
+                            <div class="form-group">
+                                <ng-image-gallery images="images.face_five" methods="methodMatOne" conf="conf"
+                                    on-open="opened();" on-delete="delete(img,cb);" on-close="closed();">
+                                </ng-image-gallery>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <md-checkbox ng-model="face_five" aria-label="Finished?">
+                                <h5> Mặt chuột:</h5>
+                            </md-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xs-12">
+                        <div class="row">
+                            <h5>Mặt 6 </h5>
+                            <div class="form-group">
+                                <md-input-container>
+                                    <h5>Câu chúc</h5>
+                                    <input type="text" ng-model="face_six_wish" required="" md-maxlength="200">
+                                </md-input-container>
+                            </div>
+                            <div class="form-group">
+                                <input type="file" id="face_six">
+                            </div>
+                            <div class="form-group">
+                                <ng-image-gallery images="images.face_six" methods="methodMatOne" conf="conf"
+                                    on-open="opened();" on-delete="delete(img,cb);" on-close="closed();">
+                                </ng-image-gallery>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <md-checkbox ng-model="face_six" aria-label="Finished?">
+                                <h5> Mặt chuột:</h5>
+                            </md-checkbox>
+                        </div>
+                    </div>
+
+
+            </div>
+            </fieldset>
+        </div>
+        <div class="col-xs-12">
+            <fieldset class="col-xs-12">
+                <legend>Cài đặt ngày :</legend>
+                <div class="row">
+                    <div class="col-md-3 col-xs-12">
+                        <div class="input-group mb-3">
+                            <md-datepicker ng-model="dateSelect"></md-datepicker>
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" ng-click="settingDetail(day,false)">
+                                    Tạo</button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <h5>Danh sách ngày</h5>
+                    <div class="table-responsive table-bordered">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 80px;" class="text-center"></th>
+                                    <th style="min-width: 80px;" class="text-center">#</th>
+                                    <th style="min-width: 80px;" class="text-center">Ngày</th>
+                                    <th style="min-width: 80px;" class="text-center">Loại quà</th>
+                                    <th style="min-width: 80px;" class="text-center">Tổng quà</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th style="min-width: 80px;" class="text-center">
+
+                                    </th>
+                                    <th style="min-width: 80px;" class="text-center">
+
+                                    </th>
+                                    <th style="min-width: 80px;" class="text-center">
+                                        <input class="form-control" placeholder="Ngày" ng-model="seach_date"
+                                            placeholder="YYYY-MM-DD">
+                                    </th>
+                                    <th style="min-width: 80px;" class="text-center">
+
+                                    </th>
+                                    <th style="min-width: 80px;" class="text-center"></th>
+                                </tr>
+                                <tr ng-repeat="day in data.day" ng-show="showDay(day)">
+                                    <th style="min-width: 80px;" class="text-center">
+                                        <button class="btn btn-primary" ng-if="permission.indexOf('dice_game_update_setting_day') !== -1" ng-click="settingDetail(day,true)">Cài đặt</button>
+                                        <button class="btn btn-danger" ng-show="day.active"  ng-if="permission.indexOf('dice_game_update_setting_day') !== -1" ng-click="deactiveDay(day)"> Khoá </button>
+                                        <button class="btn btn-danger" ng-show="!day.active" ng-if="permission.indexOf('dice_game_update_setting_day') !== -1" ng-click="activeDay(day)"> Mở Khoá </button>
+                                    </th>
+                                    <th style="min-width: 80px;" class="text-center">{{ $index + 1 }}</th>
+                                    <th style="min-width: 80px;" class="text-center">{{ day.date }}</th>
+                                    <th style="min-width: 80px;" class="text-center">
+                                        <span class="label label-success" ng-show="day.active == true">Hoạt động</span>
+                                        <span   class="label label-danger"  ng-show="day.active != true">Không hoạt động</span>
+                                    </th>
+                                    <th style="min-width: 80px;" class="text-center">
+                                        <span ng-repeat="(key, value) in day.level">
+                                            {{key}} : {{ value }},
+                                        </span>
+
+                                    </th>
+                                    <th style="min-width: 80px;" class="text-center">{{ day.total_gift }}</th>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </fieldset>
+
+        </div>
+        <div class="col-xs-12 alert fade in alert-dismissible"
+            ng-class="{'alert-danger' : errorHandle.type == 'error' , 'alert-success' : errorHandle.type == 'success' }"
+            ng-show="errorHandle" ng-bind-html="errorHandle.message">
+
+        </div>
+    </div>
+    <div class="col-xs-12">
+        <br>
+        <button class="btn btn-primary  pull-right" ng-if="permission.indexOf('dice_game_create_setting') !== -1"  ng-click="Submit()">Lưu</button>
+    </div>
+</div>
+</div>
+</div>
+<style>
+    .width100 {
+        width: 100%
+    }
+
+    body {
+        height: 3000px !important;
+    }
+
+    .sourcePaddingTop {
+        padding-top: 0px;
+    }
+</style>

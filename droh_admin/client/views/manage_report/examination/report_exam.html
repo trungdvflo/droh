@@ -1,0 +1,205 @@
+<div class="col-xs-12" ng-controller="ReportExamController" ng-init="init()">
+    <div class="panel panel-default col-8">
+        <div class="panel-heading">
+            <h5>Bộ lọc</h5>
+        </div>
+        <div class="panel-body">
+            <br>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Từ Ngày</h5>
+                    <input class="form-control" id="dateFrom" ng-model="dateFrom" datepicker placeholder="Từ ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Đến Ngày</h5>
+                    <input class="form-control" id="dateTo" ng-model="dateTo" datepicker placeholder="Đến ngày">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản xác nhận</h5>
+                    <input class="form-control" ng-model="username_confirm" placeholder="Nhập tài khoản xác nhân">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Tài khoản khách hàng</h5>
+                    <input class="form-control" ng-model="username" placeholder="Nhập tài khoản khách hàng">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã đơn hàng</h5>
+                    <input class="form-control" ng-model="code" placeholder="Nhập mã đơn hàng">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã hóa đơn</h5>
+                    <input class="form-control" ng-model="inv_code" placeholder="Nhập mã hóa đơn">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Mã dịch vụ</h5>
+                    <input class="form-control" ng-model="service_code" placeholder="Nhập mã dich vụ">
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <h5>Hình thức thanh toán</h5>
+                    <select class="form-control"  ng-model="paymentType"
+                        ng-options="item.key as item.name for item in paymentTypes"></select>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <button class="pull-right btn btn-primary" ng-click="Search($event,1, true)">Báo cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12 table-responsive">
+        <div class="pull-left" ng-show="from && to">
+            <h5>Báo cáo &nbsp;
+                Từ ngày {{ dateFrom }} - Đến ngày {{ dateTo }}</h5>
+
+        </div>
+        <div class="pull-right inline">
+            <h5 style="float: left">{{ report.count}} ĐH</h5>
+            <h5 style="float: left">,{{ report.count_service}} DV</h5>
+            <h5 style="float: left">,Giá gốc: {{ report.origin  | currency : '' : 0 }}</h5>
+            <h5 style="float: left">,Giảm giá: {{ report.discount  | currency : '' : 0}}</h5>
+            <h5 style="float: left">,Thanh toán: {{ report.total  | currency : '' : 0}}</h5>
+            <h5 style="float: left">,Hoàn tiền: {{ report.refund  | currency : '' : 0}}</h5>
+            <h5 style="float: left">,Thực thu: {{ report.cash_basic  | currency : '' : 0}}</h5>
+            <h5 style="float: left">,Đã có kết quả: {{ report.count_service_done  | currency : '' : 0}}</h5>
+            <h5 style="float: left">,Đã gửi: {{ report.count_service_sent  | currency : '' : 0}}</h5>
+        </div>
+        <table class="table table-striped b-t b-light">
+            <thead>
+                <th>#</th>
+                <th>Tài khoản </th>
+                <th>Ngày sinh</th>
+                <th>Giới tính</th>
+                <th>Tài khoản xác nhận</th>
+                <th>Mã đơn hàng </th>
+                <th>Mã hóa đơn </th>
+                <th>Giá gốc</th>
+                <th>Giảm giá</th>
+                <th>Thanh toán</th>
+                <th>Mã hoàn tiền</th>
+                <th>Hoàn tiền</th>
+                <th>Thực thu</th>
+                <th>Hình thức trả</th>
+                <th>Ngày xác nhận</th>
+                <th>Nơi đặt khám</th>
+                <th>
+                    <button class="btn btn-success" ng-click="ExportUitl('excel')">
+                        <i class="fas fa-file-excel"></i>
+                    </button>
+                    <button class="btn btn-success" ng-click="ExportUitl('pdf')">
+                        <i class="far fa-file-pdf"></i>
+                    </button>
+                </th>
+            </thead>
+            <tbody ng-show="list && list.length > 0" ng-repeat="item in list">
+                <tr  style= "max-height: 50px">
+                    <td>{{ $index + 1 }}</td>
+                    <td>
+                        {{ item.user.username }}
+                        <br>
+                        {{ item.user.last_name }} {{ item.user.first_name }}
+                    </td>
+                    <td>{{ item.user.birthday | date : 'dd/MM/yyyy' }}</td>
+                    <td>{{ item.user.sex == 1 ? 'Nam' : 'Nữ' }}</td>
+                    <td>{{ item.user_confirm.username }}</td>
+                    <td>{{ item.code }}</td>
+                    <td>{{ item.invoice.code }}</td>
+                    <td>{{ item.invoice.originCredit  | currency : '' : 0 }}</td>
+                    <td>{{ item.invoice.discountCredit | currency : '' : 0 }}</td>
+                    <td>{{ item.invoice.totalCredit  | currency : '' : 0 }}</td>
+                    <td style="width: 80px;word-wrap: break-word">{{ item.invoice.str_refund_code  }}</td>
+                    <td>{{ item.invoice.refund_amount  | currency : '' : 0}}</td>
+                    <td>{{ item.invoice.cash_basic  | currency : '' : 0 }}</td>
+                    <td>
+                        <span ng-show="item.invoice.payment == 'prepay'">Trả trước</span>
+                        <span ng-show="item.invoice.payment == 'postpaid'">Trả sau</span>
+                    </td>
+                    <td>
+                        {{ item.confirm_time | date : 'dd/MM/yyyy HH:mm' }}
+                    </td>
+                    <th>{{ item.source | APPOINT_SOURCE }}</th>
+                    <td>
+                        <button class="btn btn-primary" ng-click="Detail($index)">Chi tiết</button>
+                    </td>
+                </tr>
+                <tr ng-show="selectedIndex == $index">
+                    <td colspan="6" align="left">
+                        <h5 class="float-left">Chi tiết</h5>
+                        <table class="table table-striped b-t b-light">
+                            <thead>
+                                <tr>
+                                    <th>Tên DV</th>
+                                    <th>Mã DV</th>
+                                    <th>Nhóm DV</th>
+                                    <th align="right">
+                                        <span class="float-right">
+                                            Gía OH
+                                        </span>
+                                    </th>
+                                    <th align="right">
+                                        <span class="float-right">
+                                            Gía HIS
+                                        </span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="service in item.services">
+                                    <td align="left">
+                                        {{service.vi_name}}
+                                    </td>
+                                    <td align="left">
+                                        {{ service.code  }}
+                                    </td>
+                                    <td align="left">
+                                        {{ service.vi_group_name  }}
+                                    </td>
+                                    <td align="right">
+                                        <span ng-show="service.normal_price">{{ service.normal_price ? service.normal_price : 0 }}</span>
+                                        <span ng-show="!service.normal_price">0</span>
+                                    </td>
+                                    <td align="right">
+                                        <span ng-show="service.his_price">{{ service.his_price ? service.his_price : 0 }}</span>
+                                        <span ng-show="!service.his_price">0</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+            <tbody ng-hide="list && list.length > 0">
+                <tr>
+                    <td colspan="15" align="center">
+                        <h5 style="margin:auto;max-width: 100px;">Không có dữ liệu</h5>
+                    </td>
+                </tr>
+            </tbody>
+                            
+        </table>
+    </div>
+    <div class="col-lg-12" paging></div>
+</div>
+<style>
+    .titleDV {
+        position: relative;
+        width: 80px!important;
+        word-wrap: break-word!important;
+        max-height: 50px!important;
+        height: 40px!important;
+        overflow-y: hidden!important;
+    }
+</style>

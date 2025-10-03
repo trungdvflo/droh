@@ -1,0 +1,276 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'" class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm"
+                ng-init="app.settings.asideFolded = false;app.settings.asideDock = false">
+                <!-- main -->
+                <div class="row" ng-controller="OHCardController" ng-init="init()">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Quản lý thẻ nạp</h1>
+                                                    </li>
+                                                    <br /><br />
+                                                </ul>
+                                                <div class="tab-content tab-content-1" style="padding-top:0px ">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <div class="row">
+                                                                        <div class="col-md-3 col-xs-12">
+                                                                            <div class="">
+                                                                                <h5>Số serial</h5>
+                                                                                <input type="text" name="search_name"
+                                                                                    ng-model="search_value"
+                                                                                    ng-keyup="$event.keyCode==13 && search()"
+                                                                                    maxlength="60" placeholder="series"
+                                                                                    class="form-control rounded" />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-3 col-xs-12">
+                                                                            <!-- <div class="form-group"> -->
+                                                                            <h5>Lô</h5>
+                                                                            <input class="form-control rounded"
+                                                                                placeholder="Nhập số lô"
+                                                                                ng-model="lotNumber">
+                                                                            <!-- </div> -->
+                                                                        </div>
+
+                                                                        <div class="col-md-6 col-xs-12">
+                                                                            <h5>&nbsp;</h5>
+                                                                            <a class="btn btn-default btn-rounded inline pull-right"
+                                                                                style="margin-top:0"
+                                                                                title="Xuất ra Excel file"
+                                                                                ng-click="Export('excel')"><i
+                                                                                    class="icon icon-action-redo"></i></a>
+                                                                            <a class="btn btn-default btn-rounded inline pull-right m-r-xs"
+                                                                                style="margin-top:0" title="In"
+                                                                                ng-click="Export('pdf')"><i
+                                                                                    class="icon icon-printer"></i></a>
+                                                                            <div
+                                                                                class="form-group pull-right m-r-xs inline">
+                                                                                <select data-rel="select2"
+                                                                                    class="w-sm form-control rounded"
+                                                                                    ng-model = "searchStatus"
+                                                                                    ng-change="SelectStatusChange()"
+                                                                                    ng-options="item.key as item.name for item in listStatus"
+                                                                                    id="status">
+                                                                                   
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+
+
+
+                                                                </form>
+                                                                <div class="row">
+                                                                    <div class="col-md-3 col-xs-12">
+                                                                        <div class="form-group">
+                                                                            <h5>Số điện thoại</h5>
+                                                                            <input class="form-control rounded"
+                                                                                placeholder="Nhập số điện thoại"
+                                                                                ng-model="searchPhone">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3 col-xs-12" ng-show="false">
+                                                                        <div class="form-group">
+                                                                                <h5>Ngày tạo</h5>
+                                                                                <input type="text" id="date_start"
+                                                                                    ng-model="date_start" datepicker
+                                                                                    name="from_date" value=""
+                                                                                    class="form-control rounded w-xs inline"
+                                                                                    placeholder="Từ ngày" />
+                                                                                <input type="text" id="date_end"
+                                                                                    date-from="date_start" datepicker
+                                                                                    ng-model="date_end" name="to_date" value=""
+                                                                                    class="form-control rounded w-xs inline"
+                                                                                    placeholder="Đến ngày" />
+                                                                        </div>
+                                                                      
+                                                                    </div>
+                                                                    <div class="col-md-3 col-xs-12">
+                                                                        <div class="form-group">
+                                                                            <h5>Ngày nạp</h5>
+                                                                            <input type="text" id="use_start"
+                                                                                ng-model="use_from" datepicker
+                                                                                name="from_date" value=""
+                                                                                class="form-control rounded w-xs inline"
+                                                                                placeholder="Từ ngày" />
+                                                                            <input type="text" id="use_end" datepicker
+                                                                                ng-model="use_to" name="to_date"
+                                                                                value=""
+                                                                                class="form-control rounded w-xs inline"
+                                                                                placeholder="Đến ngày" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3 col-xs-12">
+                                                                        <div class="form-group">
+                                                                            <h5>Mã giới thiệu</h5>
+                                                                            <input class="form-control rounded" ng-model="searchReferal" placeholder="Nhập mã giới thiệu">
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                </div>
+                                                                <div class="row">
+                                                                    <button type="button"
+                                                                        class="btn btn-success btn-filter btn-rounded inline pull-right"
+                                                                        ng-click="search()" style="margin-top:0;margin-right: 10px;">Tìm
+                                                                        kiếm</button>
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="clearfix"></div>
+
+                                                            <br />
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>#</th>
+                                                                                <th class="sort">
+                                                                                    Số lô
+                                                                                </th>
+                                                                                <th class="sort"
+                                                                                    ng-click="doSort($event)">Số series
+                                                                                </th>
+                                                                                <th>Tài khoản</th>
+                                                                                <th class="sort"
+                                                                                    ng-click="doSort($event)">Mệnh
+                                                                                    giá<span class="arrow"
+                                                                                        data-field="money"></span></th>
+                                                                                <th>Loại thẻ</th>
+                                                                                <th class="sort"
+                                                                                    ng-click="doSort($event)">Ngày
+                                                                                    tạo<span class="arrow"
+                                                                                        data-field="created_time"></span>
+                                                                                </th>
+                                                                                <th class="sort"
+                                                                                    ng-click="doSort($event)">Ngày
+                                                                                    nạp<span class="arrow"
+                                                                                        data-field="use_time"></span>
+                                                                                </th>
+                                                                                <th class="sort"
+                                                                                    ng-click="doSort($event)">Trạng
+                                                                                    thái<span class="arrow"
+                                                                                        data-field="status"></span></th>
+                                                                                <th>Mã giới thiệu</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr
+                                                                                ng-repeat="card in listcards track by $index">
+                                                                                <td>{{$index+1+(current_page * limit) - limit}}
+                                                                                </td>
+                                                                                <td>{{ card.lot_number }}</td>
+                                                                                <td>{{ card.serial }}</td>
+                                                                                <td>
+                                                                                    <span
+                                                                                        ng-show="card.user">{{card.user.username}}</span>
+                                                                                    <span
+                                                                                        ng-show="!card.user">Không</span>
+                                                                                </td>
+                                                                                <td>{{ card.money | currency : '' : 0 }}
+                                                                                </td>
+                                                                                <td>{{ card.credit }}</td>
+                                                                                <td>{{ card.created_time  | date:'MM/dd/yyyy hh:mm a' }}
+                                                                                </td>
+                                                                                <td>{{ card.use_time  | date:'MM/dd/yyyy hh:mm a' }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span ng-if="card.status==1"
+                                                                                        class="label label-warning">{{ mystatus[card.status] }}</span>
+                                                                                    <span ng-if="card.status==2"
+                                                                                        class="label label-success">{{ mystatus[card.status] }}</span>
+                                                                                    <span ng-if="card.status==3"
+                                                                                        class="label label-danger">{{ mystatus[card.status] }}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span ng-show="card.referal_code">{{ card.referal_code }}</span>
+                                                                                    <span ng-show="!card.referal_code">Không</span>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+
+                                                                <div class="table-responsive table_to_print">
+                                                                    <table class="table table-striped" width="100%">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>#</th>
+                                                                                <th>Số series<br />Mã PIN</th>
+                                                                                <th>Tài Khoản</th>
+                                                                                <th>Mệnh giá</th>
+                                                                                <th>Ngày nạp</th>
+                                                                                <th>Trạng thái</th>
+                                                                               
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr
+                                                                                ng-repeat="card in cards_print track by $index">
+                                                                                <td>{{ $index+1 }}</td>
+                                                                                <td>{{ card.serial }}<br />{{ card.pin }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span
+                                                                                        ng-show="card.user">{{ card.user.username }}</span>
+                                                                                    <span
+                                                                                        ng-show="card.user">{{ card.user.username }}</span>
+                                                                                </td>
+                                                                                <td>{{ card.money | currency : '' : 0 }}
+                                                                                </td>
+                                                                                <td>{{ card.created_time  | date:'MM/dd/yyyy hh:mm a' }}
+                                                                                </td>
+                                                                                <td>{{ mystatus[card.status] }}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" paging></div>
+                                                                <!-- <div class="col-lg-12" ng-show="pages.length > 1" page></div> -->
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row"></div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br /><br /><br />
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

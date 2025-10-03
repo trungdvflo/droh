@@ -1,0 +1,54 @@
+<div class="col-lg-12 col-md-12 col-xs-12" ng-hide="true">
+    <div class="pull-left">
+        <h5>Chi tiết báo cáo</h5>
+    </div>
+    <div class="pull-right inline">  
+        <h5 class="float-left ng-binding">tổng tiền: {{ hisPointAcc.report.total_money | currency : '' : '' }} &nbsp;</h5>
+        <h5 class="float-left margin-left10 ng-binding">Tổng điểm: {{ hisPointAcc.report.total_point_deposit | currency : '' : ''  }}</h5>
+        <h5></h5>
+    </div>
+</div>
+<div class="row">
+    <div class="table-responsive col-lg-12 col-md-12 col-xs-12">
+        <table class="table table-striped b-t b-light">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tên Quỹ</th>
+                    <th>Tên sự kiện</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày tạo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in list">
+                    <td>{{$index+1+(current_page * 20) - 20}}</td>
+                    <td>
+                        <span> {{ item.account.name }}</span>
+                    </td>
+                    <td class="maxInvoiceCode">
+                        {{ item.name }}
+                    </td>
+                    <td>
+                        <span ng-show="item.active">Đang hoạt động</span>
+                        <span ng-hide="item.active">Không hoạt động</span>
+                    </td>
+                    <td>
+                        {{ item.created_time | date : format_date_time }}
+                    </td>
+                    <th>
+                        <button class="btn btn-primary" ng-click="edit(item)">
+                            <i class="fa fa-pencil-alt"></i>
+                        </button>
+                        <button class="btn btn-danger" ng-click="delete(item)">
+                            <i class="fa fa-trash" ></i>
+                        </button>
+                    </th>
+                </tr>
+            </tbody>
+        </table>
+        <input id="last_id" value="2302" type="hidden">
+    </div>
+</div>
+<div class="col-lg-12" paging></div>

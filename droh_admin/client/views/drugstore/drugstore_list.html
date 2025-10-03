@@ -1,0 +1,151 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="app.settings.asideFolded=false;app.settings.asideDock=false">
+                <!-- main -->
+                <div class="row" ng-controller="DrugstoreListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-right">
+                                                        <h1 class="text-success">Danh sách Nhà thuốc</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="row m-l-sm">
+                                                                    <a href="" class="btn btn-rounded btn-success m-r-sm" ng-if="permissions.indexOf('drugstore.add') !== -1"  ng-click="Create()" ><i class="fa fa-plus"></i> Thêm nhà thuốc</a>
+                                                                    <div class="search-bar hien m-r-sm">
+                                                                        <div class="input-group">
+                                                                            <input type="text" ng-model="search_value" maxlength="60" placeholder="Nhập tên nhà thuốc" class="form-control rounded-left" required>
+                                                                            <span class="input-group-btn" >
+                                                                                <button class="btn btn-default btn-sm rounded-right btn-success"  type="submit" ng-click="Search('search')">Tìm kiếm</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="date-filter m-r-sm">
+                                                                        <input type="text" id="from_date" ng-model="from_date" class="form-control rounded w-xs inline" placeholder="Từ ngày" />
+                                                                        <input type="text" id="to_date" ng-model="to_date" class="form-control rounded w-xs inline" placeholder="Đến ngày" />
+                                                                        <button type="button" class="btn btn-success btn-filter btn-rounded inline" ng-click="Search('filter')" style="margin-top:0">Submit</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>#</th>
+                                                                            <th>Mã</th>
+                                                                            <th>Tên nhà thuốc</th>
+                                                                            <th>Hoạt động</th>
+                                                                            <th>Kho</th>
+                                                                            <th>Địa chỉ</th>
+                                                                            <th ng-click="SortFeild('created_time')">Ngày tạo</th>
+                                                                            <th style="width:120px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr ng-repeat="drugstore in drugstores" >
+                                                                            <td>{{$index+1+(current_page * limit) - limit}}</td>
+                                                                            <td>{{drugstore.code}}</td>
+                                                                            <td>{{drugstore.name}}</td>
+                                                                            <td>{{drugstore.active === true ? 'Hoạt động' : 'Không hoạt động'}}</td>
+                                                                            <td>{{drugstore.code_pha}}</td>
+                                                                            <td>{{drugstore.location ? drugstore.location.address_full : ''}}</td>
+                                                                            <td>{{drugstore.created_time | date : 'MM/dd/yyyy hh:mm a' }}</td>
+                                                                            <td>
+                                                                                <a href="" class="active" ng-if="permissions.indexOf('drugstore.detail') !== -1" ui-toggle-class="" ng-click="ShowDetail(drugstore)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                </a>
+                                                                                <a href="" class="active" ng-if="permissions.indexOf('drugstore.update') !== -1" ui-toggle-class="" ng-click="Edit(drugstore)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>
+                                                                                <!--<a href="javascript:void(0)" class="active" ui-toggle-class="" ng-hide="true" ng-click="Delete(drugstore)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>-->
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" ng-show="pages.length > 1">
+                                                                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+                                                                        <ul class="pagination">
+                                                                            <li  class="paginate_button previous " ng-class="{'disabled':current_page == 1}" ng-click="PreviousPage()" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+                                                                                <a> << </a>
+                                                                            </li>
+                                                                            <li ng-repeat="page in pages" class="paginate_button" ng-click="SetPage(page)"  ng-class="{'active':page == current_page}" aria-controls="DataTables_Table_0" tabindex="0">
+                                                                                <a>{{ page }}</a>
+                                                                            </li>
+                                                                            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':current_page == total_page}" ng-click="NextPage()" tabindex="0" id="DataTables_Table_0_next">
+                                                                                <a> >> </a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+                                                                        
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- Create Modal -->
+                                                <div ng-include="drugstore_addnew.html"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br/><br/><br/>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <footer class="panel-footer no-border">
+        <ul class="pagination">
+            <li ng-repeat="page in [] | range:paging.totalpage" class="{{paging.curpage==page?'active':''}}">
+               <span ng-click="pagingSearch(page, searchvalue)">{{ page + 1 }}</span>
+            </li>
+        </ul>
+    </footer>
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>
+
+
+<script type="text/javascript">
+    $(function(){
+        $('[data-rel="select2"]').select2();
+    })
+</script>

@@ -1,0 +1,158 @@
+<div class="modal-content" ng-init="init()">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="close()" aria-hidden="true">
+            &times;
+        </button>
+        <!--   <h4 class="modal-title text-success" id="myModalLabel">Tạo dịch vụ</h4> -->
+        <h2 class="text-success">Tạo dịch vụ</h2>
+    </div>
+    <div class="modal-body row">
+        <div class="form-horizontal" style="padding: 10px">
+            <div class="form-group">
+                <div class="col-md-12">
+                    <!-- <div class="form-group">
+                        <div class="col-md-10 col-xs-8">
+                            <input type="text" name="serviceFind" ng-model="serviceFind" class="form-control rounded text-left" placeholder="Nhập từ khóa">
+                        </div>
+                        <div class="col-md-2 col-xs-4">
+                            <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="FindService()">Tìm Kiếm</button>
+                        </div>
+                    </div> -->
+
+                    <!-- Search bar -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="search-bar" style="width: 100%">
+                                <div class="input-group">
+                                    <input 
+                                        type="text" 
+                                        name="serviceFind" 
+                                        style="border:1px solid #10c310" 
+                                        ng-model="serviceFind"  
+                                        placeholder="Nhập từ khóa" 
+                                        class="form-control rounded-left"
+                                    >
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default btn-sm rounded-right btn-success" ng-click="FindService()" type="button">Tìm kiếm</button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Search Bar -->
+                    <div class="row">
+                        <div class="col-xs-12 col-md-6">
+                            <h2>Chọn cận lâm sàn</h2>
+                            <div class="table-responsive">
+                                <table class="table table-responsive table-striped b-t b-light" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th width="5%">No.</th>
+                                            <th>ID</th>
+                                            <th>Code</th>
+                                            <th>CLS</th>
+                                            <th>Giá HIS</th>
+                                            <th>Giá tiền OH</th>
+                                            <th>Xoá</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- ngRepeat: item in promotion.targets -->
+                                        <tr class="ng-scope" ng-repeat="item in searchServices">
+                                            <td width="5%" class="ng-binding">{{ $index+1 }}</td>
+                                            <td>{{ item.service_id }}</td>
+                                            <td>{{ item.code }}</td>
+                                            <td class="ng-binding">{{item.vi_name}}</td>
+                                            <td class="ng-binding">{{item.his_price}}</td>
+                                            <td class="ng-binding">{{item.normal_price}}</td>
+                                            <td>
+                                                <button type="button" class="btn btn-sm btn-primary" ng-click="AddService(item)">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <!-- end ngRepeat: item in promotion.targets -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Paging -->
+                            <div class="col-lg-12" paging></div>
+                        </div>
+                        <div class="col-xs-12 col-md-6">
+                            <h2>Cận lâm sàn đã chọn</h2>
+                            <div class="table-responsive">
+                                <table class="table table-striped b-t b-light">
+                                    <thead>
+                                        <tr>
+                                            <th width="5%">No.</th>
+                                            <th>ID</th>
+                                            <th>Code</th>
+                                            <th>CLS</th>
+                                            <th>Dịch vụ chính</th>
+                                            <th>Giá HIS</th>
+                                            <th>Giá tiền OH</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- ngRepeat: item in promotion.targets -->
+                                        <tr class="ng-scope" ng-repeat="item in selectedServices">
+                                            <td width="5%" class="ng-binding">{{ $index + 1 }}</td>
+                                            <td>{{ item.service_id }}</td>
+                                            <td>{{ item.code }}</td>
+                                            <td class="ng-binding">{{ item.vi_name }}</td>
+                                            <td class="ng-binding">
+                                                <input type="checkbox" 
+                                                style="margin: auto"
+                                                ng-checked="Checked(item)" 
+                                                ng-model="checkPrimary[item.service_id]" 
+                                                ng-true-value="'primary'" 
+                                                ng-false-value="'option'" 
+                                                data-ng-change="CheckTypeChange(item,checkPrimary[item.service_id])"
+                                                >
+                                            </td>
+                                            <!-- <td class="ng-binding">{{item.his_price}}</td> -->
+                                             <td class="ng-binding" ng-click="edit[item.service_id] = true"> 
+                                                <span ng-if="!edit[item.service_id]">{{ item.his_price }}</span>
+                                                <span ng-show="edit[item.service_id]">
+                                                    <input type="number" ng-model="item.his_price"></input>
+                                                </span>
+                                            </td>
+                                            <td class="ng-binding" ng-click="edit[item.service_id] = true"> 
+                                                <span ng-if="!edit[item.service_id]">{{ item.normal_price }}</span>
+                                                <span ng-show="edit[item.service_id]">
+                                                    <input type="number" ng-model="item.normal_price"></input>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <button ng-if="edit[item.service_id]" class="btn btn-primary" type="button" ng-click="EditSelectedService(item)">
+                                                    <i class="far fa-save"></i>
+                                                </button>
+                                                <button ng-if="!edit[item.service_id]" type="button" class="btn btn-sm btn-danger" ng-click="DropSelectedService(item)">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <!-- end ngRepeat: item in promotion.targets -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" ng-disabled="!selectedServices || selectedServices.length == 0"
+            ng-click="SaveService()">
+            <i class="fa fa-lg fa-fw x fa fa-floppy-o"></i>Lưu</button>
+        <button type="button" class="btn btn-danger" ng-click="close()">
+            <i class="fa fa-lg fa-fw x fa fa-ban"></i>Hủy</button>
+    </div>
+
+
+    <style>
+    </style>
+</div>

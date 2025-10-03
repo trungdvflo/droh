@@ -1,0 +1,56 @@
+<div class="row">
+    <div class="col-lg-12">
+        <br />
+        <div>
+            <a href="" class="btn btn-rounded btn-success m-r-sm"  ng-href="#!/errorcode/addnew" ><i class="fa fa-plus"></i> Thêm mã lỗi </a>
+            <div class="search-bar hien">
+                <div class="input-group">
+                    <input type="text" ng-model="searchvalue" maxlength="60" 
+                        ng-keyup="$event.keyCode == 13 && search(searchvalue)"   
+                        placeholder="" class="form-control rounded-left">
+                    <span class="input-group-btn">
+                        <button class="btn btn-default btn-sm rounded-right btn-success" ng-click="searchCode(searchvalue)">Tìm kiếm</button>
+                    </span>
+                </div>
+            </div>
+            <a class="btn btn-rounded btn-success m-r-sm"  ng-click="searchvalue='';clearFilter()" > Reset </a>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <br>
+    <div class="col-lg-12">
+        <div class="table-responsive">
+            <table class="table table-striped b-t b-light">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th width="150px">Mã lỗi</th>
+                    <th>Mô tả</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <tr ng-repeat="item in items">
+                    <td>
+                        <a href="" class="active" ui-toggle-class=""></a>
+                    </td>
+                    <td>{{item.code}}</td>
+                    <td>{{item.description}}</td>
+                    <td>
+                        <a class="active" ui-toggle-class="" ng-click="editCode(item)" >
+                            <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                        </a>
+                        <a class="active" ui-toggle-class="" ng-click="removeCode(item)" >
+                            <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                        </a>
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+        <page></page>
+        <footer class="panel-footer no-border"><div class="row"></div></footer>
+    </div>
+</div>
