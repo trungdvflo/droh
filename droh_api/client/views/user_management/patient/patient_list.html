@@ -1,0 +1,143 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="PatientListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Khách hàng</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <a href="" class="btn btn-rounded btn-success m-r-sm" ng-click="AddUser()"><i class="fa fa-plus"></i> Thêm khách hàng</a>
+                                                                <div class="search-bar hien">
+                                                                    <div class="input-group">
+                                                                        <input type="text" name="search_name" maxlength="60" placeholder="Nhập tên hoăc số điện thoại"class="form-control rounded-left" ng-model="search_value">
+                                                                        <span class="input-group-btn">
+                                                                             <button class="btn btn-default btn-sm rounded-right btn-success" type="button" ng-click="Search()">Tìm Kiếm</button>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group categories pull-right">
+                                                                    <div class="">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th style="width:20px;">
+                                                                                #
+                                                                            </th>
+                                                                            <th>Full Name</th>
+                                                                            <th>Phone</th>
+                                                                            <th>Email</th>
+                                                                            <th style="width:100px;">Status</th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr ng-repeat="patient in patients">
+                                                                                <td> {{$index + 1}}</td>
+                                                                                <td>
+                                                                                    <a href="" class="active" ui-toggle-class="" ng-show="patient.avatar.url">
+                                                                                        <img class="thumb-sm img-circle" ng-src="{{ patient.avatar.url }}">
+                                                                                    </a>
+                                                                                    <img ng-hide="patient.avatar.url" class="thumb-sm img-circle" src="../../assets/img/userdefault.png">
+                                                                                    {{ patient.first_name }} {{ patient.last_name  }}
+                                                                                </td>
+                                                                                <td>{{ patient.username }}</td>
+                                                                                <td>{{ patient.email }}</td>
+                                                                                <td>
+                                                                                    <div ng-show="patient.status == 2">
+                                                                                        <i class="fa fa-circle text-success text-xs"></i>&nbsp;Active
+                                                                                    </div>
+                                                                                    <div  ng-hide="patient.status == 2">
+                                                                                        <i class="fa fa-circle text-dark text-xs"></i>&nbsp;Not Active
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(patient)">
+                                                                                        <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                    </a>
+                                                                                    <a href="" class="active" ui-toggle-class=""  ng-click="EditUser(patient)">
+                                                                                        <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                    </a>
+                                                                                    <a href="javascript:void(0)" class="active" ui-toggle-class="" ng-click="DeleteUser(patient)">
+                                                                                        <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                    </a>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" ng-show="pages.length > 1">
+                                                                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+                                                                        <ul class="pagination">
+                                                                            <li  class="paginate_button previous " ng-class="{'disabled':current_page == 1}" ng-click="PreviousPage()" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+                                                                                <a> < </a>
+                                                                            </li>
+                                                                            <li ng-repeat="page in pages" class="paginate_button" ng-click="SetPage(page)"  ng-class="{'active':page == current_page}" aria-controls="DataTables_Table_0" tabindex="0">
+                                                                                <a>{{ page }}</a>
+                                                                            </li>
+                                                                            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':current_page == total_page}" ng-click="NextPage()" tabindex="0" id="DataTables_Table_0_next">
+                                                                                <a> >></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

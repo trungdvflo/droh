@@ -1,0 +1,16 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+    </style>
+
+    <style name="SquareTextView">
+        <item name="minTextSize">5dp</item>
+    </style>
+    <declare-styleable name="SquareTextView">
+        <attr format="dimension" name="minTextSize"/>
+    </declare-styleable>
+
+
+</resources>

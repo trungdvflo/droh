@@ -1,0 +1,57 @@
+source 'https://github.com/CocoaPods/Specs.git'
+platform :ios, '9.0'
+project 'BasicProject.xcodepro'
+
+target 'BasicProject' do
+
+  rn_path = '../node_modules/react-native'
+  rn_maps_path = '../node_modules/react-native-maps'
+  
+  pod 'Firebase/Core'
+  pod 'Firebase/Messaging'
+  pod 'FMDB'
+  pod 'GoogleMaps'
+  pod 'Fabric'
+  pod 'Crashlytics'
+  pod 'FacebookCore'
+  pod 'FBSDKCoreKit', :modular_headers => true
+  pod 'FBSDKShareKit'
+  pod 'FBSDKLoginKit'
+  
+  # Your 'node_modules' directory is probably in the root of your project,
+  # but if not, adjust the `:path` accordingly
+  pod 'React', :path => '../node_modules/react-native', :subspecs => [
+  'Core',
+  'CxxBridge', # Include this for RN >= 0.47
+  'DevSupport', # Include this to enable In-App Devmenu if RN >= 0.43
+  'RCTNetwork',
+  'RCTText',
+  'RCTWebSocket', # Needed for debugging
+  'RCTAnimation', # Needed for FlatList and animations running on native UI thread
+  'RCTImage'
+  # Add any other subspecs you want to use in your project
+  ]
+  
+  pod "yoga", :path => "../node_modules/react-native/ReactCommon/yoga"
+  
+  pod 'DoubleConversion', :podspec => '../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec'
+  pod 'glog', :podspec => '../node_modules/react-native/third-party-podspecs/glog.podspec'
+  pod 'Folly', :podspec => '../node_modules/react-native/third-party-podspecs/Folly.podspec'
+  
+  pod 'GoogleMaps'  # Remove this line if you don't want to support GoogleMaps on iOS
+  pod 'react-native-maps', path: '../node_modules/react-native-maps'
+  
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    if target.name == 'react-native-google-maps'
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_ENABLE_MODULES'] = 'No'
+      end
+    end
+    if target.name == "React"
+      target.remove_from_project
+    end
+  end
+end

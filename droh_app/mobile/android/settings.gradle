@@ -1,0 +1,112 @@
+rootProject.name = 'DoctorOHPatient'
+include ':app'
+
+include ':react-native-fast-image'
+project(':react-native-fast-image').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-fast-image/android')
+
+include ':react-native-contacts'
+project(':react-native-contacts').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-contacts/android')
+
+include ':react-native-fetch-blob'
+project(':react-native-fetch-blob').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-fetch-blob/android')
+
+include ':react-native-image-crop-picker'
+project(':react-native-image-crop-picker').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-image-crop-picker/android')
+
+include ':react-native-google-analytics-bridge'
+project(':react-native-google-analytics-bridge').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-google-analytics-bridge/android')
+
+include ':react-native-bottomsheet'
+project(':react-native-bottomsheet').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-bottomsheet/android')
+
+include ':react-native-maps'
+project(':react-native-maps').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-maps/lib/android')
+
+include ':react-native-video'
+project(':react-native-video').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-video/android')
+
+include ':react-native-vector-icons'
+project(':react-native-vector-icons').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-vector-icons/android')
+
+include ':react-native-incall-manager'
+project(':react-native-incall-manager').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-incall-manager/android')
+
+include ':react-native-sqlite-storage'
+project(':react-native-sqlite-storage').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-sqlite-storage/src/android')
+
+include ':WebRTCModule'
+project(':WebRTCModule').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-webrtc/android')
+
+include ':react-native-image-picker'
+project(':react-native-image-picker').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-image-picker/android')
+
+include ':react-native-share'
+project(':react-native-share').projectDir = new File(rootProject.projectDir, 	'../custom_node_modules/react-native-share/android')
+
+include ':react-native-photo-view'
+project(':react-native-photo-view').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-photo-view/android')
+
+include ':react-native-version-number'
+project(':react-native-version-number').projectDir = new File(rootProject.projectDir,  '../custom_node_modules/react-native-version-number/android')
+
+include ':react-native-thumbnail'
+project(':react-native-thumbnail').projectDir = new File(rootProject.projectDir,    '../node_modules/react-native-thumbnail/android')
+
+include ':react-native-image-resizer'
+project(':react-native-image-resizer').projectDir = new File(rootProject.projectDir,    '../custom_node_modules/react-native-image-resizer/android')
+
+include ':react-native-interactable'
+project(':react-native-interactable').projectDir = new File(rootProject.projectDir,    '../custom_node_modules/react-native-interactable/android')
+
+include ':react-native-smart-barcode'
+project(':react-native-smart-barcode').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-smart-barcode/android')
+
+include ':react-native-barcode-scanner-google'
+project(':react-native-barcode-scanner-google').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-barcode-scanner-google/android')
+
+include ':react-native-fingerprint-scanner'
+project(':react-native-fingerprint-scanner').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-fingerprint-scanner/android')
+
+include ':react-native-wheel-picker'
+project(':react-native-wheel-picker').projectDir = new File(settingsDir, '../custom_node_modules/react-native-wheel-picker/android')
+
+include ':react-native-svg'
+project(':react-native-svg').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-svg/android')
+
+include ':react-native-pdf'
+project(':react-native-pdf').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-pdf/android')
+
+include ':react-native-audio-record'
+project(':react-native-audio-record').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-audio-record/android')
+
+include ':react-native-sound'
+project(':react-native-sound').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-sound/android')
+
+include ':react-native-geocoder'
+project(':react-native-geocoder').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-geocoder/android')
+
+include ':react-native-device-brightness'
+project(':react-native-device-brightness').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-device-brightness/android')
+
+include ':react-native-view-shot'
+project(':react-native-view-shot').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-view-shot/android')
+
+include ':react-native-community-netinfo'
+project(':react-native-community-netinfo').projectDir = new File(rootProject.projectDir, '../node_modules/@react-native-community/netinfo/android')
+
+include ':@react-native-community_async-storage'
+project(':@react-native-community_async-storage').projectDir = new File(rootProject.projectDir, '../node_modules/@react-native-community/async-storage/android')
+
+include ':react-native-fbsdk'
+project(':react-native-fbsdk').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-fbsdk/android')
+
+include ':@react-native-community_viewpager'
+project(':@react-native-community_viewpager').projectDir = new File(rootProject.projectDir, '../node_modules/@react-native-community/viewpager/android')
+
+include ':react-native-splash-screen'
+project(':react-native-splash-screen').projectDir = new File(rootProject.projectDir, '../custom_node_modules/react-native-splash-screen/android')
+
+include ':react-native-sensors'
+project(':react-native-sensors').projectDir = new File(rootProject.projectDir,  '../node_modules/react-native-sensors/android')
+
+

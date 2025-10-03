@@ -1,0 +1,11 @@
+<resources>
+
+    <color name="OHColor">#1FC8A9</color>
+    <color name="dialog_cancel_bgcolor">#FFFFFF</color>
+    <color name="dialog_ok_bgcolor">#FFFFFF</color>
+    <color name="black">#000</color>
+    <color name="gray">#8F8E94</color>
+    <color name="white">#FFFFFF</color>
+    <color name="textcolor">#4D4D4D</color>
+
+</resources>

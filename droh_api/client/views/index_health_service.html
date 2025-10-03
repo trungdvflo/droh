@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="HealthServiceApp">
+<head>
+    <head>
+        <meta charset="utf-8" />
+        <title>Doctor OH</title>
+        <meta name="description" content="" />
+        <meta name="keywords" content="" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+        <link rel="icon" href="assets/img/logo.png" type="image/png">
+        <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/animate.css/animate.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.min.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/simple-line-icons/css/simple-line-icons.css" type="text/css" />
+        <link rel="stylesheet" href="assets/css/font.css" type="text/css" />
+        <link rel="stylesheet" href="assets/css/app.css" type="text/css" />
+
+        <script src="bower_components/jquery/dist/jquery.js"></script>
+        <script src="bower_components/bootstrap/dist/js/bootstrap.js"></script>
+
+        <script src="bower_components/angular/angular.js"></script>
+        <script src="bower_components/angular-route/angular-route.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-sanitize.js"></script>
+
+    </head>
+
+</head>
+
+<body class="angular">
+<input type="hidden" id="hdUser" value="">
+<div ng-view></div>
+</body>
+<!--<script src="helper/js/angular-app.js"></script>-->
+<script src="/client/views/healthServiceApp.js"></script>
+<!-- Directive -->
+
+<script src="bower_components/oclazyload/dist/ocLazyLoad.js"></script>
+</html>

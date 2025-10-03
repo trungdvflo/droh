@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="OHColor">#1BB9EF</color>
+    <color name="OHTextColor">#4D4D4D</color>
+    <color name="OHBorderColor">#DADADA</color>
+    <color name="OHDeclineCall">#FF0000</color>
+    <color name="OHAcceptCall">#00FF00</color>
+    <color name="OHNavigation">#48000000</color>
+</resources>

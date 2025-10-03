@@ -1,0 +1,1 @@
+{"options":{},"indexes":[{"v":2,"key":{"_id":1},"name":"_id_","ns":"OneHealthDB.question_answer"},{"v":2,"key":{"_fts":"text","_ftsx":1},"name":"question_text_answer_text","weights":{"answer":1,"question":1},"default_language":"english","language_override":"language","ns":"OneHealthDB.question_answer","textIndexVersion":3}]}

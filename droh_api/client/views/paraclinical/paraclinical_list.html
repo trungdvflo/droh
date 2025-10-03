@@ -1,0 +1,148 @@
+<div class="app app-header-fixed">
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark">
+
+    </aside>
+    <!-- / aside -->
+
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="ParaclinicalListController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Phiếu Cận Lâm Sàng</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <div class="tab-content tab-content-1">
+                                                    <div class="tab-pane active" id="tab_1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <form name="searchForm">
+                                                                    <div class="search-bar hien" >
+                                                                        <div class="input-group">
+                                                                            <input type="text" name="search_name" ng-model="search_value" required ng-change="ChangeSearch()" maxlength="60" placeholder="Nhập tên bệnh nhân hoăc bác sỉ" class="form-control rounded-left">
+                                                                            <span class="input-group-btn" >
+                                                                                    <button class="btn btn-default btn-sm rounded-right btn-success" type="submit" ng-click="Find($event)">Tìm kiếm</button>
+                                                                                </span>
+                                                                            <span class="error-field" ng-show="searchForm.search_name.$dirty && searchForm.search_name.$invalid">
+                                                                                </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-group categories pull-right">
+                                                                        <div class="">
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped b-t b-light">
+                                                                        <thead>
+                                                                        <tr>
+                                                                            <th>Bệnh nhân</th>
+                                                                            <th>Bác sĩ</th>
+                                                                            <th>Tên</th>
+                                                                            <th>Nhóm</th>
+                                                                            <th>Mã</th>
+                                                                            <th>Mã BHYT</th>
+                                                                            <th>Ngày tạo</th>
+                                                                            <th>Trạng thái</th>
+                                                                            <th style="width:150px;"></th>
+                                                                        </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                        <tr ng-repeat="paraclinical in paraclinicals" >
+                                                                            <td>{{paraclinical.patient.first_name }} {{paraclinical.patient.last_name }}</td>
+                                                                            <td>{{paraclinical.doctor.first_name }} {{paraclinical.doctor.last_name }}</td>
+                                                                            <td>{{paraclinical.services[0].vi_name }}</td>
+                                                                            <td>{{paraclinical.services[0].vi_group_name }}</td>
+                                                                            <td>{{paraclinical.services[0].code }}</td>
+                                                                            <td>{{paraclinical.services[0].code_insurance }}</td>
+                                                                            <td>{{paraclinical.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}</td>
+                                                                            <td>
+                                                                                <span class="label label-info" ng-show="paraclinical.status == 1">Chờ xác nhận</span>
+                                                                                <span class="label label-warning" ng-show="paraclinical.status == 2">Đã nhận</span>
+                                                                                <span class="label label-success" ng-show="paraclinical.status == 3">Thanh toán trước</span>
+                                                                                <span class="label label-danger" ng-show="paraclinical.status == 4 ">Thanh toán sau</span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="ShowDetail(paraclinical)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-primary btn-icon btn-default"><i class="fa fa-search-plus"></i></button>
+                                                                                </a>
+                                                                                <a href="" class="active" ui-toggle-class="" ng-click="Edit(paraclinical)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-success btn-icon btn-default"><i class="icon icon-pencil"></i></button>
+                                                                                </a>
+                                                                                <a href="javascript:void(0)" class="active" ui-toggle-class="" ng-click="Delete(paraclinical)">
+                                                                                    <button class="btn btn-rounded btn-sm btn-danger btn-icon btn-default"><i class="glyphicon glyphicon-trash"></i></button>
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-lg-12" ng-show="pages.length > 1">
+                                                                    <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate" align="center">
+                                                                        <ul class="pagination">
+                                                                            <li  class="paginate_button previous " ng-class="{'disabled':current_page == 1}" ng-click="PreviousPage()" aria-controls="DataTables_Table_0" tabindex="0" id="DataTables_Table_0_previous">
+                                                                                <a> < </a>
+                                                                            </li>
+                                                                            <li ng-repeat="page in pages" class="paginate_button" ng-click="SetPage(page)"  ng-class="{'active':page == current_page}" aria-controls="DataTables_Table_0" tabindex="0">
+                                                                                <a>{{ page }}</a>
+                                                                            </li>
+                                                                            <li class="paginate_button next" aria-controls="DataTables_Table_0" ng-class="{'disabled':current_page == total_page}" ng-click="NextPage()" tabindex="0" id="DataTables_Table_0_next">
+                                                                                <a> >></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <footer class="panel-footer no-border">
+                                                                    <div class="row">
+
+                                                                    </div>
+                                                                </footer>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+                <br/><br/><br/>
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

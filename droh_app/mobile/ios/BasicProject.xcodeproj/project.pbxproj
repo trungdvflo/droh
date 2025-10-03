@@ -1,0 +1,2841 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00C302E51ABCBA2D00DB3ED1 /* libRCTActionSheet.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 00C302AC1ABCB8CE00DB3ED1 /* libRCTActionSheet.a */; };
+		00C302E71ABCBA2D00DB3ED1 /* libRCTGeolocation.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 00C302BA1ABCB90400DB3ED1 /* libRCTGeolocation.a */; };
+		00C302E81ABCBA2D00DB3ED1 /* libRCTImage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 00C302C01ABCB91800DB3ED1 /* libRCTImage.a */; };
+		00C302E91ABCBA2D00DB3ED1 /* libRCTNetwork.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 00C302DC1ABCB9D200DB3ED1 /* libRCTNetwork.a */; };
+		00C302EA1ABCBA2D00DB3ED1 /* libRCTVibration.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 00C302E41ABCB9EE00DB3ED1 /* libRCTVibration.a */; };
+		04DF2D4674AF498685199B82 /* Entypo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6E7759AA08B142F1AF300E24 /* Entypo.ttf */; };
+		133E29F31AD74F7200F7D852 /* libRCTLinking.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 78C398B91ACF4ADC00677621 /* libRCTLinking.a */; };
+		139105C61AF99C1200B5F7CC /* libRCTSettings.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 139105C11AF99BAD00B5F7CC /* libRCTSettings.a */; };
+		13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB11A68108700A75B9A /* LaunchScreen.xib */; };
+		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		146834051AC3E58100842450 /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 146834041AC3E56700842450 /* libReact.a */; };
+		21322E082009243500E83175 /* libART.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 21322DCC2009241B00E83175 /* libART.a */; };
+		217AE60A21C2481B00200DF0 /* libRCTWebSocket.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 139FDEF41B06529B00C62182 /* libRCTWebSocket.a */; };
+		217D8719207CB7A900FF2AAD /* libRCTPushNotification.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 217D86F2207CB79200FF2AAD /* libRCTPushNotification.a */; };
+		217D871C207D9DFD00FF2AAD /* OHEventEmitter.m in Sources */ = {isa = PBXBuildFile; fileRef = 217D871B207D9DFD00FF2AAD /* OHEventEmitter.m */; };
+		21AC9D541F9451D1009FF8E8 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AC9D531F9451D1009FF8E8 /* CoreData.framework */; };
+		21AC9D561F9451DF009FF8E8 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AC9D551F9451DF009FF8E8 /* SystemConfiguration.framework */; };
+		21AC9D581F9451EE009FF8E8 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AC9D571F9451EE009FF8E8 /* libz.tbd */; };
+		21AC9D5F1F9452FA009FF8E8 /* libRCTGoogleAnalyticsBridge.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AC9D5E1F9452E8009FF8E8 /* libRCTGoogleAnalyticsBridge.a */; };
+		2277DA1BB5DC4764AD7508FD /* libsqlite3.0.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 46456D5427BC435DA2742A41 /* libsqlite3.0.tbd */; };
+		490373A322D468C9008F2D03 /* libRNViewShot.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55267D57228CFB3500B8F797 /* libRNViewShot.a */; };
+		4905D3DD22BB7FE80029FCBB /* libreact-native-maps.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4905D3DC22BB7FE80029FCBB /* libreact-native-maps.a */; };
+		4905D4D622BB8E090029FCBB /* AIRDummyView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D46222BB8E090029FCBB /* AIRDummyView.m */; };
+		4905D4D722BB8E090029FCBB /* AIRGoogleMapUrlTile.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D46422BB8E090029FCBB /* AIRGoogleMapUrlTile.m */; };
+		4905D4D822BB8E090029FCBB /* AIRGoogleMapPolygonManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D46722BB8E090029FCBB /* AIRGoogleMapPolygonManager.m */; };
+		4905D4D922BB8E090029FCBB /* AIRGoogleMapMarker.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D46A22BB8E090029FCBB /* AIRGoogleMapMarker.m */; };
+		4905D4DA22BB8E090029FCBB /* AIRGMSPolygon.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D46E22BB8E090029FCBB /* AIRGMSPolygon.m */; };
+		4905D4DB22BB8E090029FCBB /* AIRGoogleMapURLTileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D46F22BB8E090029FCBB /* AIRGoogleMapURLTileManager.m */; };
+		4905D4DC22BB8E090029FCBB /* AIRGoogleMapCircle.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D47022BB8E090029FCBB /* AIRGoogleMapCircle.m */; };
+		4905D4DD22BB8E090029FCBB /* AIRGoogleMapCircleManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D47722BB8E090029FCBB /* AIRGoogleMapCircleManager.m */; };
+		4905D4DE22BB8E090029FCBB /* AIRGoogleMapCalloutManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D47922BB8E090029FCBB /* AIRGoogleMapCalloutManager.m */; };
+		4905D4DF22BB8E090029FCBB /* AIRGoogleMapMarkerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D47A22BB8E090029FCBB /* AIRGoogleMapMarkerManager.m */; };
+		4905D4E022BB8E090029FCBB /* AIRGoogleMapPolyline.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D47C22BB8E090029FCBB /* AIRGoogleMapPolyline.m */; };
+		4905D4E122BB8E090029FCBB /* AIRGoogleMapOverlay.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D47F22BB8E090029FCBB /* AIRGoogleMapOverlay.m */; };
+		4905D4E222BB8E090029FCBB /* AIRGMSPolyline.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48022BB8E090029FCBB /* AIRGMSPolyline.m */; };
+		4905D4E322BB8E090029FCBB /* AIRGoogleMapPolylineManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48122BB8E090029FCBB /* AIRGoogleMapPolylineManager.m */; };
+		4905D4E422BB8E090029FCBB /* AIRGoogleMapManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48222BB8E090029FCBB /* AIRGoogleMapManager.m */; };
+		4905D4E522BB8E090029FCBB /* RCTConvert+GMSMapViewType.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48522BB8E090029FCBB /* RCTConvert+GMSMapViewType.m */; };
+		4905D4E622BB8E090029FCBB /* AIRGoogleMapCalloutSubviewManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48622BB8E090029FCBB /* AIRGoogleMapCalloutSubviewManager.m */; };
+		4905D4E722BB8E090029FCBB /* AIRGoogleMapCallout.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48722BB8E090029FCBB /* AIRGoogleMapCallout.m */; };
+		4905D4E822BB8E090029FCBB /* AIRGoogleMapOverlayManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48822BB8E090029FCBB /* AIRGoogleMapOverlayManager.m */; };
+		4905D4E922BB8E0A0029FCBB /* AIRGoogleMap.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48922BB8E090029FCBB /* AIRGoogleMap.m */; };
+		4905D4EA22BB8E0A0029FCBB /* AIRGoogleMapPolygon.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48D22BB8E090029FCBB /* AIRGoogleMapPolygon.m */; };
+		4905D4EB22BB8E0A0029FCBB /* AIRGMSMarker.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48E22BB8E090029FCBB /* AIRGMSMarker.m */; };
+		4905D4EC22BB8E0A0029FCBB /* AIRGoogleMapCalloutSubview.m in Sources */ = {isa = PBXBuildFile; fileRef = 4905D48F22BB8E090029FCBB /* AIRGoogleMapCalloutSubview.m */; };
+		4907F06622D5A0C900B69311 /* libDoubleConversion.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4907F06522D5A0C900B69311 /* libDoubleConversion.a */; };
+		4907F06822D5A0C900B69311 /* libFolly.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4907F06722D5A0C900B69311 /* libFolly.a */; };
+		4907F06A22D5A0C900B69311 /* libglog.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4907F06922D5A0C900B69311 /* libglog.a */; };
+		4907F06C22D5A0C900B69311 /* libnanopb.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4907F06B22D5A0C900B69311 /* libnanopb.a */; };
+		4907F06E22D5A0C900B69311 /* libProtobuf.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4907F06D22D5A0C900B69311 /* libProtobuf.a */; };
+		4907F07022D5A0C900B69311 /* libyoga.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4907F06F22D5A0C900B69311 /* libyoga.a */; };
+		4907F07122D5A0C900B69311 /* libcxxreact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DAD3EA91DF850E9000B6D8A /* libcxxreact.a */; };
+		4907F07222D5A0C900B69311 /* libdouble-conversion.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE977BBC1F3BFEF80067239E /* libdouble-conversion.a */; };
+		4907F07322D5A0C900B69311 /* libfishhook.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 21322DEC2009241B00E83175 /* libfishhook.a */; };
+		4907F07422D5A0C900B69311 /* libjsi.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 552DBB1222B2013D00F04696 /* libjsi.a */; };
+		4907F07522D5A0C900B69311 /* libjsiexecutor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 552DBB1422B2013D00F04696 /* libjsiexecutor.a */; };
+		4907F07622D5A0C900B69311 /* libjsinspector.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2135A8CD204D352D00BCC063 /* libjsinspector.a */; };
+		4907F07722D5A0C900B69311 /* libthird-party.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE977BB81F3BFEF80067239E /* libthird-party.a */; };
+		49EA35BA22F1375C001A14FD /* libRCTFBSDK.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49EA357F22F13735001A14FD /* libRCTFBSDK.a */; };
+		501CF410FCA44A7684AF55F9 /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CA368A70577342BD9F151316 /* Zocial.ttf */; };
+		519A6FCE45174177B25888C9 /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D583BC7398F4D779C410938 /* FontAwesome.ttf */; };
+		551CA0531F67B9C800A234DF /* libRNVectorIcons.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE977BD41F3C46530067239E /* libRNVectorIcons.a */; };
+		55267D51228CF58500B8F797 /* RNInCallManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 55267D50228CF58500B8F797 /* RNInCallManager.m */; };
+		55267DCD228D029200B8F797 /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55267D81228D029100B8F797 /* JavaScriptCore.framework */; };
+		552A2FC02011A9CA000BE4FB /* libInteractable.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55A48F8E1FFF149800C73122 /* libInteractable.a */; };
+		552CB98722C5B4AB005109A1 /* bg_lucky_spin.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 552CB98622C5B4AB005109A1 /* bg_lucky_spin.mp3 */; };
+		552DBB2C22B2014700F04696 /* libRNCAsyncStorage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 552DBB1D22B2013D00F04696 /* libRNCAsyncStorage.a */; };
+		552DBB3622B2018300F04696 /* libRNCNetInfo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 552DBB3322B2017B00F04696 /* libRNCNetInfo.a */; };
+		553C33402074779100CC4178 /* libReactNativeFingerprintScanner.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 553C333F2074774900CC4178 /* libReactNativeFingerprintScanner.a */; };
+		5545B1ED1FD532BF00126453 /* libimageCropPicker.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5545B1EC1FD532B000126453 /* libimageCropPicker.a */; };
+		554C25D52047A50300EB5E8F /* libRCTBarcode.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 554C25D42047A4E100EB5E8F /* libRCTBarcode.a */; };
+		55866A721FC2B50000E2281C /* libRNVersionNumber.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55866A701FC2B4E500E2281C /* libRNVersionNumber.a */; };
+		5589B9BA1FCD689C0090752F /* libRCTVideo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5589B9B71FCD68890090752F /* libRCTVideo.a */; };
+		558CB1B722C9BA46006415CE /* sound_toc.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 558CB1B522C9BA46006415CE /* sound_toc.mp3 */; };
+		558CB1B822C9BA46006415CE /* success.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 558CB1B622C9BA46006415CE /* success.mp3 */; };
+		55A5B5D51FC7B3C1003863E5 /* libRCTImageResizer.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55A5B5AF1FC7B3A7003863E5 /* libRCTImageResizer.a */; };
+		55BE73162334A55600050644 /* Ionicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 55BE73152334A55600050644 /* Ionicons.ttf */; };
+		55BE731A2334B71400050644 /* quartz-regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 55BE73192334B6EE00050644 /* quartz-regular.ttf */; };
+		55CC667A2153273C002BF210 /* RSKImageCropper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55CC66792153273C002BF210 /* RSKImageCropper.framework */; };
+		55CC667B2153273C002BF210 /* RSKImageCropper.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 55CC66792153273C002BF210 /* RSKImageCropper.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		55CC667D21532740002BF210 /* QBImagePicker.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55CC667C21532740002BF210 /* QBImagePicker.framework */; };
+		55CC667E21532740002BF210 /* QBImagePicker.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 55CC667C21532740002BF210 /* QBImagePicker.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		55E66833211C142300D50BFD /* libRNAudioRecord.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55E66832211C140200D50BFD /* libRNAudioRecord.a */; };
+		55E6683A211D1E5B00D50BFD /* libRNSound.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55E66839211D1E4A00D50BFD /* libRNSound.a */; };
+		55F8BC70204E23B9005FA920 /* libRCTContacts.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 55F8BC6F204E23AA005FA920 /* libRCTContacts.a */; };
+		5618E103839A41C188764F47 /* Foundation.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 43961DA2599B497590939C58 /* Foundation.ttf */; };
+		5E9157361DD0AC6A00FF2AA8 /* libRCTAnimation.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9157331DD0AC6500FF2AA8 /* libRCTAnimation.a */; };
+		826C610544B94E78A8788A20 /* Octicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2007C161CF6F43F0B4CCCA9F /* Octicons.ttf */; };
+		832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 832341B51AAA6A8300B99B32 /* libRCTText.a */; };
+		841C7BF81EAE2D1200D8CDBE /* MessagesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841C7BF71EAE2D1100D8CDBE /* MessagesModel.swift */; };
+		841C7C191EAE2E2600D8CDBE /* MessagesTmpModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841C7C181EAE2E2600D8CDBE /* MessagesTmpModel.swift */; };
+		84481ACA1E9E3AF100A91823 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84481AC91E9E3AF100A91823 /* AppDelegate.swift */; };
+		8489666C1EAA25E3001E15FF /* NotificationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8489666A1EAA25E3001E15FF /* NotificationModel.swift */; };
+		8489666D1EAA25E3001E15FF /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8489666B1EAA25E3001E15FF /* Utils.swift */; };
+		8491E2D11E9BA7F300559061 /* logo-full.png in Resources */ = {isa = PBXBuildFile; fileRef = 8491E2D01E9BA7F300559061 /* logo-full.png */; };
+		84C0970E1E76ED4800313993 /* OHReactToNativeBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 84C0970B1E76ED4800313993 /* OHReactToNativeBridge.m */; };
+		84C0970F1E76ED4800313993 /* OHReactToNative.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C0970C1E76ED4800313993 /* OHReactToNative.swift */; };
+		84C097101E76ED4800313993 /* OHReactHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C0970D1E76ED4800313993 /* OHReactHelper.swift */; };
+		84C097121E76ED6100313993 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C097111E76ED6100313993 /* ViewController.swift */; };
+		84C722A61EA9A4C700FA2F92 /* RNNotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C722A51EA9A4C700FA2F92 /* RNNotificationView.swift */; };
+		84EEF2C11EA8CEE8005CF548 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84EEF2C01EA8CEE8005CF548 /* UserNotifications.framework */; };
+		84EEF2F41EA9017A005CF548 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 84EEF2F31EA9017A005CF548 /* GoogleService-Info.plist */; };
+		90FABA5D2CFA4AC3AEBC20C3 /* EvilIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F3DF0E9C4F1C44859A0071F2 /* EvilIcons.ttf */; };
+		98077339210174270022D01D /* UVNVan_R.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 98077337210174270022D01D /* UVNVan_R.ttf */; };
+		9807733A210174270022D01D /* UVNVan.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 98077338210174270022D01D /* UVNVan.ttf */; };
+		9826BC402152252F0080E32D /* cover.png in Resources */ = {isa = PBXBuildFile; fileRef = 9826BBFF215225290080E32D /* cover.png */; };
+		9826BC412152252F0080E32D /* bg.png in Resources */ = {isa = PBXBuildFile; fileRef = 9826BC3F2152252A0080E32D /* bg.png */; };
+		98675C6215F2460F9B81A190 /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B569CF557EB649D0B7CFC7D5 /* MaterialCommunityIcons.ttf */; };
+		9869CD0F21DF056300F1D17C /* libRNDeviceBrightness.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9869CD0321DF054500F1D17C /* libRNDeviceBrightness.a */; };
+		98D05FCF2199610B0073A1D4 /* libRNGeocoder.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 98D05FC5219960EC0073A1D4 /* libRNGeocoder.a */; };
+		98DAA7A720AD35BD00BE6A45 /* libRNSVG.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 98DAA7A020AD356000BE6A45 /* libRNSVG.a */; };
+		98E8FA3B2112F0060022CC4A /* libRCTAppleHealthKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 98E8FA062112EFC30022CC4A /* libRCTAppleHealthKit.a */; };
+		98E8FA3D2112F0BF0022CC4A /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 98E8FA3C2112F0BF0022CC4A /* HealthKit.framework */; };
+		A246BA47383E4D1984F88CB4 /* MaterialIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 067606D02F82499C851DB7F3 /* MaterialIcons.ttf */; };
+		A39E969C91E244E5A58DC9D4 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 16ABE0C5CCBA4D4CA4A4E026 /* SimpleLineIcons.ttf */; };
+		A43A8B451F972693005CDE20 /* libRCTCameraRoll.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A43A8B211F972678005CDE20 /* libRCTCameraRoll.a */; };
+		A4626EC81FBBDF2200552496 /* libRNThumbnail.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A4626EC31FBBDEFA00552496 /* libRNThumbnail.a */; };
+		A4DDEF921FA970F200ABBB3C /* libRNFetchBlob.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A4DDEF8A1FA970D900ABBB3C /* libRNFetchBlob.a */; };
+		BC0C7D5B239E4B3F003CD7E4 /* libFastImage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BC0C7D12239E4B2D003CD7E4 /* libFastImage.a */; };
+		BC3AA343238FB6A70027F0A5 /* libRCTPdf.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BC3AA310238FB68F0027F0A5 /* libRCTPdf.a */; };
+		BCD6CF572368385B00106FE1 /* libSplashScreen.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BCD6CF552368384100106FE1 /* libSplashScreen.a */; };
+		EE06CAFF1EAD98B9003F8263 /* NotificationTmpModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE06CAFE1EAD98B9003F8263 /* NotificationTmpModel.swift */; };
+		EE2B4E631F5EA84400212BAA /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = EE2B4E621F5EA84400212BAA /* main.jsbundle */; };
+		EE6062551E921F410015A1A5 /* libRNImagePicker.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE6062541E921F310015A1A5 /* libRNImagePicker.a */; };
+		EE977BDE1F3C48CE0067239E /* libRNShare.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE977BC81F3C461B0067239E /* libRNShare.a */; };
+		EEA168061E851DC90080DDBF /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA168051E851DC90080DDBF /* AVFoundation.framework */; };
+		EEA168081E851DD10080DDBF /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA168071E851DD10080DDBF /* AudioToolbox.framework */; };
+		EEA1680A1E851DDB0080DDBF /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA168091E851DDB0080DDBF /* CoreGraphics.framework */; };
+		EEA1680C1E851DE40080DDBF /* GLKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA1680B1E851DE40080DDBF /* GLKit.framework */; };
+		EEA1680E1E851DED0080DDBF /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA1680D1E851DED0080DDBF /* CoreAudio.framework */; };
+		EEA168101E851DF30080DDBF /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA1680F1E851DF30080DDBF /* CoreVideo.framework */; };
+		EEA168121E851DFC0080DDBF /* VideoToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA168111E851DFC0080DDBF /* VideoToolbox.framework */; };
+		EEA168141E851E080080DDBF /* libc.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA168131E851E080080DDBF /* libc.tbd */; };
+		EEA168161E851E1C0080DDBF /* libstdc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = EEA168151E851E1C0080DDBF /* libstdc++.tbd */; };
+		EEA9969C1F3EA11C00E48EE9 /* libSQLite.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE977BCE1F3C46310067239E /* libSQLite.a */; };
+		EEB118471F5505A3006B4909 /* WebRTC.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = EEB118441F55059C006B4909 /* WebRTC.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		EEB1187D1F5509DB006B4909 /* libRCTWebRTC.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EEB118421F5502F9006B4909 /* libRCTWebRTC.a */; };
+		EEEAE97A1E9DFCD500FF6178 /* Social.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEEAE9791E9DFCD500FF6178 /* Social.framework */; };
+		EEEAE97C1E9DFCDE00FF6178 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EEEAE97B1E9DFCDE00FF6178 /* MessageUI.framework */; };
+		F62D4831BA063801220DF2CF /* libPods-BasicProject.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CA7D59263628DA210338C2CF /* libPods-BasicProject.a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		00C302AB1ABCB8CE00DB3ED1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00C302A71ABCB8CE00DB3ED1 /* RCTActionSheet.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RCTActionSheet;
+		};
+		00C302B91ABCB90400DB3ED1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00C302B51ABCB90400DB3ED1 /* RCTGeolocation.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RCTGeolocation;
+		};
+		00C302BF1ABCB91800DB3ED1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00C302BB1ABCB91800DB3ED1 /* RCTImage.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 58B5115D1A9E6B3D00147676;
+			remoteInfo = RCTImage;
+		};
+		00C302DB1ABCB9D200DB3ED1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00C302D31ABCB9D200DB3ED1 /* RCTNetwork.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 58B511DB1A9E6C8500147676;
+			remoteInfo = RCTNetwork;
+		};
+		00C302E31ABCB9EE00DB3ED1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00C302DF1ABCB9EE00DB3ED1 /* RCTVibration.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 832C81801AAF6DEF007FA2F7;
+			remoteInfo = RCTVibration;
+		};
+		139105C01AF99BAD00B5F7CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 139105B61AF99BAD00B5F7CC /* RCTSettings.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RCTSettings;
+		};
+		139FDEF31B06529B00C62182 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3C86DF461ADF2C930047B81A;
+			remoteInfo = RCTWebSocket;
+		};
+		146834031AC3E56700842450 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 83CBBA2E1A601D0E00E9B192;
+			remoteInfo = React;
+		};
+		21322DCB2009241B00E83175 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 21322DC52009241B00E83175 /* ART.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 0CF68AC11AF0540F00FF9E5C;
+			remoteInfo = ART;
+		};
+		21322DCD2009241B00E83175 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 21322DC52009241B00E83175 /* ART.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 323A12871E5F266B004975B8;
+			remoteInfo = "ART-tvOS";
+		};
+		21322DEB2009241B00E83175 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3DBE0D001F3B181A0099AA32;
+			remoteInfo = fishhook;
+		};
+		21322DED2009241B00E83175 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3DBE0D0D1F3B181C0099AA32;
+			remoteInfo = "fishhook-tvOS";
+		};
+		2135A8CC204D352D00BCC063 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = EBF21BDC1FC498900052F4D5;
+			remoteInfo = jsinspector;
+		};
+		2135A8CE204D352D00BCC063 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = EBF21BFA1FC4989A0052F4D5;
+			remoteInfo = "jsinspector-tvOS";
+		};
+		217D86F1207CB79200FF2AAD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 217D86D8207CB79200FF2AAD /* RCTPushNotification.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RCTPushNotification;
+		};
+		217D86F3207CB79200FF2AAD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 217D86D8207CB79200FF2AAD /* RCTPushNotification.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D05745F1DE6004600184BB4;
+			remoteInfo = "RCTPushNotification-tvOS";
+		};
+		21AC9D5D1F9452E8009FF8E8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 21AC9D591F9452E8009FF8E8 /* RCTGoogleAnalyticsBridge.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = A79185C61C30694E001236A6;
+			remoteInfo = RCTGoogleAnalyticsBridge;
+		};
+		3DAD3E831DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00C302BB1ABCB91800DB3ED1 /* RCTImage.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A283A1D9B042B00D4039D;
+			remoteInfo = "RCTImage-tvOS";
+		};
+		3DAD3E871DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A28471D9B043800D4039D;
+			remoteInfo = "RCTLinking-tvOS";
+		};
+		3DAD3E8B1DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00C302D31ABCB9D200DB3ED1 /* RCTNetwork.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A28541D9B044C00D4039D;
+			remoteInfo = "RCTNetwork-tvOS";
+		};
+		3DAD3E8F1DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 139105B61AF99BAD00B5F7CC /* RCTSettings.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A28611D9B046600D4039D;
+			remoteInfo = "RCTSettings-tvOS";
+		};
+		3DAD3E931DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A287B1D9B048500D4039D;
+			remoteInfo = "RCTText-tvOS";
+		};
+		3DAD3E981DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A28881D9B049200D4039D;
+			remoteInfo = "RCTWebSocket-tvOS";
+		};
+		3DAD3EA21DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A28131D9B038B00D4039D;
+			remoteInfo = "React-tvOS";
+		};
+		3DAD3EA41DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D3C059A1DE3340900C268FA;
+			remoteInfo = yoga;
+		};
+		3DAD3EA61DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D3C06751DE3340C00C268FA;
+			remoteInfo = "yoga-tvOS";
+		};
+		3DAD3EA81DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D3CD9251DE5FBEC00167DC4;
+			remoteInfo = cxxreact;
+		};
+		3DAD3EAA1DF850E9000B6D8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D3CD9321DE5FBEE00167DC4;
+			remoteInfo = "cxxreact-tvOS";
+		};
+		49EA357E22F13735001A14FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 49EA356F22F13735001A14FD /* RCTFBSDK.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9350E0F11CE3B0920041D815;
+			remoteInfo = RCTFBSDK;
+		};
+		55267D4C228CF52E00B8F797 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55267D48228CF52E00B8F797 /* RNInCallManager.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 231CD2561FD68A17004DD25D;
+			remoteInfo = RNInCallManager;
+		};
+		55267D56228CFB3500B8F797 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55267D52228CFB3500B8F797 /* RNViewShot.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RNViewShot;
+		};
+		552DBB1122B2013D00F04696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = EDEBC6D6214B3E7000DD5AC8;
+			remoteInfo = jsi;
+		};
+		552DBB1322B2013D00F04696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = EDEBC73B214B45A300DD5AC8;
+			remoteInfo = jsiexecutor;
+		};
+		552DBB1522B2013D00F04696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = ED296FB6214C9A0900B7C4FE;
+			remoteInfo = "jsi-tvOS";
+		};
+		552DBB1722B2013D00F04696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = ED296FEE214C9CF800B7C4FE;
+			remoteInfo = "jsiexecutor-tvOS";
+		};
+		552DBB1C22B2013D00F04696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 552DBADA22B2013D00F04696 /* RNCAsyncStorage.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RNCAsyncStorage;
+		};
+		552DBB3222B2017B00F04696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 552DBB2D22B2017B00F04696 /* RNCNetInfo.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RNCNetInfo;
+		};
+		552DBB3422B2017B00F04696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 552DBB2D22B2017B00F04696 /* RNCNetInfo.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = B5027B1B2237B30F00F1AABA;
+			remoteInfo = "RNCNetInfo-tvOS";
+		};
+		553C333E2074774900CC4178 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 553C333A2074774600CC4178 /* ReactNativeFingerprintScanner.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = ReactNativeFingerprintScanner;
+		};
+		5545B1EB1FD532B000126453 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5545B1E51FD532AF00126453 /* imageCropPicker.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3400A8081CEB54A6008A0BC7;
+			remoteInfo = imageCropPicker;
+		};
+		554C25D32047A4E100EB5E8F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 554C25CF2047A4E100EB5E8F /* RCTBarCode.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9FCCD7581DAC8DA800025BFD;
+			remoteInfo = RCTBarcode;
+		};
+		55866A6F1FC2B4E500E2281C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55866A3E1FC2B4E500E2281C /* RNVersionNumber.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RNVersionNumber;
+		};
+		5589B9B61FCD68890090752F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5589B9B11FCD68890090752F /* RCTVideo.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RCTVideo;
+		};
+		5589B9B81FCD68890090752F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5589B9B11FCD68890090752F /* RCTVideo.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 641E28441F0EEC8500443AF6;
+			remoteInfo = "RCTVideo-tvOS";
+		};
+		55A48F8D1FFF149800C73122 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55A48F871FFF149500C73122 /* Interactable.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = CC0127971E3ACC3900B23C9F;
+			remoteInfo = Interactable;
+		};
+		55A5B5AE1FC7B3A7003863E5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55A5B5A01FC7B3A6003863E5 /* RCTImageResizer.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 5D72D2E81C16249000E22EC1;
+			remoteInfo = RCTImageResizer;
+		};
+		55E66831211C140200D50BFD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55E6682D211C140100D50BFD /* RNAudioRecord.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RNAudioRecord;
+		};
+		55E66838211D1E4A00D50BFD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55E66834211D1E4900D50BFD /* RNSound.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 19825A1E1BD4A89800EE0337;
+			remoteInfo = RNSound;
+		};
+		55F8BC6E204E23AA005FA920 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55F8BC6A204E23A9005FA920 /* RCTContacts.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 1441618E1BD0A79300FA4F59;
+			remoteInfo = RCTContacts;
+		};
+		5E9157321DD0AC6500FF2AA8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E91572D1DD0AC6500FF2AA8 /* RCTAnimation.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RCTAnimation;
+		};
+		5E9157341DD0AC6500FF2AA8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E91572D1DD0AC6500FF2AA8 /* RCTAnimation.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 2D2A28201D9B03D100D4039D;
+			remoteInfo = "RCTAnimation-tvOS";
+		};
+		78C398B81ACF4ADC00677621 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RCTLinking;
+		};
+		832341B41AAA6A8300B99B32 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 58B5119B1A9E6C1200147676;
+			remoteInfo = RCTText;
+		};
+		9869CD0221DF054500F1D17C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9869CCC921DF054400F1D17C /* RNDeviceBrightness.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 189E4F931E73FA6B00C0D8E0;
+			remoteInfo = RNDeviceBrightness;
+		};
+		98D05FC4219960EC0073A1D4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98D05F8A219960EC0073A1D4 /* RNGeocoder.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = BF8FCF941BFFB184000FCD37;
+			remoteInfo = RNGeocoder;
+		};
+		98DAA79F20AD356000BE6A45 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98DAA76420AD355F00BE6A45 /* RNSVG.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 0CF68AC11AF0540F00FF9E5C;
+			remoteInfo = RNSVG;
+		};
+		98DAA7A120AD356000BE6A45 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98DAA76420AD355F00BE6A45 /* RNSVG.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 94DDAC5C1F3D024300EED511;
+			remoteInfo = "RNSVG-tvOS";
+		};
+		98E8FA052112EFC30022CC4A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98E8F9F92112EFC30022CC4A /* RCTAppleHealthKit.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3774C88D1D2092F20000B3F3;
+			remoteInfo = RCTAppleHealthKit;
+		};
+		A43A8B201F972678005CDE20 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A43A8B181F972678005CDE20 /* RCTCameraRoll.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 58B5115D1A9E6B3D00147676;
+			remoteInfo = RCTCameraRoll;
+		};
+		A4626EC21FBBDEFA00552496 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A4626EB51FBBDEF900552496 /* RNThumbnail.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RNThumbnail;
+		};
+		A4DDEF891FA970D900ABBB3C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A4DDEF611FA970D900ABBB3C /* RNFetchBlob.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = A15C300E1CD25C330074CB35;
+			remoteInfo = RNFetchBlob;
+		};
+		BC0C7D11239E4B2D003CD7E4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC0C7D09239E4B2D003CD7E4 /* FastImage.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = A287971D1DE0C0A60081BDFA;
+			remoteInfo = FastImage;
+		};
+		BC0C7D13239E4B2D003CD7E4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC0C7D09239E4B2D003CD7E4 /* FastImage.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = FD751C4D229EB44C002BE1F4;
+			remoteInfo = "FastImage-tvOS";
+		};
+		BC3AA30F238FB68F0027F0A5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC3AA2F6238FB68F0027F0A5 /* RCTPdf.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 20D8E03F1C8E946C00039823;
+			remoteInfo = RCTPdf;
+		};
+		BCD6CF542368384100106FE1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BCD6CF0B2368384100106FE1 /* SplashScreen.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D7682761D8E76B80014119E;
+			remoteInfo = SplashScreen;
+		};
+		EE6062531E921F310015A1A5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE60624F1E921F300015A1A5 /* RNImagePicker.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 014A3B5C1C6CF33500B6D375;
+			remoteInfo = RNImagePicker;
+		};
+		EE977BB71F3BFEF80067239E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 139D7ECE1E25DB7D00323FB7;
+			remoteInfo = "third-party";
+		};
+		EE977BB91F3BFEF80067239E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D383D3C1EBD27B6005632C8;
+			remoteInfo = "third-party-tvOS";
+		};
+		EE977BBB1F3BFEF80067239E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 139D7E881E25C6D100323FB7;
+			remoteInfo = "double-conversion";
+		};
+		EE977BBD1F3BFEF80067239E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3D383D621EBD27B9005632C8;
+			remoteInfo = "double-conversion-tvOS";
+		};
+		EE977BC71F3C461B0067239E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE977BC31F3C461B0067239E /* RNShare.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = RNShare;
+		};
+		EE977BCD1F3C46310067239E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE977BC91F3C46300067239E /* SQLite.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = E23D7B471ACEFE2A00C59171;
+			remoteInfo = SQLite;
+		};
+		EE977BD31F3C46530067239E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE977BCF1F3C46520067239E /* RNVectorIcons.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 5DBEB1501B18CEA900B34395;
+			remoteInfo = RNVectorIcons;
+		};
+		EEB118411F5502F9006B4909 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EEB1183D1F5502F8006B4909 /* RCTWebRTC.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 35A2221F1CB493700015FD5C;
+			remoteInfo = RCTWebRTC;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5522A1BB200754E70078213F /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEA168031E851D710080DDBF /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				EEB118471F5505A3006B4909 /* WebRTC.framework in Embed Frameworks */,
+				55CC667B2153273C002BF210 /* RSKImageCropper.framework in Embed Frameworks */,
+				55CC667E21532740002BF210 /* QBImagePicker.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00C302A71ABCB8CE00DB3ED1 /* RCTActionSheet.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTActionSheet.xcodeproj; path = "../node_modules/react-native/Libraries/ActionSheetIOS/RCTActionSheet.xcodeproj"; sourceTree = "<group>"; };
+		00C302B51ABCB90400DB3ED1 /* RCTGeolocation.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTGeolocation.xcodeproj; path = "../node_modules/react-native/Libraries/Geolocation/RCTGeolocation.xcodeproj"; sourceTree = "<group>"; };
+		00C302BB1ABCB91800DB3ED1 /* RCTImage.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTImage.xcodeproj; path = "../node_modules/react-native/Libraries/Image/RCTImage.xcodeproj"; sourceTree = "<group>"; };
+		00C302D31ABCB9D200DB3ED1 /* RCTNetwork.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTNetwork.xcodeproj; path = "../node_modules/react-native/Libraries/Network/RCTNetwork.xcodeproj"; sourceTree = "<group>"; };
+		00C302DF1ABCB9EE00DB3ED1 /* RCTVibration.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTVibration.xcodeproj; path = "../node_modules/react-native/Libraries/Vibration/RCTVibration.xcodeproj"; sourceTree = "<group>"; };
+		067606D02F82499C851DB7F3 /* MaterialIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MaterialIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; };
+		139105B61AF99BAD00B5F7CC /* RCTSettings.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTSettings.xcodeproj; path = "../node_modules/react-native/Libraries/Settings/RCTSettings.xcodeproj"; sourceTree = "<group>"; };
+		139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTWebSocket.xcodeproj; path = "../node_modules/react-native/Libraries/WebSocket/RCTWebSocket.xcodeproj"; sourceTree = "<group>"; };
+		13B07F961A680F5B00A75B9A /* DrOH.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DrOH.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FB21A68108700A75B9A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = BasicProject/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = BasicProject/Info.plist; sourceTree = "<group>"; };
+		146833FF1AC3E56700842450 /* React.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = React.xcodeproj; path = "../node_modules/react-native/React/React.xcodeproj"; sourceTree = "<group>"; };
+		16ABE0C5CCBA4D4CA4A4E026 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SimpleLineIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf"; sourceTree = "<group>"; };
+		2007C161CF6F43F0B4CCCA9F /* Octicons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Octicons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Octicons.ttf"; sourceTree = "<group>"; };
+		20B82F602CEE82B2C09CA082 /* Pods-BasicProject.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BasicProject.debug.xcconfig"; path = "Pods/Target Support Files/Pods-BasicProject/Pods-BasicProject.debug.xcconfig"; sourceTree = "<group>"; };
+		21322DC52009241B00E83175 /* ART.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = ART.xcodeproj; path = "../node_modules/react-native/Libraries/ART/ART.xcodeproj"; sourceTree = "<group>"; };
+		217D86D8207CB79200FF2AAD /* RCTPushNotification.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTPushNotification.xcodeproj; path = "../node_modules/react-native/Libraries/PushNotificationIOS/RCTPushNotification.xcodeproj"; sourceTree = "<group>"; };
+		217D871A207D9DFD00FF2AAD /* OHEventEmitter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OHEventEmitter.h; path = React/Native/OHEventEmitter.h; sourceTree = "<group>"; };
+		217D871B207D9DFD00FF2AAD /* OHEventEmitter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OHEventEmitter.m; path = React/Native/OHEventEmitter.m; sourceTree = "<group>"; };
+		21AC9D531F9451D1009FF8E8 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		21AC9D551F9451DF009FF8E8 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		21AC9D571F9451EE009FF8E8 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
+		21AC9D591F9452E8009FF8E8 /* RCTGoogleAnalyticsBridge.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTGoogleAnalyticsBridge.xcodeproj; path = "../custom_node_modules/react-native-google-analytics-bridge/ios/RCTGoogleAnalyticsBridge/RCTGoogleAnalyticsBridge.xcodeproj"; sourceTree = "<group>"; };
+		24467893527706F5F103F49A /* Pods-BasicProject-tvOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BasicProject-tvOS.release.xcconfig"; path = "Pods/Target Support Files/Pods-BasicProject-tvOS/Pods-BasicProject-tvOS.release.xcconfig"; sourceTree = "<group>"; };
+		2B9A5D3EB833DA1E36266B1D /* Pods-BasicProject-tvOSTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BasicProject-tvOSTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-BasicProject-tvOSTests/Pods-BasicProject-tvOSTests.release.xcconfig"; sourceTree = "<group>"; };
+		43961DA2599B497590939C58 /* Foundation.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Foundation.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Foundation.ttf"; sourceTree = "<group>"; };
+		46456D5427BC435DA2742A41 /* libsqlite3.0.tbd */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.0.tbd; path = usr/lib/libsqlite3.0.tbd; sourceTree = SDKROOT; };
+		4905D3DC22BB7FE80029FCBB /* libreact-native-maps.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = "libreact-native-maps.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4905D46222BB8E090029FCBB /* AIRDummyView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRDummyView.m; sourceTree = "<group>"; };
+		4905D46322BB8E090029FCBB /* AIRGoogleMapPolyline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolyline.h; sourceTree = "<group>"; };
+		4905D46422BB8E090029FCBB /* AIRGoogleMapUrlTile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapUrlTile.m; sourceTree = "<group>"; };
+		4905D46522BB8E090029FCBB /* AIRGoogleMapMarkerManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapMarkerManager.h; sourceTree = "<group>"; };
+		4905D46622BB8E090029FCBB /* AIRGoogleMapCalloutManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCalloutManager.h; sourceTree = "<group>"; };
+		4905D46722BB8E090029FCBB /* AIRGoogleMapPolygonManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolygonManager.m; sourceTree = "<group>"; };
+		4905D46822BB8E090029FCBB /* RCTConvert+GMSMapViewType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "RCTConvert+GMSMapViewType.h"; sourceTree = "<group>"; };
+		4905D46922BB8E090029FCBB /* AIRGoogleMapManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapManager.h; sourceTree = "<group>"; };
+		4905D46A22BB8E090029FCBB /* AIRGoogleMapMarker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapMarker.m; sourceTree = "<group>"; };
+		4905D46B22BB8E090029FCBB /* AIRGMSPolyline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGMSPolyline.h; sourceTree = "<group>"; };
+		4905D46C22BB8E090029FCBB /* AIRGoogleMapPolylineManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolylineManager.h; sourceTree = "<group>"; };
+		4905D46D22BB8E090029FCBB /* AIRGoogleMapOverlay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapOverlay.h; sourceTree = "<group>"; };
+		4905D46E22BB8E090029FCBB /* AIRGMSPolygon.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGMSPolygon.m; sourceTree = "<group>"; };
+		4905D46F22BB8E090029FCBB /* AIRGoogleMapURLTileManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapURLTileManager.m; sourceTree = "<group>"; };
+		4905D47022BB8E090029FCBB /* AIRGoogleMapCircle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCircle.m; sourceTree = "<group>"; };
+		4905D47122BB8E090029FCBB /* AIRGoogleMap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMap.h; sourceTree = "<group>"; };
+		4905D47222BB8E090029FCBB /* AIRGoogleMapOverlayManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapOverlayManager.h; sourceTree = "<group>"; };
+		4905D47322BB8E090029FCBB /* AIRGoogleMapCallout.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCallout.h; sourceTree = "<group>"; };
+		4905D47422BB8E090029FCBB /* AIRGoogleMapCalloutSubviewManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCalloutSubviewManager.h; sourceTree = "<group>"; };
+		4905D47522BB8E090029FCBB /* AIRGoogleMapCalloutSubview.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCalloutSubview.h; sourceTree = "<group>"; };
+		4905D47622BB8E090029FCBB /* AIRGMSMarker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGMSMarker.h; sourceTree = "<group>"; };
+		4905D47722BB8E090029FCBB /* AIRGoogleMapCircleManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCircleManager.m; sourceTree = "<group>"; };
+		4905D47822BB8E090029FCBB /* AIRGoogleMapPolygon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolygon.h; sourceTree = "<group>"; };
+		4905D47922BB8E090029FCBB /* AIRGoogleMapCalloutManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCalloutManager.m; sourceTree = "<group>"; };
+		4905D47A22BB8E090029FCBB /* AIRGoogleMapMarkerManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapMarkerManager.m; sourceTree = "<group>"; };
+		4905D47B22BB8E090029FCBB /* AIRGoogleMapUrlTile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapUrlTile.h; sourceTree = "<group>"; };
+		4905D47C22BB8E090029FCBB /* AIRGoogleMapPolyline.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolyline.m; sourceTree = "<group>"; };
+		4905D47D22BB8E090029FCBB /* AIRDummyView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRDummyView.h; sourceTree = "<group>"; };
+		4905D47E22BB8E090029FCBB /* AIRGMSPolygon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGMSPolygon.h; sourceTree = "<group>"; };
+		4905D47F22BB8E090029FCBB /* AIRGoogleMapOverlay.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapOverlay.m; sourceTree = "<group>"; };
+		4905D48022BB8E090029FCBB /* AIRGMSPolyline.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGMSPolyline.m; sourceTree = "<group>"; };
+		4905D48122BB8E090029FCBB /* AIRGoogleMapPolylineManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolylineManager.m; sourceTree = "<group>"; };
+		4905D48222BB8E090029FCBB /* AIRGoogleMapManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapManager.m; sourceTree = "<group>"; };
+		4905D48322BB8E090029FCBB /* AIRGoogleMapMarker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapMarker.h; sourceTree = "<group>"; };
+		4905D48422BB8E090029FCBB /* AIRGoogleMapPolygonManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapPolygonManager.h; sourceTree = "<group>"; };
+		4905D48522BB8E090029FCBB /* RCTConvert+GMSMapViewType.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "RCTConvert+GMSMapViewType.m"; sourceTree = "<group>"; };
+		4905D48622BB8E090029FCBB /* AIRGoogleMapCalloutSubviewManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCalloutSubviewManager.m; sourceTree = "<group>"; };
+		4905D48722BB8E090029FCBB /* AIRGoogleMapCallout.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCallout.m; sourceTree = "<group>"; };
+		4905D48822BB8E090029FCBB /* AIRGoogleMapOverlayManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapOverlayManager.m; sourceTree = "<group>"; };
+		4905D48922BB8E090029FCBB /* AIRGoogleMap.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMap.m; sourceTree = "<group>"; };
+		4905D48A22BB8E090029FCBB /* AIRGoogleMapCircle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCircle.h; sourceTree = "<group>"; };
+		4905D48B22BB8E090029FCBB /* AIRGoogleMapUrlTileManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapUrlTileManager.h; sourceTree = "<group>"; };
+		4905D48C22BB8E090029FCBB /* AIRGoogleMapCircleManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AIRGoogleMapCircleManager.h; sourceTree = "<group>"; };
+		4905D48D22BB8E090029FCBB /* AIRGoogleMapPolygon.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapPolygon.m; sourceTree = "<group>"; };
+		4905D48E22BB8E090029FCBB /* AIRGMSMarker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGMSMarker.m; sourceTree = "<group>"; };
+		4905D48F22BB8E090029FCBB /* AIRGoogleMapCalloutSubview.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AIRGoogleMapCalloutSubview.m; sourceTree = "<group>"; };
+		4907F05422D59BB800B69311 /* libDoubleConversion.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libDoubleConversion.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F05722D59BCF00B69311 /* libFolly.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFolly.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F05922D59BD400B69311 /* libglog.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libglog.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F05E22D59BF800B69311 /* libnanopb.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libnanopb.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06022D59BFD00B69311 /* libProtobuf.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libProtobuf.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06322D59C2100B69311 /* libyoga.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libyoga.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06522D5A0C900B69311 /* libDoubleConversion.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libDoubleConversion.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06722D5A0C900B69311 /* libFolly.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libFolly.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06922D5A0C900B69311 /* libglog.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libglog.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06B22D5A0C900B69311 /* libnanopb.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libnanopb.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06D22D5A0C900B69311 /* libProtobuf.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libProtobuf.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4907F06F22D5A0C900B69311 /* libyoga.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libyoga.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		49EA356F22F13735001A14FD /* RCTFBSDK.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTFBSDK.xcodeproj; path = "../node_modules/react-native-fbsdk/ios/RCTFBSDK.xcodeproj"; sourceTree = "<group>"; };
+		4A6EBC003353DE8F7D9EA8EF /* Pods-BasicProject-tvOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BasicProject-tvOS.debug.xcconfig"; path = "Pods/Target Support Files/Pods-BasicProject-tvOS/Pods-BasicProject-tvOS.debug.xcconfig"; sourceTree = "<group>"; };
+		55267D48228CF52E00B8F797 /* RNInCallManager.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNInCallManager.xcodeproj; path = "../custom_node_modules/react-native-incall-manager/ios/RNInCallManager.xcodeproj"; sourceTree = "<group>"; };
+		55267D4F228CF58500B8F797 /* RNInCallManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RNInCallManager.h; sourceTree = "<group>"; };
+		55267D50228CF58500B8F797 /* RNInCallManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RNInCallManager.m; sourceTree = "<group>"; };
+		55267D52228CFB3500B8F797 /* RNViewShot.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNViewShot.xcodeproj; path = "../custom_node_modules/react-native-view-shot/ios/RNViewShot.xcodeproj"; sourceTree = "<group>"; };
+		55267D81228D029100B8F797 /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		552CB98622C5B4AB005109A1 /* bg_lucky_spin.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = bg_lucky_spin.mp3; path = Sound/bg_lucky_spin.mp3; sourceTree = "<group>"; };
+		552CB98822C5B566005109A1 /* bg_lucky_spin.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = bg_lucky_spin.mp3; path = Sound/bg_lucky_spin.mp3; sourceTree = "<group>"; };
+		552DBADA22B2013D00F04696 /* RNCAsyncStorage.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNCAsyncStorage.xcodeproj; path = "../node_modules/@react-native-community/async-storage/ios/RNCAsyncStorage.xcodeproj"; sourceTree = "<group>"; };
+		552DBB2D22B2017B00F04696 /* RNCNetInfo.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNCNetInfo.xcodeproj; path = "../node_modules/@react-native-community/netinfo/ios/RNCNetInfo.xcodeproj"; sourceTree = "<group>"; };
+		553C333A2074774600CC4178 /* ReactNativeFingerprintScanner.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = ReactNativeFingerprintScanner.xcodeproj; path = "../custom_node_modules/react-native-fingerprint-scanner/ios/ReactNativeFingerprintScanner.xcodeproj"; sourceTree = "<group>"; };
+		5545B1E51FD532AF00126453 /* imageCropPicker.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = imageCropPicker.xcodeproj; path = "../custom_node_modules/react-native-image-crop-picker/ios/imageCropPicker.xcodeproj"; sourceTree = "<group>"; };
+		554C25CF2047A4E100EB5E8F /* RCTBarCode.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTBarCode.xcodeproj; path = "../custom_node_modules/react-native-smart-barcode/ios/RCTBarcode/RCTBarCode.xcodeproj"; sourceTree = "<group>"; };
+		55866A3E1FC2B4E500E2281C /* RNVersionNumber.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNVersionNumber.xcodeproj; path = "../custom_node_modules/react-native-version-number/ios/RNVersionNumber.xcodeproj"; sourceTree = "<group>"; };
+		5589B9B11FCD68890090752F /* RCTVideo.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTVideo.xcodeproj; path = "../custom_node_modules/react-native-video/ios/RCTVideo.xcodeproj"; sourceTree = "<group>"; };
+		558CB1B522C9BA46006415CE /* sound_toc.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = sound_toc.mp3; path = Sound/sound_toc.mp3; sourceTree = "<group>"; };
+		558CB1B622C9BA46006415CE /* success.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = success.mp3; path = Sound/success.mp3; sourceTree = "<group>"; };
+		55A48F871FFF149500C73122 /* Interactable.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Interactable.xcodeproj; path = "../custom_node_modules/react-native-interactable/lib/ios/Interactable.xcodeproj"; sourceTree = "<group>"; };
+		55A5B5A01FC7B3A6003863E5 /* RCTImageResizer.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTImageResizer.xcodeproj; path = "../custom_node_modules/react-native-image-resizer/ios/RCTImageResizer.xcodeproj"; sourceTree = "<group>"; };
+		55BE73152334A55600050644 /* Ionicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Ionicons.ttf; path = fonts/Ionicons.ttf; sourceTree = "<group>"; };
+		55BE73192334B6EE00050644 /* quartz-regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "quartz-regular.ttf"; path = "fonts/quartz-regular.ttf"; sourceTree = "<group>"; };
+		55CC66792153273C002BF210 /* RSKImageCropper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = RSKImageCropper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		55CC667C21532740002BF210 /* QBImagePicker.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = QBImagePicker.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		55E6682D211C140100D50BFD /* RNAudioRecord.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNAudioRecord.xcodeproj; path = "../custom_node_modules/react-native-audio-record/ios/RNAudioRecord.xcodeproj"; sourceTree = "<group>"; };
+		55E66834211D1E4900D50BFD /* RNSound.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNSound.xcodeproj; path = "../custom_node_modules/react-native-sound/RNSound.xcodeproj"; sourceTree = "<group>"; };
+		55F8BC6A204E23A9005FA920 /* RCTContacts.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTContacts.xcodeproj; path = "../custom_node_modules/react-native-contacts/ios/RCTContacts.xcodeproj"; sourceTree = "<group>"; };
+		5D583BC7398F4D779C410938 /* FontAwesome.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = FontAwesome.ttf; path = "../node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf"; sourceTree = "<group>"; };
+		5E91572D1DD0AC6500FF2AA8 /* RCTAnimation.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTAnimation.xcodeproj; path = "../node_modules/react-native/Libraries/NativeAnimation/RCTAnimation.xcodeproj"; sourceTree = "<group>"; };
+		5FB82AC107BE64DAC4DDC02D /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; path = "Pods/Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
+		6E7759AA08B142F1AF300E24 /* Entypo.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Entypo.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Entypo.ttf"; sourceTree = "<group>"; };
+		78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTLinking.xcodeproj; path = "../node_modules/react-native/Libraries/LinkingIOS/RCTLinking.xcodeproj"; sourceTree = "<group>"; };
+		832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTText.xcodeproj; path = "../node_modules/react-native/Libraries/Text/RCTText.xcodeproj"; sourceTree = "<group>"; };
+		841C7BF71EAE2D1100D8CDBE /* MessagesModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MessagesModel.swift; path = Database/MessagesModel.swift; sourceTree = "<group>"; };
+		841C7C181EAE2E2600D8CDBE /* MessagesTmpModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = MessagesTmpModel.swift; path = Database/MessagesTmpModel.swift; sourceTree = "<group>"; };
+		84481AC91E9E3AF100A91823 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = BasicProject/AppDelegate.swift; sourceTree = "<group>"; };
+		8489666A1EAA25E3001E15FF /* NotificationModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = NotificationModel.swift; path = Database/NotificationModel.swift; sourceTree = "<group>"; };
+		8489666B1EAA25E3001E15FF /* Utils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Utils.swift; path = Database/Utils.swift; sourceTree = "<group>"; };
+		8491E2D01E9BA7F300559061 /* logo-full.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "logo-full.png"; path = "Source/logo-full.png"; sourceTree = "<group>"; };
+		84C0970B1E76ED4800313993 /* OHReactToNativeBridge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = OHReactToNativeBridge.m; path = React/Native/OHReactToNativeBridge.m; sourceTree = "<group>"; };
+		84C0970C1E76ED4800313993 /* OHReactToNative.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = OHReactToNative.swift; path = React/Native/OHReactToNative.swift; sourceTree = "<group>"; };
+		84C0970D1E76ED4800313993 /* OHReactHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = OHReactHelper.swift; path = React/Native/OHReactHelper.swift; sourceTree = "<group>"; };
+		84C097111E76ED6100313993 /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ViewController.swift; path = React/Controls/ViewController.swift; sourceTree = "<group>"; };
+		84C097131E76EE2F00313993 /* BasicProject-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "BasicProject-Bridging-Header.h"; sourceTree = "<group>"; };
+		84C722A51EA9A4C700FA2F92 /* RNNotificationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RNNotificationView.swift; sourceTree = "<group>"; };
+		84EEF2C01EA8CEE8005CF548 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		84EEF2C21EA8FDC0005CF548 /* Doctor OH.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Doctor OH.entitlements"; path = "BasicProject/Doctor OH.entitlements"; sourceTree = "<group>"; };
+		84EEF2F31EA9017A005CF548 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "BasicProject/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		89CE8291A45E856FDF8AFC99 /* Pods-BasicProject.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BasicProject.release.xcconfig"; path = "Pods/Target Support Files/Pods-BasicProject/Pods-BasicProject.release.xcconfig"; sourceTree = "<group>"; };
+		98077337210174270022D01D /* UVNVan_R.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = UVNVan_R.ttf; path = fonts/UVNVan_R.ttf; sourceTree = "<group>"; };
+		98077338210174270022D01D /* UVNVan.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = UVNVan.ttf; path = fonts/UVNVan.ttf; sourceTree = "<group>"; };
+		9826BBFF215225290080E32D /* cover.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = cover.png; path = Source/cover.png; sourceTree = "<group>"; };
+		9826BC3F2152252A0080E32D /* bg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = bg.png; path = Source/bg.png; sourceTree = "<group>"; };
+		9869CCC921DF054400F1D17C /* RNDeviceBrightness.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNDeviceBrightness.xcodeproj; path = "../custom_node_modules/react-native-device-brightness/RNDeviceBrightness.xcodeproj"; sourceTree = "<group>"; };
+		98D05F8A219960EC0073A1D4 /* RNGeocoder.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNGeocoder.xcodeproj; path = "../node_modules/react-native-geocoder/ios/RNGeocoder.xcodeproj"; sourceTree = "<group>"; };
+		98DAA76420AD355F00BE6A45 /* RNSVG.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNSVG.xcodeproj; path = "../custom_node_modules/react-native-svg/ios/RNSVG.xcodeproj"; sourceTree = "<group>"; };
+		98E8F9F92112EFC30022CC4A /* RCTAppleHealthKit.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTAppleHealthKit.xcodeproj; path = "../custom_node_modules/rn-apple-healthkit/RCTAppleHealthKit.xcodeproj"; sourceTree = "<group>"; };
+		98E8FA3C2112F0BF0022CC4A /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		A43A8B181F972678005CDE20 /* RCTCameraRoll.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTCameraRoll.xcodeproj; path = "../node_modules/react-native/Libraries/CameraRoll/RCTCameraRoll.xcodeproj"; sourceTree = "<group>"; };
+		A4626EB51FBBDEF900552496 /* RNThumbnail.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNThumbnail.xcodeproj; path = "../node_modules/react-native-thumbnail/ios/RNThumbnail.xcodeproj"; sourceTree = "<group>"; };
+		A4DDEF611FA970D900ABBB3C /* RNFetchBlob.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNFetchBlob.xcodeproj; path = "../node_modules/react-native-fetch-blob/ios/RNFetchBlob.xcodeproj"; sourceTree = "<group>"; };
+		B00BF64E0B63BBE02D66AF76 /* Pods_OneSignalNotificationServiceExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OneSignalNotificationServiceExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B569CF557EB649D0B7CFC7D5 /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MaterialCommunityIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; };
+		B9F6BCCB18E115F5DD2FB830 /* libPods-BasicProject-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-BasicProject-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC0C7D09239E4B2D003CD7E4 /* FastImage.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = FastImage.xcodeproj; path = "../custom_node_modules/react-native-fast-image/ios/FastImage.xcodeproj"; sourceTree = "<group>"; };
+		BC3AA2F6238FB68F0027F0A5 /* RCTPdf.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTPdf.xcodeproj; path = "../custom_node_modules/react-native-pdf/ios/RCTPdf.xcodeproj"; sourceTree = "<group>"; };
+		BCD6CF0B2368384100106FE1 /* SplashScreen.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SplashScreen.xcodeproj; path = "../custom_node_modules/react-native-splash-screen/ios/SplashScreen.xcodeproj"; sourceTree = "<group>"; };
+		CA368A70577342BD9F151316 /* Zocial.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Zocial.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Zocial.ttf"; sourceTree = "<group>"; };
+		CA7D59263628DA210338C2CF /* libPods-BasicProject.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-BasicProject.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1AF053BBF7FF95866773D2E /* Pods-BasicProject-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BasicProject-tvOSTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-BasicProject-tvOSTests/Pods-BasicProject-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
+		EE06CAFE1EAD98B9003F8263 /* NotificationTmpModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = NotificationTmpModel.swift; path = Database/NotificationTmpModel.swift; sourceTree = "<group>"; };
+		EE2A34051F303C8F009DA799 /* DrOH.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DrOH.entitlements; path = BasicProject/DrOH.entitlements; sourceTree = "<group>"; };
+		EE2B4E621F5EA84400212BAA /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = main.jsbundle; path = BasicProject/main.jsbundle; sourceTree = "<group>"; };
+		EE60624F1E921F300015A1A5 /* RNImagePicker.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNImagePicker.xcodeproj; path = "../custom_node_modules/react-native-image-picker/ios/RNImagePicker.xcodeproj"; sourceTree = "<group>"; };
+		EE977BC31F3C461B0067239E /* RNShare.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNShare.xcodeproj; path = "../custom_node_modules/react-native-share/ios/RNShare.xcodeproj"; sourceTree = "<group>"; };
+		EE977BC91F3C46300067239E /* SQLite.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SQLite.xcodeproj; path = "../custom_node_modules/react-native-sqlite-storage/src/ios/SQLite.xcodeproj"; sourceTree = "<group>"; };
+		EE977BCF1F3C46520067239E /* RNVectorIcons.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RNVectorIcons.xcodeproj; path = "../custom_node_modules/react-native-vector-icons/RNVectorIcons.xcodeproj"; sourceTree = "<group>"; };
+		EEA168051E851DC90080DDBF /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		EEA168071E851DD10080DDBF /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		EEA168091E851DDB0080DDBF /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		EEA1680B1E851DE40080DDBF /* GLKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GLKit.framework; path = System/Library/Frameworks/GLKit.framework; sourceTree = SDKROOT; };
+		EEA1680D1E851DED0080DDBF /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		EEA1680F1E851DF30080DDBF /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		EEA168111E851DFC0080DDBF /* VideoToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = VideoToolbox.framework; path = System/Library/Frameworks/VideoToolbox.framework; sourceTree = SDKROOT; };
+		EEA168131E851E080080DDBF /* libc.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libc.tbd; path = usr/lib/libc.tbd; sourceTree = SDKROOT; };
+		EEA168151E851E1C0080DDBF /* libstdc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libstdc++.tbd"; path = "usr/lib/libstdc++.tbd"; sourceTree = SDKROOT; };
+		EEB1183D1F5502F8006B4909 /* RCTWebRTC.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTWebRTC.xcodeproj; path = "../custom_node_modules/react-native-webrtc/ios/RCTWebRTC.xcodeproj"; sourceTree = "<group>"; };
+		EEB118441F55059C006B4909 /* WebRTC.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebRTC.framework; path = "../custom_node_modules/react-native-webrtc/ios/WebRTC.framework"; sourceTree = "<group>"; };
+		EEEAE9791E9DFCD500FF6178 /* Social.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
+		EEEAE97B1E9DFCDE00FF6178 /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
+		F3DF0E9C4F1C44859A0071F2 /* EvilIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = EvilIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf"; sourceTree = "<group>"; };
+		F834456DE30CF72473804EFA /* libPods-BasicProject-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-BasicProject-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FFA44495D5506EB3C7168921 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.release.xcconfig"; path = "Pods/Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		13B07F8C1A680F5B00A75B9A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC0C7D5B239E4B3F003CD7E4 /* libFastImage.a in Frameworks */,
+				BC3AA343238FB6A70027F0A5 /* libRCTPdf.a in Frameworks */,
+				BCD6CF572368385B00106FE1 /* libSplashScreen.a in Frameworks */,
+				49EA35BA22F1375C001A14FD /* libRCTFBSDK.a in Frameworks */,
+				4907F07122D5A0C900B69311 /* libcxxreact.a in Frameworks */,
+				4907F07222D5A0C900B69311 /* libdouble-conversion.a in Frameworks */,
+				4907F06622D5A0C900B69311 /* libDoubleConversion.a in Frameworks */,
+				4907F07322D5A0C900B69311 /* libfishhook.a in Frameworks */,
+				4907F06822D5A0C900B69311 /* libFolly.a in Frameworks */,
+				4907F06A22D5A0C900B69311 /* libglog.a in Frameworks */,
+				4907F07422D5A0C900B69311 /* libjsi.a in Frameworks */,
+				4907F07522D5A0C900B69311 /* libjsiexecutor.a in Frameworks */,
+				4907F07622D5A0C900B69311 /* libjsinspector.a in Frameworks */,
+				4907F06C22D5A0C900B69311 /* libnanopb.a in Frameworks */,
+				4907F06E22D5A0C900B69311 /* libProtobuf.a in Frameworks */,
+				4907F07722D5A0C900B69311 /* libthird-party.a in Frameworks */,
+				4907F07022D5A0C900B69311 /* libyoga.a in Frameworks */,
+				490373A322D468C9008F2D03 /* libRNViewShot.a in Frameworks */,
+				4905D3DD22BB7FE80029FCBB /* libreact-native-maps.a in Frameworks */,
+				146834051AC3E58100842450 /* libReact.a in Frameworks */,
+				552DBB3622B2018300F04696 /* libRNCNetInfo.a in Frameworks */,
+				552DBB2C22B2014700F04696 /* libRNCAsyncStorage.a in Frameworks */,
+				55267DCD228D029200B8F797 /* JavaScriptCore.framework in Frameworks */,
+				9869CD0F21DF056300F1D17C /* libRNDeviceBrightness.a in Frameworks */,
+				217AE60A21C2481B00200DF0 /* libRCTWebSocket.a in Frameworks */,
+				98D05FCF2199610B0073A1D4 /* libRNGeocoder.a in Frameworks */,
+				98E8FA3B2112F0060022CC4A /* libRCTAppleHealthKit.a in Frameworks */,
+				55E6683A211D1E5B00D50BFD /* libRNSound.a in Frameworks */,
+				55E66833211C142300D50BFD /* libRNAudioRecord.a in Frameworks */,
+				98DAA7A720AD35BD00BE6A45 /* libRNSVG.a in Frameworks */,
+				217D8719207CB7A900FF2AAD /* libRCTPushNotification.a in Frameworks */,
+				553C33402074779100CC4178 /* libReactNativeFingerprintScanner.a in Frameworks */,
+				55F8BC70204E23B9005FA920 /* libRCTContacts.a in Frameworks */,
+				554C25D52047A50300EB5E8F /* libRCTBarcode.a in Frameworks */,
+				552A2FC02011A9CA000BE4FB /* libInteractable.a in Frameworks */,
+				21322E082009243500E83175 /* libART.a in Frameworks */,
+				5545B1ED1FD532BF00126453 /* libimageCropPicker.a in Frameworks */,
+				5589B9BA1FCD689C0090752F /* libRCTVideo.a in Frameworks */,
+				55A5B5D51FC7B3C1003863E5 /* libRCTImageResizer.a in Frameworks */,
+				55866A721FC2B50000E2281C /* libRNVersionNumber.a in Frameworks */,
+				A4626EC81FBBDF2200552496 /* libRNThumbnail.a in Frameworks */,
+				A4DDEF921FA970F200ABBB3C /* libRNFetchBlob.a in Frameworks */,
+				A43A8B451F972693005CDE20 /* libRCTCameraRoll.a in Frameworks */,
+				2277DA1BB5DC4764AD7508FD /* libsqlite3.0.tbd in Frameworks */,
+				21AC9D581F9451EE009FF8E8 /* libz.tbd in Frameworks */,
+				21AC9D561F9451DF009FF8E8 /* SystemConfiguration.framework in Frameworks */,
+				21AC9D541F9451D1009FF8E8 /* CoreData.framework in Frameworks */,
+				21AC9D5F1F9452FA009FF8E8 /* libRCTGoogleAnalyticsBridge.a in Frameworks */,
+				551CA0531F67B9C800A234DF /* libRNVectorIcons.a in Frameworks */,
+				EEB1187D1F5509DB006B4909 /* libRCTWebRTC.a in Frameworks */,
+				EEA9969C1F3EA11C00E48EE9 /* libSQLite.a in Frameworks */,
+				EE977BDE1F3C48CE0067239E /* libRNShare.a in Frameworks */,
+				84EEF2C11EA8CEE8005CF548 /* UserNotifications.framework in Frameworks */,
+				55CC667A2153273C002BF210 /* RSKImageCropper.framework in Frameworks */,
+				EEEAE97C1E9DFCDE00FF6178 /* MessageUI.framework in Frameworks */,
+				EEEAE97A1E9DFCD500FF6178 /* Social.framework in Frameworks */,
+				EE6062551E921F410015A1A5 /* libRNImagePicker.a in Frameworks */,
+				EEA168161E851E1C0080DDBF /* libstdc++.tbd in Frameworks */,
+				EEA168141E851E080080DDBF /* libc.tbd in Frameworks */,
+				EEA168121E851DFC0080DDBF /* VideoToolbox.framework in Frameworks */,
+				EEA168101E851DF30080DDBF /* CoreVideo.framework in Frameworks */,
+				EEA1680E1E851DED0080DDBF /* CoreAudio.framework in Frameworks */,
+				98E8FA3D2112F0BF0022CC4A /* HealthKit.framework in Frameworks */,
+				EEA1680C1E851DE40080DDBF /* GLKit.framework in Frameworks */,
+				EEA1680A1E851DDB0080DDBF /* CoreGraphics.framework in Frameworks */,
+				EEA168081E851DD10080DDBF /* AudioToolbox.framework in Frameworks */,
+				EEA168061E851DC90080DDBF /* AVFoundation.framework in Frameworks */,
+				5E9157361DD0AC6A00FF2AA8 /* libRCTAnimation.a in Frameworks */,
+				00C302E51ABCBA2D00DB3ED1 /* libRCTActionSheet.a in Frameworks */,
+				00C302E71ABCBA2D00DB3ED1 /* libRCTGeolocation.a in Frameworks */,
+				00C302E81ABCBA2D00DB3ED1 /* libRCTImage.a in Frameworks */,
+				133E29F31AD74F7200F7D852 /* libRCTLinking.a in Frameworks */,
+				00C302E91ABCBA2D00DB3ED1 /* libRCTNetwork.a in Frameworks */,
+				139105C61AF99C1200B5F7CC /* libRCTSettings.a in Frameworks */,
+				832341BD1AAA6AB300B99B32 /* libRCTText.a in Frameworks */,
+				00C302EA1ABCBA2D00DB3ED1 /* libRCTVibration.a in Frameworks */,
+				55CC667D21532740002BF210 /* QBImagePicker.framework in Frameworks */,
+				F62D4831BA063801220DF2CF /* libPods-BasicProject.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00C302A81ABCB8CE00DB3ED1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00C302AC1ABCB8CE00DB3ED1 /* libRCTActionSheet.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00C302B61ABCB90400DB3ED1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00C302BA1ABCB90400DB3ED1 /* libRCTGeolocation.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00C302BC1ABCB91800DB3ED1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00C302C01ABCB91800DB3ED1 /* libRCTImage.a */,
+				3DAD3E841DF850E9000B6D8A /* libRCTImage-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00C302D41ABCB9D200DB3ED1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00C302DC1ABCB9D200DB3ED1 /* libRCTNetwork.a */,
+				3DAD3E8C1DF850E9000B6D8A /* libRCTNetwork-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		00C302E01ABCB9EE00DB3ED1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00C302E41ABCB9EE00DB3ED1 /* libRCTVibration.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		139105B71AF99BAD00B5F7CC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				139105C11AF99BAD00B5F7CC /* libRCTSettings.a */,
+				3DAD3E901DF850E9000B6D8A /* libRCTSettings-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		139FDEE71B06529A00C62182 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				139FDEF41B06529B00C62182 /* libRCTWebSocket.a */,
+				3DAD3E991DF850E9000B6D8A /* libRCTWebSocket-tvOS.a */,
+				21322DEC2009241B00E83175 /* libfishhook.a */,
+				21322DEE2009241B00E83175 /* libfishhook-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		13B07FAE1A68108700A75B9A /* BasicProject */ = {
+			isa = PBXGroup;
+			children = (
+				552CB94022C5B421005109A1 /* Sound */,
+				EE2A34051F303C8F009DA799 /* DrOH.entitlements */,
+				EE2B81991F26E709004D4FFD /* RNInCallManager */,
+				848966631EAA21AD001E15FF /* Database */,
+				84EEF2F31EA9017A005CF548 /* GoogleService-Info.plist */,
+				84EEF2C21EA8FDC0005CF548 /* Doctor OH.entitlements */,
+				84481AC91E9E3AF100A91823 /* AppDelegate.swift */,
+				8491E2B11E9BA77F00559061 /* Source */,
+				84C097131E76EE2F00313993 /* BasicProject-Bridging-Header.h */,
+				EEA167A71E84B7E80080DDBF /* Firebase */,
+				84BC79E61E758B250076533A /* React */,
+				13B07FB51A68108700A75B9A /* Images.xcassets */,
+				13B07FB61A68108700A75B9A /* Info.plist */,
+				13B07FB11A68108700A75B9A /* LaunchScreen.xib */,
+			);
+			name = BasicProject;
+			sourceTree = "<group>";
+		};
+		146834001AC3E56700842450 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				146834041AC3E56700842450 /* libReact.a */,
+				3DAD3EA31DF850E9000B6D8A /* libReact.a */,
+				3DAD3EA51DF850E9000B6D8A /* libyoga.a */,
+				3DAD3EA71DF850E9000B6D8A /* libyoga.a */,
+				3DAD3EA91DF850E9000B6D8A /* libcxxreact.a */,
+				3DAD3EAB1DF850E9000B6D8A /* libcxxreact.a */,
+				2135A8CD204D352D00BCC063 /* libjsinspector.a */,
+				2135A8CF204D352D00BCC063 /* libjsinspector-tvOS.a */,
+				EE977BB81F3BFEF80067239E /* libthird-party.a */,
+				EE977BBA1F3BFEF80067239E /* libthird-party.a */,
+				EE977BBC1F3BFEF80067239E /* libdouble-conversion.a */,
+				EE977BBE1F3BFEF80067239E /* libdouble-conversion.a */,
+				552DBB1222B2013D00F04696 /* libjsi.a */,
+				552DBB1422B2013D00F04696 /* libjsiexecutor.a */,
+				552DBB1622B2013D00F04696 /* libjsi-tvOS.a */,
+				552DBB1822B2013D00F04696 /* libjsiexecutor-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		21322DC62009241B00E83175 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				21322DCC2009241B00E83175 /* libART.a */,
+				21322DCE2009241B00E83175 /* libART-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		217D86D9207CB79200FF2AAD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				217D86F2207CB79200FF2AAD /* libRCTPushNotification.a */,
+				217D86F4207CB79200FF2AAD /* libRCTPushNotification-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		21AC9D5A1F9452E8009FF8E8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				21AC9D5E1F9452E8009FF8E8 /* libRCTGoogleAnalyticsBridge.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4905D46122BB8E090029FCBB /* AirGoogleMaps */ = {
+			isa = PBXGroup;
+			children = (
+				4905D46222BB8E090029FCBB /* AIRDummyView.m */,
+				4905D46322BB8E090029FCBB /* AIRGoogleMapPolyline.h */,
+				4905D46422BB8E090029FCBB /* AIRGoogleMapUrlTile.m */,
+				4905D46522BB8E090029FCBB /* AIRGoogleMapMarkerManager.h */,
+				4905D46622BB8E090029FCBB /* AIRGoogleMapCalloutManager.h */,
+				4905D46722BB8E090029FCBB /* AIRGoogleMapPolygonManager.m */,
+				4905D46822BB8E090029FCBB /* RCTConvert+GMSMapViewType.h */,
+				4905D46922BB8E090029FCBB /* AIRGoogleMapManager.h */,
+				4905D46A22BB8E090029FCBB /* AIRGoogleMapMarker.m */,
+				4905D46B22BB8E090029FCBB /* AIRGMSPolyline.h */,
+				4905D46C22BB8E090029FCBB /* AIRGoogleMapPolylineManager.h */,
+				4905D46D22BB8E090029FCBB /* AIRGoogleMapOverlay.h */,
+				4905D46E22BB8E090029FCBB /* AIRGMSPolygon.m */,
+				4905D46F22BB8E090029FCBB /* AIRGoogleMapURLTileManager.m */,
+				4905D47022BB8E090029FCBB /* AIRGoogleMapCircle.m */,
+				4905D47122BB8E090029FCBB /* AIRGoogleMap.h */,
+				4905D47222BB8E090029FCBB /* AIRGoogleMapOverlayManager.h */,
+				4905D47322BB8E090029FCBB /* AIRGoogleMapCallout.h */,
+				4905D47422BB8E090029FCBB /* AIRGoogleMapCalloutSubviewManager.h */,
+				4905D47522BB8E090029FCBB /* AIRGoogleMapCalloutSubview.h */,
+				4905D47622BB8E090029FCBB /* AIRGMSMarker.h */,
+				4905D47722BB8E090029FCBB /* AIRGoogleMapCircleManager.m */,
+				4905D47822BB8E090029FCBB /* AIRGoogleMapPolygon.h */,
+				4905D47922BB8E090029FCBB /* AIRGoogleMapCalloutManager.m */,
+				4905D47A22BB8E090029FCBB /* AIRGoogleMapMarkerManager.m */,
+				4905D47B22BB8E090029FCBB /* AIRGoogleMapUrlTile.h */,
+				4905D47C22BB8E090029FCBB /* AIRGoogleMapPolyline.m */,
+				4905D47D22BB8E090029FCBB /* AIRDummyView.h */,
+				4905D47E22BB8E090029FCBB /* AIRGMSPolygon.h */,
+				4905D47F22BB8E090029FCBB /* AIRGoogleMapOverlay.m */,
+				4905D48022BB8E090029FCBB /* AIRGMSPolyline.m */,
+				4905D48122BB8E090029FCBB /* AIRGoogleMapPolylineManager.m */,
+				4905D48222BB8E090029FCBB /* AIRGoogleMapManager.m */,
+				4905D48322BB8E090029FCBB /* AIRGoogleMapMarker.h */,
+				4905D48422BB8E090029FCBB /* AIRGoogleMapPolygonManager.h */,
+				4905D48522BB8E090029FCBB /* RCTConvert+GMSMapViewType.m */,
+				4905D48622BB8E090029FCBB /* AIRGoogleMapCalloutSubviewManager.m */,
+				4905D48722BB8E090029FCBB /* AIRGoogleMapCallout.m */,
+				4905D48822BB8E090029FCBB /* AIRGoogleMapOverlayManager.m */,
+				4905D48922BB8E090029FCBB /* AIRGoogleMap.m */,
+				4905D48A22BB8E090029FCBB /* AIRGoogleMapCircle.h */,
+				4905D48B22BB8E090029FCBB /* AIRGoogleMapUrlTileManager.h */,
+				4905D48C22BB8E090029FCBB /* AIRGoogleMapCircleManager.h */,
+				4905D48D22BB8E090029FCBB /* AIRGoogleMapPolygon.m */,
+				4905D48E22BB8E090029FCBB /* AIRGMSMarker.m */,
+				4905D48F22BB8E090029FCBB /* AIRGoogleMapCalloutSubview.m */,
+			);
+			name = AirGoogleMaps;
+			path = "../node_modules/react-native-maps/lib/ios/AirGoogleMaps";
+			sourceTree = "<group>";
+		};
+		49EA357022F13735001A14FD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				49EA357F22F13735001A14FD /* libRCTFBSDK.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55267D49228CF52E00B8F797 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55267D4D228CF52E00B8F797 /* libRNInCallManager.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55267D53228CFB3500B8F797 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55267D57228CFB3500B8F797 /* libRNViewShot.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		552CB94022C5B421005109A1 /* Sound */ = {
+			isa = PBXGroup;
+			children = (
+				558CB1B522C9BA46006415CE /* sound_toc.mp3 */,
+				552CB98822C5B566005109A1 /* bg_lucky_spin.mp3 */,
+				558CB1B622C9BA46006415CE /* success.mp3 */,
+				552CB98622C5B4AB005109A1 /* bg_lucky_spin.mp3 */,
+			);
+			name = Sound;
+			sourceTree = "<group>";
+		};
+		552DBADB22B2013D00F04696 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				552DBB1D22B2013D00F04696 /* libRNCAsyncStorage.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		552DBB2E22B2017B00F04696 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				552DBB3322B2017B00F04696 /* libRNCNetInfo.a */,
+				552DBB3522B2017B00F04696 /* libRNCNetInfo-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		553C333B2074774600CC4178 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				553C333F2074774900CC4178 /* libReactNativeFingerprintScanner.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5545B1E61FD532AF00126453 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5545B1EC1FD532B000126453 /* libimageCropPicker.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		554C25D02047A4E100EB5E8F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				554C25D42047A4E100EB5E8F /* libRCTBarcode.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55866A3F1FC2B4E500E2281C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55866A701FC2B4E500E2281C /* libRNVersionNumber.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5589B9B21FCD68890090752F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5589B9B71FCD68890090752F /* libRCTVideo.a */,
+				5589B9B91FCD68890090752F /* libRCTVideo.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		559090DC1F73451C000BBE63 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				EE2B4E621F5EA84400212BAA /* main.jsbundle */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		55A48F881FFF149500C73122 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55A48F8E1FFF149800C73122 /* libInteractable.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55A5B5A11FC7B3A6003863E5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55A5B5AF1FC7B3A7003863E5 /* libRCTImageResizer.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55E6682E211C140100D50BFD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55E66832211C140200D50BFD /* libRNAudioRecord.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55E66835211D1E4900D50BFD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55E66839211D1E4A00D50BFD /* libRNSound.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55F8BC6B204E23A9005FA920 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				55F8BC6F204E23AA005FA920 /* libRCTContacts.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5ADBBE348EB44E44A95410B4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4907F06522D5A0C900B69311 /* libDoubleConversion.a */,
+				4907F06722D5A0C900B69311 /* libFolly.a */,
+				4907F06922D5A0C900B69311 /* libglog.a */,
+				4907F06B22D5A0C900B69311 /* libnanopb.a */,
+				4907F06D22D5A0C900B69311 /* libProtobuf.a */,
+				4907F06F22D5A0C900B69311 /* libyoga.a */,
+				4907F06322D59C2100B69311 /* libyoga.a */,
+				4907F06022D59BFD00B69311 /* libProtobuf.a */,
+				4907F05E22D59BF800B69311 /* libnanopb.a */,
+				4907F05922D59BD400B69311 /* libglog.a */,
+				4907F05722D59BCF00B69311 /* libFolly.a */,
+				4907F05422D59BB800B69311 /* libDoubleConversion.a */,
+				4905D3DC22BB7FE80029FCBB /* libreact-native-maps.a */,
+				55267D81228D029100B8F797 /* JavaScriptCore.framework */,
+				98E8FA3C2112F0BF0022CC4A /* HealthKit.framework */,
+				21AC9D571F9451EE009FF8E8 /* libz.tbd */,
+				21AC9D551F9451DF009FF8E8 /* SystemConfiguration.framework */,
+				21AC9D531F9451D1009FF8E8 /* CoreData.framework */,
+				84EEF2C01EA8CEE8005CF548 /* UserNotifications.framework */,
+				EEEAE97B1E9DFCDE00FF6178 /* MessageUI.framework */,
+				EEEAE9791E9DFCD500FF6178 /* Social.framework */,
+				EEA168151E851E1C0080DDBF /* libstdc++.tbd */,
+				EEA168131E851E080080DDBF /* libc.tbd */,
+				EEA168111E851DFC0080DDBF /* VideoToolbox.framework */,
+				EEA1680F1E851DF30080DDBF /* CoreVideo.framework */,
+				EEA1680D1E851DED0080DDBF /* CoreAudio.framework */,
+				EEA1680B1E851DE40080DDBF /* GLKit.framework */,
+				EEA168091E851DDB0080DDBF /* CoreGraphics.framework */,
+				EEA168071E851DD10080DDBF /* AudioToolbox.framework */,
+				EEA168051E851DC90080DDBF /* AVFoundation.framework */,
+				46456D5427BC435DA2742A41 /* libsqlite3.0.tbd */,
+				B9F6BCCB18E115F5DD2FB830 /* libPods-BasicProject-tvOS.a */,
+				F834456DE30CF72473804EFA /* libPods-BasicProject-tvOSTests.a */,
+				B00BF64E0B63BBE02D66AF76 /* Pods_OneSignalNotificationServiceExtension.framework */,
+				CA7D59263628DA210338C2CF /* libPods-BasicProject.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5E91572E1DD0AC6500FF2AA8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E9157331DD0AC6500FF2AA8 /* libRCTAnimation.a */,
+				5E9157351DD0AC6500FF2AA8 /* libRCTAnimation.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		78C398B11ACF4ADC00677621 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				78C398B91ACF4ADC00677621 /* libRCTLinking.a */,
+				3DAD3E881DF850E9000B6D8A /* libRCTLinking-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+				BC0C7D09239E4B2D003CD7E4 /* FastImage.xcodeproj */,
+				BC3AA2F6238FB68F0027F0A5 /* RCTPdf.xcodeproj */,
+				BCD6CF0B2368384100106FE1 /* SplashScreen.xcodeproj */,
+				49EA356F22F13735001A14FD /* RCTFBSDK.xcodeproj */,
+				552DBB2D22B2017B00F04696 /* RNCNetInfo.xcodeproj */,
+				552DBADA22B2013D00F04696 /* RNCAsyncStorage.xcodeproj */,
+				55267D52228CFB3500B8F797 /* RNViewShot.xcodeproj */,
+				55267D48228CF52E00B8F797 /* RNInCallManager.xcodeproj */,
+				9869CCC921DF054400F1D17C /* RNDeviceBrightness.xcodeproj */,
+				98D05F8A219960EC0073A1D4 /* RNGeocoder.xcodeproj */,
+				98E8F9F92112EFC30022CC4A /* RCTAppleHealthKit.xcodeproj */,
+				55E66834211D1E4900D50BFD /* RNSound.xcodeproj */,
+				55E6682D211C140100D50BFD /* RNAudioRecord.xcodeproj */,
+				98DAA76420AD355F00BE6A45 /* RNSVG.xcodeproj */,
+				217D86D8207CB79200FF2AAD /* RCTPushNotification.xcodeproj */,
+				553C333A2074774600CC4178 /* ReactNativeFingerprintScanner.xcodeproj */,
+				55F8BC6A204E23A9005FA920 /* RCTContacts.xcodeproj */,
+				554C25CF2047A4E100EB5E8F /* RCTBarCode.xcodeproj */,
+				21322DC52009241B00E83175 /* ART.xcodeproj */,
+				55A48F871FFF149500C73122 /* Interactable.xcodeproj */,
+				5545B1E51FD532AF00126453 /* imageCropPicker.xcodeproj */,
+				5589B9B11FCD68890090752F /* RCTVideo.xcodeproj */,
+				55A5B5A01FC7B3A6003863E5 /* RCTImageResizer.xcodeproj */,
+				55866A3E1FC2B4E500E2281C /* RNVersionNumber.xcodeproj */,
+				A4626EB51FBBDEF900552496 /* RNThumbnail.xcodeproj */,
+				A4DDEF611FA970D900ABBB3C /* RNFetchBlob.xcodeproj */,
+				A43A8B181F972678005CDE20 /* RCTCameraRoll.xcodeproj */,
+				21AC9D591F9452E8009FF8E8 /* RCTGoogleAnalyticsBridge.xcodeproj */,
+				EEB1183D1F5502F8006B4909 /* RCTWebRTC.xcodeproj */,
+				EE977BCF1F3C46520067239E /* RNVectorIcons.xcodeproj */,
+				EE977BC91F3C46300067239E /* SQLite.xcodeproj */,
+				EE977BC31F3C461B0067239E /* RNShare.xcodeproj */,
+				EE60624F1E921F300015A1A5 /* RNImagePicker.xcodeproj */,
+				5E91572D1DD0AC6500FF2AA8 /* RCTAnimation.xcodeproj */,
+				146833FF1AC3E56700842450 /* React.xcodeproj */,
+				00C302A71ABCB8CE00DB3ED1 /* RCTActionSheet.xcodeproj */,
+				00C302B51ABCB90400DB3ED1 /* RCTGeolocation.xcodeproj */,
+				00C302BB1ABCB91800DB3ED1 /* RCTImage.xcodeproj */,
+				78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */,
+				00C302D31ABCB9D200DB3ED1 /* RCTNetwork.xcodeproj */,
+				139105B61AF99BAD00B5F7CC /* RCTSettings.xcodeproj */,
+				832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */,
+				00C302DF1ABCB9EE00DB3ED1 /* RCTVibration.xcodeproj */,
+				139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */,
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		832341B11AAA6A8300B99B32 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				832341B51AAA6A8300B99B32 /* libRCTText.a */,
+				3DAD3E941DF850E9000B6D8A /* libRCTText-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		83CBB9F61A601CBA00E9B192 = {
+			isa = PBXGroup;
+			children = (
+				4905D46122BB8E090029FCBB /* AirGoogleMaps */,
+				55CC667C21532740002BF210 /* QBImagePicker.framework */,
+				55CC66792153273C002BF210 /* RSKImageCropper.framework */,
+				EEB118441F55059C006B4909 /* WebRTC.framework */,
+				EED6D6F81E824DE70031AE54 /* Resources */,
+				13B07FAE1A68108700A75B9A /* BasicProject */,
+				832341AE1AAA6A7D00B99B32 /* Libraries */,
+				83CBBA001A601CBA00E9B192 /* Products */,
+				5ADBBE348EB44E44A95410B4 /* Frameworks */,
+				A0CA796293BE35C9A6707B14 /* Pods */,
+				559090DC1F73451C000BBE63 /* Recovered References */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+		};
+		83CBBA001A601CBA00E9B192 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				13B07F961A680F5B00A75B9A /* DrOH.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		848966631EAA21AD001E15FF /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				8489666A1EAA25E3001E15FF /* NotificationModel.swift */,
+				8489666B1EAA25E3001E15FF /* Utils.swift */,
+				EE06CAFE1EAD98B9003F8263 /* NotificationTmpModel.swift */,
+				841C7BF71EAE2D1100D8CDBE /* MessagesModel.swift */,
+				841C7C181EAE2E2600D8CDBE /* MessagesTmpModel.swift */,
+			);
+			name = Database;
+			sourceTree = "<group>";
+		};
+		8491E2B11E9BA77F00559061 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				9826BC3F2152252A0080E32D /* bg.png */,
+				9826BBFF215225290080E32D /* cover.png */,
+				8491E2D01E9BA7F300559061 /* logo-full.png */,
+			);
+			name = Source;
+			sourceTree = "<group>";
+		};
+		84BC79E61E758B250076533A /* React */ = {
+			isa = PBXGroup;
+			children = (
+				84C097091E76ED2900313993 /* Controls */,
+				84C096EF1E76ED2200313993 /* Native */,
+			);
+			name = React;
+			sourceTree = "<group>";
+		};
+		84C096EF1E76ED2200313993 /* Native */ = {
+			isa = PBXGroup;
+			children = (
+				84C0970B1E76ED4800313993 /* OHReactToNativeBridge.m */,
+				84C0970C1E76ED4800313993 /* OHReactToNative.swift */,
+				84C0970D1E76ED4800313993 /* OHReactHelper.swift */,
+				217D871A207D9DFD00FF2AAD /* OHEventEmitter.h */,
+				217D871B207D9DFD00FF2AAD /* OHEventEmitter.m */,
+			);
+			name = Native;
+			sourceTree = "<group>";
+		};
+		84C097091E76ED2900313993 /* Controls */ = {
+			isa = PBXGroup;
+			children = (
+				84C097111E76ED6100313993 /* ViewController.swift */,
+			);
+			name = Controls;
+			sourceTree = "<group>";
+		};
+		9869CCCA21DF054400F1D17C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9869CD0321DF054500F1D17C /* libRNDeviceBrightness.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		98D05F8B219960EC0073A1D4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				98D05FC5219960EC0073A1D4 /* libRNGeocoder.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		98DAA76520AD355F00BE6A45 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				98DAA7A020AD356000BE6A45 /* libRNSVG.a */,
+				98DAA7A220AD356000BE6A45 /* libRNSVG-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		98E8F9FA2112EFC30022CC4A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				98E8FA062112EFC30022CC4A /* libRCTAppleHealthKit.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A0CA796293BE35C9A6707B14 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				20B82F602CEE82B2C09CA082 /* Pods-BasicProject.debug.xcconfig */,
+				89CE8291A45E856FDF8AFC99 /* Pods-BasicProject.release.xcconfig */,
+				4A6EBC003353DE8F7D9EA8EF /* Pods-BasicProject-tvOS.debug.xcconfig */,
+				24467893527706F5F103F49A /* Pods-BasicProject-tvOS.release.xcconfig */,
+				E1AF053BBF7FF95866773D2E /* Pods-BasicProject-tvOSTests.debug.xcconfig */,
+				2B9A5D3EB833DA1E36266B1D /* Pods-BasicProject-tvOSTests.release.xcconfig */,
+				5FB82AC107BE64DAC4DDC02D /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */,
+				FFA44495D5506EB3C7168921 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
+		A43A8B191F972678005CDE20 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A43A8B211F972678005CDE20 /* libRCTCameraRoll.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A4626EB61FBBDEF900552496 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A4626EC31FBBDEFA00552496 /* libRNThumbnail.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A4DDEF621FA970D900ABBB3C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A4DDEF8A1FA970D900ABBB3C /* libRNFetchBlob.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BC0C7D0A239E4B2D003CD7E4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BC0C7D12239E4B2D003CD7E4 /* libFastImage.a */,
+				BC0C7D14239E4B2D003CD7E4 /* libFastImage-tvOS.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BC3AA2F7238FB68F0027F0A5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BC3AA310238FB68F0027F0A5 /* libRCTPdf.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BCD6CF0C2368384100106FE1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BCD6CF552368384100106FE1 /* libSplashScreen.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EE2B81991F26E709004D4FFD /* RNInCallManager */ = {
+			isa = PBXGroup;
+			children = (
+				55267D4F228CF58500B8F797 /* RNInCallManager.h */,
+				55267D50228CF58500B8F797 /* RNInCallManager.m */,
+			);
+			name = RNInCallManager;
+			path = "../custom_node_modules/react-native-incall-manager/ios/RNInCallManager";
+			sourceTree = "<group>";
+		};
+		EE6062501E921F300015A1A5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EE6062541E921F310015A1A5 /* libRNImagePicker.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EE977BC41F3C461B0067239E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EE977BC81F3C461B0067239E /* libRNShare.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EE977BCA1F3C46300067239E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EE977BCE1F3C46310067239E /* libSQLite.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EE977BD01F3C46520067239E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EE977BD41F3C46530067239E /* libRNVectorIcons.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EEA167A71E84B7E80080DDBF /* Firebase */ = {
+			isa = PBXGroup;
+			children = (
+				84C722A51EA9A4C700FA2F92 /* RNNotificationView.swift */,
+			);
+			path = Firebase;
+			sourceTree = "<group>";
+		};
+		EEB1183E1F5502F8006B4909 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EEB118421F5502F9006B4909 /* libRCTWebRTC.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EED6D6F81E824DE70031AE54 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				55BE73152334A55600050644 /* Ionicons.ttf */,
+				98077337210174270022D01D /* UVNVan_R.ttf */,
+				98077338210174270022D01D /* UVNVan.ttf */,
+				6E7759AA08B142F1AF300E24 /* Entypo.ttf */,
+				F3DF0E9C4F1C44859A0071F2 /* EvilIcons.ttf */,
+				55BE73192334B6EE00050644 /* quartz-regular.ttf */,
+				5D583BC7398F4D779C410938 /* FontAwesome.ttf */,
+				43961DA2599B497590939C58 /* Foundation.ttf */,
+				B569CF557EB649D0B7CFC7D5 /* MaterialCommunityIcons.ttf */,
+				067606D02F82499C851DB7F3 /* MaterialIcons.ttf */,
+				2007C161CF6F43F0B4CCCA9F /* Octicons.ttf */,
+				16ABE0C5CCBA4D4CA4A4E026 /* SimpleLineIcons.ttf */,
+				CA368A70577342BD9F151316 /* Zocial.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13B07F861A680F5B00A75B9A /* BasicProject */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "BasicProject" */;
+			buildPhases = (
+				79A2A0AE3B79FAD0205F6309 /* [CP] Check Pods Manifest.lock */,
+				13B07F871A680F5B00A75B9A /* Sources */,
+				13B07F8C1A680F5B00A75B9A /* Frameworks */,
+				13B07F8E1A680F5B00A75B9A /* Resources */,
+				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
+				0E1FAF3F0FD6CF3B441BC58C /* [CP] Copy Pods Resources */,
+				EEA168031E851D710080DDBF /* Embed Frameworks */,
+				1C259F951F6382C200DB7241 /* Run Script */,
+				5522A1BB200754E70078213F /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BasicProject;
+			productName = "Hello World";
+			productReference = 13B07F961A680F5B00A75B9A /* DrOH.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		83CBB9F71A601CBA00E9B192 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 0920;
+				LastUpgradeCheck = 0830;
+				ORGANIZATIONNAME = Facebook;
+				TargetAttributes = {
+					13B07F861A680F5B00A75B9A = {
+						DevelopmentTeam = V7873R5C5F;
+						LastSwiftMigration = 810;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.BackgroundModes = {
+								enabled = 1;
+							};
+							com.apple.HealthKit = {
+								enabled = 1;
+							};
+							com.apple.Push = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "BasicProject" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				English,
+				en,
+				Base,
+			);
+			mainGroup = 83CBB9F61A601CBA00E9B192;
+			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
+			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 21322DC62009241B00E83175 /* Products */;
+					ProjectRef = 21322DC52009241B00E83175 /* ART.xcodeproj */;
+				},
+				{
+					ProductGroup = BC0C7D0A239E4B2D003CD7E4 /* Products */;
+					ProjectRef = BC0C7D09239E4B2D003CD7E4 /* FastImage.xcodeproj */;
+				},
+				{
+					ProductGroup = 5545B1E61FD532AF00126453 /* Products */;
+					ProjectRef = 5545B1E51FD532AF00126453 /* imageCropPicker.xcodeproj */;
+				},
+				{
+					ProductGroup = 55A48F881FFF149500C73122 /* Products */;
+					ProjectRef = 55A48F871FFF149500C73122 /* Interactable.xcodeproj */;
+				},
+				{
+					ProductGroup = 00C302A81ABCB8CE00DB3ED1 /* Products */;
+					ProjectRef = 00C302A71ABCB8CE00DB3ED1 /* RCTActionSheet.xcodeproj */;
+				},
+				{
+					ProductGroup = 5E91572E1DD0AC6500FF2AA8 /* Products */;
+					ProjectRef = 5E91572D1DD0AC6500FF2AA8 /* RCTAnimation.xcodeproj */;
+				},
+				{
+					ProductGroup = 98E8F9FA2112EFC30022CC4A /* Products */;
+					ProjectRef = 98E8F9F92112EFC30022CC4A /* RCTAppleHealthKit.xcodeproj */;
+				},
+				{
+					ProductGroup = 554C25D02047A4E100EB5E8F /* Products */;
+					ProjectRef = 554C25CF2047A4E100EB5E8F /* RCTBarCode.xcodeproj */;
+				},
+				{
+					ProductGroup = A43A8B191F972678005CDE20 /* Products */;
+					ProjectRef = A43A8B181F972678005CDE20 /* RCTCameraRoll.xcodeproj */;
+				},
+				{
+					ProductGroup = 55F8BC6B204E23A9005FA920 /* Products */;
+					ProjectRef = 55F8BC6A204E23A9005FA920 /* RCTContacts.xcodeproj */;
+				},
+				{
+					ProductGroup = 49EA357022F13735001A14FD /* Products */;
+					ProjectRef = 49EA356F22F13735001A14FD /* RCTFBSDK.xcodeproj */;
+				},
+				{
+					ProductGroup = 00C302B61ABCB90400DB3ED1 /* Products */;
+					ProjectRef = 00C302B51ABCB90400DB3ED1 /* RCTGeolocation.xcodeproj */;
+				},
+				{
+					ProductGroup = 21AC9D5A1F9452E8009FF8E8 /* Products */;
+					ProjectRef = 21AC9D591F9452E8009FF8E8 /* RCTGoogleAnalyticsBridge.xcodeproj */;
+				},
+				{
+					ProductGroup = 00C302BC1ABCB91800DB3ED1 /* Products */;
+					ProjectRef = 00C302BB1ABCB91800DB3ED1 /* RCTImage.xcodeproj */;
+				},
+				{
+					ProductGroup = 55A5B5A11FC7B3A6003863E5 /* Products */;
+					ProjectRef = 55A5B5A01FC7B3A6003863E5 /* RCTImageResizer.xcodeproj */;
+				},
+				{
+					ProductGroup = 78C398B11ACF4ADC00677621 /* Products */;
+					ProjectRef = 78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */;
+				},
+				{
+					ProductGroup = 00C302D41ABCB9D200DB3ED1 /* Products */;
+					ProjectRef = 00C302D31ABCB9D200DB3ED1 /* RCTNetwork.xcodeproj */;
+				},
+				{
+					ProductGroup = BC3AA2F7238FB68F0027F0A5 /* Products */;
+					ProjectRef = BC3AA2F6238FB68F0027F0A5 /* RCTPdf.xcodeproj */;
+				},
+				{
+					ProductGroup = 217D86D9207CB79200FF2AAD /* Products */;
+					ProjectRef = 217D86D8207CB79200FF2AAD /* RCTPushNotification.xcodeproj */;
+				},
+				{
+					ProductGroup = 139105B71AF99BAD00B5F7CC /* Products */;
+					ProjectRef = 139105B61AF99BAD00B5F7CC /* RCTSettings.xcodeproj */;
+				},
+				{
+					ProductGroup = 832341B11AAA6A8300B99B32 /* Products */;
+					ProjectRef = 832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */;
+				},
+				{
+					ProductGroup = 00C302E01ABCB9EE00DB3ED1 /* Products */;
+					ProjectRef = 00C302DF1ABCB9EE00DB3ED1 /* RCTVibration.xcodeproj */;
+				},
+				{
+					ProductGroup = 5589B9B21FCD68890090752F /* Products */;
+					ProjectRef = 5589B9B11FCD68890090752F /* RCTVideo.xcodeproj */;
+				},
+				{
+					ProductGroup = EEB1183E1F5502F8006B4909 /* Products */;
+					ProjectRef = EEB1183D1F5502F8006B4909 /* RCTWebRTC.xcodeproj */;
+				},
+				{
+					ProductGroup = 139FDEE71B06529A00C62182 /* Products */;
+					ProjectRef = 139FDEE61B06529A00C62182 /* RCTWebSocket.xcodeproj */;
+				},
+				{
+					ProductGroup = 146834001AC3E56700842450 /* Products */;
+					ProjectRef = 146833FF1AC3E56700842450 /* React.xcodeproj */;
+				},
+				{
+					ProductGroup = 553C333B2074774600CC4178 /* Products */;
+					ProjectRef = 553C333A2074774600CC4178 /* ReactNativeFingerprintScanner.xcodeproj */;
+				},
+				{
+					ProductGroup = 55E6682E211C140100D50BFD /* Products */;
+					ProjectRef = 55E6682D211C140100D50BFD /* RNAudioRecord.xcodeproj */;
+				},
+				{
+					ProductGroup = 552DBADB22B2013D00F04696 /* Products */;
+					ProjectRef = 552DBADA22B2013D00F04696 /* RNCAsyncStorage.xcodeproj */;
+				},
+				{
+					ProductGroup = 552DBB2E22B2017B00F04696 /* Products */;
+					ProjectRef = 552DBB2D22B2017B00F04696 /* RNCNetInfo.xcodeproj */;
+				},
+				{
+					ProductGroup = 9869CCCA21DF054400F1D17C /* Products */;
+					ProjectRef = 9869CCC921DF054400F1D17C /* RNDeviceBrightness.xcodeproj */;
+				},
+				{
+					ProductGroup = A4DDEF621FA970D900ABBB3C /* Products */;
+					ProjectRef = A4DDEF611FA970D900ABBB3C /* RNFetchBlob.xcodeproj */;
+				},
+				{
+					ProductGroup = 98D05F8B219960EC0073A1D4 /* Products */;
+					ProjectRef = 98D05F8A219960EC0073A1D4 /* RNGeocoder.xcodeproj */;
+				},
+				{
+					ProductGroup = EE6062501E921F300015A1A5 /* Products */;
+					ProjectRef = EE60624F1E921F300015A1A5 /* RNImagePicker.xcodeproj */;
+				},
+				{
+					ProductGroup = 55267D49228CF52E00B8F797 /* Products */;
+					ProjectRef = 55267D48228CF52E00B8F797 /* RNInCallManager.xcodeproj */;
+				},
+				{
+					ProductGroup = EE977BC41F3C461B0067239E /* Products */;
+					ProjectRef = EE977BC31F3C461B0067239E /* RNShare.xcodeproj */;
+				},
+				{
+					ProductGroup = 55E66835211D1E4900D50BFD /* Products */;
+					ProjectRef = 55E66834211D1E4900D50BFD /* RNSound.xcodeproj */;
+				},
+				{
+					ProductGroup = 98DAA76520AD355F00BE6A45 /* Products */;
+					ProjectRef = 98DAA76420AD355F00BE6A45 /* RNSVG.xcodeproj */;
+				},
+				{
+					ProductGroup = A4626EB61FBBDEF900552496 /* Products */;
+					ProjectRef = A4626EB51FBBDEF900552496 /* RNThumbnail.xcodeproj */;
+				},
+				{
+					ProductGroup = EE977BD01F3C46520067239E /* Products */;
+					ProjectRef = EE977BCF1F3C46520067239E /* RNVectorIcons.xcodeproj */;
+				},
+				{
+					ProductGroup = 55866A3F1FC2B4E500E2281C /* Products */;
+					ProjectRef = 55866A3E1FC2B4E500E2281C /* RNVersionNumber.xcodeproj */;
+				},
+				{
+					ProductGroup = 55267D53228CFB3500B8F797 /* Products */;
+					ProjectRef = 55267D52228CFB3500B8F797 /* RNViewShot.xcodeproj */;
+				},
+				{
+					ProductGroup = BCD6CF0C2368384100106FE1 /* Products */;
+					ProjectRef = BCD6CF0B2368384100106FE1 /* SplashScreen.xcodeproj */;
+				},
+				{
+					ProductGroup = EE977BCA1F3C46300067239E /* Products */;
+					ProjectRef = EE977BC91F3C46300067239E /* SQLite.xcodeproj */;
+				},
+			);
+			projectRoot = "";
+			targets = (
+				13B07F861A680F5B00A75B9A /* BasicProject */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		00C302AC1ABCB8CE00DB3ED1 /* libRCTActionSheet.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTActionSheet.a;
+			remoteRef = 00C302AB1ABCB8CE00DB3ED1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00C302BA1ABCB90400DB3ED1 /* libRCTGeolocation.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTGeolocation.a;
+			remoteRef = 00C302B91ABCB90400DB3ED1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00C302C01ABCB91800DB3ED1 /* libRCTImage.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTImage.a;
+			remoteRef = 00C302BF1ABCB91800DB3ED1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00C302DC1ABCB9D200DB3ED1 /* libRCTNetwork.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTNetwork.a;
+			remoteRef = 00C302DB1ABCB9D200DB3ED1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00C302E41ABCB9EE00DB3ED1 /* libRCTVibration.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTVibration.a;
+			remoteRef = 00C302E31ABCB9EE00DB3ED1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		139105C11AF99BAD00B5F7CC /* libRCTSettings.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTSettings.a;
+			remoteRef = 139105C01AF99BAD00B5F7CC /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		139FDEF41B06529B00C62182 /* libRCTWebSocket.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTWebSocket.a;
+			remoteRef = 139FDEF31B06529B00C62182 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		146834041AC3E56700842450 /* libReact.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libReact.a;
+			remoteRef = 146834031AC3E56700842450 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		21322DCC2009241B00E83175 /* libART.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libART.a;
+			remoteRef = 21322DCB2009241B00E83175 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		21322DCE2009241B00E83175 /* libART-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libART-tvOS.a";
+			remoteRef = 21322DCD2009241B00E83175 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		21322DEC2009241B00E83175 /* libfishhook.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfishhook.a;
+			remoteRef = 21322DEB2009241B00E83175 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		21322DEE2009241B00E83175 /* libfishhook-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libfishhook-tvOS.a";
+			remoteRef = 21322DED2009241B00E83175 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		2135A8CD204D352D00BCC063 /* libjsinspector.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libjsinspector.a;
+			remoteRef = 2135A8CC204D352D00BCC063 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		2135A8CF204D352D00BCC063 /* libjsinspector-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libjsinspector-tvOS.a";
+			remoteRef = 2135A8CE204D352D00BCC063 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		217D86F2207CB79200FF2AAD /* libRCTPushNotification.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTPushNotification.a;
+			remoteRef = 217D86F1207CB79200FF2AAD /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		217D86F4207CB79200FF2AAD /* libRCTPushNotification-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRCTPushNotification-tvOS.a";
+			remoteRef = 217D86F3207CB79200FF2AAD /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		21AC9D5E1F9452E8009FF8E8 /* libRCTGoogleAnalyticsBridge.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTGoogleAnalyticsBridge.a;
+			remoteRef = 21AC9D5D1F9452E8009FF8E8 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3E841DF850E9000B6D8A /* libRCTImage-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRCTImage-tvOS.a";
+			remoteRef = 3DAD3E831DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3E881DF850E9000B6D8A /* libRCTLinking-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRCTLinking-tvOS.a";
+			remoteRef = 3DAD3E871DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3E8C1DF850E9000B6D8A /* libRCTNetwork-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRCTNetwork-tvOS.a";
+			remoteRef = 3DAD3E8B1DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3E901DF850E9000B6D8A /* libRCTSettings-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRCTSettings-tvOS.a";
+			remoteRef = 3DAD3E8F1DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3E941DF850E9000B6D8A /* libRCTText-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRCTText-tvOS.a";
+			remoteRef = 3DAD3E931DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3E991DF850E9000B6D8A /* libRCTWebSocket-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRCTWebSocket-tvOS.a";
+			remoteRef = 3DAD3E981DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3EA31DF850E9000B6D8A /* libReact.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libReact.a;
+			remoteRef = 3DAD3EA21DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3EA51DF850E9000B6D8A /* libyoga.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libyoga.a;
+			remoteRef = 3DAD3EA41DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3EA71DF850E9000B6D8A /* libyoga.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libyoga.a;
+			remoteRef = 3DAD3EA61DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3EA91DF850E9000B6D8A /* libcxxreact.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libcxxreact.a;
+			remoteRef = 3DAD3EA81DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3DAD3EAB1DF850E9000B6D8A /* libcxxreact.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libcxxreact.a;
+			remoteRef = 3DAD3EAA1DF850E9000B6D8A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		49EA357F22F13735001A14FD /* libRCTFBSDK.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTFBSDK.a;
+			remoteRef = 49EA357E22F13735001A14FD /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55267D4D228CF52E00B8F797 /* libRNInCallManager.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNInCallManager.a;
+			remoteRef = 55267D4C228CF52E00B8F797 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55267D57228CFB3500B8F797 /* libRNViewShot.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNViewShot.a;
+			remoteRef = 55267D56228CFB3500B8F797 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		552DBB1222B2013D00F04696 /* libjsi.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libjsi.a;
+			remoteRef = 552DBB1122B2013D00F04696 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		552DBB1422B2013D00F04696 /* libjsiexecutor.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libjsiexecutor.a;
+			remoteRef = 552DBB1322B2013D00F04696 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		552DBB1622B2013D00F04696 /* libjsi-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libjsi-tvOS.a";
+			remoteRef = 552DBB1522B2013D00F04696 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		552DBB1822B2013D00F04696 /* libjsiexecutor-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libjsiexecutor-tvOS.a";
+			remoteRef = 552DBB1722B2013D00F04696 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		552DBB1D22B2013D00F04696 /* libRNCAsyncStorage.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNCAsyncStorage.a;
+			remoteRef = 552DBB1C22B2013D00F04696 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		552DBB3322B2017B00F04696 /* libRNCNetInfo.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNCNetInfo.a;
+			remoteRef = 552DBB3222B2017B00F04696 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		552DBB3522B2017B00F04696 /* libRNCNetInfo-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRNCNetInfo-tvOS.a";
+			remoteRef = 552DBB3422B2017B00F04696 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		553C333F2074774900CC4178 /* libReactNativeFingerprintScanner.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libReactNativeFingerprintScanner.a;
+			remoteRef = 553C333E2074774900CC4178 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5545B1EC1FD532B000126453 /* libimageCropPicker.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libimageCropPicker.a;
+			remoteRef = 5545B1EB1FD532B000126453 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		554C25D42047A4E100EB5E8F /* libRCTBarcode.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTBarcode.a;
+			remoteRef = 554C25D32047A4E100EB5E8F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55866A701FC2B4E500E2281C /* libRNVersionNumber.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNVersionNumber.a;
+			remoteRef = 55866A6F1FC2B4E500E2281C /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5589B9B71FCD68890090752F /* libRCTVideo.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTVideo.a;
+			remoteRef = 5589B9B61FCD68890090752F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5589B9B91FCD68890090752F /* libRCTVideo.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTVideo.a;
+			remoteRef = 5589B9B81FCD68890090752F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55A48F8E1FFF149800C73122 /* libInteractable.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libInteractable.a;
+			remoteRef = 55A48F8D1FFF149800C73122 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55A5B5AF1FC7B3A7003863E5 /* libRCTImageResizer.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTImageResizer.a;
+			remoteRef = 55A5B5AE1FC7B3A7003863E5 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55E66832211C140200D50BFD /* libRNAudioRecord.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNAudioRecord.a;
+			remoteRef = 55E66831211C140200D50BFD /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55E66839211D1E4A00D50BFD /* libRNSound.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNSound.a;
+			remoteRef = 55E66838211D1E4A00D50BFD /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		55F8BC6F204E23AA005FA920 /* libRCTContacts.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTContacts.a;
+			remoteRef = 55F8BC6E204E23AA005FA920 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5E9157331DD0AC6500FF2AA8 /* libRCTAnimation.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTAnimation.a;
+			remoteRef = 5E9157321DD0AC6500FF2AA8 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5E9157351DD0AC6500FF2AA8 /* libRCTAnimation.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTAnimation.a;
+			remoteRef = 5E9157341DD0AC6500FF2AA8 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		78C398B91ACF4ADC00677621 /* libRCTLinking.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTLinking.a;
+			remoteRef = 78C398B81ACF4ADC00677621 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		832341B51AAA6A8300B99B32 /* libRCTText.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTText.a;
+			remoteRef = 832341B41AAA6A8300B99B32 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9869CD0321DF054500F1D17C /* libRNDeviceBrightness.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNDeviceBrightness.a;
+			remoteRef = 9869CD0221DF054500F1D17C /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		98D05FC5219960EC0073A1D4 /* libRNGeocoder.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNGeocoder.a;
+			remoteRef = 98D05FC4219960EC0073A1D4 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		98DAA7A020AD356000BE6A45 /* libRNSVG.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNSVG.a;
+			remoteRef = 98DAA79F20AD356000BE6A45 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		98DAA7A220AD356000BE6A45 /* libRNSVG-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libRNSVG-tvOS.a";
+			remoteRef = 98DAA7A120AD356000BE6A45 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		98E8FA062112EFC30022CC4A /* libRCTAppleHealthKit.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTAppleHealthKit.a;
+			remoteRef = 98E8FA052112EFC30022CC4A /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A43A8B211F972678005CDE20 /* libRCTCameraRoll.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTCameraRoll.a;
+			remoteRef = A43A8B201F972678005CDE20 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A4626EC31FBBDEFA00552496 /* libRNThumbnail.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNThumbnail.a;
+			remoteRef = A4626EC21FBBDEFA00552496 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A4DDEF8A1FA970D900ABBB3C /* libRNFetchBlob.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNFetchBlob.a;
+			remoteRef = A4DDEF891FA970D900ABBB3C /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BC0C7D12239E4B2D003CD7E4 /* libFastImage.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libFastImage.a;
+			remoteRef = BC0C7D11239E4B2D003CD7E4 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BC0C7D14239E4B2D003CD7E4 /* libFastImage-tvOS.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libFastImage-tvOS.a";
+			remoteRef = BC0C7D13239E4B2D003CD7E4 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BC3AA310238FB68F0027F0A5 /* libRCTPdf.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTPdf.a;
+			remoteRef = BC3AA30F238FB68F0027F0A5 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BCD6CF552368384100106FE1 /* libSplashScreen.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libSplashScreen.a;
+			remoteRef = BCD6CF542368384100106FE1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE6062541E921F310015A1A5 /* libRNImagePicker.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNImagePicker.a;
+			remoteRef = EE6062531E921F310015A1A5 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE977BB81F3BFEF80067239E /* libthird-party.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libthird-party.a";
+			remoteRef = EE977BB71F3BFEF80067239E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE977BBA1F3BFEF80067239E /* libthird-party.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libthird-party.a";
+			remoteRef = EE977BB91F3BFEF80067239E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE977BBC1F3BFEF80067239E /* libdouble-conversion.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libdouble-conversion.a";
+			remoteRef = EE977BBB1F3BFEF80067239E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE977BBE1F3BFEF80067239E /* libdouble-conversion.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libdouble-conversion.a";
+			remoteRef = EE977BBD1F3BFEF80067239E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE977BC81F3C461B0067239E /* libRNShare.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNShare.a;
+			remoteRef = EE977BC71F3C461B0067239E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE977BCE1F3C46310067239E /* libSQLite.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libSQLite.a;
+			remoteRef = EE977BCD1F3C46310067239E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EE977BD41F3C46530067239E /* libRNVectorIcons.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNVectorIcons.a;
+			remoteRef = EE977BD31F3C46530067239E /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EEB118421F5502F9006B4909 /* libRCTWebRTC.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRCTWebRTC.a;
+			remoteRef = EEB118411F5502F9006B4909 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
+
+/* Begin PBXResourcesBuildPhase section */
+		13B07F8E1A680F5B00A75B9A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55BE731A2334B71400050644 /* quartz-regular.ttf in Resources */,
+				552CB98722C5B4AB005109A1 /* bg_lucky_spin.mp3 in Resources */,
+				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
+				84EEF2F41EA9017A005CF548 /* GoogleService-Info.plist in Resources */,
+				558CB1B822C9BA46006415CE /* success.mp3 in Resources */,
+				8491E2D11E9BA7F300559061 /* logo-full.png in Resources */,
+				04DF2D4674AF498685199B82 /* Entypo.ttf in Resources */,
+				90FABA5D2CFA4AC3AEBC20C3 /* EvilIcons.ttf in Resources */,
+				EE2B4E631F5EA84400212BAA /* main.jsbundle in Resources */,
+				519A6FCE45174177B25888C9 /* FontAwesome.ttf in Resources */,
+				5618E103839A41C188764F47 /* Foundation.ttf in Resources */,
+				9826BC412152252F0080E32D /* bg.png in Resources */,
+				9826BC402152252F0080E32D /* cover.png in Resources */,
+				558CB1B722C9BA46006415CE /* sound_toc.mp3 in Resources */,
+				98077339210174270022D01D /* UVNVan_R.ttf in Resources */,
+				98675C6215F2460F9B81A190 /* MaterialCommunityIcons.ttf in Resources */,
+				A246BA47383E4D1984F88CB4 /* MaterialIcons.ttf in Resources */,
+				55BE73162334A55600050644 /* Ionicons.ttf in Resources */,
+				826C610544B94E78A8788A20 /* Octicons.ttf in Resources */,
+				A39E969C91E244E5A58DC9D4 /* SimpleLineIcons.ttf in Resources */,
+				9807733A210174270022D01D /* UVNVan.ttf in Resources */,
+				501CF410FCA44A7684AF55F9 /* Zocial.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 8;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+			shellPath = /bin/sh;
+			shellScript = "export NODE_BINARY=/usr/local/bin/node\n../node_modules/react-native/scripts/react-native-xcode.sh\n";
+		};
+		0E1FAF3F0FD6CF3B441BC58C /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 12;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BasicProject/Pods-BasicProject-resources.sh",
+				"${PODS_ROOT}/FBSDKCoreKit/FacebookSDKStrings.bundle",
+				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BasicProject/Pods-BasicProject-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		1C259F951F6382C200DB7241 /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Fabric/run\" 24074019c511bfab3f131cd2c325503baa88a620 86f6f4a0652a00f86abd3bdac79171490fbc67cd6a0ba2d9f606ae6c043c89cc\n";
+		};
+		79A2A0AE3B79FAD0205F6309 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-BasicProject-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		13B07F871A680F5B00A75B9A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8489666C1EAA25E3001E15FF /* NotificationModel.swift in Sources */,
+				4905D4D822BB8E090029FCBB /* AIRGoogleMapPolygonManager.m in Sources */,
+				4905D4D922BB8E090029FCBB /* AIRGoogleMapMarker.m in Sources */,
+				84C097121E76ED6100313993 /* ViewController.swift in Sources */,
+				84C0970F1E76ED4800313993 /* OHReactToNative.swift in Sources */,
+				84C0970E1E76ED4800313993 /* OHReactToNativeBridge.m in Sources */,
+				4905D4E522BB8E090029FCBB /* RCTConvert+GMSMapViewType.m in Sources */,
+				8489666D1EAA25E3001E15FF /* Utils.swift in Sources */,
+				55267D51228CF58500B8F797 /* RNInCallManager.m in Sources */,
+				4905D4E222BB8E090029FCBB /* AIRGMSPolyline.m in Sources */,
+				217D871C207D9DFD00FF2AAD /* OHEventEmitter.m in Sources */,
+				4905D4E822BB8E090029FCBB /* AIRGoogleMapOverlayManager.m in Sources */,
+				4905D4E922BB8E0A0029FCBB /* AIRGoogleMap.m in Sources */,
+				4905D4E422BB8E090029FCBB /* AIRGoogleMapManager.m in Sources */,
+				4905D4DE22BB8E090029FCBB /* AIRGoogleMapCalloutManager.m in Sources */,
+				4905D4DA22BB8E090029FCBB /* AIRGMSPolygon.m in Sources */,
+				4905D4DD22BB8E090029FCBB /* AIRGoogleMapCircleManager.m in Sources */,
+				4905D4E622BB8E090029FCBB /* AIRGoogleMapCalloutSubviewManager.m in Sources */,
+				4905D4E722BB8E090029FCBB /* AIRGoogleMapCallout.m in Sources */,
+				4905D4E022BB8E090029FCBB /* AIRGoogleMapPolyline.m in Sources */,
+				4905D4E322BB8E090029FCBB /* AIRGoogleMapPolylineManager.m in Sources */,
+				84481ACA1E9E3AF100A91823 /* AppDelegate.swift in Sources */,
+				841C7C191EAE2E2600D8CDBE /* MessagesTmpModel.swift in Sources */,
+				4905D4EC22BB8E0A0029FCBB /* AIRGoogleMapCalloutSubview.m in Sources */,
+				4905D4EA22BB8E0A0029FCBB /* AIRGoogleMapPolygon.m in Sources */,
+				841C7BF81EAE2D1200D8CDBE /* MessagesModel.swift in Sources */,
+				4905D4D622BB8E090029FCBB /* AIRDummyView.m in Sources */,
+				4905D4D722BB8E090029FCBB /* AIRGoogleMapUrlTile.m in Sources */,
+				84C722A61EA9A4C700FA2F92 /* RNNotificationView.swift in Sources */,
+				4905D4DC22BB8E090029FCBB /* AIRGoogleMapCircle.m in Sources */,
+				84C097101E76ED4800313993 /* OHReactHelper.swift in Sources */,
+				4905D4DB22BB8E090029FCBB /* AIRGoogleMapURLTileManager.m in Sources */,
+				4905D4EB22BB8E0A0029FCBB /* AIRGMSMarker.m in Sources */,
+				4905D4DF22BB8E090029FCBB /* AIRGoogleMapMarkerManager.m in Sources */,
+				EE06CAFF1EAD98B9003F8263 /* NotificationTmpModel.swift in Sources */,
+				4905D4E122BB8E090029FCBB /* AIRGoogleMapOverlay.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		13B07FB11A68108700A75B9A /* LaunchScreen.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				13B07FB21A68108700A75B9A /* Base */,
+			);
+			name = LaunchScreen.xib;
+			path = BasicProject;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		13B07F941A680F5B00A75B9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 20B82F602CEE82B2C09CA082 /* Pods-BasicProject.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = BasicProject/DrOH.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 23113;
+				DEAD_CODE_STRIPPING = NO;
+				DEVELOPMENT_TEAM = V7873R5C5F;
+				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$PODS_CONFIGURATION_BUILD_DIR/GoogleToolboxForMac\"",
+					"\"${PODS_ROOT}/FirebaseAnalytics/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/FirebaseCore/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/FirebaseInstanceID/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/FirebaseMessaging/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/GoogleInterchangeUtilities/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/GoogleSymbolUtilities/Frameworks/frameworks\"",
+					"$(SRCROOT)/../custom_node_modules/react-native-webrtc/ios/**",
+					"$(PROJECT_DIR)",
+				);
+				GCC_NO_COMMON_BLOCKS = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"HAVE_GOOGLE_MAPS=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
+					"$(SRCROOT)/../node_modules/react-native-video/ios",
+					"$(SRCROOT)/../node_modules/react-native/Libraries",
+					"$(SRCROOT)/../node_modules/react-native/Libraries/LinkingIOS",
+					"$(SRCROOT)/../custom_node_modules/react-native-splash-screen/ios",
+				);
+				INFOPLIST_FILE = BasicProject/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../custom_node_modules/react-native-webrtc/ios/**",
+				);
+				MARKETING_VERSION = 2.3.113;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.onehealth.DoctorOHApp;
+				PRODUCT_NAME = DrOH;
+				PROVISIONING_PROFILE = "";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "BasicProject-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		13B07F951A680F5B00A75B9A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 89CE8291A45E856FDF8AFC99 /* Pods-BasicProject.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = BasicProject/DrOH.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 23113;
+				DEVELOPMENT_TEAM = V7873R5C5F;
+				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$PODS_CONFIGURATION_BUILD_DIR/GoogleToolboxForMac\"",
+					"\"${PODS_ROOT}/FirebaseAnalytics/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/FirebaseCore/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/FirebaseInstanceID/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/FirebaseMessaging/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/GoogleInterchangeUtilities/Frameworks/frameworks\"",
+					"\"${PODS_ROOT}/GoogleSymbolUtilities/Frameworks/frameworks\"",
+					"$(SRCROOT)/../custom_node_modules/react-native-webrtc/ios/**",
+					"$(PROJECT_DIR)",
+				);
+				GCC_NO_COMMON_BLOCKS = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"HAVE_GOOGLE_MAPS=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../node_modules/react-native-vector-icons/RNVectorIconsManager",
+					"$(SRCROOT)/../node_modules/react-native-video/ios",
+					"$(SRCROOT)/../node_modules/react-native/Libraries",
+					"$(SRCROOT)/../node_modules/react-native/Libraries/LinkingIOS",
+					"$(SRCROOT)/../custom_node_modules/react-native-splash-screen/ios",
+				);
+				INFOPLIST_FILE = BasicProject/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../custom_node_modules/react-native-webrtc/ios/**",
+				);
+				MARKETING_VERSION = 2.3.113;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.onehealth.DoctorOHApp;
+				PRODUCT_NAME = DrOH;
+				PROVISIONING_PROFILE = "";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "BasicProject-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 4.2;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		83CBBA201A601CBA00E9B192 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = V7873R5C5F;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		83CBBA211A601CBA00E9B192 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				DEVELOPMENT_TEAM = V7873R5C5F;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PROVISIONING_PROFILE = "";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "BasicProject" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				13B07F941A680F5B00A75B9A /* Debug */,
+				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "BasicProject" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83CBBA201A601CBA00E9B192 /* Debug */,
+				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
+}

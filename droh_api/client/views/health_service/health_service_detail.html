@@ -1,0 +1,10 @@
+<div class="container" ng-controller="HealthServiceDetailController" ng-init="Init()">
+
+    <div class="row" ng-show="service" ta-bind ng-model="service.content" ng-bind-html="service.content">
+
+    </div>
+
+    <div class="row" ng-hide="service" >
+        Có lỗi dữ liệu không thể load trang
+    </div>
+</div>

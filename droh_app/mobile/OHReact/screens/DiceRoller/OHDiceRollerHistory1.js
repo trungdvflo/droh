@@ -1,0 +1,388 @@
+import React, { Component } from 'react';
+import {
+    AppRegistry,
+    StyleSheet,
+    Dimensions,
+    View,
+    TouchableOpacity,
+    Image,
+    ScrollView,
+    Text,
+    ListView,
+    RefreshControl,
+    Animated,
+    Keyboard
+} from 'react-native';
+
+import Icon from 'react-native-vector-icons/Ionicons';
+import { Item, Input } from 'native-base';
+import { GoogleAnalyticsTracker } from 'react-native-google-analytics-bridge';
+
+import OHLoading from '../../component/OHLoading';
+import OHPickerView from '../../component/OHPickerView';
+
+var moment = require('moment');
+var OHView = require('../../component/OHView');
+var OHConfig = require('../../controls/OHConfig');
+var OHContext = require('../../controls/OHContext');
+var OHNavigation = require('../../controls/OHNavigation');
+var OHModel = require('../../controls/OHModel');
+var OHNullScreen = require('../../component/OHNullScreen');
+
+var widthScreen = Dimensions.get('window').width;
+var heightScreen = Dimensions.get('window').height;
+
+export default class OHDiceRollerHistory extends Component {
+
+    constructor(props) {
+        super(props);
+
+        this.hospital = [];
+        this.listType = ['Tất cả', 'Ngoại trú', 'Nội trú', 'Xuất viện', 'Toa thuốc'];
+        this.listTypeKey = ['', 'his_thuho_ngoaitru', 'his_tamung_noitru', 'his_thanhtoan_xuatvien', 'his_thuho_toathuoc'];
+        this.listHospital = ['Lịch sử lắc','Bảng xếp hạng','Danh sách quà tặng'];
+        this.listHospitalKey = [''];
+        this.hasMore = false;
+        this.pageCount = 1;
+        this.ds = new ListView.DataSource({ rowHasChanged: (r1, r2) => r1 !== r2 });
+        this.state = {
+            isLoading: true,
+            listData: [],
+            pickerVisible: false,
+            pickerList: [],
+            pickerType: 0,
+            hospitalSelected: 'Tất cả',
+            hospitalCode: '',
+            typeSelected: 'Tất cả',
+            typeCode: ''
+        }
+    }
+
+    componentWillMount() {
+        //--------------------------------------------------------------------------
+
+        // let arrTemp = this.props.parameters.hospital;
+        // this.hospital = arrTemp;
+        // for (let i = 0; i < arrTemp.length; i++) {
+        //     let item = arrTemp[i];
+        //     this.listHospital.push(item.name);
+        //     this.listHospitalKey.push(item.key);
+        // }
+    }
+
+    componentDidMount() {
+        // setTimeout(() => {
+        //     this.getListData();
+        // }, 800);
+        // setTimeout(() => {
+        //     this.setState({
+        //         isLoading: false
+        //     });
+        // }, 10000);
+        setTimeout(() => {
+            this.setState({
+                isLoading: false
+            });
+        }, 1000);
+    }
+
+    componentWillUnmount() {
+        if(this.props.parameters){
+            this.props.parameters.backHistory();
+        }
+    }
+
+    getListData = () => {
+        var url = OHConfig.ohDomain + '/his_api/collect_pay/history?page=' + this.pageCount;
+        if (this.state.hospitalCode != '') {
+            url += '&hospital_source=' + this.state.hospitalCode;
+        }
+        if (this.state.typeCode != '') {
+            url += '&invoice_type=' + this.state.typeCode;
+        }
+        var _body = {};
+        OHModel.sendMsgToBackend(url, _body, 'GET', this.receivedListData);
+    }
+
+    receivedListData = (response) => {
+        if (response.result == "true" && response.one_health_msg &&
+            response.one_health_msg.data && response.one_health_msg.data.length > 0) {
+
+            let allData = response.one_health_msg.data;
+            let arrTemp = [];
+            if (this.pageCount > 1) {
+                arrTemp = this.state.listData.concat(allData);
+            } else {
+                arrTemp = allData;
+            }
+
+            if (allData.length == 20) {
+                this.hasMore = true;
+            } else {
+                this.hasMore = false;
+            }
+
+            this.setState({
+                isLoading: false,
+                listData: arrTemp
+            });
+        } else if (response.result == "true" && response.one_health_msg &&
+            response.one_health_msg.data && response.one_health_msg.data.length == 0 && this.pageCount == 1) {
+            this.setState({
+                isLoading: false,
+                listData: []
+            });
+        } else {
+            this.hasMore = false;
+            this.setState({
+                isLoading: false
+            });
+        }
+    }
+
+    loadMoreData = () => {
+        if (this.state.listData.length >= 20) {
+            this.pageCount = this.pageCount + 1;
+            //this.getListData();
+        }
+    }
+
+    refresh = () => {
+        this.pageCount = 1;
+        // this.getListData();
+        this.setState({
+            isLoading: true
+        });
+        setTimeout(() => {
+            this.setState({
+                isLoading: false
+            });
+        }, 10000);
+    }
+
+    onPressItem = (itemData) => {
+        this.props.navigator.push({
+            title: "Chi tiết giao dịch",
+            name: 'OHAccountPayHisDetails',
+            component: require('../Main/Account/OHAccountPayHisDetails'),
+            passProps: {
+                parameters: {
+                    id: itemData._id
+                }
+            }
+        });
+    }
+
+    onPressPicker = (index) => {
+        this.pageCount = 1;
+        if (this.state.pickerType == 0) {     // hospital
+            this.setState({
+                hospitalSelected: this.listHospital[index],
+                hospitalCode: this.listHospitalKey[index],
+                pickerVisible: false,
+                isLoading: true
+            }, () => {
+                // this.getListData();
+            });
+        } else {    // type
+            this.setState({
+                typeSelected: this.listType[index],
+                typeCode: this.listTypeKey[index],
+                pickerVisible: false,
+                isLoading: true
+            }, () => {
+                // this.getListData();
+            });
+        }
+    }
+
+    getInvoiceText = (data) => {
+        let result = '';
+        if (data && data == 'his_thuho_ngoaitru') {
+            result = 'Thanh toán ngoại trú';
+        } else if (data && data == 'his_tamung_noitru') {
+            result = 'Tạm ứng nội trú';
+        } else if (data && data == 'his_thuho_toathuoc') {
+            result = 'Thanh toán toa thuốc';
+        }
+        return result;
+    }
+
+    getHospitalName = (data) => {
+        let result = '';
+        let hos = this.hospital;
+        for (let i = 0; i < hos.length; i++) {
+            if (hos[i].key == data) {
+                result = hos[i].name;
+            }
+        }
+        return result;
+    }
+
+    renderItem = (item, sectionID, rowID) => {
+        let createDate = (item.created_time) ? moment(new Date(item.created_time)).format("DD/MM/YYYY HH:mm") : '';
+        let invoiceText = this.getInvoiceText(item.invoiceType);
+        let hosName = this.getHospitalName(item.hospital_source);
+
+        let metaData = item.his_meta ? item.his_meta : null;
+        let invoice = (metaData && metaData.invoice && metaData.invoice.his_invoice) ? metaData.invoice.his_invoice : '';
+        
+        let metaDataDrug = item.his_prescription ? item.his_prescription : null;
+        if(invoice == ''){
+            invoice = (metaDataDrug && metaDataDrug.invoice_code ) ? metaDataDrug.invoice_code : '';
+        }
+
+        let paddBottom = 10;
+        if (this.state.listData.length > 10 && rowID == this.state.listData.length - 1) {
+            paddBottom = 30;
+        }
+
+        return (
+            <View style={{ width: widthScreen, paddingTop: 10, paddingBottom: paddBottom, borderBottomWidth: 1, borderColor: OHConfig.borderColor, paddingHorizontal: OHConfig.marginHorizontalApp, backgroundColor: 'white' }}>
+                <TouchableOpacity style={{ width: widthScreen - (OHConfig.marginHorizontalApp * 2) }} onPress={() => this.onPressItem(item)}>
+                    <View style={{ flex: 1, flexDirection: 'column' }}>
+                        <View style={{ marginBottom: 5, flexDirection: 'row', alignItems: 'center' }}>
+                            <Image style={{ width: 18, height: 18, tintColor: OHConfig.secondTextColor }} source={require('../../image/appthospital/ic_hospital.png')} />
+                            <Text style={{ marginLeft: 12, color: OHConfig.colorCancel, fontSize: 16 }}>{hosName}</Text>
+                        </View>
+                        <View style={{ marginBottom: 5, flexDirection: 'row', alignItems: 'center' }}>
+                            <Icon name="md-card" style={styles.icon} />
+                            <Text style={{ color: OHConfig.OHColor, fontSize: 14 }}>{invoiceText}</Text>
+                        </View>
+                        <View style={{ marginBottom: 5, flexDirection: 'row', alignItems: 'center' }}>
+                            <Icon name="md-barcode" style={styles.icon} />
+                            <Text style={{ color: OHConfig.colorCancel, fontSize: 14 }}>{invoice}</Text>
+                        </View>
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                            <Icon name="md-calendar" style={styles.icon} />
+                            <Text style={{ flex: 1, color: OHConfig.textColor, fontSize: 14 }}>{createDate}</Text>
+                        </View>
+                    </View>
+                </TouchableOpacity>
+            </View>
+        );
+    }
+
+    renderListView = () => {
+        var dataSource = this.ds.cloneWithRows(this.state.listData);
+        return (
+            <ListView
+                style={{ flex: 1, margin: 0, padding: 0 }}
+                dataSource={dataSource}
+                renderRow={(rowData, sectionID, rowID) => this.renderItem(rowData, sectionID, rowID)}
+                renderHeader={this.renderHeader}
+                renderFooter={this.renderFooter}
+                refreshControl={this.renderRefreshControl()}
+                enableEmptySections={true}
+                onEndReached={this.loadMoreData}
+                onEndReachedThreshold={100}
+            />
+        );
+    }
+
+    renderLoading = () => {
+        return (
+            <OHLoading type={2} text={'Đang tải dữ liệu ...'} />
+        );
+    }
+
+    renderFooter = () => {
+        if (this.hasMore == false || this.state.listData.length < 20) {
+            return null;
+        }
+        return (
+            <OHLoading />
+        );
+    }
+
+    renderRefreshControl = () => {
+        return (
+            <RefreshControl
+                style={{ backgroundColor: "transparent" }}
+                refreshing={this.state.isLoading}
+                onRefresh={this.refresh}
+                tintColor="#4d4d4d"
+                title={"Cập nhật"}
+                titleColor="#4d4d4d"
+                colors={["#4d4d4d", '#4d4d4d', "#4d4d4d"]}
+                progressBackgroundColor="#ffffff"
+            />
+        );
+    }
+
+    renderEmpty = () => {
+        return (
+            <ScrollView style={{ flex: 1, width: widthScreen, height: heightScreen, flexDirection: 'column' }} refreshControl={this.renderRefreshControl()}>
+                {this.renderHeader()}
+                <OHNullScreen text={'Không tìm thấy dữ liệu!'} backgroundColor={'white'} />
+            </ScrollView>
+        );
+    }
+
+    renderFilter = () => {
+        return (
+            <View style={{ flexDirection: 'row', paddingHorizontal: 20, paddingBottom: 20, paddingTop: 10 }}>
+                <View style={{ flex: 1, flexDirection: 'column' }}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', borderRadius: 5, borderWidth: 1, borderColor: OHConfig.borderColor }}>
+                        <TouchableOpacity style={{ flex: 1, justifyContent: 'center', paddingLeft: 10, height: 40 }} onPress={() => { this.setState({ pickerList: this.listHospital, pickerType: 0, pickerVisible: true }) }}>
+                            <Text style={{ fontSize: 16, color: OHConfig.textColor }} numberOfLines={1}>{this.state.hospitalSelected}</Text>
+                        </TouchableOpacity>
+                        <Icon name="md-arrow-dropdown" style={[styles.itemIcon, { marginHorizontal: 10 }]} onPress={() => { this.setState({ pickerList: this.listHospital, pickerType: 0, pickerVisible: true }) }} />
+                    </View>
+                </View>
+            </View>
+        );
+    }
+
+    renderHeader = () => {
+        return (
+            <View style={{ flex: 1, flexDirection: 'column' }}>
+                {this.renderFilter()}
+                <Text style={{ paddingVertical: 10, paddingHorizontal: 20, fontSize: 14, color: OHConfig.secondTextColor, backgroundColor: OHConfig.backgroundColor }}>
+                    {'CHI TIẾT'}
+                </Text>
+            </View>
+        );
+    }
+
+    render() {
+        let view = [];
+        if (this.state.listData.length > 0) {
+            view.push(this.renderListView());
+        } else if (this.state.isLoading === false) {
+            view.push(this.renderEmpty());
+        } else {
+            view.push(this.renderLoading());
+        }
+        return (
+            <OHView ref={ref => { this.ohView = ref; }} style={styles.container}>
+                {view}
+                <OHPickerView
+                    visible={this.state.pickerVisible}
+                    data={this.state.pickerList}
+                    onClose={() => {
+                        this.setState({ pickerVisible: false })
+                    }}
+                    onSelect={(index) => this.onPressPicker(index)}
+                />
+            </OHView>
+        );
+    }
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: 'white',
+        width: widthScreen
+    },
+    itemIcon: {
+        fontSize: 26,
+        color: OHConfig.OHColor
+    },
+    icon: {
+        fontSize: 20,
+        width: 30,
+        color: OHConfig.secondTextColor
+    }
+});

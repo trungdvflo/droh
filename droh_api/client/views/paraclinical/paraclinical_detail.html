@@ -1,0 +1,184 @@
+<style>
+.cropArea {
+  background: #E4E4E4;
+  overflow: hidden;
+  width:500px;
+  height:350px;
+}
+
+.title {
+  font-weight: bold;
+}
+</style>
+<div class="app app-header-fixed">
+  <!-- header -->
+  <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+  <!-- / header -->
+  <!-- aside -->
+  <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+  <!-- / aside -->
+  <!-- content -->
+  <div id="content" class="app-content" role="main" ng-controller="ParaclinicalDetailController" >
+
+
+
+    <div class="app-content-body ">
+      <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+      app.settings.asideFolded = false;
+      app.settings.asideDock = false;
+      ">
+      <!-- main -->
+      <div class="row">
+        <div class="col-lg-12 page-content">
+          <div class="col-md-12">
+            <div class="panel wrapper">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="tab-setting">
+                    <div class="tab-container">
+                      <ul class="nav nav-tabs" role="tablist">
+                        <li class="pull-left">
+                          <h1 class="text-success">Thông tin toa thuốc</h1>
+                        </li>
+                        <br><br>
+                      </ul>
+                      <div class="tab-content tab-content-1">
+                        <div class="tab-pane active" id="tab_1">
+                          <div class="row">
+                            <div class="col-md-4">
+                              <h2>Thông tin bệnh nhân</h2>
+                              <br>
+                              <div class="form-group">
+                                <label class="title">Tên:</label>
+                                {{ prescription.patient.first_name }} {{ prescription.patient.last_name  }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Tuổi:</label>
+                                {{ prescription.patient.age }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Giới tính:</label>
+                                {{ prescription.patient.gender }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Địa chỉ:</label>
+                                {{ prescription.patient.address }}
+                              </div>
+                              <br>
+                              <h2>Bác sĩ kê đơn</h2>
+                              <br>
+                              <div class="form-group">
+                                <label class="title">Tên:</label>
+                                {{ prescription.doctor.first_name }} {{ prescription.doctor.last_name  }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Chuyên Khoa:</label>
+                                {{ prescription.doctor.specialties }}
+                              </div>
+                            </div>
+                            <div class="col-md-8">
+                              <h2>Thông tin kê đơn</h2>
+                              <br>
+                              <div class="form-group">
+                                <label class="title">Ngày kê đơn:</label>
+                                {{prescription.created_time  | date : 'MM/dd/yyyy hh:mm a'  }}
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Trạng thái:</label>
+                                <span class="label label-info" ng-show="prescription.status == 1">Chờ xác nhận</span>
+                                <span class="label label-warning" ng-show="prescription.status == 2">Đã nhận</span>
+                                <span class="label label-success" ng-show="prescription.status == 3">Thanh toán trước</span>
+                                <span class="label label-danger" ng-show="prescription.status == 4">Thanh toán sau</span>
+                              </div>
+                              <div class="form-group">
+                                <label class="title">Đơn giá:</label>
+                                <h5 class="no-mr inline">500,000VNĐ</h5>
+                              </div>
+                              <br>
+                              <h2>Đơn thuốc</h2>
+                              <br>
+                              <div class="form-group">
+                                <label class="title">Chuẩn đoán:</label>
+                                <h5 class="no-mr inline">{{prescription.diagnose }}</h5>
+                              </div>
+                              <table class="table">
+                                <thead>
+                                  <tr>
+                                    <th>STT</th>
+                                    <th>Tên thuốc & Liều dùng</th>
+                                    <th>Số lượng & Cách dùng</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td width="10%">1</td>
+                                    <td width="80%">
+                                      <h5 class="no-mr">Paracetamol</h5>
+                                      <table class="no-border w-full">
+                                        <tr>
+                                          <td>Sáng: 1</td>
+                                          <td>Trưa: 1</td>
+                                          <td>Chiều: 1</td>
+                                          <td>Tối: 1</td>
+                                        </tr>
+                                      </table>
+                                    </td>
+                                    <td width="10%">
+                                      10 Viên<br>Uống
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td width="10%">2</td>
+                                    <td width="80%">
+                                      <h5 class="no-mr">Metelspatmy</h5>
+                                      <table class="no-border w-full">
+                                        <tr>
+                                          <td>Sáng: 2</td>
+                                          <td>Trưa: 1</td>
+                                          <td>Chiều: 2</td>
+                                          <td>Tối: 1</td>
+                                        </tr>
+                                      </table>
+                                      <span class="text-danger">Chú ý: uống trước khi ăn</span>
+                                    </td>
+                                    <td width="10%">
+                                      20 Viên<br>Uống
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                              <div class="form-group">
+                                <label class="title">Dặn dò:</label>
+                                Cần kiêng ăn đồ nóng
+                              </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <br><br>
+                            <div class="col-md-12">
+                              <hr class="b-success">
+                              <div class="pull-right">
+                                <input type="hidden" value="1" name="user_id">
+                                <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- / Page View -->
+          </div>
+        </div>
+        <!-- / main -->
+      </div>
+    </div>
+  </div>
+</div>
+<!-- / content -->
+<!-- footer -->
+<footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+<!-- / footer -->
+</div>

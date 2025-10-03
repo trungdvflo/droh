@@ -1,0 +1,180 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="RateController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Cài đặt tỉ lệ quy đổi</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <form name="mainForm" ng-model="mainForm">
+                                                    <div class="tab-content tab-content-1">
+                                                        <div class="tab-pane active">
+                                                            <div class="col-md-8 col-md-offset-2">
+                                                                <div class="row">
+                                                                    <div class="col-xs-4">
+                                                                        <div class="form-group">
+                                                                            <label>Nạp tiền</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="money_per_credit" ng-min="0"  required  class="form-control text-right rounded-left" type="number" ng-model="cash_info.monney_per_credit">
+                                                                                <span class="input-group-addon rounded-right">đ/credit</span>
+                                                                            </div>
+                                                                            <span class="error-field" ng-show="(mainForm.money_per_credit.$dirty && mainForm.money_per_credit.$invalid) || ( clickSubmit && mainForm.money_per_credit.$invalid )">
+                                                                                <span ng-show="mainForm.money_per_credit.$error">Số tiền không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <br><br>
+                                                                    <div class="col-xs-4">
+                                                                        <div class="form-group">
+                                                                            <label>Gọi video</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="credit_per_secord" ng-min="0"  required ng-min="0" class="form-control text-right rounded-left" type="number" ng-model="cash_info.video_call.credit_per_secord">
+                                                                                <span class="input-group-addon rounded-right">credit/giây</span>
+                                                                            </div>
+                                                                            <span class="error-field" ng-show="(mainForm.credit_per_secord.$dirty && mainForm.credit_per_secord.$invalid) || ( clickSubmit && mainForm.credit_per_secord.$invalid )">
+                                                                                <span ng-show="mainForm.credit_per_secord.$error">Số credit không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-4">
+                                                                        <div class="form-group">
+                                                                            <label>Tỉ lệ bác sĩ nhận</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="rate_doctor_receive" ng-min="0" required ng-model="cash_info.video_call.rate_doctor_receive"  ng-max="100" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/" class="form-control text-right rounded-left" type="number" placeholder="">
+                                                                                <span class="input-group-addon rounded-right">%</span>
+                                                                            </div>
+                                                                            <span class="error-field"  ng-show="(mainForm.rate_doctor_receive.$dirty && mainForm.rate_doctor_receive.$invalid) || ( clickSubmit && mainForm.rate_doctor_receive.$invalid )">
+                                                                                <span ng-show="mainForm.rate_doctor_receive.$error">Tỉ lệ không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-4">
+                                                                        <div class="form-group">
+                                                                            <label>Điều kiện gọi thoại</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="min_accept_video" ng-min="0" required ng-model="cash_info.min_accept_video"   value="" class="form-control text-right rounded-left" type="number" placeholder="(tối thiểu)">
+                                                                                <span class="input-group-addon rounded-right">credit</span>
+                                                                            </div>
+                                                                            <span class="error-field"  ng-show="(mainForm.min_accept_video.$dirty && mainForm.min_accept_video.$invalid) || ( clickSubmit && mainForm.min_accept_video.$invalid )">
+                                                                                <span ng-show="mainForm.min_accept_video.$error">Điều kiện không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-xs-4">
+                                                                        <div class="form-group">
+                                                                            <label>Chat với bác sĩ</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="chat_cash_out" required="" ng-min="0" ng-model="cash_info.chat.cash_out"  value="" class="form-control text-right rounded-left" type="number">
+                                                                                <span class="input-group-addon rounded-right">credit/phiên</span>
+                                                                            </div>
+                                                                            <span class="error-field" ng-min="0" ng-show="(mainForm.chat_cash_out.$dirty && mainForm.chat_cash_out.$invalid) || ( clickSubmit && mainForm.chat_cash_out.$invalid )">
+                                                                                <span ng-show="mainForm.chat_cash_out.$error">Tiền credit không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-4">
+                                                                        <div class="form-group">
+                                                                            <label>Bác sĩ nhận</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="chat_cash_in" ng-min="0" ng-max="cash_info.chat.cash_out" required ng-model="cash_info.chat.cash_in" class="form-control text-right rounded-left" type="number" placeholder="">
+                                                                                <span class="input-group-addon rounded-right">credit</span>
+                                                                            </div>
+                                                                            <span class="error-field"  ng-show="(mainForm.chat_cash_in.$dirty && mainForm.chat_cash_in.$invalid) || ( clickSubmit && mainForm.chat_cash_in.$invalid )">
+                                                                                <span ng-show="mainForm.chat_cash_in.$error">Số credit không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-4">
+                                                                        <div class="form-group">
+                                                                            <label>Điều kiện chatting</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="min_accept_chat" ng-min="0" required ng-model="cash_info.min_accept_chat"  value="" class="form-control text-right rounded-left" type="number" placeholder="(tối thiểu)">
+                                                                                <span class="input-group-addon rounded-right">credit</span>
+                                                                            </div>
+                                                                            <span class="error-field" ng-show="(mainForm.min_accept_chat.$dirty && mainForm.min_accept_chat.$invalid) || ( clickSubmit && mainForm.min_accept_chat.$invalid )">
+                                                                                <span ng-show="mainForm.min_accept_chat.$error">Số credit không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <div class="col-xs-4" ng-hide="true">
+                                                                        <div class="form-group">
+                                                                            <label>Kê toa</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="prescription_cash_out" ng-min="0" required ng-model="cash_info.prescriontion_cash.cash_out" value="" class="form-control text-right rounded-left" type="number">
+                                                                                <span class="input-group-addon rounded-right">credit</span>
+                                                                            </div>
+                                                                            <span class="error-field" ng-show="(mainForm.prescription_cash_out.$dirty && mainForm.prescription_cash_out.$invalid) || ( clickSubmit && mainForm.prescription_cash_out.$invalid )">
+                                                                                <span ng-show="mainForm.prescription_cash_out.$error">Số credit không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xs-4" ng-hide="true">
+                                                                        <div class="form-group">
+                                                                            <label>Bác sĩ nhận</label>
+                                                                            <div class="input-group m-b">
+                                                                                <input name="prescription_cash_in"  required ng-min="0" ng-max="cash_info.prescriontion_cash.cash_out" ng-model="cash_info.prescriontion_cash.cash_in" class="form-control text-right rounded-left" type="number" placeholder="0">
+                                                                                <span class="input-group-addon rounded-right">credit</span>
+                                                                            </div>
+                                                                            <span class="error-field" ng-show="(mainForm.prescription_cash_in.$dirty && mainForm.prescription_cash_in.$invalid) || ( clickSubmit && mainForm.prescription_cash_in.$invalid )">
+                                                                                <span ng-show="mainForm.prescription_cash_in.$error">Số credit không đúng</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <br><br>
+                                                                    <hr class="b-success">
+                                                                    <div class="pull-right">
+                                                                        <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                        <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                        <button type="submit" class="btn btn-success btn-rounded m-r-sm" name="submit_form" value="submit_form" ng-click="Save($event,cash_info)" >Save</button>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <br><br>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

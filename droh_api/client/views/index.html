@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+    <head>
+        <meta charset="utf-8" />
+        <title>Doctor OH</title>
+        <meta name="description" content="" />
+        <meta name="keywords" content="" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+        <link rel="icon" href="assets/img/logo.png" type="image/png">
+        <link rel="stylesheet" href="assets/css/bootstrap-datetimepicker.min.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/main_cropper.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/bootstrap_calendar.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/select2.css" type="text/css">
+        <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/animate.css/animate.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.min.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/simple-line-icons/css/simple-line-icons.css" type="text/css" />
+        <link rel="stylesheet" href="assets/css/font.css" type="text/css" />
+        <link rel="stylesheet" href="assets/css/app.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/angular-material/angular-material.css" type="text/css" />
+        <link rel="stylesheet" href="bower_components/ng-image-gallery/dist/ng-image-gallery.css" type="text/css">
+        <link rel="stylesheet" href="bower_components/ng-img-crop/compile/unminified/ng-img-crop.css" type="text/css">
+
+        <script src="bower_components/jquery/dist/jquery.js"></script>
+        <script src="bower_components/bootstrap/dist/js/bootstrap.js"></script>
+
+        <script src="bower_components/angular/angular.js"></script>
+        <script src="bower_components/angular-route/angular-route.js"></script>
+        <script src="bower_components/angular-cookies/angular-cookies.js"></script>
+        <script src="bower_components/angular-animate/angular-animate.js"></script>
+        <script src="https://rawgit.com/hammerjs/hammer.js/v2.0.8/hammer.min.js"></script>
+        <link rel='stylesheet' href='/bower_components/textAngular/dist/textAngular.css'>
+        <script src='bower_components/textAngular/dist/textAngular-rangy.min.js'></script>
+        <script src='bower_components/textAngular/dist/textAngular-sanitize.min.js'></script>
+        <script src='bower_components/textAngular/dist/textAngular.min.js'></script>
+       <!-- <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-route.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-cookies.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-animate.js"></script>-->
+
+    </head>
+
+</head>
+
+<body class="angular">
+<input type="hidden" id="hdUser" value="">
+    <div ng-view></div>
+</body>
+<!--<script src="helper/js/angular-app.js"></script>-->
+<script src="/client/client_app.js"></script>
+<!-- Controller -->
+<!-- <script src="client/views/login/SigninFormController.js"></script> -->
+<!-- Question -->
+<!--<script src="client/views/question_answer/QuestionListController.js"></script>
+<script src="client/views/question_answer/AccessQuestionController.js"></script> -->
+<!-- User Management -->
+<!-- Patient -->
+<!--<script src="client/views/user_management/patient/PatientListController.js"></script>
+<script src="client/views/user_management/patient/PatientDetailController.js"></script>
+<script src="client/views/user_management/patient/PatientEditController.js"></script>
+<script src="client/views/user_management/patient/PatientAddController.js"></script> -->
+<!-- Doctor -->
+<!--<script src="client/views/user_management/doctor/AddDoctorController.js"></script>
+<script src="client/views/user_management/doctor/EditDoctorController.js"></script>
+<script src="client/views/user_management/doctor/DoctorDetailController.js"></script>
+<script src="client/views/user_management/doctor/DoctorListController.js"></script> -->
+<!-- Staff -->
+<!--<script src="client/views/user_management/staff/StaffListController.js"></script>
+<script src="client/views/user_management/staff/StaffDetailController.js"></script>
+<script src="client/views/user_management/staff/StaffEditController.js"></script>
+<script src="client/views/user_management/staff/StaffAddController.js"></script>-->
+<!-- Admin -->
+<!--<script src="client/views/user_management/admin/AdminListController.js"></script>
+<script src="client/views/user_management/admin/AdminDetailController.js"></script>
+<script src="client/views/user_management/admin/AdminEditController.js"></script>
+<script src="client/views/user_management/admin/AdminAddController.js"></script> -->
+<!--End User Management -->
+<!-- Manage System -->
+<!-- Company Info -->
+<!-- <script src="client/views/manage_system/company_info/CompanyInfoController.js"></script> -->
+<!-- payment method -->
+<!-- <script src="client/views/manage_system/payment_method/PaymentMethodListController.js"></script>
+<script src="client/views/manage_system/payment_method/PaymentMethodAddController.js"></script>
+<script src="client/views/manage_system/payment_method/PaymentMethodEditController.js"></script> -->
+<!-- Rate -->
+<!-- <script src="client/views/manage_system/rate/RateController.js"></script> -->
+<!-- User Group -->
+<!-- <script src="client/views/manage_system/user_group/UserGroupListController.js"></script>
+<script src="client/views/manage_system/user_group/UserGroupAddController.js"></script>
+<script src="client/views/manage_system/user_group/UserGroupEditController.js"></script> -->
+<!--End Manage System -->
+<!--Category -->
+<!--Speciality -->
+<!--<script src="client/views/category/speciality/SpecialitiesController.js"></script>
+<script src="client/views/category/speciality/SpecialityEditController.js"></script>
+<script src="client/views/category/speciality/SpecialityAddController.js" ></script>
+<script src="client/views/category/speciality/SpecialityDetailController.js"></script>-->
+<!--Doctor title -->
+<!--<script src="client/views/category/doctor_title/DoctorTitleListController.js"></script>
+<script src="client/views/category/doctor_title/DoctorTitleAddController.js"></script>
+<script src="client/views/category/doctor_title/DoctorTitleDetailController.js"></script>
+<script src="client/views/category/doctor_title/DoctorTitleEditController.js"></script> -->
+<!--End Category -->
+<!--Call History -->
+<!-- <script src="client/views/call_history/CallHistoryListController.js"></script> -->
+<!-- / Controller -->
+
+<!-- Service -->
+<script src="/client/services/userService.js"></script>
+<script src="/client/services/httpService.js"></script>
+<script src="/client/services/questionService.js"></script>
+<script src="/client/services/specialityService.js"></script>
+<script src="/client/services/imageService.js"></script>
+<script src="/client/services/groupUserService.js"></script>
+<script src="/client/services/doctorTitleService.js"></script>
+<script src="/client/services/callHistoryService.js"></script>
+<script src="/client/services/configService.js"></script>
+<script src="/client/services/companyInfoService.js"></script>
+<script src="/client/services/roleService.js"></script>
+<script src="/client/services/prescriptionService.js"></script>
+<script src="/client/services/paymentHistoryService.js"></script>
+<script src="/client/services/paraclinicalService.js" ></script>
+<script src="/client/services/icdCodeService.js"></script>
+<script src="/client/services/symptomService.js" ></script>
+<!-- /Service -->
+<script src="/client/views/layout/LeftMenuController.js" ></script>
+<!-- Directive -->
+<script src="client/directives/directives.js"></script>
+<!-- / Directive -->
+<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
+<script src="bower_components/bootstrap/dist/js/bootstrap.js"></script> -->
+<script src="bower_components/bootstrap-filestyle/src/bootstrap-filestyle.js"></script>
+
+<script src="assets/js/moment.min.js"></script>
+<script src="assets/js/bootstrap-datetimepicker.min.js"></script>
+<script src="assets/js/bootstrap_calendar.js"></script>
+<script src="assets/js/main_cropper.js"></script>
+<script src="assets/js/retina.js"></script>
+<script src="assets/js/ui-load.js"></script>
+<script src="assets/js/ui-jp.config.js"></script>
+<script src="assets/js/ui-jp.js"></script>
+<script src="assets/js/ui-nav.js"></script>
+<script src="assets/js/ui-toggle.js"></script>
+<script src="assets/js/cropper.min.js"></script>
+<script src="assets/js/select2.min.js"></script>
+<script src="bower_components/ng-image-gallery/dist/ng-image-gallery.js"></script>
+<!-- <script src="bower_components/ng-cropper/dist/ngCropper.all.js"></script> -->
+<script src="bower_components/ng-img-crop/compile/unminified/ng-img-crop.js"></script>
+<script src="bower_components/angular-bootstrap/ui-bootstrap.js"></script>
+
+<script src="bower_components/angular-dialog-service/dist/dialogs-default-translations.js"></script>
+<script src="bower_components/angular-aria/angular-aria.js"></script>
+<script src="bower_components/angular-animate/angular-animate.js"></script>
+<script src="bower_components/angular-dialog-service/dist/dialogs.js"></script>
+<script src="bower_components/angular-material/angular-material.js"></script>
+<script type="text/javascript" src="bower_components/angular-ui-select2/src/select2.js"></script>
+<script src="bower_components/oclazyload/dist/ocLazyLoad.js"></script>
+<script src="bower_components/angular-md5/angular-md5.js"></script>
+
+</html>

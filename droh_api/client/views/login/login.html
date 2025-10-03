@@ -1,0 +1,43 @@
+<div class="bg-diamond-green" style="z-index: 100">
+    <div class="container w-xxl w-auto-xs" ng-controller="SigninFormController" ng-init="app.settings.container = false;">
+        <br><br><br>
+        <a href="../" class="text-center block">
+            <img src="../../assets/img/logo-full.png" height="140">
+        </a>
+        <div class="m-b-lg">
+            <div class="wrapper text-center">
+                <span class="text-white">Login into system</span>
+            </div>
+            <form>
+                <div class="text-danger wrapper text-center" ng-show="authError">
+                </div>
+                <div class="list-group list-group-sm">
+                    <div class="list-group-item">
+                        <input type="text" value="" maxlength="30" required="true" placeholder="Phone number" class="form-control no-border no-shadow" required ng-model="user.username">
+
+                    </div>
+                    <div class="list-group-item">
+                        <input type="password" name="password" value="" placeholder="Password" maxlength="30" class="form-control no-border no-shadow" ng-model="user.password" required>
+
+                    </div>
+                    <div style="margin-top: 5px">
+                         <span class="error-field" ng-show="loginFail">
+                            <span >Mật khẩu không đúng.</span>
+                        </span>
+                    </div>
+                </div>
+
+                <button type="submit" name="submit_form" value="submit_form" class="btn btn-lg btn-primary btn-block" ng-click="login()" ng-disabled='form.$invalid'>Login</button>
+                <div class="text-center m-t m-b"><a class="text-white">Forgot password?</a></div>
+
+                <div class="line line-dashed"></div>
+            </form>
+        </div>
+        <div class="text-center" ng-include="">
+            <p>
+                <small class="text-white text-xs">DoctorOH is one of product of OneHealth Co., Ltd<br>&copy; 2017</small>
+            </p>
+        </div>
+    </div>
+</div>
+

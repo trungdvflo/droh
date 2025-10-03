@@ -1,0 +1,110 @@
+<div class="app app-header-fixed">
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu" ng-include="'header'"></header>
+    <!-- / header -->
+    <!-- aside -->
+    <aside id="aside" ng-include="'leftMenu'"   class="app-aside hidden-xs bg-dark"></aside>
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+            <div class="hbox hbox-auto-xs hbox-auto-sm" ng-init="
+                            app.settings.asideFolded = false;
+                            app.settings.asideDock = false;
+                         ">
+                <!-- main -->
+                <div class="row" ng-controller="UserGroupEditController">
+                    <div class="col-lg-12 page-content">
+                        <div class="col-md-12">
+                            <div class="panel wrapper">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="tab-setting">
+                                            <div class="tab-container">
+                                                <ul class="nav nav-tabs" role="tablist">
+                                                    <li class="pull-left">
+                                                        <h1 class="text-success">Tạo nhóm người dùng</h1>
+                                                    </li>
+                                                    <br><br>
+                                                </ul>
+                                                <form name="mainForm" ng-model="mainForm">
+                                                    <div class="tab-content tab-content-1">
+                                                        <div class="tab-pane active">
+                                                            <div class="row">
+                                                                <div class="clearfix"></div>
+                                                                <br>
+                                                                <div class="col-md-8 col-md-offset-2">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label>Tên nhóm</label>
+                                                                                <input type="text" required ng-model="group.name" class="form-control rounded text-left" placeholder="Nhập tên nhóm" name="group_name" >
+                                                                                <span class="error-field" ng-show="(mainForm.group_name.$dirty && mainForm.group_name.$invalid) || ( clickSubmit && mainForm.group_name.$invalid )">
+                                                                                   <span ng-show="mainForm.group_name.$error">Tên nhóm không đươc bỏ trống</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-group">
+                                                                                <label>Mô tả</label>
+                                                                                <textarea type="text"  ng-model="group.description" class="form-control rounded text-left" placeholder="Nhập mô tả" name="group_description"  rows="3" ></textarea>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>Quyền hạn</label>
+                                                                                <select ui-select2 ng-model="group.role" required name="role" id="role" ng-options="role._id as role.name for role in roles track by role._id" class="w-full form-control rounded">
+                                                                                    <option value="">Chọn quyền hạn</option>
+                                                                                </select>
+                                                                                <span class="error-field" ng-show="(mainForm.role.$dirty && mainForm.group_name.$invalid) || ( clickSubmit && mainForm.role.$invalid )">
+                                                                                   <span ng-show="mainForm.role.$error">Hãy chọn nhóm quyền hạn</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <div class="form-group">
+                                                                                <label>&nbsp;</label>
+                                                                                <br>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-right mr-t-5">Không hoạt động</div>
+                                                                                <div class="col-xs-2 col-sm-4 col-lg-2 no-pd">
+                                                                                    <label class="i-switch m-t-xs text-left">
+                                                                                        <input type="checkbox" name="status" ng-model="group.status"  ng-checked="group.status == 2" ng-true-value="2" ng-false-value="1">
+                                                                                        <i></i>
+                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="col-xs-5 col-sm-4 col-lg-5 text-left mr-t-5">Đang hoạt động</div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clearfix"></div>
+                                                                    <br><br>
+                                                                    <hr class="b-success">
+                                                                    <span class="text-danger">*</span> <span class="text-sm text-italic">Trường bắt buộc nhập</span>
+                                                                    <div class="pull-right">
+                                                                        <button class="btn btn-default btn-rounded m-r-sm" onclick="window.history.go(-1); return false;">Back</button>
+                                                                        <button type="reset" class="btn btn-default btn-rounded  m-r-sm">Reset</button>
+                                                                        <button type="submit" name="submit_form" value="submit_form" class="btn btn-success btn-rounded m-r-sm" ng-click="Save($event,group)" >Save</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Page View -->
+                    </div>
+                </div>
+                <!-- / main -->
+            </div>
+        </div>
+    </div>
+    <!-- / content -->
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer" ng-include="'footer'"></footer>
+    <!-- / footer -->
+</div>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">DROH</string>
+    <string name="dialog_title">Mở khoá "DR.OH"</string>
+    <string name="dialog_body">Sử dụng Vân tay để mở khoá DR.OH</string>
+    <string name="dialog_text_sensor">Quyét vân tay</string>
+    <string name="dialog_text_sensor_retry">Thử lại</string>
+    <string name="facebook_app_id">460341977684243</string>
+    <string name="fb_login_protocol_scheme">fb460341977684243</string>
+</resources>

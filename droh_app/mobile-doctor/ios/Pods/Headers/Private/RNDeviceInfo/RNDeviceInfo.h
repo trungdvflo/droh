@@ -1,0 +1,1 @@
+../../../../../custom_node_modules/react-native-device-info/ios/RNDeviceInfo/RNDeviceInfo.h

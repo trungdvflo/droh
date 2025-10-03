@@ -1,0 +1,104 @@
+{
+  "project_info": {
+    "project_number": "346671816292",
+    "firebase_url": "https://doctoroh-536e0.firebaseio.com",
+    "project_id": "doctoroh-536e0",
+    "storage_bucket": "doctoroh-536e0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346671816292:android:1faa6e25e8b3ce0c",
+        "android_client_info": {
+          "package_name": "com.onehealth.DoctorOHApp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "346671816292-uvnjt6kcpomev65utbd0uoin6o77sds9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiaehKHvhSlLbqAZRMloTH_Kkh0ma8oZk"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346671816292:android:5f8dfaabf62fb120",
+        "android_client_info": {
+          "package_name": "com.onehealth.DoctorOHDoctorApp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "346671816292-uvnjt6kcpomev65utbd0uoin6o77sds9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiaehKHvhSlLbqAZRMloTH_Kkh0ma8oZk"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346671816292:android:005347cb9f7e823e",
+        "android_client_info": {
+          "package_name": "com.onehealth.DoctorOHDoctorApp.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "346671816292-uvnjt6kcpomev65utbd0uoin6o77sds9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiaehKHvhSlLbqAZRMloTH_Kkh0ma8oZk"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

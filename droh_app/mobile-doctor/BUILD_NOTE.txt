@@ -1,0 +1,13 @@
+*ANDROID:
+- Thay đổi build version và build code.
+- Thay đổi IP server trong OHConfig.js
+- Thay đổi Key GoogleAnalyticsKey trong OHConfig.js
+
+*IOS:
+- Thay đổi build và version trong XCode.
+- Thay đổi version ở OHAccountSetting.js.
+- Thay đổi IP server trong OHConfig.js
+- Thay đổi Key GoogleAnalyticsKey trong OHConfig.js.
+- Chạy script WebRTC.
+- Đổi jsCodeLocation trong AppDelegate.swift.
+- Đổi IRInstanceID.instanceID().setAPNSToken sang prod trong AppDelegate.swift.
